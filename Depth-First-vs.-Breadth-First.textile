@@ -11,7 +11,7 @@ h2(#depth). Depth-First Traversal
 Gremlin is naturally a depth-first traversal language/engine. Typical path expression (as used in this documentation) evaluate in a depth-first manner. For example, given the "set up" code:
 
 bc.  gremlin> $_g := tg:open()
-==>tinkergraph[vertices:0]
+==>tinkergraph[vertices:0 edges:0]
 gremlin> g:load('data/graph-example-1.xml')
 ==>true
 gremlin> $_ := g:id-v(1)
