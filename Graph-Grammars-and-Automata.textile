@@ -14,7 +14,7 @@ The common conception of a word in a formal language is a linear sequence of ele
 
 A grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph (see [[Complex Graph Traversals]]) may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize words of this form would follow the path expression:
 
-bc. .[@type="song" and @song_type="original"]/outE[@label="followed_by"]/inV[@type="song" and @song_type="cover"]
+bc. .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@type='song' and @song_type='cover']
 
 !http://blog.syracuse.com/listenup/gratefuldead.jpg!
 
@@ -22,7 +22,7 @@ Given the vertex named Dark Star in the Grateful Dead graph as the root vertex, 
 
 bc. gremlin> ./@name
 ==>DARK STAR
-gremlin> .[@type="song" and @song_type="original"]/outE[@label="followed_by"]/inV[@type="song" and @song_type="cover"]
+gremlin> .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@type='song' and @song_type='cover']
 ==>v[206]
 ==>v[127]
 ==>v[18]
