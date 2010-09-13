@@ -17,6 +17,7 @@ The remaining sections will define the the the various statements presented abov
 # "While":#while
 # "Foreach":#foreach
 # "Function":#function
+# "Path":#path
 # "Script":#script
 
 h3(#comment). Comment
@@ -139,6 +140,20 @@ bc. gremlin> func ex:hello($name)
 gremlin> ex:hello('pavel')
 ==>hello pavel
 
+h3(#path). Path
+
+The @path@ statement is used to define paths in Gremlin. The generic structure of the statement is below.
+
+bc. path string
+  statement*
+  end
+
+bc. gremlin> path friend_name
+  ./outE[@label='knows']/inV/@name
+  end
+gremlin> gremlin> ./friend_name
+==>vadas
+==>josh
 
 h3(#script). Script
 
