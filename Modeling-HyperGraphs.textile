@@ -1,4 +1,4 @@
-A "hypergraph":http://en.wikipedia.org/wiki/Hypergraph is a generalization of a graph in which an edge can connect 0 or more vertices. While there does exist specialized hypergraph databases[1], they are a rare breed. The property graphs articulated in [[Property Graph Model]] and diagrammed in [[Defining a Property Graph]] can only connect pairs of vertices. Thus, in order to model a hypergraph with a property graph, its important to provide an edge the ability to connect any arbitrary number of vertices. To do this, make edges vertices. This idea is diagrammed in the figure below, where edge @1@ connects vertices @a@,@b@, and @c@. Moreover, vertex @b@ is connected by edges @1@ and @2@ and thus, is adjacent to vertices @a@, @c@, @d@, and @e@.
+A "hypergraph":http://en.wikipedia.org/wiki/Hypergraph is a generalization of a graph in which an edge can connect 0 or more vertices. While there does exist specialized hypergraph databases[1], they are a rare breed. The property graphs articulated "Blueprints":http://blueprints.tinkerpop.com and diagrammed in [[Defining a Property Graph]] can only connect pairs of vertices. Thus, in order to model a hypergraph with a property graph, its important to provide an edge the ability to connect any arbitrary number of vertices. To do this, make edges vertices. This idea is diagrammed in the figure below, where edge @1@ connects vertices @a@,@b@, and @c@. Moreover, vertex @b@ is connected by edges @1@ and @2@ and thus, is adjacent to vertices @a@, @c@, @d@, and @e@.
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/hypergraph-example.jpg!
 
@@ -49,6 +49,6 @@ In essence, what we have done is defined a "higher order" relationship that simu
 
 While labeled hypergraphs are rarely considered, realize that adding labels to the edge vertices is possible in order to model such structures.
 
-<hr>
+==<hr/>==
 
 fn1. For more information on hypergraph databases, please see "HyperGraphDB":http://www.kobrix.com/hgdb.jsp.
