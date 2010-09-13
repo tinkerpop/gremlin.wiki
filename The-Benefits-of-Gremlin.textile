@@ -1,0 +1,12 @@
+Before diving into the specifics of Gremlin, its good to know what you are getting yourself into. Moreover, its important to know if Gremlin can be of use to you. Below is a list of a few key reasons to use Gremlin.
+
+* *Gremlin is useful for manually moving through your graph*: You can use Gremlin like a file system prompt. You can navigate the graph, update a vertex's properties, add an edge, remove a vertex, etc. This is handy for graph maintenance and ensuring the integrity of your data. There is nothing worse that realizing that its not your code, but your data that is bugged.
+* *Gremlin allows you to query a graph*: You will notice that many types of queries can be expressed in Gremlin in a much more succinct and understandable manner. If you are building an application that requires a graph query, then it might be best to use the Gremlin evaluator in your application to perform such queries for you. The Gremlin language can express what would take many, many lines of Java code and compress it to one line of Gremlin code (see [[User Defined Paths]]).
+* *Gremlin is useful for exploring and learning about graphs*: There are many add-ons to Gremlin that make it a unique environment for playing with graphs. Gremlin comes with a connector to the JUNG algorithms package (see [[Working with JUNG Algorithms]]), to the SPARQL query language (see [[Sesame SAIL Quad Store]]), etc.
+* *Gremlin allows you to explore the Semantic Web/Web of Data*: Gremlin can be used with "RDF graphs":http://www.w3.org/RDF/. Moreover, Gremlin has a connector to [[LinkedData SAIL]] which allows you to work with the Semantic Web/Web of Data in real-time.
+* *Gremlin is useful to ensure that you are not tied to a particular graph backend*: Gremlin can be used over various graph databases. Thus, you can make use of your same Gremlin code[1] regardless of changing you graph database.
+* *Gremlin is extensible and can be oriented to your particular use case*: It is possible to extend Gremlin with new functions and paths defined natively in Gremlin or in Java and included  using the @include@ statement. Moreover, its possible to add other graph backends by implementing the graph interfaces provided in "Blueprints":http://blueprints.tinkerpop.com.
+
+==<hr/>==
+
+fn1. This is not completely true. There are a few tweaks here and there you may have to do to make sure your same Gremlin code will work identically over different backends. For example, each graph database has its own unique @open()@ function to creating a connection to the graph.
