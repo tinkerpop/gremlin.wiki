@@ -1,9 +1,10 @@
 It is possible for users to define their own custom functions in Gremlin (see [[Language Statements]]). This section will present some examples of how to define and execute such user-defined functions. 
 
-# "Defining a Function":#define
+# "Defining a Function in Gremlin":#definegremlin
+# "Defining a Function in Java":#definejava
 # "Function Scope":#scope
 
-h2(#define). Defining a Function
+h2(#definegremlin). Defining a Function in Java
 
 Lets start with a simple function that raises a provided numeric value to a provided numeric power.
 
