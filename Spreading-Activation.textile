@@ -160,8 +160,9 @@ h2(#concise_representation). A Concise Representation of the Spreading Activatio
 The previous spreading activation code can be simplified syntactically. Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
 
 bc. repeat 25
-  g:dedup((./co-followed_by-40)[g:assign('$_', .)]/@name)[g:p(g:op-value('+',$m,.,$e div last()))][g:p(g:assign('$e',$e - ($e * (0.15 div last()))))]
-  end
+  g:flatten(g:g(./co-followed_by-40)[g:p(g:assign($x, g:flatten(.)))])[g:p(g:op-value('+',$m,./@name,$e div g:count($x)))][g:p(g:assign($e,$e - ($e * (0.15 div g:count($x)))))]
+  $_ := $x
+end
 
 Lets make sure the results are the same.
 
