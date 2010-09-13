@@ -37,7 +37,7 @@ bc. <dependency>
 * Added support for script loading
 ** @script gremlin-script.grm@
 * Added support for JUNG algorithms over Gremlin graphs
-* Renamed @g:append(object, object+)@ to @g:list(object, object+)@
+* Renamed @g:append(object, object+)@ to @g:list(object+)@
 * Renamed the general graph model to property graph model
 ** Moved the model and its implementations to "Blueprints":http://blueprints.tinkerpop.com
 ** Uses Blueprints 0.1
