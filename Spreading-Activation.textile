@@ -163,5 +163,21 @@ $_ := g:key($g, 'name', 'TERRAPIN STATION')
 Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
 
 bc. repeat 25
-  (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)][g:assign('$_')]/@name[g:add-value($m, $e div count($_))]
+  (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:add-value($m, $e div count($_))]
   end
+
+Lets make sure the results are the same.
+
+bc. g:sort($m,'value',true())
+==>DRUMS=4.0
+==>SPACE=4.0
+==>TERRAPIN STATION=4.0
+==>EYES OF THE WORLD=1.4761904761904765
+==>HES GONE=1.4761904761904765
+==>I KNOW YOU RIDER=1.4761904761904765
+==>PLAYING IN THE BAND=1.4761904761904765
+==>SAINT OF CIRCUMSTANCE=1.4761904761904765
+==>TRUCKING=1.4761904761904765
+==>UNCLE JOHNS BAND=1.4761904761904765
+==>THE OTHER ONE=1.3333333333333337
+==>THROWING STONES=1.3333333333333337
