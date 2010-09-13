@@ -1,0 +1,188 @@
+The Gremlin releases come in steps. In order to be up to data with the latest and greatest of Gremlin, you can download the raw source and build it locally. This section of documentation will discuss how to build Gremlin.
+
+# "Downloading the Gremlin Source Code":#download
+  ** "Downloading using GIT":#git
+  ** "Downloading ZIP or TAR":#ziptar
+# "Configuring System Properties for Testing":#test
+# "Running Gremlin":run
+
+h2(#download). Downloading the Gremlin Source Code
+
+In order to build the latest version of Gremlin, you must download the source code to your local machine. GITHub provides to means of doing this. Through the "GIT":http://git-scm.com/ protocol or by getting a ZIP or TAR archive of the source. The two methods are discussed in the following sub-sections.
+
+h3(#git). Downloading using GIT
+
+In order to get the lastest source, you must have GIT installed on your computer. For first time Gremlin users, simple execute the following command in the directory you wish the Gremlin code to be.
+
+bc. marko$ git clone http://github.com/tinkerpop/gremlin.git
+Initialized empty Git repository in /tmp/gremlin/.git/
+
+When this process completes, the source code is in the directory @./gremlin@.
+
+bc. marko$ ls
+gremlin
+marko$ cd gremlin/
+marko$ ls
+README.textile	trunk
+
+If you have checked out the Gremlin source previously using GIT, then simple use @git pull@ to grab the latest changes.
+
+h3(#ziptar). Downloading using ZIP or TAR
+
+On the "master source page":http://github.com/tinkerpop/gremlin/tree/master, you can download the source code as a ZIP archive or as a TAR archive. Once you have downloaded the archive, unpack it.
+
+bc. marko$ unzip tinkerpop-gremlin-238e90b.zip 
+Archive:  tinkerpop-gremlin-238e90b.zip
+238e90bfb52be23dc4abf53344a9f8fa260d9299
+   creating: tinkerpop-gremlin-238e90b/
+  inflating: tinkerpop-gremlin-238e90b/README.textile  
+   creating: tinkerpop-gremlin-238e90b/trunk/
+   creating: tinkerpop-gremlin-238e90b/trunk/doc/
+   creating: tinkerpop-gremlin-238e90b/trunk/doc/images/
+  inflating: tinkerpop-gremlin-238e90b/trunk/doc/images/co-followed_by-example.jpg  
+ extracting: tinkerpop-gremlin-238e90b/trunk/doc/images/co-followed_by.graffle  
+ extracting: tinkerpop-gremlin-238e90b/trunk/doc/images/dbpedia-logo.png  
+ extracting: tinkerpop-gremlin-238e90b/trunk/doc/images/grammar-example-1.graffle  
+  inflating: tinkerpop-gremlin-238e90b/trunk/doc/images/grammar-example-1.jpg  
+  inflating: tinkerpop-gremlin-238e90b/trunk/doc/images/grammar-map-example-1.jpg  
+  ...
+
+The source code will be in the newly created directory.
+
+bc. marko$ cd tinkerpop-gremlin-238e90b
+marko$ ls
+README.textile	trunk
+
+h2(#test). Configuring System Properties for Testing
+
+Gremlin uses "Maven":http://maven.apache.org/ as its build manager. Before building the Gremlin source code, you must have Maven installed on your local machine. Once you have Maven installed, you can do a *non-testing* build of the Gremlin source code using the following command.
+
+bc. nenofhat:gremlin marko$ ls
+README.textile	trunk
+nenofhat:gremlin marko$ cd trunk/
+nenofhat:trunk marko$ mvn clean install -Dmaven.test.skip=true
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Building Gremlin: A Graph Programming Language
+[INFO]    task-segment: [clean, install]
+[INFO] ------------------------------------------------------------------------
+[INFO] [clean:clean]
+[INFO] [resources:resources]
+[INFO] Using default encoding to copy filtered resources.
+[INFO] [compiler:compile]
+[INFO] Compiling 111 source files to /tmp/gremlin/trunk/target/classes
+[INFO] [resources:testResources]
+[INFO] Using default encoding to copy filtered resources.
+[INFO] [compiler:testCompile]
+[INFO] Not compiling test sources
+[INFO] [surefire:test]
+[INFO] Tests are skipped.
+[INFO] [jar:jar]
+[INFO] Building jar: /tmp/gremlin/trunk/target/gremlin-0.1.jar
+...
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESSFUL
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 22 seconds
+[INFO] Finished at: Mon Jan 11 11:08:39 MST 2010
+[INFO] Final Memory: 38M/81M
+[INFO] ------------------------------------------------------------------------
+
+If you wish to run the test cases, then be sure to review the system properties set in the file @trunk/pom.xml@. The last part of the POM has a collection of variables that must be correctly set in order to ensure that the test cases can access certain database connections. An example of that part of POM is presented below.
+
+bc. <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.4.2</version>
+    <configuration>
+        <systemProperties>
+            <!-- TINKERGRAPH TEST PROPERTIES -->
+            <property>
+                <name>testTinkerGraph</name>
+                <value>true</value>
+            </property>
+            <!-- NEO4J TEST PROPERTIES -->
+            <property>
+                <name>testNeo4j</name>
+                <value>true</value>
+            </property>
+            <property>
+                <name>neo4jDirectory</name>
+                <value>/tmp/gremlin_test</value>
+            </property>
+            <!-- SESAME TEST PROPERTIES -->
+            <property>
+                <name>testSesame</name>
+                <value>true</value>
+            </property>
+            <!-- MONGODB TEST PROPERTIES -->
+            <property>
+                <name>testMongoDB</name>
+                <value>true</value>
+            </property>
+            <property>
+                <name>mongoIP</name>
+                <value>127.0.0.1</value>
+            </property>
+            <property>
+                <name>mongoPort</name>
+                <value>27017</value>
+            </property>
+            <property>
+                <name>mongoDatabase</name>
+                <value>gremlin_test</value>
+            </property>
+        </systemProperties>
+    </configuration>
+</plugin>
+
+Once these properties are set, you can now build the Gremlin source once all the test cases pass. To do so, execute the following Maven command.
+
+bc. nenofhat:trunk marko$ mvn clean install
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Building Gremlin: A Graph Programming Language
+[INFO]    task-segment: [clean, install]
+[INFO] ------------------------------------------------------------------------
+[INFO] [clean:clean]
+[INFO] Deleting directory /tmp/gremlin/trunk/target
+[INFO] [resources:resources]
+[INFO] Using default encoding to copy filtered resources.
+[INFO] [compiler:compile]
+[INFO] Compiling 111 source files to /tmp/gremlin/trunk/target/classes
+[INFO] [resources:testResources]
+[INFO] Using default encoding to copy filtered resources.
+[INFO] [compiler:testCompile]
+[INFO] Compiling 61 source files to /tmp/gremlin/trunk/target/test-classes
+[INFO] [surefire:test]
+[INFO] Surefire report directory: /tmp/gremlin/trunk/target/surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running com.tinkerpop.gremlin.functions.lme.DeduplicateFunctionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 sec
+Running com.tinkerpop.gremlin.functions.lme.GetFunctionTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 sec
+Running com.tinkerpop.gremlin.functions.lme.RetainFunctionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 sec
+Running com.tinkerpop.gremlin.functions.graph.IdFunctionTest
+...
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESSFUL
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 2 minutes 18 seconds
+[INFO] Finished at: Mon Jan 11 11:17:06 MST 2010
+[INFO] Final Memory: 38M/82M
+[INFO] ------------------------------------------------------------------------
+
+
+h2(#run). Running Gremlin
+
+Once you have a compiled version of the source code on your local machine, you can either use the @gremlin-xx.jar@ as a dependency in another one of your projects, or use the shell script that comes with Gremlin to work in the Gremlin console.
+
+bc. marko$ ./gremlin.sh 
+         \,,,/
+         (o o)
+-----oOOo-(_)-oOOo-----
+gremlin> 
