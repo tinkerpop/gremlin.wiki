@@ -32,7 +32,7 @@ This sub-section will present a grammar-based spreading activation algorithm of 
 
 bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
-gremlin> g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+gremlin> g:load('data/graph-example-2.xml')
 ==>true
 gremlin> $_ := g:key('name', 'TERRAPIN STATION')  
 ==>v[91]
@@ -101,7 +101,7 @@ h2(#executing_spreading_activation). Executing Spreading Activation over the Gra
 Now that we have defined the @co-followed_by-40@ grammar, lets diffuse energy over the Grateful Dead graph according to this grammar. The first set of Gremlin statements is "set up code" that creates a graph !http://chart.apis.google.com/chart?cht=tx&chl=G!, loads the Grateful Dead dataset into that graph, initializes the energy !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon!, creates the !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map, and sets the root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! to Terrapin Station.
 
 bc. $_g := tg:open()
-g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+g:load('data/graph-example-2.xml')
 $e := 1.0
 $m := g:map()
 $_ := g:key('name', 'TERRAPIN STATION')  
