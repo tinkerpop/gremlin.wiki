@@ -20,11 +20,11 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:keys(element)@
   ** @list g:values(element)@
   ** @map g:map(element)@
-  ** @object g:get(element, object)@
-  ** @object g:add-value(element, object?, number)@ (*path*)
-  ** @object g:mult-value(element, object? number)@ (*path*)
-  ** @object g:assign(element, object, object)@
-  ** @boolean g:assign-key(element, object)@ (*path*)
+  ** @object g:get(element, string)@
+  ** @object g:add-value(element, string?, number)@ (*path*)
+  ** @object g:mult-value(element, string? number)@ (*path*)
+  ** @object g:assign(element, string, object)@
+  ** @boolean g:assign-key(element, string)@ (*path*)
   ** @boolean g:assign-value(element, object)@ (*path*)
 # "List Functions":#list_functions
   ** @list g:list(object?)@
@@ -247,15 +247,15 @@ gremlin> g:values(.)
 ==>29
 ==>marko
 
-h3. Get @object g:get(element, object)@
+h3. Get @object g:get(element, string)@
 
-h3. Add Value @object g:add-value(element, object?, number)@ (*path*)
+h3. Add Value @object g:add-value(element, string?, number)@ (*path*)
 
-h3. Multiply Value @object g:mult-value(element, object? number)@ (*path*)
+h3. Multiply Value @object g:mult-value(element, string? number)@ (*path*)
 
-h3. Assign @object g:assign(element, object, object)@
+h3. Assign @object g:assign(element, string, object)@
 
-h3. Assign Key @boolean g:assign-key(element, object)@ (*path*)
+h3. Assign Key @boolean g:assign-key(element, string)@ (*path*)
 
 h3. Assign Value @boolean g:assign-value(element, object)@ (*path*)
 
