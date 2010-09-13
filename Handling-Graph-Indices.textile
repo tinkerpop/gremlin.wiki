@@ -1,9 +1,9 @@
 Graphs in [[the General Graph Model]] support the indexing of vertices and edges by their properties. The index model is very simple and will form the point of discussion for this section of documentation. When working with indices within Gremlin, there are a set of index-based functions to be aware of.
 
-* @boolean g:idx-all(graph?, boolean)@: whether or not to index every property of every vertex and edge.
-* @boolean g:add-idx(graph?, string)@: if you don't index everything, you can specify which properties (by key) to add to the index.
-* @boolean g:remove-idx(graph?, string)@: if you don't index everything, you can specify which properties (by key) to remove from the index.
-* @boolean g:re-idx(graph?)@: Coming soon...
+# @boolean g:idx-all(graph?, boolean)@: whether or not to index every property of every vertex and edge.
+# @boolean g:add-idx(graph?, string)@: if you don't index everything, you can specify which properties (by key) to add to the index.
+# @boolean g:remove-idx(graph?, string)@: if you don't index everything, you can specify which properties (by key) to remove from the index.
+# @boolean g:re-idx(graph?)@: Coming soon...
 
 When a graph is originally created, it is assumed that all properties will be indexed. Here is an example.
 
@@ -29,4 +29,4 @@ gremlin> $v/@name := 'marko'
 gremlin> g:key($g,'name','marko')
 gremlin>
 
-Notice how the vertex is not retrieved using the @g:key(graph?, string, object)@ object. This is because the auto-indexing was set to @false@ with the @g:idx-all(boolean)@ function.
+Notice how the vertex is not retrieved using the @g:key(graph?, string, object)@ object. This is because the auto-indexing was set to @false@ with the @g:idx-all(boolean)@ function. 
