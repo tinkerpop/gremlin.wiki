@@ -20,6 +20,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Path Functions]]
   ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
+      ****** Defining Functions in Java
     **** [[User Defined Paths]]
     **** [[Handling Lists and Maps]]
     **** [[Handling Graphs]]
