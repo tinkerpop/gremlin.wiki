@@ -18,27 +18,34 @@ g:append($va,$vb,$vc)[g:add-e($e1,'contains',.)]
 g:append($vb,$vd,$ve)[g:add-e($e2,'contains',.)]
 g:append($vc,$vf)[g:add-e($e3,'contains',.)]
 
-Given this pseudo-hypergraph, lets define some functions to help us navigate in a hypergraph. To determine the hyperedges adjacent to a vertex, use the following function.
+Given this pseudo-hypergraph, lets define a path to help us navigate. To determine the hyperedges adjacent to a vertex, lets define the path @hyperE@.
 
-bc. gremlin> func ex:adj-e($vertex)
-  $vertex/inE/outV
+bc. gremlin> path hyperE
+  ./inE/outV
   end
-gremlin> ex:adj-e($va)
+
+Now we can use this path to get the hyperedges incident to a vertex.
+
+gremlin> $va/hyperE
 ==>v[1]
-gremlin> ex:adj-e($vb)
+gremlin> $vb/hyperE
 ==>v[2]
 ==>v[1]
 
-In order to determine which vertices are adjacent to another set of vertices, the following function can be used.
+Next, we need to find the vertex incident to an edge. Lets define the path @hyperV@.
 
-bc. gremlin> func ex:adj-v($vertex)
-  $vertex/inE/outV/outE/inV[g:except($vertex)]
+bc. gremlin> path hyperV
+  ./outE/inV
   end
-gremlin> ex:adj-v($va)
+gremlin> $vb/hyperE/hyperV
+==>v[d]
+==>v[b]
+==>v[e]
+==>v[a]
 ==>v[c]
 ==>v[b]
 
-In essence, what we have done is defined a "higher order" relationship that simulates the modeling ability of a hypergraph. With the use of helper functions, we can move through a hypergraph in much the same way we move through a standard graph.
+In essence, what we have done is defined a "higher order" relationship that simulates the modeling ability of a hypergraph. With the use of path definitions, we can move through a hypergraph in much the same way we move through a standard graph.
 
 While labeled hypergraphs are rarely considered, realize that adding labels to the edge vertices is possible in order to model such structures.
 
