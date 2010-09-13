@@ -23,10 +23,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:get(element, string)@
   ** @object g:add-value(element, string, number)@
   ** @object g:mult-value(element, string, number)@
-  ** @object g:assign-key-value(element?, string, object)@ (*path*)
-  ** @boolean g:assign-key(element, string)@ (*path*)
-  ** @boolean g:assign-value(element, object)@ (*path*)
-  ** @object g:unassign(element, string?)@ (*path*)
+  ** @object g:assign(element, string, object)@
+  ** @object g:unassign(element, string)@
 # "List Functions":#list_functions
   ** @list g:list(object?)@
   ** @list g:dedup(list)@
@@ -40,10 +38,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:get(list, number)@
   ** @object g:add-value(list, number, number)@
   ** @object g:mult-value(list, number, number)@
-  ** @object g:assign-index-value(list, number, object)@
-  ** @boolean g:assign-index(list, number)@ (*path*)
-  ** @boolean g:assign-value(list, object)@ (*path*)
-  ** @object g:unassign(list, number?)@ (*path*)
+  ** @object g:assign(list, number, object)@
+  ** @object g:unassign(list, number)@
   ** @list g:sort(list, boolean)@
 # "Map Functions":#map_functions
   ** @map g:map()@
@@ -52,10 +48,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:get(map, object)@
   ** @object g:add-value(map, object, number)@
   ** @object g:mult-value(map, object, number)@
-  ** @object g:assign-key-value(map, object, object)@
-  ** @boolean g:assign-key(map, object)@ (*path*)
-  ** @boolean g:assign-value(map, object)@ (*path*)
-  ** @object g:unassign(map, object?)@
+  ** @object g:assign(map, object, object)@
+  ** @object g:unassign(map, object)@
   ** @map g:sort(map, string, boolean)@
 # "Number Functions":#number_functions
   ** @number g:rand-nat(number?)@ (*path*)
@@ -67,6 +61,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @string g:type(object)@
   ** @boolean g:print(object*)@ (*path*)
   ** @number g:time(number?)@
+  ** @boolean g:p(object*)@ (*path*)
 
 h2(#variable_functions). Variable Functions
 
@@ -285,7 +280,7 @@ bc. gremlin> ./@age
 gremlin> g:mult-value(.,'age',2)
 ==>58.0
 
-h3. Assign Key Value @object g:assign(element?, string, object)@ (*path*)
+h3. Assign @object g:assign(element, string, object)@
 
 This function will assign a key/value pair to an element's properties.
 
@@ -296,42 +291,7 @@ gremlin> g:map(.)
 ==>age=29
 ==>a_key=a_value
 
-If no element is provided as an argument, then the current path context object is considered the element.
-
-bc. gremlin> .[g:assign-key-value('a_key','a_value')]
-==>v[1]
-gremlin> g:map(.)
-==>name=marko
-==>age=29
-==>a_key=a_value
-
-h3. Assign Key @boolean g:assign-key(element, string)@ (*path*)
-
-This function will assign the current path context object as the value to the provided key of the provided element.
-
-bc. gremlin> g:map(.)
-==>name=marko
-==>age=29
-gremlin> 30[g:assign-key($_,'age')]
-==>30.0
-gremlin> g:map(.)                  
-==>name=marko
-==>age=30.0
-
-h3. Assign Value @boolean g:assign-value(element, object)@ (*path*)
-
-This function will assign the provided object value to the provided element for the key defined by the current path context object.
-
-bc. gremlin> g:map(.)
-==>name=marko
-==>age=29
-gremlin> 'age'[g:assign-value($_,30)]
-==>age
-gremlin> g:map(.)
-==>name=marko
-==>age=30.0
-
-h3. Unassign @object g:unassign(element, string?)@ (*path*)
+h3. Unassign @object g:unassign(element, string)@
 
 This function will remove a property from an element.
 
@@ -342,16 +302,6 @@ gremlin> g:unassign(.,'age')
 ==>29
 gremlin> g:map(.)
 ==>name=marko
-
-If no key is provided, then the current path context object is assumed to be the key.
-
-bc. gremlin> g:map(.) 
-==>name=marko
-==>age=29
-gremlin> g:append('name','age')[g:unassign($_)]
-==>name
-==>age
-gremlin> g:map(.) 
 
 h2(#list_functions). List Functions
 
@@ -513,7 +463,7 @@ gremlin> $i
 ==>3.0
 ==>4.0
 
-h3. Assign Index Value @object g:assign-index-value(list,number,object)@
+h3. Assign @object g:assign(list,number,object)@
 
 This function sets the object in the list indexed by the provided number to the provided object. Note that the index starts at 1. This function is equivalent to calling the @list[number] := object@ XPath expression.
 
@@ -534,38 +484,7 @@ gremlin> $i
 ==>peter
 ==>3.0
 
-h3. Assign Index @boolean g:assign-index(list,number)@ (*path*)
-
-This function assigns the incoming path context object to the provided list and index.
-
-bc. gremlin> $i := g:append(1,2,3)
-==>1.0
-==>2.0
-==>3.0
-gremlin> 'marko'[g:assign-index($i,3)]
-==>marko
-gremlin> $i
-==>1.0
-==>2.0
-==>marko
-
-h3. Assign Value @boolean g:assign-value(list,object)@ (*path*)
-
-This function assigns the provided object value to the list given the index provided by the incoming path context object.
-
-bc. gremlin>  $i := g:append(1,2,3)       
-==>1.0
-==>2.0
-==>3.0
-gremlin> g:append(1,2)[g:assign-value($i,'josh')]
-==>1.0
-==>2.0
-gremlin> $i
-==>josh
-==>josh
-==>3.0
-
-h3. Unassign @object g:unassign(list,number?)@
+h3. Unassign @object g:unassign(list, number)@
 
 This function removes the element in the list indexed by the provided number. Note that the index starts at 1.
 
@@ -576,18 +495,6 @@ bc. gremlin> $i := g:append(1,'marko',3)
 gremlin> g:unassign($i,2)
 ==>marko
 gremlin> $i
-==>1.0
-==>3.0
-
-If no index is provided, the current path context object is assumed to be the index.
-
-bc. gremlin> $i := g:append(1,'marko',3)  
-==>1.0
-==>marko
-==>3.0
-gremlin> 2[g:unassign($i)]          
-==>2.0
-gremlin> $i                         
 ==>1.0
 ==>3.0
 
@@ -689,7 +596,7 @@ gremlin> $m
 ==>peter=6.0
 ==>josh=2.0
 
-h3. Assign Key Value @object g:assign-key-value(map,object,object)@
+h3. Assign @object g:assign(map,object,object)@
 
 This function assign the the map key the provided object value. For maps with *string* keys, this function is equivalent to calling the map/@object := object XPath expression.
 
@@ -712,45 +619,7 @@ gremlin> $m
 ==>peter=3.0
 ==>josh=2.0
 
-h3. Assign Key @boolean g:assign-key(map,object)@ (*path*)
-
-This function assigns the incoming path context object to the provided map with the provided key.
-
-bc. gremlin> $m
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> (1+5)[g:assign-key($m,'marko')]
-==>6.0
-gremlin> $m
-==>marko=6.0
-==>peter=3.0
-==>josh=2.0
-
-h3. Assign Value @boolean g:assign-value(map,object)@ (*path*)
-
-This function uses the incoming path context object as the key to the provided map and value.
-
-bc. gremlin> $m
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> 'marko'[g:assign-value($m,1+5)]
-==>marko
-gremlin> $m                             
-==>marko=6.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:append('peter','jen')[g:assign-value($m,1000)]
-==>peter
-==>jen
-gremlin> $m
-==>marko=6.0
-==>peter=1000.0
-==>jen=1000.0
-==>josh=2.0
-
-h3. Unassign @object g:unassign(map,object?)@ (*path*)
+h3. Unassign @object g:unassign(map,object)@ 
 
 This function removes the value in the map indexed by the provided key object.
 
@@ -763,19 +632,6 @@ gremlin> g:unassign($m,'marko')
 gremlin> $m
 ==>peter=3.0
 ==>josh=2.0
-
-If no object key is provided, the current path context object is assumed to be the key.
-
-bc. gremlin> $m
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:append('marko','peter')[g:unassign($m)]
-==>marko
-==>peter
-gremlin> $m
-==>josh=2.0
-
 
 h3. Sort @map g:sort(map, string, boolean)@
 
@@ -897,3 +753,7 @@ gremlin> g:time($x)
 ==>6207.0
 gremlin> g:time($x)
 ==>7616.0
+
+h3. Path @boolean g:p(object*)@ (*path*)
+
+This function will take zero or more arguments and will always return true. This function is useful for forcing any function into a path function.
