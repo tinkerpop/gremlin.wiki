@@ -1,4 +1,4 @@
-Gremlin is a graph-based programming language. The language is oriented towards the analysis and manipulation of key/value-based multi-relational graphs. The current version of Gremlin has implementations of this abstract graph model for "Neo4j":http://neo4j.org, TinkerGraph, and "Sesame SAIL":http://www.openrdf.org/ RDF quad-stores.
+Gremlin is a graph-based programming language. The language is oriented towards the analysis and manipulation of key/value-based multi-relational graphs. The current version of Gremlin has implementations of this abstract graph model for "Neo4j":http://neo4j.org, TinkerGraph, and "Sesame SAIL":http://www.openrdf.org/ RDF quad-stores
 
 A key/value-based multi-relational graph data structure is demonstrated in the following example graph.
 !http://tinkerpop.com/docs/graph-example-1.jpg!
