@@ -20,18 +20,19 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Math Operations]]
   ** [[Basic Graph Traversals]]
 # Advanced Concepts
+  ** [[Gremlin Function Library]]
   ** [[Path Object]]
   ** [[Path Functions]]
-  ** [[Gremlin Function Library]]
+  ** [[Handling Graphs]]
+    **** [[Handling Vertices and Edges]]
+    **** [[Handling Graph Indices]]
 
-*ABOVE IS GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED DAILY ([[DOCUMENTATION REQUESTS]])*
+*ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED ([[DOCUMENTATION REQUESTS]])*
 
     **** [[User Defined Functions]]
     **** [[User Defined Paths]]
     **** [[Handling Lists and Maps]]
-    **** [[Handling Graphs]]
-      ****** [[Handling Vertices and Edges]]
-      ****** [[Handling Graph Indices]]
+
   ** [[Complex Graph Traversals]]
     **** [[Handling Path Elements]]
     **** [[Graph Grammars and Automata]]
