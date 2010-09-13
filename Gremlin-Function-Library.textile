@@ -268,6 +268,111 @@ gremlin> g:load('data/graph-example-1.xml')
 gremlin> g:save('data2/graph-example-1.xml')
 ==>true
 
+h2(#number_functions). Number Functions
+
+h3. Ceiling @long g:ceiling(number)@
+
+This function returns the ceiling of the provided number.
+
+bc. gremlin> g:ceiling(1.23)
+==>2
+
+h3. Count @long g:count(object)@
+
+This function returns the total number of objects in an iterable or @1@ for all other objects.
+
+bc. gremlin> g:count(g:list(1,2,3))
+==>3
+gremlin> g:count(2)            
+==>1
+
+h3. Double @double g:double(object)@
+
+This function attempts to convert its argument into a double.
+
+bc. gremlin> g:double(1)
+==>1.0
+gremlin> g:double("1.23")
+==>1.23
+
+h3. Float @float g:float(object)@
+
+This function attempts to convert its argument into a float.
+
+bc. gremlin> g:float(1)
+==>1.0
+gremlin> g:float("1.23")
+==>1.23
+
+h3. Floor @long g:floor(number)@
+
+This function return the floor of the provided number.
+
+bc. gremlin> g:floor(1.23)
+==>1
+
+h3. Integer @integer g:integer(object)@
+
+This function attempts to convert its argument into an integer.
+
+bc. gremlin> g:integer(1.02)
+==>1
+gremlin> g:integer("1")
+==>1
+
+h3. Long @long g:long(object)@
+
+This function attempts to convert its argument into a long.
+
+bc. gremlin> g:long(1.02)
+==>1
+gremlin> g:long("1")
+==>1
+
+h3. Power @double g:power(number, number)@
+
+This function raises the first argument to the power provided by the second argument.
+
+bc. gremlin> g:power(2, 6)  
+==>64.0
+gremlin> g:power(2, 0.5)
+==>1.4142135623730951
+
+h3. Random Natural @integer g:rand-nat(number?)@
+
+This function returns a number between 1 and the provided number.
+
+bc. gremlin> g:rand-nat(10)
+==>7
+gremlin> g:rand-nat(10)
+==>9
+
+h3. Random Real @double g:rand-real()@
+
+This function will return a real value between 0 and 1.
+
+bc. gremlin> g:rand-real()
+==>0.38383379089246306
+gremlin> g:rand-real()
+==>0.09625979405897689
+
+h3. Round @long g:round(number)@
+
+This function rounds the provided number to the closet integer value.
+
+bc. gremlin> g:round(1.499)
+==>1
+gremlin> g:round(1.5)
+==>2
+
+h3. Sum @number g:sum(object+)@
+
+This function sums all the values in the arguments (using recursion through lists).
+
+bc. gremlin> g:sum(3,g:list(1,2,g:list(3)))
+==>9.0
+
+
 ==<hr/>==
 ==<hr/>==
 ==<hr/>==  
@@ -403,42 +508,6 @@ This function converts characters in the second string that are found in the fir
 bc. gremlin> translate('marko','ar','ie')
 ==>mieko
 
-
-h2(#number_functions). Number Functions
-
-h3. Sum @number sum(list)@
-
-This function sums all the values in the list.
-
-bc. gremlin> $i
-==>1.0
-==>2.0
-==>3.0
-gremlin> sum($i)
-==>6.0
-
-h3. Floor @number floor(number)@
-
-This function return the floor of the provided number.
-
-bc. gremlin> floor(1.23)
-==>1.0
-
-h3. Ceiling @number ceiling(number)@
-
-This function returns the ceiling of the provided number.
-
-bc. gremlin> ceiling(1.23)
-==>2.0
-
-h3. Round @number round(number)@
-
-This function rounds the provided number to the closet integer value.
-
-bc. gremlin> round(1.499)
-==>1.0
-gremlin> round(1.5)
-==>2.0
 
 h2(#regular_expression_functions). Regular Expression Functions
 
@@ -958,81 +1027,6 @@ gremlin> $m
 ==>peter=3.0
 ==>josh=1.0
 
-
-h2(#number_functions). Number Functions
-
-h3. Random Natural @number g:rand-nat(number?)@
-
-This function returns a number between 1 and the provided number.
-
-bc. gremlin> g:rand-nat(10)
-==>7
-gremlin> g:rand-nat(10)
-==>9
-
-If no number is provided, then it returns a number between 1 and the number of elements currently in the context. Thus, it is useful for selecting a single element in a list and has applications to random walks on graphs.
-
-bc. gremlin> ./outE[g:rand-nat()]
-==>e[8][1-knows->4]
-gremlin> ./outE[g:rand-nat()]
-==>e[7][1-knows->2]
-
-h3. Random Real @number g:rand-real()@
-
-This function will return a real value between 0 and 1.
-
-bc. gremlin> g:rand-real()
-==>0.38383379089246306
-gremlin> g:rand-real()
-==>0.09625979405897689
-gremlin> g:rand-real()
-==>0.638947099433485
-
-h3. Probability @number g:prob(list?)@
-
-This function returns an index into a list of numbers biased by the probability distribution created over those numbers.
-
-bc. gremlin> $x := g:list(10,50,20)
-==>10.0
-==>50.0
-==>20.0
-gremlin> g:prob($x)
-==>2
-gremlin> g:prob($x)
-==>2
-gremlin> g:prob($x)
-==>1
-gremlin> g:prob($x)
-==>2
-
-If no argument is provided, then the context path object is assumed to be the list of numbers.
-
-bc. gremlin> $x[g:prob()]
-==>20.0
-gremlin> $x[g:prob()]
-==>10.0
-gremlin> $x[g:prob()]
-==>50.0
-
-h2(#flow_control_functions). Flow Control Functions
-
-h3. Continue @boolean g:cont(boolean)@
-
-This function will either continue or halt a path. This function is useful for performing in-path @if@ statements. In the example below, if the argument passed into @g:cont(boolean)@ is @false@, then the remainder of the path is not evaluated.
-
-bc. gremlin> $i := 9            
-==>9.0
-gremlin> ./outE/inV[g:cont($i < 10)]/outE
-==>e[10][4-created->5]
-==>e[11][4-created->3]
-
-h3. Halt @boolean g:halt(boolean)@
-
-This function is the opposite of the @g:cont(boolean)@ function. In certain circumstances, the semantics of "halting" a path evaluation is more intuitive than continuing a path evaluation.
-
-bc. gremlin> $i := 9
-==>9.0
-gremlin> ./outE/inV[g:cont($i >= 10)]/outE
 
 
 h2(#utility_functions). Utility Functions
