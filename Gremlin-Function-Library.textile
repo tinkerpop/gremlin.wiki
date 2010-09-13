@@ -49,7 +49,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @integer g:rand-nat(number?)@
   ** @real g:rand-real()@
   ** @long g:round(number)@
-  ** @double g:sum(list)@
+  ** @double g:sum(object+)@
 # "String Functions":#string_functions
   ** @string g:concat(string, string, string*)@
   ** @boolean g:contains(string, string)@
@@ -365,192 +365,115 @@ bc. gremlin> g:round(1.499)
 gremlin> g:round(1.5)
 ==>2
 
-h3. Sum @number g:sum(object+)@
+h3. Sum @double g:sum(object+)@
 
 This function sums all the values in the arguments (using recursion through lists).
 
 bc. gremlin> g:sum(3,g:list(1,2,g:list(3)))
 ==>9.0
 
-
-==<hr/>==
-==<hr/>==
-==<hr/>==  
-
-
-
-
-
-
-
-
-
-
-h3. Last @number last()@
-
-This function returns the size of the current list being processed. It can be used to select the last item in the list.
-
-bc. gremlin> ./outE
-==>e[7][1-knows->2]
-==>e[9][1-created->3]
-==>e[8][1-knows->4]
-gremlin> ./outE[last()]
-==>e[8][1-knows->4]
-
-bc. gremlin> g:list(1,2,3)[g:print(count(.))]  
-1.0
-1.0
-1.0
-==>1.0
-==>2.0
-==>3.0
-gremlin> g:list(1,2,3)[g:print(last())]
-3.0
-3.0
-3.0
-==>1.0
-==>2.0
-==>3.0
-
-h3. Position @number position()@
-
-This function returns the index of the current item being processed in the list.
-
-bc. gremlin> ./outE[position()=2]
-==>e[9][1-created->3]
-gremlin> ./outE[2]
-==>e[9][1-created->3]
-
-h3. Count @number count(list)@
-
-The function returns the size of argument list.
-
-bc. gremlin> count(./outE)
-==>3.0
-gremlin> count(3.0)
-==>1.0
-
 h2(#string_functions). String Functions
 
-h3. String @string string(object)@
-
-This function converts an object to its string representation.
-
-bc. gremlin> string(./outE)
-==>[e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
-
-h3. Concat @string concat(string, string, string*)@
+h3. Concat @string g:concat(string*)@
 
 This function returns the concatenation of the argument strings.
 
-bc. gremlin> concat('gremlin', ':', ' a', ' graph', ' language')
+bc. gremlin> g:concat('gremlin', ':', ' a', ' graph', ' language')
 ==>gremlin: a graph language
 
-h3. Starts With @boolean starts-with(string, string)@
-
-This function returns true if the first argument starts with the string provided in the second argument.
-
-bc. gremlin> starts-with('marko', 'ma')
-==>true
-gremlin> starts-with('peter', 'ma')
-==>false
-
-h3. Contains @boolean contains(string, string)@
+h3. Contains @boolean g:contains(string, string)@
 
 This function returns true if the first argument contains the string provided in the second argument.
 
-bc. gremlin> contains('marko','ar')
+bc. gremlin> g:contains('marko','ar')
 ==>true
-gremlin> contains('josh','ar') 
+gremlin> g:contains('josh','ar') 
 ==>false
 
-h3. Substring Before @string substring-before(string, string)@
+h3. Matches @boolean g:matches(string, string)@
 
-This function returns the substring in the first argument string before the occurrence of the second argument string.
+This function takes a string (first argument) and determines if the provided regular expression (second argument) matches the first argument.
 
-bc. gremlin> substring-before('marko', 'ko')
-==>mar
+bc. gremlin> g:matches('marko', '.*') 
+==>true
+gremlin> g:matches('marko', '[m][a][r][k][o]')
+==>true
+gremlin> g:matches('marko', 'ma..o')    
+==>true
+gremlin> g:matches('marko', 'ma..e')    
+==>false
 
-h3. Substring After @string substring-after(string, string)@
+h3. Normalize Space @string g:normalize-space(string)@
+
+This function trims the whitespace of the head and tail of the provided string.
+
+bc. gremlin> g:normalize-space('   marko   ')  
+==>marko
+
+h3. Replace @string g:replace(string, string, string)@
+
+This function replaces a substring in a string with the provided string.
+
+bc. gremlin> g:replace('marko','ar','xx')
+==>mxxko
+
+h3. Starts With @boolean g:starts-with(string, string)@
+
+This function returns true if the first argument starts with the string provided in the second argument.
+
+bc. gremlin> g:starts-with('marko', 'ma')
+==>true
+gremlin> g:starts-with('peter', 'ma')
+==>false
+
+h3. String @string g:string(object)@
+
+This function converts an object to its string representation.
+
+bc. gremlin> g:string(./outE)
+==><e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]>
+
+h3. String Length @integer g:string-length(string)@
+
+This function returns the length of the provided string.
+
+bc. gremlin> g:string-length('marko')
+==>5
+
+h3. Substring After @string g:substring-after(string, string)@
 
 This function returns the substring in the first argument string after the occurrence of the second argument string.
 
-bc. gremlin> substring-after('marko', 'ma')
+bc. gremlin> g:substring-after('marko', 'ma')
 ==>rko
+
+h3. Substring Before @string g:substring-before(string, string)@
+
+This function returns the substring in the first argument string before the occurrence of the second argument string.
+
+bc. gremlin> g:substring-before('marko', 'ko')
+==>mar
 
 h3. Substring @string substring(string, number, number?)@
 
 This function extracts the substring between the two provided integer values. If only one integer value is provided, then the second integer value is assumed to be the length of the string.
 
-bc. gremlin> substring('marko',2,3)
+bc. gremlin> g:substring('marko',1,4)
 ==>ark
-gremlin> substring('marko',2)  
+gremlin> g:substring('marko',1)  
 ==>arko 
 
-h3. String Length @number string-length(string)@
-
-This function returns the length of the provided string.
-
-bc. gremlin> string-length('marko')
-==>5.0
-
-h3. Normalize Space @string normalize-space(string)@
-
-This function trims the whitespace of the head and tail of the provided string.
-
-bc. gremlin> normalize-space('   marko   ')  
-==>marko
-
-h3. Translate @string translate(string, string, string)@
+h3. Translate @string g:translate(string, string, string)@
 
 This function converts characters in the second string that are found in the first string with the characters in the third string.
 
-bc. gremlin> translate('marko','ar','ie')
+bc. gremlin> g:translate('marko','ar','ie')
 ==>mieko
 
 
-h2(#regular_expression_functions). Regular Expression Functions
-
-h3. Matches @boolean matches(string, string)@
-
-This function takes a string (first argument) and determines if the provided regular expression (second argument) matches the first argument.
-
-bc. gremlin> matches('marko', '.*') 
-==>true
-gremlin> matches('marko', '[m][a][r][k][o]')
-==>true
-gremlin> matches('marko', 'ma..o')    
-==>true
-
-h3. Replace @string replace(string, string, string)@
-
-h2(#other_functions). Other Functions
-
-h3. Name @string name(path)@
-
-This function returns the name of current location in the provided path.
-
-bc. gremlin> name()
-==>root
-gremlin> name(./outE/inV)     
-==>inV
-
-h3. Local Name @string local-name(path)@
-
-This function returns the local name of the current location in the provided path.
-
-bc. gremlin> local-name()
-==>root
-
-h3. Null @null null()@
-
-This function returns null.
-
-bc. gremlin> $i := null()
-gremlin> $i
-==>null
-
-
+==<hr/>==
+==<hr/>==
+==<hr/>==  
 
 
 # "Element Functions":#element_functions
