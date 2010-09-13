@@ -8,5 +8,6 @@ The Gremlin type system is simple. The following diagram represents each type in
 * Boolean: A boolean can either be true or false.
 * Integer: An integer is a natural number.
 * Double: A double is a real number.
+* String: A string is an array of characters.
 * List: A list is an ordered collection of potentially duplicate elements.
 * Set: A set is an unordered collection of unique elements.
