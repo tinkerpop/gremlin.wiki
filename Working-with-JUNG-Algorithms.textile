@@ -2,7 +2,7 @@ Gremlin comes with a connector to the "Java Universal Network/Graph Framework":h
 
 bq. The current distribution of JUNG includes implementations of a number of algorithms from graph theory, data mining, and social network analysis, such as routines for clustering, decomposition, optimization, random graph generation, statistical analysis, and calculation of network distances, flows, and importance measures (centrality, PageRank, HITS, etc.). -- "JUNG development team":http://jung.sourceforge.net/team.html
 
-JUNG is intended, for the most part, for single-relational graphs -- that is, graphs that do not contain edge labels. However, given the extensible nature of JUNG, it is possible to apply the JUNG libraries to multi-relational graphs like the property graphs used by Gremlin. 
+JUNG algorithms are intended for single-relational graphs (that is, graphs with unlabeled edges). However, Gremlin was developed to process multi-relational graphs (that is, graph with labeled edges -- aka. property graphs). Gremlin was intended to provide the expressibility of the path algebra defined "here":http://arxiv.org/abs/0806.2274, but through graph traversal techniques (not matrix techniques). While its possible to implement multi-relational graph algorithms in Gremlin (as thats its intention), there exists a wealth of existing toolkits and packages that come with a rich set of already implemented algorithms (e.g. JUNG). The connector provided between Gremlin and JUNG allows one to make use of JUNG's algorithms package for processing Gremlin property graphs.[1]
 
 The following is a collection of Gremlin functions provided in the @jung@  namespace.
 
@@ -16,7 +16,7 @@ h3. PageRank @map jung:pagerank(graph?, map?)@
 
 "PageRank":http://en.wikipedia.org/wiki/PageRank is an algorithm used to determine which vertices in a graph are most central/important. This algorithm returns a probability distribution created by a random walker moving from vertex to vertex. However, in order to ensure a strongly connected graph, an 'teleportation' probability (@alpha@) is included to allow the walker to randomly teleport from any vertex to any other vertex.
 
-The function to execute PageRank takes a graph and a map of configuration parameters. Below is the parameters that can be provided.[1]
+The function to execute PageRank takes a graph and a map of configuration parameters. Below is the parameters that can be provided.
 
 * @alpha@: teleportation probability (defaults to @0.15@) [number]
 * @labels@: labels to allow or disallow (defaults to @null@) [list]
@@ -63,7 +63,7 @@ h3. Dijkstra's Shortest Path @list jung:dijkstra(graph?, vertex, vertex, map?)@
 
 "Dijkstra's shortest path algorithm":http://en.wikipedia.org/wiki/Dijkstra%27s_algorithm finds the shortest path between two vertices. This algorithm can be used on weighted graphs where the higher the weight denotes a larger distance between the two vertices connected by the edge. Note that Dijkstra's algorithm does *not* allow for negative edge weights.
 
-The function to execute Dijkstra's shortest path algorithm takes a graph, a source vertex (start), a target vertex (end), and a map of configuration parameters. Below is the parameters that can be provided.[1]
+The function to execute Dijkstra's shortest path algorithm takes a graph, a source vertex (start), a target vertex (end), and a map of configuration parameters. Below is the parameters that can be provided.
 
 * @labels@: labels to allow or disallow (defaults to @null@) [list]
 * @filter@: whether to allow or disallow the provided labels (defaults to @false@) [boolean]
