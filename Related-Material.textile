@@ -1,0 +1,1 @@
+Gremlin was created after years of research into analyzing multi-relational graphs (e.g. property graphs). The following is a itemization of related articles and presentations that help provide more information about the theory and applications of Gremlin.
