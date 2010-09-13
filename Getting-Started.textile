@@ -26,6 +26,8 @@ gremlin> g:type($g)
 gremlin> # the reserved variable $_ is the root vertex set   
 gremlin> $_ := g:id($g,'1')
 ==>v[1]
+gremlin> .
+==>v[1]
 gremlin> g:keys(.)
 ==>age
 ==>name
