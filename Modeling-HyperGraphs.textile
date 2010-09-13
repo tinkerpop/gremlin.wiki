@@ -1,3 +1,36 @@
 A "hypergraph":http://en.wikipedia.org/wiki/Hypergraph is a generalization of a graph in which an edge can connect 0 or more vertices. The property graphs articulated in [[the General Graph Model]] and visualized in [[Defining a Property Graph]] can only connect pairs of vertices. Thus, in order to model a hypergraph with a property graph, its important to provide an edge the ability to connect any arbitrary number of vertices. To do this, make edges vertices. This idea is diagrammed in the figure below, where edge @1@ connects vertices @a@,@b@, and @c@. Moreover, vertex @b@ is connected by edges @1@ and @2@ and thus, is adjacent to vertices @a@, @c@, @d@, and @e@.
 
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/hypergraph-example.jpg!
+
+Below is a script to load the hypergraph diagrammed above into Gremlin.
+
+bc. $_g := tg:open()
+$va := g:add-v('a')
+$vb := g:add-v('b')
+$vc := g:add-v('c')
+$vd := g:add-v('d')
+$ve := g:add-v('e')
+$vf := g:add-v('f')
+$e1 := g:add-v('1')
+$e2 := g:add-v('2')
+$e3 := g:add-v('3')
+g:add-e($e1, 'contains', $va)
+g:add-e($e1, 'contains', $vb)
+g:add-e($e1, 'contains', $vc)
+g:add-e($e2, 'contains', $vb)
+g:add-e($e2, 'contains', $vd)
+g:add-e($e2, 'contains', $ve)
+g:add-e($e3, 'contains', $vc)
+g:add-e($e3, 'contains', $vf)
+
+Now, given this pseudo-hypergraph, lets define some functions to help us navigate in a hypergraph. In order to determine which vertices are adjacent to another set of vertices, the following function can be used.
+
+bc. func ex:adj($vertex)
+  $vertex/inE/outV/outE/inV[g:except($vertex)]
+  end
+
+Given this function, we can determine which vertices are adjacent to, lets say, vertex @a@.
+
+bc. gremlin> ex:adj($va)
+==>v[c]
+==>v[b]
