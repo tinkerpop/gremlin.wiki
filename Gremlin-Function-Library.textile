@@ -20,12 +20,12 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:keys(element)@
   ** @list g:values(element)@
   ** @map g:map(element)@
-  ** @object g:get(map, object)@
-  ** @object g:add-value(map, object?, number)@ (*path*)
-  ** @object g:mult-value(map, object? number)@ (*path*)
-  ** @object g:assign(map, object, object)@
-  ** @boolean g:assign-key(map, object)@ (*path*)
-  ** @boolean g:assign-value(map, object)@ (*path*)
+  ** @object g:get(element, object)@
+  ** @object g:add-value(element, object?, number)@ (*path*)
+  ** @object g:mult-value(element, object? number)@ (*path*)
+  ** @object g:assign(element, object, object)@
+  ** @boolean g:assign-key(element, object)@ (*path*)
+  ** @boolean g:assign-value(element, object)@ (*path*)
 # "List Functions":#list_functions
   ** @list g:list(object?)@
   ** @list g:dedup(list)@
@@ -246,6 +246,13 @@ bc. gremlin> .
 gremlin> g:values(.)
 ==>29
 ==>marko
+
+h3. Get @object g:get(element, object)@
+h3. Add Value @object g:add-value(element, object?, number)@ (*path*)
+h3. Multiply Value @object g:mult-value(element, object? number)@ (*path*)
+h3. Assign @object g:assign(element, object, object)@
+h3. Assign Key @boolean g:assign-key(element, object)@ (*path*)
+h3. Assign Value @boolean g:assign-value(element, object)@ (*path*)
 
 h2(#list_functions). List Functions
 
