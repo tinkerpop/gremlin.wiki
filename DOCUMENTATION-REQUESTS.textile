@@ -1,0 +1,3 @@
+Please add desires for documentation aspects for Gremlin 0.5.
+
+* Could you update the [[Using Gremlin Through Java]] page to include a more complicated example of using Gremlin through Java? I'm sure it must be possible to pass variables to Gremlin (maybe an open Neo4J graph?) and get results back (in the form of what? Blueprints sets?), but I gave up on trying to figure it out and figured I'd wait for 0.5 before I played more.
