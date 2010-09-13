@@ -14,7 +14,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
   ** [[Gremlin Extension Functions]]
     **** [[Handling Lists, Sets, and Maps]]
   ** [[Complex Graph Traversals]]
-    **** [[Handling Element Sets]]
+    **** [[Handling Path Elements]]
     **** [[Grammar-Based Random Walkers]]
       ****** [[Spreading Activation]]
       ****** PageRank 
