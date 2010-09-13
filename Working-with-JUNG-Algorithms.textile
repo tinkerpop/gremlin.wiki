@@ -72,7 +72,7 @@ The function to execute Dijkstra's shortest path algorithm takes a graph, a sour
 
 The function returns an ordered list of edges denoting the path from the source vertex to the target vertex.
 
-gremlin> $_g := tg:open()
+bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
 gremlin> g:load('data/graph-example-1.xml')
 ==>true
