@@ -21,7 +21,7 @@ bc. <dependency>
 Gremlin 0.2.2 JavaDocs
 
 * A complete redesign and implementation of the Gremlin compiler
-** Compiler written using "ANTLR":http://www.antlr.org/ 3.2
+** Compiler written using "ANTLR 3.2":http://www.antlr.org/
 ** Virtual machine written using "Pipes 0.1":http://pipes.tinkerpop.com and "JSR 223":http://jcp.org/en/jsr/detail?id=223.
 * Significant performance improvements
 ** Order of magnitude increase in speed for numerous operations
