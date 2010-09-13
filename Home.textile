@@ -35,8 +35,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[User Defined Paths]]
     **** [[Handling Lists and Maps]]
 
-  ** [[Complex Graph Traversals]]
-    **
     **** [[Graph Grammars and Automata]]
     **** [[Grammar-Based Random Walkers]]
       ****** [[Spreading Activation]]
