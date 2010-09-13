@@ -9,5 +9,5 @@ h3. Open @graph neo4jsail:open(string)@
 
 This function opens a Neo4j SAIL repository. The string parameter provided is the directory to load the Neo4j SAIL repository from or to create a new Neo4j SAIL repository if no such directory exists.
 
-bc. gremlin> $g := neo4jsail:open('/tmp/neo4jsail')
+bc. gremlin> $_g := neo4jsail:open('/tmp/neo4jsail')
 ==>sailgraph[graphdatabasesail]
