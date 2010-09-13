@@ -155,24 +155,23 @@ h2(#concise_representation). A Concise Representation of the Spreading Activatio
 The previous spreading activation code can be simplified syntactically. Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
 
 bc. repeat 25
-  (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:p(g:op-value('+',$m,.,$e div count($_)))]
-  $e := $e * 0.85
+  (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:p(g:op-value('+',$m,.,$e div g:ctx-count()))][g:p(g:assign('$e',$e - ($e * (0.15 div g:ctx-count()))))]
   end
 
 Lets make sure the results are the same.
 
 bc. gremlin> g:sort($m,'value',true())
-==>DRUMS=0.7322984247865081
-==>SPACE=0.7322984247865081
-==>HES GONE=0.6713101254959447
-==>TRUCKING=0.6713101254959447
-==>THE OTHER ONE=0.5463101254959446
-==>THROWING STONES=0.5463101254959446
-==>I KNOW YOU RIDER=0.49068512549594456
-==>EYES OF THE WORLD=0.43229842478650793
-==>PLAYING IN THE BAND=0.43229842478650793
-==>SAINT OF CIRCUMSTANCE=0.43229842478650793
-==>TERRAPIN STATION=0.43229842478650793
-==>UNCLE JOHNS BAND=0.43229842478650793
+==>DRUMS=0.7616094136067177
+==>SPACE=0.7616094136067177
+==>HES GONE=0.7080951453433795
+==>TRUCKING=0.7080951453433795
+==>THE OTHER ONE=0.5830951453433795
+==>THROWING STONES=0.5830951453433795
+==>I KNOW YOU RIDER=0.5242463315229507
+==>EYES OF THE WORLD=0.4568678473354451
+==>PLAYING IN THE BAND=0.4568678473354451
+==>SAINT OF CIRCUMSTANCE=0.4568678473354451
+==>TERRAPIN STATION=0.4568678473354451
+==>UNCLE JOHNS BAND=0.4568678473354451
 
 While perhaps less readable, if you become proficient with "XPath 1.0":http://www.w3.org/TR/xpath  and the [[Gremlin function library]], then its possible to do "one-liner" graph algorithms.
