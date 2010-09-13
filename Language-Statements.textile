@@ -164,7 +164,7 @@ bc. include xpath_string
 
 bc. gremlin> include 'com.tinkerpop.gremlin.functions.GremlinFunctions'            
 ==>true
-gremlin> g:append(1,2) 
+gremlin> g:list(1,2) 
 ==>1.0
 ==>2.0
 
