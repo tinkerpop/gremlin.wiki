@@ -38,12 +38,12 @@ bc. gremlin> path hyperV
   ./outE/inV
   end
 gremlin> $vb/hyperE/hyperV
-==>v[d]
 ==>v[b]
 ==>v[e]
-==>v[a]
+==>v[d]
 ==>v[c]
 ==>v[b]
+==>v[a]
 
 In essence, what we have done is defined a "higher order" relationship that simulates the modeling ability of a hypergraph. With the use of path definitions, we can move through a hypergraph in much the same way we move through a standard graph.
 
