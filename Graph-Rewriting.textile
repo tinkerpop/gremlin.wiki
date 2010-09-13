@@ -2,11 +2,11 @@
 
 Given the simply 6 vertex/6 edge graph defined in [[Defining a Property Graph]] section of this documentation, one will notice that implicit in the explicit edges, exists other ways in which the vertices can be related. For example, software is related to other software if they share the same developers. Likewise, developers are related to other developers if they have created/developed the same software. For the latter example, lets denote this type of edge a @co-developer@ relationship. Moreover, lets find all examples of co-developing in the graph and create a new graph that denotes this type of relationship. This transformation is diagrammed below. 
 
-!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/grammar-map-example-1.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-map-example-1.jpg!
 
 In order to perform the above transformation, we need to define a set of rewrite rules. Actually, there is only one rewrite rule and its diagrammed below.
 
-!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/grammar-map-rewrite.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-map-rewrite.jpg!
 
 The graph on the left hand side of the rule states what we are looking for in !http://chart.apis.google.com/chart?cht=tx&chl=G!. It states that we are looking for some vertex denoted @a@ (a variable vertex) that is connected to some vertex denoted @b@ by a @created@ edge. This vertex @b@ must be also connected to a vertex @c@ (which can not be vertex @a@)  by a @created@ edge as well. Note that directionality of these edges in the diagram. If the aforementioned graph pattern is found, create a new graph, that does not include vertex @b@, but instead, both vertex @a@ and @c@ connected to each other by @co-developer@ edges. 
 
