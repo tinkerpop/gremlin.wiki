@@ -11,7 +11,3 @@ This function opens a Neo4j SAIL repository. The string parameter provided is th
 
 bc. gremlin> $g := neo4jsail:open('/tmp/neo4jsail')
 ==>sailgraph[graphdatabasesail]
-
-
-bc. gremlin> $g := sail:open('/tmp/native')                     
-==>sailgraph[nativestore]
