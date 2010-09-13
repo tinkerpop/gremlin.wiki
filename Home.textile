@@ -20,7 +20,8 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** [[Graph Grammars and Automata]]
     **** [[Grammar-Based Random Walkers]]
       ****** [[Spreading Activation]]
-      ****** [[PageRank]] 
+      ****** [[PageRank]]
+      ****** Handling Probability Distributions
     **** Breadth-Depth Search
     **** Other Graph Analysis Algorithms
     **** Graph Pattern Queries
