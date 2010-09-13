@@ -54,6 +54,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
 # "Number Functions":#number_functions
   ** @number g:rand-nat(number?)@
   ** @number g:rand-real()@
+  ** @number g:prob()@
 # "Flow Control Functions":#flow_control_functions
   ** @boolean g:cont(boolean)@
   ** @boolean g:halt(boolean)@
@@ -688,6 +689,9 @@ gremlin> g:rand-real()
 gremlin> g:rand-real()
 ==>0.638947099433485
 
+h3. Probability @number g:prob(list?)@
+
+This function returns a index into a list of numbers. 
 
 h2(#flow_control_functions). Flow Control Functions
 
