@@ -1,4 +1,4 @@
-Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure. These functions are broken into groups and presented below. Some of these functions have been denoted as *path*. These functions directly consume the path context objects without an explicit reference to @.@. Finally, be sure to review the functions provided by the XPath [[Core function library]] and learn how [[path functions]] can be used to alter the flow of a traversal.
+Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure. These functions are broken into groups and presented below. Some of these functions have been denoted as *path*. These functions directly consume the path context objects without an explicit reference to @.@. Finally, be sure to review the functions provided by the [[core function library]] and learn how [[path functions]] can be used to alter the flow of a traversal.
 
 The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with a namespace prefix of @g@.
 
