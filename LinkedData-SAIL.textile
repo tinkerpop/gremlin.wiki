@@ -189,11 +189,12 @@ $e := 1.0
 $m := g:map()
 repeat 100
   $_ := (./outE[@label=$labels]/inV)[g:rand-nat()][g:print(.)]
-  $name := (./outE[@label=sail:ns('foaf:name')]/inV/@value)[1]
-  if count($name) = 1
-    $m[@name=$name] := $m[@name=$name] + $e
-    end
-  if count($_) = 0
+  if count($_) = 1
+    $name := (./outE[@label=sail:ns('foaf:name')]/inV/@value)[1]
+    if count($name) = 1
+      $m[@name=$name] := $m[@name=$name] + $e
+      end
+  else
     $_ := g:id($artist_uri)
     end
   $e := $e * 0.85
