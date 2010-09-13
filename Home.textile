@@ -20,7 +20,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Path Functions]]
   ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
-    **** User Defined Paths
+    **** [[User Defined Paths]]
     **** [[Handling Lists and Maps]]
     **** [[Handling Graphs]]
       ****** [[Handling Vertices and Edges]]
