@@ -15,8 +15,10 @@ Gremlin is a graph-based programming language. The documentation herein will pro
   ** [[Gremlin Extension Functions]]
     **** Standard Functions
     **** Path Functions
-  ** [[Complex Graph Traversals]]
-  ** [[Constrained Spreading Activation]]
+  ** Complex Graph Traversals
+    **** Constrained Spreading Activation
+    **** Grammar-Based Random Walkers
+    **** Other Graph Analysis Algorithms
 # Gremlin Connectors
   ** Neo4j Graph Database
   ** Sesame SAIL Quad Store
