@@ -41,6 +41,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** Modeling Conceptual Graphs
     **** [[Modeling HyperGraphs]]
     **** Modeling Nested Graphs
+  ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
   ** JSON Input and Output
 # Graph Framework Connectors
   ** [[TinkerGraph]]
