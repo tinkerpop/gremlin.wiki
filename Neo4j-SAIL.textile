@@ -1,0 +1,17 @@
+The Neo4j Graph Database provides an implementation of the OpenRDF SAIL interface. You can access this implementation through Gremlin with the following Neo4j SAIL functions. Please see [[Sesame SAIL Quad Store]] for other SAIL-based functions that you can use with Neo4j SAIL.
+
+# "Neoj Sail Functions":#neo4jsail_functions
+  ** @graph neo4jsail:open(string)@
+
+h2(#neo4jsail_functions). Sail Functions
+
+h3. Open @graph neo4jsail:open(string)@
+
+This function opens a Neo4j SAIL repository. The string parameter provided is the directory to load the Neo4j SAIL repository from or to create a new Neo4j SAIL repository if no such directory exists.
+
+bc. gremlin> $g := neo4jsail:open('/tmp/neo4jsail')
+==>sailgraph[graphdatabasesail]
+
+
+bc. gremlin> $g := sail:open('/tmp/native')                     
+==>sailgraph[nativestore]
