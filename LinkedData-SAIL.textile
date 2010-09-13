@@ -55,4 +55,4 @@ fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of D
 
 fn2. Rodriguez, M.A., "Interpretations of the Web of Data":http://arxiv.org/abs/0905.3378, Data Management in the Semantic Web, eds. H. Jin and Z. Lv, Nova Publishing, LA-UR-09-03344, in press, 2009.
 
-fn2. Shinavier, J. "Functional Programs as Linked Data":http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf, 3rd Workshop on Scripting for the Semantic Web, Innsbruck, Austria, June 2007.
+fn3. Shinavier, J. "Functional Programs as Linked Data":http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf, 3rd Workshop on Scripting for the Semantic Web, Innsbruck, Austria, June 2007.
