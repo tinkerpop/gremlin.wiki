@@ -350,130 +350,110 @@ bc. gremlin> g:keys(g:map('marko',1,'josh',2,'peter',3))
 
 h3. List @list g:list(object*)@
 
-This function takes two or more objects and returns a list containing those objects. If any of the arguments are lists, then the individual objects of those lists are appended together. In other words, a list containing non-list objects is returned.
+This function takes any number of objects and returns a list containing those objects.
 
-bc. gremlin> $i := g:list(1,2)  
-==>1.0
-==>2.0
-gremlin> g:list($i,3,4)   
-==>1.0
-==>2.0
-==>3.0
-==>4.0
+bc. gremlin> g:list(1,2,g:set(3,4))
+==>1
+==>2
+==>[3, 4]
 
 h3. Map @map g:map(object*)@
 
 This function creates a map. A map is an unordered collection of object pairs. Maps can not have duplicate keys.
 
-bc. gremlin> g:map()
-gremlin> g:map('marko',1,'josh',2,'peter',3)
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
+bc. gremlin> g:map('marko',1,'josh',2,'peter',3,'pavel',4)
+==>marko=1
+==>peter=3
+==>josh=2
+==>pavel=4
 
 Note that the provided argument list size must be 0 or equal 0 when modulo 2. 
 
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3,'jen')
-Evaluation error: g:map does not support provided parameters
+bc. gremlin> g:map('marko',1,'josh',2,'peter',3,'pavel')    
+Unsupported arguments for map function: Argument size must be divisible by 2
 
+h3. Operate Value @object g:op-value(string, map | list | element, object, number)@
 
-h3. Operate Value @object g:op-value(string, map, object, number)@
+This function performs an operation (specified by the first argument) on the key/index value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
 
-This function performs an operation (specified by the first argument) on the key value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
+bc. $m := g:map('marko',1,'josh',2,'peter',3)
+==>marko=1
+==>peter=3
+==>josh=2
 gremlin> g:op-value('-', $m, 'peter', 1)
-==>2.0
+==>2
 gremlin> $m
-==>marko=1.0
-==>peter=2.0
-==>josh=2.0
-gremlin> g:op-value('*', $m, 'peter', 2)
-==>4.0
-gremlin> $m
-==>marko=1.0
-==>peter=4.0
-==>josh=2.0
+==>marko=1
+==>peter=2
+==>josh=2
 
 h3. Retain @boolean g:retain(object+)@ (*path*)
 
-This function will only allow those mid-path results that are the arguments or in the arguments (if an argument is a list) through to the next step in the path. In other words, @g:retain(object+)@ is an in-path intersection.
+This function will only allow those mid-path results that are the arguments through to the next step in the path. In other words, @g:retain(object+)@ is an in-path intersection.
 
-bc. gremlin> $i
+bc. bc. gremlin> ./outE/inV
 ==>v[2]
-==>e[9][1-created->3]
-gremlin> ./outE[g:retain($i)]
-==>e[9][1-created->3]
+==>v[3]
+==>v[4]
+gremlin> ./outE/inV[g:retain(g:id-v(2))]
+==>v[2]
 
 h3. Set @set g:set(object*)@
 
-h3. Sort @map g:sort(map, string, boolean)@
+This function creates a set of non-duplicate objects.
 
-This function sorts a map by its keys or its values. The second string parameter should be either 'key' or 'value' to denote which part of the map to sort by. The boolean parameter, if true, reverse sorts the map. Note that a new map is created --- the original map is not altered.
+bc. gremlin> g:set(g:list(1,2),2,2,3)  
+==>2
+==>3
+==>[1, 2]
+
+h3. Sort @list | map g:sort(list | map | set, string?, boolean)@
+
+This function sorts a map by its keys or its values, a list or set by its objects. For maps, the second string parameter should be either 'key' or 'value' to denote which part of the map to sort by. The final boolean parameter, if true, reverse sorts. Note that a new list or map is created --- the original list, set, or map is not altered.
 
 bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
-==>marko=2.0
-==>peter=3.0
-==>josh=1.0
-gremlin> g:sort($m,'value',true())
-==>peter=3.0
-==>marko=2.0
-==>josh=1.0
-gremlin> g:sort($m,'key',false()) 
-==>josh=1.0
-==>marko=2.0
-==>peter=3.0
-gremlin> $m
-==>marko=2.0
-==>peter=3.0
-==>josh=1.0
+==>marko=1
+==>peter=3
+==>josh=2
+gremlin> g:sort($m,'value',true)  
+==>peter=3
+==>josh=2
+==>marko=1
+gremlin> g:sort($m,'key',false) 
+==>josh=2
+==>marko=1
+==>peter=3
 
-gremlin> $i := g:list(2,3,1) 
-==>2.0
-==>3.0
-==>1.0
-gremlin> g:sort($i,true())
-==>3.0
-==>2.0
-==>1.0
-gremlin> g:sort($i,false())
-==>1.0
-==>2.0
-==>3.0
-gremlin> $i
-==>2.0
-==>3.0
-==>1.0
+bc. gremlin> $i := g:list(2,3,1) 
+==>2
+==>3
+==>1
+gremlin> g:sort($i,true)
+==>3
+==>2
+==>1
+gremlin> g:sort($i,false)
+==>1
+==>2
+==>3
 
+h3. Union @set g:union(object, object+)@
 
+This function takes two or more objects and returns a set containing those objects. If any of the arguments are lists, then the individual objects of that list are unioned together.
 
-h3. Union @list g:union(object, object+)@
-
-This function takes two or more objects and returns a non-duplicate list containing those objects. If any of the arguments are lists, then the individual objects of that list are unioned together. In other words, a list containing non-list objects is returned.
-
-bc. gremlin> $i := g:union(1,2)
-==>2.0
-==>1.0
-gremlin> g:union($i,2,2,3) 
-==>3.0
-==>2.0
-==>1.0
+bc. gremlin> g:union(g:list(1,2),2,2,3)               
+==>1
+==>2
+==>3
 
 h3. Values @list g:values(map)@
 
 This function returns a list of all the values used in the provided map.
 
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)        
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:values($m)
-==>1.0
-==>3.0
-==>2.0
+bc. gremlin> g:values(g:map('marko',1,'josh',2,'peter',3))
+==>1
+==>3
+==>2
 
 h2(#io_functions). Input/Output Functions
 
