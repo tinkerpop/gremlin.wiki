@@ -1,0 +1,3 @@
+A graph function is a function that operates on a graph and usually has a graph as the first argument of the function. The [[Gremlin function library]] comes with a collection of graph functions. Moreover, many of the graph connector frameworks have graph functions (see [[Sesame SAIL Quad Store]] for a collection of many graph functions).
+
+All graph functions allow the user to optionally provide the graph argument. For example, lets look at the add vertex function. The function signature for add vertex is @vertex add-v(graph?, object?)@.
