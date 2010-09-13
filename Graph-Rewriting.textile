@@ -20,24 +20,31 @@ bc. $g := tg:open()
 $h := tg:open()
 g:load($g, 'data/graph-example-1.xml')
 foreach $v_g in $g/V
-  $v_h := g:add-v($h,$v_g)
-  foreach $u_g in ($v_g/outE[@label='created']/inV/inE[@label='created']/outV)[g:except($v_g)]
-    g:add-e($h, $v_h,'co-developer', g:add-v($h,$u_g))
-    end
+  $v_h := g:id-v($h, $v_g/@id)
+  if $v_h = null
+     $v_h := g:add-v($h,$v_g)
   end
+  foreach $u_g in $v_g/outE[@label='created']/inV/inE[@label='created']/outV[g:except($v_g)]
+     $u_h := g:id-v($h, $u_g/@id)
+     if $u_h = null
+       $u_h := g:add-v($h,$u_g)
+      end
+    g:add-e($h, $v_h,'co-developer', $u_h)
+  end
+end
 
 bc. gremlin> $h 
 ==>tinkergraph[vertices:6]
 gremlin> $h/E
+==>e[3][6-co-developer->4]
+==>e[2][6-co-developer->1]
+==>e[1][1-co-developer->6]
 ==>e[0][1-co-developer->4]
-==>e[5][1-co-developer->6]
-==>e[7][6-co-developer->1]
-==>e[8][6-co-developer->4]
-==>e[10][4-co-developer->6]
-==>e[9][4-co-developer->1]
+==>e[5][4-co-developer->6]
+==>e[4][4-co-developer->1]
 
 Some things to note about the above code is that it will create all vertices in the original graph !http://chart.apis.google.com/chart?cht=tx&chl=G! over to the new graph !http://chart.apis.google.com/chart?cht=tx&chl=H!. Second, when creating the new vertices, it will preserve their properties (i.e. their key/value maps).
 
-bc. gremlin> g:map(g:id($h,'1'))
+bc. gremlin> g:map(g:id-v($h,1))
 ==>age=29
 ==>name=marko
