@@ -8,6 +8,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 ==<hr/>==
 # [[The Benefits of Gremlin]]
+  ** [[Related Material]]
 # [[Getting Started]]
   ** [[Building Gremlin from Source]]
   ** [[Using Gremlin through Java]]
