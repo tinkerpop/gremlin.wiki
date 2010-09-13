@@ -26,7 +26,7 @@ What was described previously was a spreading activation algorithm where vertex 
 
 h2(#define_co_followed_by). Defining a Co-Followed By Grammar for the Grateful Dead Graph
 
-!http://upload.wikimedia.org/wikipedia/en/3/36/GDterrapinstation.jpg!  !http://www.veryicon.com/icon/preview/Media/Buttons/Button%20Play%20Icon.jpg!:http://popup.lala.com/popup/360569470942674401&ei=CTolS8imFpL7nAeSp9nwCQ&sa=X&oi=music_play_track&resnum=1&ct=result&cd=2&ved=0CAsQ0wQoADAA&usg=AFQjCNE5i2xuhFAKCcVmdv5aDuktNYxKGg "Play Terrapin Station [right click and open in new tab]":http://popup.lala.com/popup/360569470942674401&ei=CTolS8imFpL7nAeSp9nwCQ&sa=X&oi=music_play_track&resnum=1&ct=result&cd=2&ved=0CAsQ0wQoADAA&usg=AFQjCNE5i2xuhFAKCcVmdv5aDuktNYxKGg
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/terrapin-station.jpg!  !http://www.veryicon.com/icon/preview/Media/Buttons/Button%20Play%20Icon.jpg!:http://popup.lala.com/popup/360569470942674401&ei=CTolS8imFpL7nAeSp9nwCQ&sa=X&oi=music_play_track&resnum=1&ct=result&cd=2&ved=0CAsQ0wQoADAA&usg=AFQjCNE5i2xuhFAKCcVmdv5aDuktNYxKGg "Play Terrapin Station [right click and open in new tab]":http://popup.lala.com/popup/360569470942674401&ei=CTolS8imFpL7nAeSp9nwCQ&sa=X&oi=music_play_track&resnum=1&ct=result&cd=2&ved=0CAsQ0wQoADAA&usg=AFQjCNE5i2xuhFAKCcVmdv5aDuktNYxKGg
 
 This sub-section will present a grammar-based spreading activation algorithm of the Grateful Dead graph diagrammed in [[Complex Graph Traversals]]. First, lets load the Grateful Dead graph and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station. For fun, lets make sure that this is the correct vertex by ensuring that the song is sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia. Note that we set the Terrapin Station vertex as the only vertex in our root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! by assigning it to the reserved variable @$_@.
 
@@ -41,7 +41,7 @@ gremlin> ./outE[@label='sung_by']/inV/@name
 
 Lets define "similarity" as those songs that are @co-followed_by@ each other. That is, a song is similar to another song if they both tend to be followed by the same song. This @co-followed_by@ relationship is diagrammed below. This definition will server as our grammar for the remainder of this section.
 
-!http://tinkerpop.com/docs/co-followed_by-example.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/co-followed_by-example.jpg!
 
 Now, over the course of the 30 years in which the Grateful Dead played concerts, there are many songs that followed after Terrapin Station in concert -- 31 to be exact.
 
@@ -148,7 +148,7 @@ bc. gremlin> g:sort($m,'value',true())
 
 For those that know the Grateful Dead, Terrapin Station is a classic second set song. In the second set of their concerts, the Grateful Dead are known to play with an improvisational, explorative nature, and thus, we see drums and space rising as songs that are very similar to Terrapin Station as defined by @co-followed_by-40@. In other words, our definition of "similarity" is a function of the structure of their concert set lists and more specifically, their second set behavior.
 
-!http://tinkerpop.com/docs/grateful-dead-concert.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/grateful-dead-concert.jpg!
 
 h2(#concise_representation). A Concise Representation of the Spreading Activation Gremlin Code
 
