@@ -9,8 +9,8 @@ h3. Open @graph sail:open(string?)@
 
 This function opens a SAIL repository. If no string parameter is provided, then a new MemoryStore repository is created. If a string parameter is provided, then the string must be a directory for where to load a NativeStore repository or to create a new NativeStore repository.
 
-bc. gremlin> $g := sail:open()
+bc. gremlin> $_g := sail:open()
 ==>sailgraph[memorystore]
 
-bc. gremlin> $g := sail:open('/tmp/native')                     
+bc. gremlin> $_g := sail:open('/tmp/native')                     
 ==>sailgraph[nativestore]
