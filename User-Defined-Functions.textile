@@ -1,13 +1,20 @@
-It is possible for users to define their own custom functions in Gremlin (see [[Language Statements]]). This section will present some examples of how to define and execute such user-defined functions. Lets start with a simple function that raises a provided numeric value to a provided numeric power.
+It is possible for users to define their own custom functions in Gremlin (see [[Language Statements]]). This section will present some examples of how to define and execute such user-defined functions. 
+
+# "Defining a Function":#define
+# "Function Scope":#scope
+
+h2(#define). Defining a Function
+
+Lets start with a simple function that raises a provided numeric value to a provided numeric power.
 
 bc. gremlin> func ex:pow($value, $power)
-           $result := 1
-           repeat $power
-             $result := $result * $value
-             end 
-           end
+  $result := 1
+  repeat $power
+    $result := $result * $value
+    end 
+  end
 
-What is returned by this function definition is @null@. However, what is returned by the function when it is called is the last result computed within the function body. Thus, for @ex:pow(number, number)@, the final call to @$result * $value@ is returned.
+What is returned by this function definition is @null@.[1] However, what is returned by the function when it is evaluated is the last result computed within the function body. Thus, for @ex:pow(number, number)@, the final call to @$result * $value@ is returned.
 
 Now that we have defined @ex:pow(number, number)@, we can use it like any other function in Gremlin.
 
@@ -18,7 +25,7 @@ gremlin> ex:pow(2,8)
 gremlin> ex:pow(2,ex:pow(2,3))
 ==>256.0
 
-Moreover, feel free to use your defined functions within a large XPath expression.
+Moreover, feel free to use your defined functions within a larger XPath expression.
 
 bc. gremlin> $l := g:append(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)
 ==>1.0
@@ -35,4 +42,22 @@ gremlin> $l[ex:pow(2,2)]
 gremlin> $l[ex:pow(2,3)]
 ==>8.0
 
-Future work in this area will provide direct support functions as first class citizens in Gremlin. In this model, @function@ will be added to the Gremlin type system.
+h2(#define). Function Scope
+
+In Gremlin, its possible to define a function within a function. For example:
+
+bc. gremlin> func ex:mult($x, $y)
+  func ex:sum($x, $y)
+    $x + $y
+    end
+  $result := 0
+  repeat $y
+    $result := ex:sum($result, $x)
+    end
+  end
+gremlin> ex:mult(2,8)
+==>16.0
+
+To be continued...
+
+fn1. Future work in this area will provide direct support functions as first class citizens in Gremlin. In this model, @function@ will be added to the Gremlin type system.
