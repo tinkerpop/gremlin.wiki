@@ -167,7 +167,7 @@ gremlin> $v2/inE
 
 h3. Add Index @boolean g:add-idx(graph, [string | list]?)@
 
-This function adds a key or set of keys to be used for indexing elements in the graph. If second argument is provided, then all element keys will be indexed.
+This function adds a key or set of keys to be used for indexing elements in the graph. If second argument is not provided, then all element keys will be indexed.
 
 bc. gremlin> g:remove-idx($g)
 ==>true
