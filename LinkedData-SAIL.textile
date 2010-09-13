@@ -26,6 +26,20 @@ bc. gremlin> ./outE[@label=sail:ns('foaf:knows')]
 
 What just happened is that the URI "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 was resolved (try it, by click on the link in your web browser). That RDF document that is located at @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@ is resolved by the LinkedData SAIL and turned into an RDF graph on your local machine. This process can continue indefinitely as you walk the Web of Data.
 
+Finally, lets add the URI namespace to the SAIL so as to make the results look cleaner.
+
+bc. gremlin> sail:add-ns('berlin','http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/')
+==>true
+gremlin> ./outE[@label=sail:ns('foaf:knows')]                                              
+==>e[berlin:Person4-foaf:knows->berlin:Person11]<berlin:Person4>
+==>e[berlin:Person4-foaf:knows->berlin:Person10]<berlin:Person4>
+==>e[berlin:Person4-foaf:knows->berlin:Person13]<berlin:Person4>
+==>e[berlin:Person4-foaf:knows->berlin:Person12]<berlin:Person4>
+==>e[berlin:Person4-foaf:knows->berlin:Person9]<berlin:Person4>
+==>e[berlin:Person4-foaf:knows->berlin:Person7]<berlin:Person4>
+==>e[berlin:Person4-foaf:knows->berlin:Person8]<berlin:Person4>
+==>e[berlin:Person4-foaf:knows->berlin:Person6]<berlin:Person4>
+
 fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of Data":http://arxiv.org/abs/0908.0373, Bulletin of the American Society for Information Science and Technology, volume 35, number 6, pages 38-43, American Society for Information Science and Technology, doi:10.1002/bult.2009.1720350611, ISSN:1550-8366, LA-UR-09-03724, August 2009.
 
 fn2. Rodriguez, M.A., "Interpretations of the Web of Data":http://arxiv.org/abs/0905.3378, Data Management in the Semantic Web, eds. H. Jin and Z. Lv, Nova Publishing, LA-UR-09-03344, in press, 2009.
