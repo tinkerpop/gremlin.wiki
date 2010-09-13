@@ -20,7 +20,7 @@ gremlin> ./outEdges[@weight <= 0.5]
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 
-The previous functions @false()@, @true()@, @=@, and @<=@ are executed on each object of the path context. If that function returns true for that object, that object is passed to the next stage of the path. Moreover, its possible to chain functions together within one stage as such.
+The previous functions @false()@, @true()@, @=@, and @<=@ are executed on each object of the path context. If that function returns true for that object, that object is passed to the next stage of the path. Moreover, it is possible to chain functions together within one stage as such.
 
 bc. gremlin> ./outEdges[true()][true()]
 ==>e[7][1-knows->2]
