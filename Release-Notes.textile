@@ -10,12 +10,12 @@ bc. <repository>
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremicide.png!
 
-h3. Version 0.2 (Gremicide -- NOT OFFICIALLY RELEASE YET, 2010)
+h3. Version 0.2 (Gremicide -- February 14, 2010)
 
 bc. <dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
-  <version>0.2-SNAPSHOT</version>
+  <version>0.2</version>
 </dependency>
 
 * Added user defined functions
