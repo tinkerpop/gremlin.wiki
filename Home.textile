@@ -43,5 +43,6 @@ Gremlin is a graph-based programming language. The documentation herein will pro
 # Conclusion
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
+  ** [[Release Notes]]
   ** [[Future Functionality]]
   ** [[Known Bugs]]
