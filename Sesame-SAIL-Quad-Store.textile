@@ -14,8 +14,8 @@ The following functions are provided in the @sail@ namespace and only work with 
 
 # "Sail Functions":#sail_functions
   ** @graph sail:open(string?)@
-  ** @boolean sail:add-ns(graph?, string, string)@
-  ** @boolean sail:remove-ns(graph?, string)@
+  ** @null sail:add-ns(graph?, string, string)@
+  ** @null sail:remove-ns(graph?, string)@
   ** @map sail:get-ns(graph?)@
   ** @string sail:ns(graph?, string)@
   ** @string sail:prefix(graph?, string)@
@@ -34,12 +34,11 @@ bc. gremlin> $_g := sail:open()
 bc. gremlin> $_g := sail:open('/tmp/native')                     
 ==>sailgraph[nativestore]
 
-h3. Add Namespace @boolean sail:add-ns(graph?, string, string)@
+h3. Add Namespace @null sail:add-ns(graph?, string, string)@
 
 This function adds a new prefix and namespace to the provided graph.
 
 bc. gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
-==>true
 gremlin> sail:get-ns()
 ==>rdfs=http://www.w3.org/2000/01/rdf-schema#
 ==>foaf=http://xmlns.com/foaf/0.1/
@@ -48,14 +47,12 @@ gremlin> sail:get-ns()
 ==>owl=http://www.w3.org/2002/07/owl#
 ==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
 
-h3. Remove Namespace @boolean sail:remove-ns(graph?, string)@
+h3. Remove Namespace @null sail:remove-ns(graph?, string)@
 
 This function removes a registered namespace by its prefix.
 
 bc.  gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
-==>true
 gremlin> sail:remove-ns('tg')
-==>true
 gremlin> sail:get-ns()                               
 ==>rdfs=http://www.w3.org/2000/01/rdf-schema#
 ==>foaf=http://xmlns.com/foaf/0.1/
@@ -90,7 +87,6 @@ h3. Prefix @string sail:prefix(graph?, string)@
 This function will prefix the provided URI. This only works for those prefix/namespace pairs that are registered with the graph.
 
 bc. gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
-==>true
 gremlin> sail:prefix('http://tinkerpop.com#marko')
 ==>tg:marko
 gremlin> sail:prefix('http://unknown.com#marko')  
@@ -103,7 +99,6 @@ This function loads an RDF file into the graph. The first argument is the graph 
 bc. gremlin> $_g := sail:open()
 ==>sailgraph[memorystore]
 gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
-==>true
 gremlin> sail:load('data/graph-example-1.ntriple', 'n-triples')
 ==>true
 gremlin> $_ := g:id-v('tg:1')
