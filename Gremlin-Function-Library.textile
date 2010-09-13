@@ -36,7 +36,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @map g:sort(iterable | map, string, boolean)@
   ** @set g:union(object, object+)@
   ** @list g:values(map)@
-# "Input/Output":#io_functions
+# "Input/Output Functions":#io_functions
  ** @boolean g:print(object*)@
 # "Number Functions":#number_functions
   ** @long g:ceiling(number)@
