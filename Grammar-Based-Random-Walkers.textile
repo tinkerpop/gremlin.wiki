@@ -2,25 +2,27 @@ An "alphabet":http://en.wikipedia.org/wiki/Alphabet_%28computer_science%29 !http
 
 h2. Automata for Graphs
 
-* alphabet: the set of vertices, edges, and properties in a graph.
-* word: a sub-graph of vertices, edges and properties in a graph.
-* language: the set of legal words within the graph.
-* grammar: the schema that generates legal sub-graphs in the graph.
-* automata: a mechanical graph walker that recognizes legal sub-graphs.
+* *alphabet*: the set of vertices, edges, and properties in a graph.
+* *word*: a sub-graph of vertices, edges and properties in a graph.
+* *language*: the set of legal words within the graph.
+* *grammar*: the schema that generates legal sub-graphs in the graph.
+* *automata*: a mechanical graph walker that recognizes legal sub-graphs.
 
 The common conception of a word in a formal language is a linear sequence of elements from the language's alphabet. For example, "regular expressions":http://en.wikipedia.org/wiki/Regular_expression were developed to identify legal strings in an ASCII character sequence. In other words, these words have a "left-right" adjacency --- a linear topology. In a graph, words can be created from elements connected in any arbitrary topology. Thus, an automata to recognize a property graph grammar must move in multiple directions to determine a legal word.
 
-For example, a grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize this word would follow the path expression:
+For example, a grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph (see [[Complex Graph Traversals]]) may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize this word would follow the path expression:
 
 bc. .[@type="song" and @song_type="original"]/outE[@label="followed_by"]/inV[@type="song" and @song_type="cover"]
 
 Creating automata that can recognize formal paths in a graph is something that Gremlin was designed to do. Moreover, making use of such automata to search, rank, and manipulate a graph can be a very useful tool.
 
-A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract path through a multi-relational graph[1]. Given a source vertex and a grammar, a set of sink vertices may be reached. A grammar defines a "higher order"/indirect adjacency, where vertex can be adjacent to another vertex by a path, not necessarily by a single edge[2]. For example, given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an abstract path denoted @co-developed@. A co-developer relationship connects a person to another person if they have both worked on the same software project. If the source vertex is vertex 1 (i.e. @marko@)  and the abstract path is defined as
+h2. A Co-Developer Example
+
+Given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an grammar denoted @co-developed@. A co-developer relationship connects a person to another person if they have both worked on the same software project. If the source vertex is vertex 1 (i.e. @marko@)  and @co-developer@ is defined as
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV
 
-then a traversal according to this abstract path will go from @marko@ to all the vertices that have co-developed software with @marko@. Namely, it will arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). This path can be seen as a new edge -- a new definition of adjacency. 
+then a traversal according to this path expression will go from @marko@ to all the vertices that have co-developed software with @marko@. Namely, it will arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). This path can be seen as an "abstract" (non-terminal) relational -- a new definition of adjacency.  In other words, @co-developed@ is generated from the concepts of @created@.
 
 bc. gremlin> .
 ==>v[1]
@@ -33,7 +35,7 @@ gremlin> $_last/@name
 ==>josh
 ==>peter
 
-To complicate the matter, it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path to only include those vertices that are not the source vertex. This is accomplished by appending the @g:expect()@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the source vertex set.
+To complicate the matter, lets assume that it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path to only include those vertices that are not the source vertex. This is accomplished by appending the @g:expect()@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the source vertex set.
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
@@ -52,7 +54,7 @@ gremlin> $_last/@name
 
 If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted @co-developed@.
 
-By defining a grammar, you are defining the type of "walk" that is legal for a traverser to take.  A traverser, in this context, is something that walks from element to element obeying the rules of the grammar. Gremlin is suited for expressing grammars for graphs. Moreover, in order to sample particular regions of a graph, this traverser can be randomly select solutions and as such is known as a grammar-based random walker.
+By defining a grammar recognizer, you are defining the type of "walk" that is legal for a traverser to take --- the legal path it can take within the graph. Gremlin is suited for expressing grammars for graphs. Moreover, in order to sample particular regions of a graph, this traverser can be randomly select solutions and as such is known as a grammar-based random walker.
 
 h2. A Random Walk
 
