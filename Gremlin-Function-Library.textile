@@ -691,7 +691,29 @@ gremlin> g:rand-real()
 
 h3. Probability @number g:prob(list?)@
 
-This function returns a index into a list of numbers. 
+This function returns an index into a list of numbers biased by the probability distribution created over those numbers.
+
+bc. gremlin> $x := g:append(10,50,20)
+==>10.0
+==>50.0
+==>20.0
+gremlin> g:prob($x)
+==>2
+gremlin> g:prob($x)
+==>2
+gremlin> g:prob($x)
+==>1
+gremlin> g:prob($x)
+==>2
+
+If no argument is provided, then the context path object is assumed to be the list of numbers.
+
+bc. gremlin> $x[g:prob()]
+==>20.0
+gremlin> $x[g:prob()]
+==>10.0
+gremlin> $x[g:prob()]
+==>50.0
 
 h2(#flow_control_functions). Flow Control Functions
 
