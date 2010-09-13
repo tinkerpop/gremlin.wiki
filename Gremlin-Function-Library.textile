@@ -1,4 +1,4 @@
-Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure (as well as doing typical, general-purpose computations). These functions are broken into groups and presented below. Some of these functions have been denoted as *path*. These functions directly consume the path context objects without an explicit reference to @.@. Finally, be sure to learn how [[path functions]] can be used to alter the flow of a traversal.
+Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure (as well as doing typical, general-purpose computations). These functions are broken into groups and presented below. Some of these functions have been denoted as *path*. Such functions directly consume the current path object without an explicit reference to @.@. Finally, be sure to learn how [[path functions]] can be used to alter the flow of a traversal.
 
 The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with a namespace prefix of @g@.
 
@@ -74,6 +74,199 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:unassign(string)@
   ** @string g:version()@
 
+h2(#boolean_functions). Boolean Functions
+
+h3. Boolean @boolean g:boolean(object)@
+
+This function attempts to convert the supplied object into a boolean.
+
+bc. gremlin> g:boolean(0)
+==>false
+gremlin> g:boolean(1)
+==>true
+gremlin> g:boolean('true')
+==>true
+
+h3. Not @boolean g:not(boolean)@
+
+This function "flips" the value of the provided boolean.
+
+bc. gremlin> g:not(true)
+==>false
+gremlin> g:not(false)
+==>true 
+
+h2(#graph_functions). Graph Functions
+
+All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@. Please see [[Handling Graphs]] for more information on the reserved working graph variable @$_g@. The examples provided below will demonstrate the respective graph functions with a graph argument provided.
+
+h3. Add Edge @edge g:add-e(graph?, object?, vertex, string, vertex)@
+
+This function adds an edge to the provided graph. If an object is provided, that object is attempted to be used as the id of the edge. If that object is a map, then the map is used to provide the properties to the edge, where the key @id@ is used as the identifier for the edge (if possible).
+
+bc. gremlin> $v1
+==>v[1]
+gremlin> $v2
+==>v[2]
+gremlin> g:add-e($v1,'knows',$v2)
+==>e[3][1-knows->2]
+gremlin> $e := g:add-e(g:map('weight',0.123),$v1,'realized',$v2)
+==>e[4][1-realized->2]
+gremlin> $e/@weight
+==>0.123
+
+h3. Add Index @boolean g:add-idx(graph?, string)@
+
+This function adds a key to be used for indexing elements in the graph.
+
+bc. gremlin> g:idx-all(false)
+==>true
+gremlin> $v := g:add-v(1) 
+==>v[1]
+gremlin> $v/@name := 'marko'
+==>marko
+gremlin> $v/@age := 29      
+==>29
+gremlin> g:key-v('name', 'marko')
+gremlin> g:add-idx('name')
+==>true
+gremlin> $v/@name := 'marko'       
+==>marko
+gremlin> g:key-v('name', 'marko')
+==>v[1]
+gremlin> g:key-v('age', '29')    
+gremlin> g:list('other','age')[g:add-idx(.)]
+==>other
+==>age
+gremlin> $v/@age := 29 
+==>29.0
+gremlin> g:key-v('age', 29)                 
+==>v[1]
+
+h3. Add Vertex @vertex g:add-v(graph?, object?)@
+
+This function adds a vertex to the provided graph. If a non-vertex/map object is provided as an argument, that object is attempted to be used as the id of the vertex. However, if the provided argument object is a vertex, then the provided vertex is duplicated (equivalent properties and id). If the provided argument is a map, then the map is added as the vertex properties, where @_id@ is selected from the map as the id to use when constructing the vertex.
+
+bc. gremlin> $_g
+==>tinkergraph[vertices:0]
+gremlin> g:add-v(0)
+==>v[0]
+gremlin> g:add-v()    
+==>v[1]
+gremlin> $v := g:add-v(g:map('_id',123,'name','marko'))
+==>v[123]
+gremlin> $v/@name
+==>marko
+
+h3. Clear @boolean g:clear(graph?)@
+
+This function clears the graph of all of its vertices and edges.
+
+bc. gremlin> $_g
+==>tinkergraph[vertices:6]
+gremlin> g:clear()
+==>true
+gremlin> $_g
+==>tinkergraph[vertices:0]
+
+h3. Close @boolean g:close(graph?)@
+
+This function shuts down a graph instance. For in-memory graphs like TinkerGraph, this is not required. For disk-based graphs, this may be necessary to ensure a proper shutdown.
+
+bc. gremlin> g:close()                    
+==>true
+
+h3. Id Edge  @edge g:id-e(graph?, object)@
+
+This function retrieves an edge from a graph based on its provided object id.
+
+bc. gremlin> g:id-e(10)
+==>e[10][4-created->5]
+
+h3. Id Vertex  @vertex g:id-v(graph?, object)@
+
+This function retrieves a vertex from a graph based on its provided object id.
+
+bc. gremlin> g:id-v(1)
+==>v[1]
+
+h3. Index All @boolean g:idx-all(graph?, boolean)@
+
+This function will (or will not) index all properties for the those properties created after the evaluation of this function.
+
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> g:idx-all(false)
+==>true
+gremlin> $v := g:add-v(1)
+==>v[1]
+gremlin> $v/@name := 'marko'
+==>marko
+gremlin> g:key-v('name','marko')
+gremlin> g:idx-all(true)        
+==>true
+gremlin> $v/@name := 'marko'    
+==>marko
+gremlin> g:key-v('name','marko')
+==>v[1]
+
+h3. Key Vertex @list g:key-v(graph?, string, object)@
+
+This function retrieves the list of vertices from a graph's index based on their properties as identified by the key/value arguments. 
+
+bc. gremlin> g:key-v('lang', 'java') 
+==>v[3]
+==>v[5]
+gremlin> $e := g:add-e($_last[0], 'imports', $_last[1])
+==>e[0][3-imports->5]
+gremlin> $e/@import_type := 'package'
+==>package
+gremlin> g:key-v('import_type', 'package')
+==>e[0][3-imports->5]
+
+h3. Load @boolean g:load(graph?, string)@
+
+This function loads a GraphML representation of a graph into the provided graph object.
+
+bc. gremlin> $_g                    
+==>tinkergraph[vertices:0]
+gremlin> g:load('data/graph-example-1.xml')
+==>true
+gremlin> $_g
+==>tinkergraph[vertices:6]
+
+h3. Remove Index @boolean g:remove-idx(graph?, string)@
+
+This function removes an index from the graph's index.
+
+h3. Remove Vertex Edge @boolean g:remove-ve(graph?, element)@
+
+This function can be used to remove vertices and/or edges from a graph.
+
+bc. gremlin> .
+==>v[1]
+gremlin> ./outE
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+gremlin> ./outE[0]
+==>e[7][1-knows->2]
+gremlin> g:remove-ve(./outE[0])
+==>true
+gremlin> ./outE
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+
+h3. Save @boolean g:save(graph?, string)@
+
+This function saves a GraphML representation of a graph into the provided string file name.
+
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> g:load('data/graph-example-1.xml')
+==>true
+gremlin> g:save('data2/graph-example-1.xml')
+==>true
 
 ==<hr/>==
 ==<hr/>==
@@ -210,41 +403,6 @@ This function converts characters in the second string that are found in the fir
 bc. gremlin> translate('marko','ar','ie')
 ==>mieko
 
-h2(#boolean_functions). Boolean Functions
-
-h3. Boolean @boolean boolean(object)@
-
-This function attempts to convert the supplied object into a boolean.
-
-bc. gremlin> boolean(0)
-==>false
-gremlin> boolean(1)
-==>true
-gremlin> boolean(2)
-==>true
-
-h3. Not @boolean not(boolean)@
-
-This function "flips" the value of the provided boolean.
-
-bc. gremlin> not(true())
-==>false
-gremlin> not(false())
-==>true
-
-h3. True @boolean true()@
-
-This function returns a true boolean value.
-
-bc. gremlin> true()
-==>true
-
-h3. False @boolean false()@
-
-This function returns a false boolean value.
-
-bc. gremlin> false()
-==>false
 
 h2(#number_functions). Number Functions
 
@@ -399,158 +557,6 @@ gremlin> g:unassign('$x')
 ==>2.0
 gremlin> $x
 
-h2(#graph_functions). Graph Functions
-
-All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@. Please see [[Handling Graphs]] for more information on the reserved working graph variable @$_g@. The examples provided below will demonstrate the respective graph functions with a graph argument provided.
-
-h3. Id  @vertex g:id(graph?, object)@
-
-This function retrieves a vertex from a graph based on its provided object id.
-
-bc. gremlin> g:id($g, '10')
-==>v[10]
-
-h3. Key @list g:key(graph?, string, object)@
-
-This function retrieves the list of elements from a graph's index based on their properties as identified by the key/value arguments. 
-
-bc. gremlin> g:key($g, 'lang', 'java') 
-==>v[3]
-==>v[5]
-gremlin> $e := g:add-e($g, $_last[1], 'imports', $_last[2])
-==>e[0][3-imports->5]
-gremlin> $e/@import_type := 'package'
-==>package
-gremlin> g:key($g, 'import_type', 'package')
-==>e[0][3-imports->5]
-
-h3. Add Vertex @vertex g:add-v(graph?, object?)@
-
-This function adds a vertex to the provided graph. If a non-vertex/map object is provided as the second argument, that object is attempted to be used as the id of the vertex. However, if the provided argument object is a vertex, then the provided vertex is duplicated (equivalent properties and id). If the provided argument is a map, then the map is added as the vertex properties, where @id@ is selected from the map as the id to use when constructing the vertex.
-
-bc. gremlin> $g
-==>tinkergraph[vertices:0]
-gremlin> g:add-v($g,'1')
-==>v[1]
-gremlin> g:add-v($g)    
-==>v[2]
-gremlin> $v := g:add-v($g,g:map('id','123','name','marko'))
-==>v[123]
-gremlin> $v/@name
-==>marko
-
-
-h3. Add Edge @edge g:add-e(graph?, object?, vertex, string, vertex)@
-
-This function adds an edge to the provided graph. If an object is provided, that object is attempted to be used as the id of the edge. If that object is a map, then the map is used to provide the properties to the edge, where the key @id@ is used as the identifier for the edge (if possible).
-
-bc. gremlin> $v1
-==>v[1]
-gremlin> $v2
-==>v[2]
-gremlin> g:add-e($g,'1',$v1,'knows',$v2)
-==>e[3][1-knows->2]
-gremlin> g:add-e($g,$v1,'works_with',$v2)
-==>e[4][1-works_with->2]
-gremlin> $e := g:add-e($g,g:map('weight',0.123),$v1,'realized',$v2)
-==>e[5][1-realized->2]
-gremlin> $e/@weight
-==>0.123
-
-
-h3. Remove Vertex Edge @boolean g:remove-ve(graph?, element)@
-
-This function can be used to remove vertices and/or edges from a graph.
-
-bc. gremlin> .
-==>v[1]
-gremlin> ./outE
-==>e[7][1-knows->2]
-==>e[9][1-created->3]
-==>e[8][1-knows->4]
-gremlin> ./outE[1]
-==>e[7][1-knows->2]
-gremlin> g:remove-ve($g, ./outE[1])
-==>true
-gremlin> ./outE
-==>e[9][1-created->3]
-==>e[8][1-knows->4]
-gremlin> (./outE/inV)[g:remove-ve($g,.)]
-==>v[3]
-==>v[4]
-gremlin> ./outE
-
-h3. Index All @boolean g:idx-all(graph?, boolean)@
-
-h3. Add Index @boolean g:add-idx(graph?, string)@
-
-This function adds a key to be used for indexing elements in the graph.
-
-bc. gremlin> g:idx-all($g, false())
-==>true
-gremlin> $v := g:add-v($g, '1') 
-==>v[1]
-gremlin> $v/@name := 'marko'
-==>marko
-gremlin> $v/@age := 29      
-==>29.0
-gremlin> g:key($g, 'name', 'marko')
-gremlin> g:add-idx($g, 'name')
-==>true
-gremlin> $v/@name := 'marko'       
-==>marko
-gremlin> g:key($g, 'name', 'marko')
-==>v[1]
-gremlin> g:key($g, 'age', '29')    
-gremlin> g:list('other','age')[g:add-idx($g,.)]
-==>other
-==>age
-gremlin> $v/@age := 29 
-==>29.0
-gremlin> g:key($g, 'age', 29.0)                 
-==>v[1]
-
-h3. Remove Index @boolean g:remove-idx(graph?, string)@
-
-h3. Load @boolean g:load(graph?, string)@
-
-This function loads a GraphML representation of a graph into the provided graph object.
-
-bc. gremlin> $g                    
-==>tinkergraph[vertices:0]
-gremlin> g:load($g, 'data/graph-example-1.xml')
-==>true
-gremlin> $g
-==>tinkergraph[vertices:6]
-
-h3. Save @boolean g:save(graph?, string)@
-
-This function saves a GraphML representation of a graph into the provided string file name.
-
-bc. gremlin> $g := tg:open()
-==>tinkergraph[vertices:0]
-gremlin> g:load($g, 'data/graph-example-1.xml')
-==>true
-gremlin> g:save($g, 'graph-example-1.xml')
-==>true
-
-h3. Clear @boolean g:clear(graph?)@
-
-This function clears the provided graph of all of its vertices and edges.
-
-bc. gremlin> $g
-==>tinkergraph[vertices:6]
-gremlin> g:clear($g)
-==>true
-gremlin> $g
-==>tinkergraph[vertices:0]
-
-h3. Close @boolean g:close(graph?)@
-
-This function shutdowns a graph instance. For in-memory graphs like TinkerGraph, this is not required. For disk-based graphs, this is necessary to ensure a proper shutdown.
-
-bc. gremlin> g:close($g)                    
-==>true
 
 h2(#element_functions). Element Functions
 
