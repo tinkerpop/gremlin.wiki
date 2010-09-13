@@ -42,10 +42,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** Modeling Nested Graphs
   ** JSON Input and Output
 # Graph Framework Connectors
-  ** [[Property Graph Model]]
-    **** [[GraphML Reader and Writer Library]]
-    **** [[Property Graph Model Test Suite]]
-    **** Using Gremlin Through Java
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
   ** [[Sesame SAIL Quad Store]]
