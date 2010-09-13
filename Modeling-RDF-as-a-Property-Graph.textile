@@ -1,6 +1,6 @@
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/rdf-logo.gif!:http://www.w3.org/RDF/
 
-The "Resource Description Framework":http://www.w3.org/RDF/ can be modeled as a property graph. Moreover, it is possible to model "RDF quads":http://www.w3.org/2004/03/trix/ (triples within a named graph) as a property graph. This page articulates the mapping between RDF quads and the property graph model used by Gremlin. This section also demonstrates how to work with named graph RDF in Gremlin.
+The "Resource Description Framework":http://www.w3.org/RDF/ can be modeled as a property graph. Moreover, it is possible to model "RDF quads":http://www.w3.org/2004/03/trix/ (triples within a named graph) as a property graph. This page articulates the mapping between RDF quads and the property graph model used by Gremlin (see [[Defining a Property Graph]]). This section also demonstrates how to work with named graph RDF in Gremlin.
 
 # "Mapping RDF to a Property Graph":#mapping_rdf
 # "Working with Named Graph RDF":#working_rdf
@@ -47,27 +47,27 @@ h3(#open_graph). Opening a SAIL-Based Graph and Loading RDF Data
 
 Creating a MemoryStore-based property graph is easy.
 
-bc. gremlin> $g := sail:open()
+bc. gremlin> $_g := sail:open()
 ==>sailgraph[memorystore]
 
 Next, you will most likely want to register a namespace with that graph. 
 
-bc. sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+bc. sail:add-ns('tg', 'http://tinkerpop.com#')
 ==>true
 
 This is important because it enables you to write out the prefix-form of a URI instead of having to deal with long namespaces. For example, before registering @tg@ as @http://tinkerpop.com#@, grabbing a vertex would look like the following.
 
-bc. gremlin> g:id($g, 'http://tinkerpop.com#1')
+bc. gremlin> g:id('http://tinkerpop.com#1')
 ==>v[http://tinkerpop.com#1]
 
 By registering a namespace, its possible to use the abbreviate form.
 
-bc. gremlin> g:id($g, 'tg:1')
+bc. gremlin> g:id('tg:1')
 ==>v[http://tinkerpop.com#1]
 
 There is something important to notice here. A new MemoryStore-based property graph was created and then it was possible to get a vertex from that graph. However, there is no data in the property graph as it was just created. This is possible because RDF does not have a notion of vertices as RDF is more edge/statement based. Thus, in theory, the number of vertices in a newly created SAIL property graph is infinite, while the number of edges is 0.
 
-bc. gremlin> $_ := g:id($g, 'tg:1')
+bc. gremlin> $_ := g:id('tg:1')
 ==>v[http://tinkerpop.com#1]
 gremlin> ./outE
 
@@ -94,7 +94,7 @@ bc. <http://tinkerpop.com#1> <http://tinkerpop.com#knows> <http://tinkerpop.com#
 
 First load the file into the graph and then notice how the vertex @tg:1@ now has a set of outgoing edges. Again, there is an infinite number of vertices in a SAIL-based RDF graph.
 
-bc. gremlin> sail:load($g, 'src/test/resources/com/tinkerpop/gremlin/db/sail/graph-example-1.ntriple', 'n-triples')
+bc. gremlin> sail:load('src/test/resources/com/tinkerpop/gremlin/db/sail/graph-example-1.ntriple', 'n-triples')
 ==>true
 gremlin> ./outE
 ==>e[tg:1 - tg:knows -> tg:4]
@@ -136,7 +136,7 @@ gremlin> g:type(./@value)
 
 Note how an integer literal gets typecasted to a Gremlin number. It is important to note that there is a distinction between the id representation of the literal vertex and its typecasted value. Also, one thing to notice is how, in the first command, the double quotes that wrap @29@ are inside the single quotes that denote a string in Gremlin.
 
-bc. gremlin> $_ := g:id($g, '"29"^^<xsd:int>')
+bc. gremlin> $_ := g:id('"29"^^<xsd:int>')
 ==>v["29"^^<http://www.w3.org/2001/XMLSchema#int>]
 gremlin> .
 ==>v["29"^^<http://www.w3.org/2001/XMLSchema#int>]
