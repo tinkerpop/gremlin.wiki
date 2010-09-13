@@ -1,12 +1,12 @@
-It is possible for users to define their own custom functions in Gremlin (see [[Language Statements]]). This section will present some examples of how to define and execute such user-defined functions. 
+It is possible for users to define their own custom functions in Gremlin and in Java (see [[Language Statements]]). This section will present some examples of how to define and execute such user-defined functions. 
 
 # "Defining a Function in Gremlin":#definegremlin
 # "Defining a Function in Java":#definejava
 # "Function Scope":#scope
 
-h2(#definegremlin). Defining a Function in Java
+h2(#definegremlin). Defining a Function in Gremlin
 
-Lets start with a simple function that raises a provided numeric value to a provided numeric power.
+Defining a function in Gremlin is relatively straightforward. Lets demonstrate with simple example function that raises a provided numeric value to a provided numeric power.
 
 bc. gremlin> func ex:pow($value, $power)
   $result := 1
@@ -26,22 +26,40 @@ gremlin> ex:pow(2,8)
 gremlin> ex:pow(2,ex:pow(2,3))
 ==>256.0
 
-Moreover, feel free to use your defined functions within a larger XPath expression.
+h2(#definejava). Defining a Function in Java
 
-bc. gremlin> $l := g:list(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)
-==>1.0
-==>2.0
-==>3.0
-==>4.0
-...
-gremlin> $l[1]
-==>1.0
-gremlin> $l[2]
-==>2.0
-gremlin> $l[ex:pow(2,2)]
-==>4.0
-gremlin> $l[ex:pow(2,3)]
+It is also possible to define functions in Java and then load the functions into the Gremlin evaluator using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating functions and function libraries: @Function@ and @Functions@ (both in the package @com.tinkerpop.gremlin.functions@). Here is the previous @pow@ function written in Java.
+
+bc. public class PowerFunction implements Function {
+   public Edge invoke(final ExpressionContext context, final Object[] parameters) {
+      Object[] objects = FunctionHelper.nodeSetConversion(parameters);      
+      if (objects != null && objects.length == 2 && FunctionHelper.assertTypes(objects, new Class[]{Number.class, Number.class}) {
+         return Math.pow(((Number)objects[0]).doubleValue(), ((Number)objects[0]).doubleValue());
+      } else {
+        throw new EvaluationException("Incorrect parameters for the pow function");
+      }
+    }
+    public String getName() {
+        return "pow";
+    }
+}
+
+Next create a  function library to hold your new functions (and any other functions you create).
+
+bc. public class ExampleFunctions extends FunctionLibrary {
+   public ExampleFunctions() {
+      this.addFunction("ex", new PowerFunction());
+   }
+}
+
+Make sure your newly created classes are in your class path. Now you can use your newly defined Java functions in Gremlin.
+
+bc. gremlin> include 'com.example.ExampleFunctions'
+==>true
+gremlin> ex:pow(2,3)
 ==>8.0
+
+Graph graph = GraphFunctionHelper.getGraph(context, parameters);
 
 h2(#scope). Function Scope
 
