@@ -1,6 +1,6 @@
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/lod-cloud.png!
 
-The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data Web":http://linkeddata.org/. [2] The Web of Data can be queried using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net. This SAIL implementation allows users to resolve Linked Data resource vertices in order to find the incoming and outgoing edges between resource vertices out there on the Web of Data.
+The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data":http://linkeddata.org/ Web.[2] The Web of Data can be queried using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net. This SAIL implementation allows users to resolve Linked Data resource vertices in order to find the incoming and outgoing edges between resource vertices out there on the Web of Data.
 
 Here is how it works. First lets open up a LinkedData SAIL connection in Gremlin.
 
