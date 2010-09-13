@@ -117,34 +117,34 @@ bc. repeat 25
 The resultant !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}! map is shown below.
 
 bc. gremlin> $m
-==>SAINT OF CIRCUMSTANCE=0.42629332368822315
-==>I KNOW YOU RIDER=0.42629332368822315
-==>UNCLE JOHNS BAND=0.42629332368822315
-==>HES GONE=0.42629332368822315
-==>THE OTHER ONE=0.28343618083108024
-==>TERRAPIN STATION=1.000362991168519
-==>DRUMS=1.000362991168519
-==>SPACE=1.000362991168519
-==>THROWING STONES=0.28343618083108024
-==>EYES OF THE WORLD=0.42629332368822315
-==>PLAYING IN THE BAND=0.42629332368822315
-==>TRUCKING=0.42629332368822315
+==>SAINT OF CIRCUMSTANCE=0.43229842478650793
+==>I KNOW YOU RIDER=0.49068512549594456
+==>UNCLE JOHNS BAND=0.43229842478650793
+==>HES GONE=0.6713101254959447
+==>THE OTHER ONE=0.5463101254959446
+==>TERRAPIN STATION=0.43229842478650793
+==>DRUMS=0.7322984247865081
+==>SPACE=0.7322984247865081
+==>THROWING STONES=0.5463101254959446
+==>EYES OF THE WORLD=0.43229842478650793
+==>PLAYING IN THE BAND=0.43229842478650793
+==>TRUCKING=0.6713101254959447
 
 Now lets sort the result map by its values.
 
 bc. gremlin> g:sort($m,'value',true())
-==>DRUMS=1.000362991168519
-==>SPACE=1.000362991168519
-==>TERRAPIN STATION=1.000362991168519
-==>EYES OF THE WORLD=0.42629332368822315
-==>HES GONE=0.42629332368822315
-==>I KNOW YOU RIDER=0.42629332368822315
-==>PLAYING IN THE BAND=0.42629332368822315
-==>SAINT OF CIRCUMSTANCE=0.42629332368822315
-==>TRUCKING=0.42629332368822315
-==>UNCLE JOHNS BAND=0.42629332368822315
-==>THE OTHER ONE=0.28343618083108024
-==>THROWING STONES=0.28343618083108024
+==>DRUMS=0.7322984247865081
+==>SPACE=0.7322984247865081
+==>HES GONE=0.6713101254959447
+==>TRUCKING=0.6713101254959447
+==>THE OTHER ONE=0.5463101254959446
+==>THROWING STONES=0.5463101254959446
+==>I KNOW YOU RIDER=0.49068512549594456
+==>EYES OF THE WORLD=0.43229842478650793
+==>PLAYING IN THE BAND=0.43229842478650793
+==>SAINT OF CIRCUMSTANCE=0.43229842478650793
+==>TERRAPIN STATION=0.43229842478650793
+==>UNCLE JOHNS BAND=0.43229842478650793
 
 For those that know the Grateful Dead, Terrapin Station is a classic second set song. In the second set of their concerts, the Grateful Dead are known to play with an improvisational, explorative nature, and thus, we see drums and space rising as songs that are very similar to Terrapin Station as defined by @co-followed_by-40@. In other words, our definition of "similarity" is a function of the structure of their concert set lists and more specifically, their second set behavior.
 
@@ -155,24 +155,24 @@ h2(#concise_representation). A Concise Representation of the Spreading Activatio
 The previous spreading activation code can be simplified syntactically. Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
 
 bc. repeat 25
-  (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:add-value($m, $e div count($_))]
+  (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:p(g:add-value($m,.,$e div count($_)))]
   $e := $e * 0.85
   end
 
 Lets make sure the results are the same.
 
 bc. gremlin> g:sort($m,'value',true())
-==>DRUMS=1.000362991168519
-==>SPACE=1.000362991168519
-==>TERRAPIN STATION=1.000362991168519
-==>EYES OF THE WORLD=0.42629332368822315
-==>HES GONE=0.42629332368822315
-==>I KNOW YOU RIDER=0.42629332368822315
-==>PLAYING IN THE BAND=0.42629332368822315
-==>SAINT OF CIRCUMSTANCE=0.42629332368822315
-==>TRUCKING=0.42629332368822315
-==>UNCLE JOHNS BAND=0.42629332368822315
-==>THE OTHER ONE=0.28343618083108024
-==>THROWING STONES=0.28343618083108024
+==>DRUMS=0.7322984247865081
+==>SPACE=0.7322984247865081
+==>HES GONE=0.6713101254959447
+==>TRUCKING=0.6713101254959447
+==>THE OTHER ONE=0.5463101254959446
+==>THROWING STONES=0.5463101254959446
+==>I KNOW YOU RIDER=0.49068512549594456
+==>EYES OF THE WORLD=0.43229842478650793
+==>PLAYING IN THE BAND=0.43229842478650793
+==>SAINT OF CIRCUMSTANCE=0.43229842478650793
+==>TERRAPIN STATION=0.43229842478650793
+==>UNCLE JOHNS BAND=0.43229842478650793
 
 While perhaps less readable, if you become proficient with "XPath 1.0":http://www.w3.org/TR/xpath  and the [[Gremlin Extension Functions]], then its possible to do "one-liner" graph algorithms.
