@@ -10,6 +10,7 @@ If you reviewed the Neo4j slides above (especially slide 15), you would have rea
 # *No self-loops*: Neo4j does not allow a vertex to have an outgoing or incoming edge to itself.
 # *Only primitive property values*: Neo4j requires that the value objects in the property map of an element be Java primitives, @java.lang.String@s, or arrays of primitives and @java.lang.String@s.
 # *Only vertices can be indexed*: Neo4j only allows for the properties of vertices to be indexed, not edges.
+# *Indices cannot be dropped*: Neo4j does not provide functionality to drop indices for keys. When removing an index, this will only prevent future vertices from being indexed by that key.
 # *There exists one reference vertex*: Neo4j creates a single vertex called the "reference vertex" when a new database is created. This vertex can be deleted.
 
 *NOTE*: Currently, Gremlin handles all transactions. A transaction is committed for each edit to the underlying Neo4j graph. This is inefficient for many edits to the graph.  A future release of the Neo4j function library will allow users to use this "auto-transaction" model or to create and commit transactions as they please.
