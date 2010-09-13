@@ -1,0 +1,6 @@
+This section provides a list of the people that have contributed in some way to the creation of Gremlin.
+
+# "Marko A. Rodriguez":http://markorodriguez.com -- designed, developed, tested, and documented Gremlin.
+# "Peter Neubauer":http://www.linkedin.com/in/neubauer -- aided in design, testing, and the evangelizing of Gremlin.
+# "Joshua Shinavier":http://fortytwo.net -- aided in design of Gremlin.
+# Katrina Yim -- designed the Gremlin logo
