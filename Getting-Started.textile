@@ -81,3 +81,7 @@ gremlin> ./inE[@label='knows']/outV/@name
 ==>marko
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements  (e.g. @if/else@, @foreach@, @while@, etc.), extension functions (e.g. @union(a,b)@, @retain(a)@, @rand-real()@, etc.), and their use in performing graph algorithms on complicated graph structures.
+
+For an extended review of some of the thinking that went behind the development of Gremlin, please view the following slide show.
+
+Rodriguez, M.A., "Multi-Relational Graph Structures: From Algebra to Application":http://markorodriguez.com/Lectures_files/mit-ll-2009.pdf, Invited Speaker, MIT Lincoln Laboratory, Lexington, Massachusetts, October 2009.
