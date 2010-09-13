@@ -114,7 +114,7 @@ bc. gremlin> $g := sail:open()
 ==>sailgraph[memorystore]
 gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
 ==>true
-gremlin> sail:load($g, 'src/test/resources/com/tinkerpop/gremlin/db/sail/graph-example-1.ntriple', 'n-triples')
+gremlin> sail:load($g, 'data/graph-example-1.ntriple', 'n-triples')
 ==>true
 gremlin> $_ := g:id($g, 'tg:1')
 ==>v[http://tinkerpop.com#1]
