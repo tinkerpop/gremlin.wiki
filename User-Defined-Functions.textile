@@ -59,7 +59,9 @@ bc. gremlin> include 'com.example.ExampleFunctions'
 gremlin> ex:pow(2,3)
 ==>8.0
 
-There are a few benefits to writing your functions in Java. For one, you get access to the @ExpressionContext@ which allows you access to other parallel branches of the XPath expression as well as access to the @GremlinPathContext@ which gives you access to functions, paths, and variables. In short, you get more flexibility when defining functions in Java. The downside is that it requires much more effort and time to create Java-based functions over Gremlin-based functions. Finally, be sure to review the following classes @FunctionHelper@ and @GraphFunctionHelper@ for useful methods. 
+There are a few benefits to writing your functions in Java. For one, you get access to the @ExpressionContext@ which allows you access to other parallel branches of the XPath expression as well as access to the @GremlinPathContext@ which gives you access to functions, paths, and variables. In short, you get more flexibility when defining functions in Java. The downside is that it requires much more effort and time to create Java-based functions over Gremlin-based functions. Be sure to review the following classes @FunctionHelper@ and @GraphFunctionHelper@ for useful methods.
+
+Finally, a useful file is @.gremlinrc@ (recommended by "Ian Holsman":http://twitter.com/IanHolsman). Feel free to add common @include@, function definitions, path definitions, and variable definitions to this file. It will allow you to bypass always executing these behaviors when the Gremlin evaluator loads -- an auto-import of sorts.
 
 h2(#scope). Function Scope
 
