@@ -46,7 +46,7 @@ XPath is intended to define paths through a tree structure. More specifically, X
 
 h3(#assignment). Assignment
 
-The assignment operator is @:=@ and it is used to assign a value to a variable or an element to a list or map. Variables in Gremlin must be proceeded by a @$@ character.
+The assignment operator is @:=@ and it is used to assign a value to a variable or an element to a list or map. Variables in Gremlin must be preceeded by a @$@ character.
 
 bc. (variable | xpath_list-element | xpath_map-key) := xpath
 
