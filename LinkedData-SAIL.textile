@@ -172,7 +172,7 @@ bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('rdfs:label'
 ==>Bobby and the Midnites
 ==>Rhythm Devils
 
-For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a [[grammar-based random walk]] [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels in @$labels@.
+For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels in @$labels@.
 
 bc. $artist_uri := 'http://dbpedia.org/resource/Grateful_Dead'
 $_ := g:id($band_uri)
@@ -190,7 +190,7 @@ repeat 100
   $e := $e * 0.85
   end
 
-The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch walk happen in real-time. Please feel free to remove this without consequence to the computation. Note that we remove those @rdfs:labels@ that are in the Japanese (@ja@) and Chinese (@zh@) languages because (for me), it creates @???@ characters in my terminal. Feel free to remove this filter if you have a terminal that can deal with these characters. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
+The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch walk happen in real-time. Please feel free to remove this without consequence to the computation. Note that for @$name@, we remove those @rdfs:labels@ that are in the Japanese (@ja@) and Chinese (@zh@) languages because (for me), it creates @???@ characters in my terminal. Feel free to remove this filter if you have a terminal that can deal with these characters. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
 bc. gremlin> g:sort($m,'value',true())
 ==>Jerry Garcia Acoustic Band=1.0238031970272774
