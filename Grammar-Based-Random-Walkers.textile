@@ -1,16 +1,21 @@
-A graph automata can be used to recognize paths (i.e. words) in a graph. If from a particular root element there are many paths that satisfy the automata, then there can be a combinatorial explosion as all such legal paths through the graph are taken. To control such branching, a random walk can be used. Moroever, in the long-run behavior of the repeated or parallel application of automata that recognize the same language, the results of a non-random implementation emerges.
+A graph automata can be used to recognize paths (i.e. words) in a graph. If from a particular root element there are many paths that satisfy the automata, then there can be a combinatorial explosion as all such legal paths through the graph are taken. To control such branching, a random walk can be used. Moreover, in the long-run behavior of the repeated or parallel application of automata that recognize the same language, the results of a non-random implementation emerges.
 
 h2. An Automata to Recognize Co-Developers
 
-Lets define an automata that will recognize a "co-developed" relationship in a property graph. In plain English, a co-developer relationship exists between two people if both people worked on the same software project. An automata to recognize this type of relationship in the alphabet of the loosely described in [[Defining a Property Graph]] would use the following path expression.
+Lets define an automata that will recognize a "co-developer" relationship in a property graph. In plain English, a co-developer relationship exists between two people if both people worked on the same software project. An automata to recognize this type of relationship in the alphabet of the loosely described in [[Defining a Property Graph]] would use the following path expression.
 
-bc. ./outE[@label='created']/inV/inE[@label='created']/outV
+bc. path co-developer
+  ./outE[@label='created']/inV/inE[@label='created']/outV
+  end
 
-Given the simple graph diagrammed in [[Defining a Property Graph]], if the root vertex of the automata is vertex 1 (i.e. @marko@)  and @co-developed@ is defined as above, then the automata will start from @marko@ and arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). Thus, three legal paths exist. This path can be seen as an "abstract" (non-terminal) relational -- a new definition of adjacency.  In other words, @co-developed@ is generated from the concepts of @created@.
+Given the simple graph diagrammed in [[Defining a Property Graph]], if the root vertex of the automata is vertex 1 (i.e. @marko@)  and @co-developer@ is defined as above, then the automata will start from vertex @1@ and arrive at the sink vertices @4@, @5@, and @1@ by way of the intermediate vertex @3@ ("Linked Process":http://linkedprocess.org). Thus, three legal paths exist. This path can be seen as an "abstract" (non-terminal) relational -- a new definition of adjacency.  In other words, @co-developer@ is generated from the concepts of @created@.
 
-bc. gremlin> .
+bc. gremlin> path co-developer
+  ./outE[@label='created']/inV/inE[@label='created']/outV
+  end
+gremlin> .
 ==>v[1]
-gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV
+gremlin> ./co-developer
 ==>v[1]
 ==>v[4]
 ==>v[6]
@@ -19,47 +24,51 @@ gremlin> $_last/@name
 ==>josh
 ==>peter
 
-To complicate our example, lets assume that it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path expression to only include those vertices that are not the root vertex. This is accomplished by appending the @g:except(object+)@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the root vertex set.
+To complicate our example, lets assume that it is not possible for a vertex to be a co-developer with his or herself. Thus, to represent this notion, augment the path to only include those vertices that are not the root vertex. This is accomplished by appending the @g:except(object+)@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the root vertex set.
 
-bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
+bc. path co-developer
+  ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
+  end
 
-This traversal is diagrammed in the image below, where @.@ is vertex 1 (@marko@).
+This traversal is diagrammed in the image below, where @.@ is vertex @1@ (marko).
 
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/grammar-example-1.jpg!
 
 bc. gremlin> .                                                                        
 ==>v[1]
-gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
+gremlin> ./co-developer
 ==>v[4]
 ==>v[6]
 gremlin> $_last/@name                                                                           
 ==>josh
 ==>peter
 
-If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted @co-developed@. In this way, its possible to generate a new graph from the information contained in the original graph. This is the principle of inferring more complicate relations from simpler relations.[1]
+If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted @co-developer@. In this way, its possible to generate a new graph from the information contained in the original graph (see [[Graph Rewriting]]). This is the principle of inferring more complicate relations from simpler relations.[1]
 
-By defining an automata to recognize "co-developed", you are defining the type of traversal that is legal for a graph automata to take in the graph. Gremlin is suited for expressing such automata. Moreover, in order to sample particular regions of a graph, this automata can randomly select solutions and as such, are known as a grammar-based random walker.[2]
+By defining an automata to recognize "co-developer" relationships, you are defining the type of traversal that is legal for a graph automata to take in the graph. Gremlin is suited for expressing such automata. Moreover, in order to sample particular regions of a graph, this automata can randomly select solutions and as such, are known as a grammar-based random walker.[2]
 
 h2. Random Walk Automata on Property Graphs
 
 "Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges from a vertex to other vertices, so on in a breadth-first manner, it is possible to only traverse along a single path. The selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph. The benefit of randomly walking a graph is that the solution to the search and rank converges to a stable solution as more walks are taken. If there are not sufficient computational resources, then an approximate solution can be found (see the "Law of Large Numbers":http://en.wikipedia.org/wiki/Law_of_large_numbers).
 
-Grammar-based random walkers are automata that are made to recognize a graph generated by a grammar.[2] Given the @co-developed@ relation defined previously, it is possible to augment the path to only take a particular edge out of the root vertex @marko@ and into the intermediate vertex @lop@. This path is defined as
+Grammar-based random walkers are automata that are made to recognize a graph generated by a grammar.[2] Given the @co-developer@ relation defined previously, it is possible to augment the path to only take a particular edge out of the root vertex @1@ (marko) and into the intermediate vertex @2@ (lop). This path is defined as
 
-bc. ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
+bc. path co-developer-rand
+  ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
+  end
 
 The function @g:rand-nat()@ returns a randomly generated natural number (i.e. a positive integer) that is in the range of 1 to the size of the edge set returned by the previous path component (see [[Gremlin Function Library]]). Thus, a single @created@ edge is chosen. The same behavior occurs later when selecting an incoming @created@ edge out of @lop@.
 
-bc. gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
-==>v[4]
-gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
-==>v[6]
-gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
-==>v[4]
-gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
+bc. gremlin> ./co-developer-rand/@name
+==>josh
+gremlin> ./co-developer-rand/@name
+==>peter
+gremlin> ./co-developer-rand/@name
+==>josh
+gremlin> ./co-developer-rand/@name
 gremlin>
 
-In the first three executions of the path expression, what is returned is vertex 4 (@josh@), 6 (@peter@), and 4 (@josh@). In the last run, nothing is returned. This is because the path that was selected was the path leading back to @marko@, but unfortunately, this vertex is excluded as a result due to the @g:except(object+)@ function.
+In the first three executions of the path expression, what is returned is vertex 4 (josh), 6 (peter), and 4 (josh). In the last run, nothing is returned. This is because the path that was selected was the path leading back to vertex @1@ (marko), but unfortunately, this vertex is excluded as a result due to the @g:except(object+)@ function.
 
 fn1. Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, 2009.
 
