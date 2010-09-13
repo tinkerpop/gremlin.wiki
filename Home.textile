@@ -22,6 +22,9 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 # Advanced Concepts
   ** [[Path Object]]
   ** [[Path Functions]]
+
+*ABOVE IS GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED DAILY*
+
   ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
     **** [[User Defined Paths]]
