@@ -23,14 +23,26 @@ g:add-e($e2, 'contains', $ve)
 g:add-e($e3, 'contains', $vc)
 g:add-e($e3, 'contains', $vf)
 
-Now, given this pseudo-hypergraph, lets define some functions to help us navigate in a hypergraph. In order to determine which vertices are adjacent to another set of vertices, the following function can be used.
+Given this pseudo-hypergraph, lets define some functions to help us navigate in a hypergraph. To determine the hyperedges adjacent to a vertex, use the following function.
 
-bc. func ex:adj($vertex)
+bc. gremlin> func ex:adj-e($vertex)
+  $vertex/inE/outV
+  end
+gremlin> ex:adj-e($va)
+==>v[1]
+gremlin> ex:adj-e($vb)
+==>v[2]
+==>v[1]
+
+In order to determine which vertices are adjacent to another set of vertices, the following function can be used.
+
+bc. gremlin> func ex:adj-v($vertex)
   $vertex/inE/outV/outE/inV[g:except($vertex)]
   end
-
-Given this function, we can determine which vertices are adjacent to, lets say, vertex @a@.
-
-bc. gremlin> ex:adj($va)
+gremlin> ex:adj($va)
 ==>v[c]
 ==>v[b]
+
+In essence, what we have done is defined a "higher order" relationship that simulates the modeling ability of a hypergraph. With the use of helper functions, we can move through a hypergraph in much the same way we move through a standard graph.
+
+To conclude this section, lets discuss 
