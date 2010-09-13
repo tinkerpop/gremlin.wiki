@@ -11,9 +11,14 @@ bc. 12, 54, 87, 13, 1, 0
 Given this list of numbers, you can form a probability distribution by dividing each number by the total sum of the numbers. Which, in this case, is @167@. 
 
 bc. gremlin> $x := g:append(12,54,87,13,1,0)
-gremlin> $y := g:list()
-gremlin> foreach $z in $x
-           $y := g:append($y, $z div sum($x))
+==>12.0
+==>54.0
+==>87.0
+==>13.0
+==>1.0
+==>0.0
+gremlin> foreach $y in $x
+           g:print($y div sum($x))
            end
 0.0718562874251497
 0.32335329341317365
@@ -21,8 +26,11 @@ gremlin> foreach $z in $x
 0.07784431137724551
 0.005988023952095809
 0.0
+==>true
 
-As you can see, the probability distribution created is highest for 87 (as this is the largest number in the list). Using the @number prob(list?)@ function, we can select an index into a list of numbers that is biased by this probability distribution.
+As you can see, the probability distribution created is highest for 87 (as this is the largest number in the list). 
+
+The [[Gremlin function library]] comes with a useful function for dealing with probability distributions. This function is @number prob(list?)@. With it, we can select an index into a list of numbers that is biased by the probability distribution formed over the list of numbers.
 
 bc. gremlin> g:prob($x)
 ==>3
@@ -31,7 +39,7 @@ gremlin> g:prob($x)
 gremlin> g:prob($x)
 ==>2
 
-Thus, using this index, we can select a number from the list. Again, biased by the probability distribution over the list.
+Thus, using this returned index, we can select a number from the list. Again, biased by the probability distribution over the list.
 
 bc. gremlin> $x[g:prob($x)]
 ==>87.0
@@ -42,18 +50,11 @@ gremlin> $x[g:prob($x)]
 gremlin> $x[g:prob($x)]
 ==>13.0
 
-Lets load up the toy graph diagrammed in [[Defining a Property Graph]] and demonstrate how to bias a random walker by an edge weight.
+Lets load up the toy graph diagrammed in [[Defining a Property Graph]] and demonstrate how to bias a random walker by an edge weight. First, lets look at the outgoing edges from vertex @1@ and then lets look at its outgoing edge weights.
 
-bc. gremlin> $_g := tg:open()  
-==>tinkergraph[vertices:0]
-gremlin> g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')    
-==>true
-gremlin> $_ := g:id('1')
+bc. gremlin> .
 ==>v[1]
-
-Once the graph is loaded, lets look at the outgoing edges from vertex @1@ and then lets look at its outgoing edge weights.
-
-bc. gremlin> ./outE
+gremlin> ./outE
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
