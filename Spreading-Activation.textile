@@ -10,4 +10,17 @@ where
 
 !http://chart.apis.google.com/chart?cht=tx&chl=\Lambda! is the set of all maps !http://chart.apis.google.com/chart?cht=tx&chl=V%20\rightarrow%20\mathbb{R}!.
 
-What was described was a spreading activation where vertex adjacency was simply determined by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to each other. Thus, in Gremlin, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!.
+What was described was a spreading activation where vertex adjacency was simply determined by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to each other. Thus, in Gremlin, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Moreover, if a graph has a high branch rate, then its possible to run into a combinitorial explosion as energy takes many branches repeatedly over each iterations. Thus, using a random walk version of the spreading activation algorithm is a fine way to get convergence without running into memory (space) and running time (time) issues (see [[Grammar-Based Random Walkers]]).
+
+!http://upload.wikimedia.org/wikipedia/en/3/36/GDterrapinstation.jpg!
+
+Let us load the Grateful Dead graph diagrammed in [[Complex Graph Traversals]] and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia.
+
+bc. gremlin> $g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+==>true
+gremlin> $_ := g:key($g, 'name', 'TERRAPIN STATION')  
+==>v[91]
+gremlin> ./outE[@label='sung_by']/inV/@name 
+==>Garcia
