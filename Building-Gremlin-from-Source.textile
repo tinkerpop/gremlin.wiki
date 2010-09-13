@@ -51,35 +51,45 @@ bc. marko$ mvn clean install
 [INFO] Building Gremlin: A Graph-Based Programming Language
 [INFO]    task-segment: [clean, install]
 [INFO] ------------------------------------------------------------------------
-[INFO] [clean:clean]
-[INFO] Deleting directory /tmp/gremlin/target
-[INFO] [resources:resources]
-[INFO] Using default encoding to copy filtered resources.
-[INFO] [compiler:compile]
-[INFO] Compiling 111 source files to /tmp/gremlin/target/classes
-[INFO] [resources:testResources]
-[INFO] Using default encoding to copy filtered resources.
-[INFO] [compiler:testCompile]
-[INFO] Compiling 61 source files to /tmp/gremlin/target/test-classes
-[INFO] [surefire:test]
-[INFO] Surefire report directory: /tmp/gremlin/target/surefire-reports
+[INFO] [clean:clean {execution: default-clean}]
+[INFO] Deleting directory /Users/marko/software/gremlin/target
+[INFO] [resources:resources {execution: default-resources}]
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] [compiler:compile {execution: default-compile}]
+[INFO] Compiling 146 source files to /Users/marko/software/gremlin/target/classes
+[INFO] [resources:testResources {execution: default-testResources}]
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /Users/marko/software/gremlin/src/test/resources
+[INFO] [compiler:testCompile {execution: default-testCompile}]
+[INFO] Compiling 90 source files to /Users/marko/software/gremlin/target/test-classes
+[INFO] [surefire:test {execution: default-test}]
+[INFO] Surefire report directory: /Users/marko/software/gremlin/target/surefire-reports
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
-Running com.tinkerpop.gremlin.functions.lme.DeduplicateFunctionTest
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.183 sec
-Running com.tinkerpop.gremlin.functions.lme.GetFunctionTest
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 sec
-Running com.tinkerpop.gremlin.functions.lme.RetainFunctionTest
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 sec
-Running com.tinkerpop.gremlin.functions.graph.IdFunctionTest
+Running com.tinkerpop.gremlin.compiler.operations.math.DivisionTest
+	div operation: 2 doubles in 1.301025390625ms
+	div operation: 2 floats in 0.03173828125ms
+	div operation: 2 longs in 0.560791015625ms
+	div operation: 2 integers in 0.01220703125ms
+	div operation: 2 double/float in 0.010986328125ms
+	div operation: 2 float/long in 0.00732421875ms
+	div operation: 2 long/int in 0.005126953125ms
+	div operation: 2 int/double in 0.006103515625ms
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 sec
+Running com.tinkerpop.gremlin.compiler.functions.g.graph.IdVertexFunctionTest
+	id-v function: 1 evaluation in 593.58203125ms
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.623 sec
+Running com.tinkerpop.gremlin.compiler.functions.g.util.VersionFunctionTest
+	version function: 1 evaluation in 1.25ms
 ...
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESSFUL
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time: 2 minutes 18 seconds
-[INFO] Finished at: Mon Jan 11 11:17:06 MST 2010
-[INFO] Final Memory: 38M/82M
+[INFO] Total time: 51 seconds
+[INFO] Finished at: Fri Aug 13 13:20:36 MDT 2010
+[INFO] Final Memory: 44M/99M
 [INFO] ------------------------------------------------------------------------
 
 h2(#run). Running Gremlin
