@@ -37,11 +37,11 @@ bc. gremlin> $v/bothE
 ==>e[3][1-related->0]
 ==>e[2][0-related->1]
 
-In many cases this is not an issue, but for such computations as vertex "degree":http://en.wikipedia.org/wiki/Degree_%28graph_theory%29 or "random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs, these repeated directed edges should be ignored. Lets define a function that will create an undirected edge set of a vertex.
+In many cases this is not an issue, but for such computations as vertex "degree":http://en.wikipedia.org/wiki/Degree_%28graph_theory%29 or "random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs, these repeated directed edges should be ignored. Lets define a path that will create an undirected edge set of a vertex.
 
-bc. gremlin> func ex:undirect($edges) 
+bc. path unE
   $l := g:list()
-  foreach $e in $edges
+  foreach $e in ./outE
     $add := true()
     foreach $f in $l
       if ($e/@label = $f/@label) and ($e/inV = $f/outV) and ($e/outV = $f/inV)
@@ -55,10 +55,12 @@ bc. gremlin> func ex:undirect($edges)
   $l
   end
 
-In this function, only edges that do not share the same label and tail and head vertices are returned.
+In this path, only edges that do not share the same label and tail and head vertices are returned.
 
-bc. gremlin> ex:undirect($v/bothE)
-==>e[3][1-related->0]
+bc. gremlin> $v/unE
+==>e[2][0-related->1]
+gremlin> count($v/unE)
+==>1.0
 
 Thus, the degree of this vertex is 1 as @e[3][1-related->0]@ and @e[2][0-related->1]@ are considered the same edge. Again, they are considered the same because edge directionality should not be used as a determinant of uniqueness. There are many variations to this idea. In short, its important to define what one means when two edges of opposing directionality are "the same." For example, does edge label, edge properties, etc. matter? This is up to the developer.
 
@@ -79,11 +81,11 @@ gremlin> g:add-e($v,'related-1',$u)
 gremlin> g:add-e($v,'related-2',$u)
 ==>e[3][0-related-2->1]
 
-Lets define a function to view a graph from an unlabeled perspective.
+Lets define a path to view a graph from an unlabeled perspective. This path is called @srOutE@ for "single-relational outgoing edges."
 
-bc. gremlin> func ex:unlabel($edges) 
+bc. path srOutE 
   $l := g:list()
-  foreach $e in $edges
+  foreach $e in ./outE
     $add := true()
     foreach $f in $l
       if ($e/inV = $f/inV) and ($e/outV = $f/outV)
@@ -102,8 +104,10 @@ Now, lets look at our graph from a labeled and then unlabeled perspective.
 bc. gremlin> $v/outE
 ==>e[3][0-related-2->1]
 ==>e[2][0-related-1->1]
-gremlin> ex:unlabel($v/outE)
+gremlin> $v/srOutE
 ==>e[3][0-related-2->1]
+gremlin> $v/srOutE/inV
+==>v[1]
 
 <hr>
 
