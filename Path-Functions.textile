@@ -7,7 +7,7 @@ gremlin> ./outEdges
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-Gremlin applies each stage of an expression (each @/@ component) to the objects returned from the previous stage. These objects are called *path context objects* as they are the objects currently in the context of the executing path expression. For example, given some root object set (@.@), @outEdges@ is applied and to that root set to yield the outgoing edges of the objects in the root set. Now, with functions in a path stage, its possible to exclude some of the objects in the path context from being considered in the next path context (the next stage of the path). These types of functions are called path functions and must return either a boolean or a number. First lets demonstrate boolean path functions.
+Gremlin applies each stage of an expression (each @/@ component) to the objects returned from the previous stage. These objects are called *path context objects* as they are the objects currently in the context of the executing path expression. For example, given some root object set (@.@), @outEdges@ is applied and to that root set to yield the outgoing edges of the objects in the root set. Now, with functions in a path stage, its possible to exclude some of the objects in the path context from being considered in the next path context (the next stage of the path). These types of functions are called path functions and must return either a boolean or a number. First let us demonstrate boolean path functions.
 
 bc. gremlin> ./outEdges[false()]
 gremlin> ./outEdges[true()] 
