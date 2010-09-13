@@ -10,7 +10,7 @@ bc. 12, 54, 87, 13, 1, 0
 
 Given this list of numbers, you can form a probability distribution by dividing each number by the total sum of the numbers. Which, in this case, is @167@. Lets implement the algorithm to create a probability distribution in Gremlin.
 
-bc. gremlin> $x := g:append(12,54,87,13,1,0)
+bc. gremlin> $x := g:list(12,54,87,13,1,0)
 ==>12.0
 ==>54.0
 ==>87.0
