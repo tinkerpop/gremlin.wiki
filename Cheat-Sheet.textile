@@ -31,6 +31,7 @@
 |_. action |_. example |
 {background:#ddd}. | set the root to element with ID 2 | @$_ := g:id($g,'2')@ |
 | get the property map of an element | @g:map($v)@ |
+{background:#ddd}. | show all the properties and edges (for vertices) and vertices (for edges) | @$e/*@ |
 
 |_. statement |_. example |
 {background:#ddd}. | assign | @$i := ././.@ |
