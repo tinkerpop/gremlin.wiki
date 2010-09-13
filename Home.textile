@@ -63,4 +63,4 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 ==<hr/>==
 
-fn1. Gremlin documentation is up to date with the current Gremlin codebase, not with the last Gremlin release.
+fn1. Gremlin documentation is up to date with the current Gremlin "codebase":http://github.com/tinkerpop/gremlin/tree/master, not with the latest Gremlin "release":http://github.com/tinkerpop/gremlin/downloads.
