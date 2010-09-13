@@ -32,7 +32,7 @@ gremlin> concat($i, ' ', $j)
 
 We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and is fully diagrammed in [[Defining a Property Graph]].
 
-bc. # $_g is a reserved variable pointing to the current working graph
+bc. gremlin> # $_g is a reserved variable pointing to the current working graph
 gremlin> $_g := tg:open()                                                                        
 ==>tinkergraph[vertices:0]
 gremlin> g:load('data/graph-example-1.xml')
