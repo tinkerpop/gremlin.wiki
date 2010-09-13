@@ -268,6 +268,22 @@ gremlin> g:load('data/graph-example-1.xml')
 gremlin> g:save('data2/graph-example-1.xml')
 ==>true
 
+h2(#io_functions). Input/Output Functions
+
+h3. Print @boolean g:print(object*)@
+
+This function prints a string representation of the provided argument objects.
+
+bc. gremlin> g:print('josh')
+josh
+==>true
+gremlin> (1+2)[g:print(.)]
+3
+==>3
+gremlin> g:print('marko',' a ','rodriguez')
+marko a rodriguez
+==>true
+
 h2(#number_functions). Number Functions
 
 h3. Ceiling @long g:ceiling(number)@
@@ -971,19 +987,7 @@ gremlin> g:type(/outE/inV)
 gremlin> g:type((/outE/inV)[1])
 ==>vertex
 
-h3. Print @boolean g:print(object+)@
 
-This function prints a string representation of the provided argument objects.
-
-bc. gremlin> g:print('josh')
-josh
-==>true
-gremlin> (1+2)[g:print(.)]
-3.0
-==>3.0
-gremlin> g:print('marko',' a ','rodriguez')
-marko a rodriguez
-==>true
 
 h3. Time @number g:time(number?)@
 
