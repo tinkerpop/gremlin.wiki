@@ -1,6 +1,6 @@
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/tinkerpop-logo-small.jpg!
 
-TinkerGraph is a lightweight in-memory property graph that serves as the reference implementation for [[the General Graph Model]]. If you have a small graph that can be loaded and saved using the [[GraphML reader and writer library]], then TinkerGraph can be a handy graph to use with Gremlin.
+TinkerGraph is a lightweight in-memory property graph that serves as the reference implementation for the [[property graph model]]. If you have a small graph that can be loaded and saved using the [[GraphML reader and writer library]], then TinkerGraph can be a handy graph to use with Gremlin.
 
 The following is the list of @tg@ namespaces functions that are provided with the Gremlin distribution.
 
