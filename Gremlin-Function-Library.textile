@@ -270,7 +270,7 @@ gremlin> g:dedup($i)
 
 h3. Union @list g:union(object, object+)@
 
-This function takes two or more objects and returns a non-duplicate list containing those objects. If any of the arguments are lists, then the individual objects of that list are unioned together. In other words, a set containing non-list objects is returned.
+This function takes two or more objects and returns a non-duplicate list containing those objects. If any of the arguments are lists, then the individual objects of that list are unioned together. In other words, a list containing non-list objects is returned.
 
 bc. gremlin> $i := g:union(1,2)
 ==>2.0
@@ -282,7 +282,7 @@ gremlin> g:union($i,2,2,3)
 
 h3. Intersection @list g:intersect(object, object+)@
 
-This function takes two or more objects and returns a non-duplicate list containing their intersection. If any of the arguments are lists, then the individual objects of that list are intersected. In other words, a set containing non-list objects is returned.
+This function takes two or more objects and returns a non-duplicate list containing their intersection. If any of the arguments are lists, then the individual objects of that list are intersected. In other words, a list containing non-list objects is returned.
 
 bc. gremlin> $i := g:union(1,2,3)
 ==>3.0
