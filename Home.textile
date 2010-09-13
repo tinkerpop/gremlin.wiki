@@ -8,8 +8,9 @@ Gremlin is a graph-based programming language. The documentation herein will pro
   ** [[Defining a Property Graph]]
   ** [[Basic Language Statements]]
   ** [[Basic Graph Traversals]]
+    **** [[Gremlin Path Functions]]
 # Advanced Concepts
-  ** [[Complex Graph Traverals]]
+  ** [[Complex Graph Traversals]]
   ** [[Constrained Spreading Activation]]
 # Gremlin Connectors
   ** Neo4j Graph Database
