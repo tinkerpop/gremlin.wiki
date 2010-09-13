@@ -40,6 +40,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Graph Grammars and Automata]]
   **** [[Graph Rewriting]]
   **** [[Grammar-Based Random Walkers]]
+      ****** [[Spreading Activation]]
 # Graph Framework Connectors
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
@@ -70,7 +71,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Modeling Undirected and Unlabeled Graphs]]
 
 
-      ****** [[Spreading Activation]]
+
       ****** [[PageRank]]
       ****** [[Handling Probability Distributions]]
 
