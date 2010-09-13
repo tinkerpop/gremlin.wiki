@@ -44,7 +44,7 @@ bc. public class PowerFunction implements Function {
     }
 }
 
-Next create a  function library to hold your new functions (and any other functions you create).
+Be sure to use @EvaluationException.createException()@ to throw common exceptions. This will ensure that user defined functions have a similar look and feel to core Gremlin functions. Next create a  function library to hold your new functions (and any other functions you create).
 
 bc. public class ExampleFunctions extends FunctionLibrary {
    public ExampleFunctions() {
