@@ -38,19 +38,19 @@ h3. Open @graph sail:open(string?)@
 
 This function opens a SAIL repository. If no string parameter is provided, then a new MemoryStore repository is created. If a string parameter is provided, then the string must be a directory for where to load a NativeStore repository or to create a new NativeStore repository.
 
-bc. gremlin> $g := sail:open()
+bc. gremlin> $_g := sail:open()
 ==>sailgraph[memorystore]
 
-bc. gremlin> $g := sail:open('/tmp/native')                     
+bc. gremlin> $_g := sail:open('/tmp/native')                     
 ==>sailgraph[nativestore]
 
 h3. Add Namespace @boolean sail:add-ns(graph?, string, string)@
 
 This function adds a new prefix and namespace to the provided graph.
 
-bc. gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+bc. gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
 ==>true
-gremlin> sail:get-ns($g)
+gremlin> sail:get-ns()
 ==>rdfs=http://www.w3.org/2000/01/rdf-schema#
 ==>foaf=http://xmlns.com/foaf/0.1/
 ==>tg=http://tinkerpop.com#
@@ -62,11 +62,11 @@ h3. Remove Namespace @boolean sail:remove-ns(graph?, string)@
 
 This function removes a registered namespace by its prefix.
 
-bc.  gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+bc.  gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
 ==>true
-gremlin> sail:remove-ns($g, 'tg')
+gremlin> sail:remove-ns('tg')
 ==>true
-gremlin> sail:get-ns($g)                               
+gremlin> sail:get-ns()                               
 ==>rdfs=http://www.w3.org/2000/01/rdf-schema#
 ==>foaf=http://xmlns.com/foaf/0.1/
 ==>xsd=http://www.w3.org/2001/XMLSchema#
@@ -77,7 +77,7 @@ h3. Get Namespaces @map sail:get-ns(graph?)@
 
 This function returns a prefix-to-namespace map for the provided graph. All SAIL-based graphs come with "RDF":http://www.w3.org/1999/02/22-rdf-syntax-ns, "RDFS":http://www.w3.org/2000/01/rdf-schema, "XSD":http://www.w3.org/2001/XMLSchema, "OWL":http://www.w3.org/2002/07/owl, and "FOAF":http://xmlns.com/foaf/0.1/ as pre-loaded namespaces.
 
-bc. gremlin> sail:get-ns($g)
+bc. gremlin> sail:get-ns()
 ==>rdfs=http://www.w3.org/2000/01/rdf-schema#
 ==>foaf=http://xmlns.com/foaf/0.1/
 ==>xsd=http://www.w3.org/2001/XMLSchema#
@@ -88,60 +88,60 @@ h3. Namespace @string sail:ns(graph?, string)@
 
 This function will expand a prefixed URI to its full namespace form. This only works for those prefix/namespace pairs that are registered with the graph.
 
-bc. gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+bc. gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
 ==>true
-gremlin> sail:ns($g, 'tg:marko')
+gremlin> sail:ns('tg:marko')
 ==>http://tinkerpop.com#marko
-gremlin> sail:ns($g, 'xx:test')
+gremlin> sail:ns('xx:test')
 ==>xx:test
 
 h3. Prefix @string sail:prefix(graph?, string)@
 
 This function will prefix the provided URI. This only works for those prefix/namespace pairs that are registered with the graph.
 
-bc. gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+bc. gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
 ==>true
-gremlin> sail:prefix($g, 'http://tinkerpop.com#marko')
+gremlin> sail:prefix('http://tinkerpop.com#marko')
 ==>tg:marko
-gremlin> sail:prefix($g, 'http://unknown.com#marko')  
+gremlin> sail:prefix('http://unknown.com#marko')  
 ==>http://unknown.com#marko
 
 h3. Load @boolean sail:load(graph?, string, string, string?)@
 
 This function loads an RDF file into the graph. The first argument is the graph for the data to be loaded into. The second argument is the location of the file. The third argument is the RDF file format. The forth and final argument is the base URI for any local reference URIs in the directory. The supported RDF file formats are "RDF/XML":http://www.w3.org/TR/REC-rdf-syntax, "N-Triples":http://www.w3.org/2001/sw/RDFCore/ntriples, "Turtle":http://www.dajobe.org/2004/01/turtle, "N3":http://www.w3.org/DesignIssues/Notation3, "TriX":http://www.w3.org/2004/03/trix, and "TriG":http://www4.wiwiss.fu-berlin.de/bizer/TriG. Note that some of these formats only support triple-based RDF.
 
-bc. gremlin> $g := sail:open()
+bc. gremlin> $_g := sail:open()
 ==>sailgraph[memorystore]
-gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+gremlin> sail:add-ns('tg', 'http://tinkerpop.com#')
 ==>true
-gremlin> sail:load($g, 'data/graph-example-1.ntriple', 'n-triples')
+gremlin> sail:load('data/graph-example-1.ntriple', 'n-triples')
 ==>true
-gremlin> $_ := g:id($g, 'tg:1')
+gremlin> $_ := g:id-v('tg:1')
 ==>v[http://tinkerpop.com#1]
 gremlin> ./outE
-==>e[tg:1 - tg:knows -> tg:4]
-==>e[tg:1 - tg:age -> "29"^^<xsd:int>]
 ==>e[tg:1 - tg:knows -> tg:2]
+==>e[tg:1 - tg:age -> "29"^^<xsd:int>]
 ==>e[tg:1 - tg:created -> tg:3]
+==>e[tg:1 - tg:knows -> tg:4]
 ==>e[tg:1 - tg:name -> "marko"^^<xsd:string>]
 
 h3. SPARQL @list sail:sparql(graph?, string)@
 
 This function executes a "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ query on the provided SAIL-based graph. The results of the function is a list of maps. Each map provides a binding set from a string key to a vertex value for the desired wildcarded results. The graph used for the example below is diagrammed in [[Modeling RDF as a Property Graph]].
 
-bc. gremlin> $g
+bc. gremlin> $_g
 ==>sailgraph[memorystore]
-gremlin> $bs := sail:sparql($g, 'SELECT ?x ?y WHERE { ?x tg:knows ?y }')
+gremlin> $bs := sail:sparql('SELECT ?x ?y WHERE { ?x tg:knows ?y }')
 ==>{y=v[http://tinkerpop.com#2], x=v[http://tinkerpop.com#1]}
 ==>{y=v[http://tinkerpop.com#4], x=v[http://tinkerpop.com#1]}
-gremlin> $bs[1]
+gremlin> $bs[0]
 ==>y=v[http://tinkerpop.com#2]
 ==>x=v[http://tinkerpop.com#1]
-gremlin> $bs[1]/@y
+gremlin> $bs[0]/@y
 ==>v[http://tinkerpop.com#2]
-gremlin> $bs[1]/@y/outE
+gremlin> $bs[0]/@y/outE
 ==>e[tg:2 - tg:age -> "27"^^<xsd:int>]
 ==>e[tg:2 - tg:name -> "vadas"^^<xsd:string>]
-gremlin> sail:sparql('SELECT ?x ?y WHERE { ?x tg:knows ?y }')[1]/@y/outE
+gremlin> sail:sparql('SELECT ?x ?y WHERE { ?x tg:knows ?y }')[0]/@y/outE
 ==>e[tg:2 - tg:age -> "27"^^<xsd:int>]
 ==>e[tg:2 - tg:name -> "vadas"^^<xsd:string>]
