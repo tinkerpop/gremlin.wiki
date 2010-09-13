@@ -42,7 +42,7 @@
 {background:#ddd}. | foreach | @foreach $i in $list@ |
 | repeat | @repeat 25@ |
 {background:#ddd}. | while | @while $i < 25@ |
-| function | @function ns:name($variable)@ |
+| function | @func ns:name($variable)@ |
 {background:#ddd}. | path | @path name@ |
 | include | @include 'com.ex.Functions'@ |
 {background:#ddd}. | script | @script 'script.grm'@ |
