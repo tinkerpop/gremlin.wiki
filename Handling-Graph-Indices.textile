@@ -3,32 +3,31 @@ Graphs in the property graph model provided by "Blueprints":http://blueprints.ti
 # "Index All":#idx-all @boolean g:idx-all(graph?, boolean)@: whether or not to index every property of every vertex and edge.
 # "Add Index":#add-idx @boolean g:add-idx(graph?, string)@: if you don't index everything, you can specify which properties (by key) to add to the index.
 # "Remove Index":#remove-idx @boolean g:remove-idx(graph?, string)@: if you don't index everything, you can specify which properties (by key) to remove from the index.
-# "Re-Index":#re-idx @boolean g:re-idx(graph?)@: Coming soon...
 
 h2(#idx-all). Index All Function
 
 When a graph is originally created, it is assumed that all properties will be indexed. Here is an example.
 
-bc. gremlin> $g := tg:open()
+bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
-gremlin> $v := g:add-v($g)
+gremlin> $v := g:add-v()
 ==>v[0]
 gremlin> $v/@name := 'marko'
 ==>marko
-gremlin> g:key($g,'name','marko')
+gremlin> g:key-v('name','marko')
 ==>v[0]
 
 Notice how the vertex can retrieved by its @name@ key and @marko@ value using the @g:key(graph?, string, object)@ function. Lets now set the @g:idx-all(boolean)@ function to @false@.
 
-bc. gremlin> $g := tg:open()
+bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
-gremlin> g:idx-all($g, false())
+gremlin> g:idx-all(false)
 ==>true
-gremlin> $v := g:add-v($g)
+gremlin> $v := g:add-v()
 ==>v[0]
 gremlin> $v/@name := 'marko'
 ==>marko
-gremlin> g:key($g,'name','marko')
+gremlin> g:key-v('name','marko')
 gremlin>
 
 Notice how the vertex is not retrieved using the @g:key(graph?, string, object)@ object. This is because the auto-indexing was set to @false@ with the @g:idx-all(boolean)@ function.
@@ -36,5 +35,3 @@ Notice how the vertex is not retrieved using the @g:key(graph?, string, object)@
 h2(#add-idx). Add Index Function
 
 h2(#remove-idx). Remove Index Function
-
-h2(#re-idex). Re-Index Function
