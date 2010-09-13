@@ -6,7 +6,7 @@ bc. SELECT ?x WHERE {
   tg:1 tg:knows ?x
 }
 
-An RDF store can be seen as a three column database table (with appropriate indices). Thus, each line of a SPARQL query is a pattern match on a three variables (or constants), where a variable name (e.g. @?x@) must hold for all lines of the query (see "Prolog":http://en.wikipedia.org/wiki/Prolog). In Gremlin, this is accomplished by a filtered path traversal out of vertex @tg:1@. First, some setup code to load the graph diagrammed "at this location":http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1-rdf.jpg.
+An RDF store can be seen as a three column database table (with appropriate indices). Thus, each line of a SPARQL query is a pattern match on variables and/or constants, where each variable name (e.g. @?x@) must hold for all lines of the query (see "Prolog":http://en.wikipedia.org/wiki/Prolog). In Gremlin, this is accomplished by a filtered path traversal out of vertex @tg:1@. First, some setup code to load the graph diagrammed "at this location":http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1-rdf.jpg.
 
 bc. gremlin> $_g := sail:open()                                   
 ==>sailgraph[memorystore]
@@ -20,14 +20,14 @@ bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
 
-A more complicated example may is provided below where the names of the known resources are desired.
+A more complicated example is provided below where the names of the "known" resources are desired.
 
 bc. SELECT ?y WHERE {
   tg:1 tg:knows ?x .
   ?x tg:name ?y
 }
 
-The related Gremlin traversal is as follows.
+The corresponding Gremlin traversal is as follows.
 
 bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV/outE[@label=sail:ns('tg:name')]/inV       
 ==>v["vadas"^^<http://www.w3.org/2001/XMLSchema#string>]
@@ -49,7 +49,7 @@ bc. SELECT ?y WHERE {
 bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV[@id=sail:ns('tg:2')]/outE[@label=sail:ns('tg:name')]/inV/@value
 ==>vadas
 
-In this traversal, @tg:2@ serves as a ground.
+In this traversal, @tg:2@ serves as a ground (a mid-path constant).
 
 If the SPARQL query does not have a constant, then a full edge scan is required in Gremlin. For example,
 
