@@ -71,7 +71,7 @@ bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 21]/@name[matches(.,'jo.
 
 With the root vertex being vertex 1, this path expression returns the age of those vertices that vertex 1 knows, are older than 21, and whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates regular expression matching using the function @matches()@ on string properties as well as backtracking @../@ to a vertex previously visited.
 
-This expression does the same thing without backtracking.
+This expression does the same thing without backtracking. Both are provided in order to demonstrate the many ways in which to express the same thing.
 
-bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 30 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
+bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 21 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
 ==>32
