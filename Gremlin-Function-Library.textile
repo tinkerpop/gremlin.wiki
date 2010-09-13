@@ -23,7 +23,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:get(element, string)@
   ** @object g:add-value([element | string | element, string], number)@ (*path*)
   ** @object g:mult-value([element | string | element, string], number)@ (*path*)
-  ** @object g:assign-key-value(element?, string, object)@
+  ** @object g:assign-key-value(element?, string, object)@ (*path*)
   ** @boolean g:assign-key(element, string)@ (*path*)
   ** @boolean g:assign-value(element, object)@ (*path*)
 # "List Functions":#list_functions
@@ -249,16 +249,112 @@ gremlin> g:values(.)
 
 h3. Get @object g:get(element, string)@
 
-h3. Add Value @object g:add-value(element, string?, number)@ (*path*)
+This function will get the value of the provide element and key.
 
-h3. Multiply Value @object g:mult-value(element, string? number)@ (*path*)
+bc. gremlin> .
+==>v[1]
+gremlin> g:get(.,'name')
+==>marko
 
-h3. Assign @object g:assign(element, string, object)@
+h3. Add Value @object g:add-value([element , string | element | string], number)@ (*path*)
+
+This function will add the provided number to the element and key.
+
+bc. gremlin> ./@age
+==>29
+gremlin> g:add-value(.,'age',1)
+==>30.0
+
+If only an element and number are provided as arguments, then the string key is assumed to be the current path context object.
+
+bc. gremlin> ./@age
+==>29
+gremlin> 'age'[g:add-value($_,1)]
+==>age
+gremlin> ./@age
+==>30.0
+
+If only a string and number are provided as arguments, then the element is assumed to be the current path context object.
+
+bc.  gremlin> ./@age
+==>29
+gremlin> .[g:add-value('age',1)]
+==>v[1]
+gremlin> ./@age
+==>30.0
+
+h3. Multiply Value @object g:mult-value([element , string | element | string], number)@ (*path*)
+
+This function will multiply the provided number to the element and key.
+
+bc. gremlin> ./@age
+==>29
+gremlin> g:mult-value(.,'age',2)
+==>58.0
+
+If only an element and number are provided as arguments, then the string key is assumed to be the current path context object.
+
+bc. gremlin> ./@age
+==>29
+gremlin> 'age'[g:mult-value($_,2)]
+==>age
+gremlin> ./@age
+==>58.0
+
+If only a string and number are provided as arguments, then the element is assumed to be the current path context object.
+
+bc.  gremlin> ./@age
+==>29
+gremlin> .[g:mult-value('age',2)]
+==>v[1]
+gremlin> ./@age
+==>58.0
+
+h3. Assign Key Value @object g:assign(element?, string, object)@ (*path*)
+
+This function will assign a key/value pair to an element's properties.
+
+bc. gremlin> g:assign-key-value(.,'a_key','a_value')
+==>a_value
+gremlin> g:map(.)
+==>name=marko
+==>age=29
+==>a_key=a_value
+
+If no element is provided as an argument, then the current path context object is considered the element.
+
+bc. gremlin> .[g:assign-key-value('a_key','a_value')]
+==>v[1]
+gremlin> g:map(.)
+==>name=marko
+==>age=29
+==>a_key=a_value
 
 h3. Assign Key @boolean g:assign-key(element, string)@ (*path*)
 
+This function will assign the current path context object as the value to the provided key of the provided element.
+
+bc. gremlin> g:map(.)
+==>name=marko
+==>age=29
+gremlin> 30[g:assign-key($_,'age')]
+==>30.0
+gremlin> g:map(.)                  
+==>name=marko
+==>age=30.0
+
 h3. Assign Value @boolean g:assign-value(element, object)@ (*path*)
 
+This function will assign the provided object value to the provided element for the key defined by the current path context object.
+
+bc. gremlin> g:map(.)
+==>name=marko
+==>age=29
+gremlin> 'age'[g:assign-value($_,30)]
+==>age
+gremlin> g:map(.)
+==>name=marko
+==>age=30.0
 
 h2(#list_functions). List Functions
 
@@ -386,16 +482,11 @@ gremlin> g:get($i,2)
 gremlin> $i[2]
 ==>marko
 
-h3. Add Value @object g:add-value(list, number, number?)@ (*path*)
+h3. Add Value @object g:add-value(list, number?, number)@ (*path*)
 
-This function adds a value to a list value given an index. The indexed values whose value are added to are either provided in the argument or taken from the path context objects.
+This function adds a value to a list identified by an index.
 
 bc. gremlin> $i := g:append(1,2,3,4)
-==>1.0
-==>2.0
-==>3.0
-==>4.0
-gremlin> $i := g:append(1,2,3,4)
 ==>1.0
 ==>2.0
 ==>3.0
@@ -407,7 +498,10 @@ gremlin> $i
 ==>2.0
 ==>3.0
 ==>4.0
-gremlin> g:append(2,3)[g:add-value($i, 50)]  
+
+If no index is provided, then the indices are assumed to come from the path context object.
+
+bc. gremlin> g:append(2,3)[g:add-value($i, 50)]  
 ==>2.0
 ==>3.0
 gremlin> $i
@@ -418,7 +512,33 @@ gremlin> $i
 
 h3. Multiply Value @object g:mult-value(list, number, number?)@ (*path*)
 
-h3. Assign @object g:assign(list,number,object)@
+This function multiplies a value of a list identified by an index.
+
+bc. gremlin> $i := g:append(1,2,3,4)
+==>1.0
+==>2.0
+==>3.0
+==>4.0
+gremlin> g:mult-value($i,1,1000)
+==>1000.0
+gremlin> $i
+==>1000.0
+==>2.0
+==>3.0
+==>4.0
+
+If no index is provided, then the indices are assumed to come from the path context object.
+
+bc. gremlin> g:append(2,3)[g:mult-value($i, 50)]  
+==>2.0
+==>3.0
+gremlin> $i
+==>1000.0
+==>100.0
+==>150.0
+==>4.0
+
+h3. Assign Index Value @object g:assign-index-value(list,number,object)@
 
 This function sets the object in the list indexed by the provided number to the provided object. Note that the index starts at 1. This function is equivalent to calling the @list[number] := object@ XPath expression.
 
@@ -426,7 +546,7 @@ bc. gremlin> $i := g:append(1,'marko',3)
 ==>1.0
 ==>marko
 ==>3.0
-gremlin> g:assign($i,2,'josh')
+gremlin> g:assign-index-value($i,2,'josh')
 ==>josh
 gremlin> $i
 ==>1.0
@@ -554,7 +674,7 @@ gremlin> $m/@marko
 
 h3. Add Value @object g:add-value(map, object?, number)@ (*path*)
 
-This function adds a value to a map value given a key. The key values to added value to are either provided in the argument or taken from the path context objects.
+This function adds a value to a map value given a key.
 
 bc. gremlin> $m
 ==>marko=1.0
@@ -566,7 +686,10 @@ gremlin> $m
 ==>marko=1.0
 ==>peter=2.0
 ==>josh=2.0
-gremlin> g:append('marko','josh')[g:add-value($m,1000)]
+
+If no key is provided, then the key is assumed to be the path context object.
+
+bc. gremlin> g:append('marko','josh')[g:add-value($m,1000)]
 ==>marko
 ==>josh
 gremlin> $m
@@ -576,7 +699,30 @@ gremlin> $m
 
 h3. Multiply Value @object g:mult-value(map, object?, number)@ (*path*)
 
-h3. Assign @object g:assign(map,object,object)@
+This function multiplies a value of a map value given a key.
+
+bc. gremlin> $m
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:mult-value($m, 'peter', 2)
+==>6.0
+gremlin> $m
+==>marko=1.0
+==>peter=6.0
+==>josh=2.0
+
+If no key is provided, then the key is assumed to be the path context object.
+
+bc. gremlin> g:append('marko','josh')[g:mult-value($m,1000)]
+==>marko
+==>josh
+gremlin> $m
+==>marko=1000.0
+==>peter=6.0
+==>josh=2000.0
+
+h3. Assign Key Value @object g:assign-key-value(map,object,object)@
 
 This function assign the the map key the provided object value. For maps with *string* keys, this function is equivalent to calling the map/@object := object XPath expression.
 
@@ -584,7 +730,7 @@ bc. gremlin> $m
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
-gremlin> g:assign($m,'marko',2)
+gremlin> g:assign-key-value($m,'marko',2)
 ==>2.0
 gremlin> $m/@marko
 ==>2.0
