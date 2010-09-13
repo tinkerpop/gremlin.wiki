@@ -2,6 +2,8 @@
 
 Gremlin is a graph-based programming language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation.
 
+Please join the Gremlin users group at http://groups.google.com/group/gremlin-users.
+
 # [[Getting Started]]
   ** Building Gremlin from Source
 # Basic Concepts
