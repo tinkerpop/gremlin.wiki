@@ -31,6 +31,10 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Handling Path Elements]]
   ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
   ** JSON Input and Output
+  ** Modeling Other Graph Structures
+    **** Modeling Conceptual Graphs
+    **** [[Modeling HyperGraphs]]
+    **** Modeling Nested Graphs
 # Graph Framework Connectors
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
@@ -60,11 +64,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 
 
-  ** Modeling Other Graph Structures
     **** [[Modeling Undirected and Unlabeled Graphs]]
-    **** Modeling Conceptual Graphs
-    **** [[Modeling HyperGraphs]]
-    **** Modeling Nested Graphs
 
     **** [[Graph Grammars and Automata]]
     **** [[Grammar-Based Random Walkers]]
