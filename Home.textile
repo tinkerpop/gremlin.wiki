@@ -22,6 +22,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 # Advanced Concepts
   ** [[Defining a More Complex Property Graph]]
   ** [[Gremlin Function Library]]
+    **** [[User Defined Functions]]
   ** [[Path Object]]
   ** [[Path Functions]]
   ** [[Handling Graphs]]
@@ -51,7 +52,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 *ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED ([[DOCUMENTATION REQUESTS]])*
 
-    **** [[User Defined Functions]]
+
     **** [[User Defined Paths]]
     **** [[Handling Lists and Maps]]
 
