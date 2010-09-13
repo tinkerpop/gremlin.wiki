@@ -1,0 +1,46 @@
+Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. XPath notation is generalized away from its intended document object model (tree structure) and applied to graphs with an arbitrary topology. In Gremlin, XPath expressions  are primarily used to determine "indirect adjacency." In graph theory, a vertex is directly adjacent to another vertex if there is an edge that connects the two vertices. A vertex is indirectly adjacent to another if there exists some path that can connect the two vertices. Defining the types of paths that can be used to connect two vertices is what XPath and Gremlin is all about. All the examples presented in this section are with respect to the graph data structure diagrammed below.
+
+!http://tinkerpop.com/docs/gremlin-example-1.jpg!
+
+In Gremlin, there exists a set of root vertices. This set can be a singleton. For example, assume that the root vertex is vertex 1 from the above diagram. The root can be queried in Gremlin using a directory structure-like notation. For example, the current root is identified with the following expression.
+
+bc. gremlin> .
+==>vertex[id:1]
+
+To determine all of the outgoing edges from the root, the following query suffices.
+
+bc. gremlin> ./outEdges
+==>1--knows-->2
+==>1--created-->3
+==>1--knows-->4
+
+To get the vertices at the head of these edges (known as the incoming vertices), apply another step in the path.
+
+bc. gremlin> ./outEdges/inVertex
+==>vertex[id:2]
+==>vertex[id:3]
+==>vertex[id:4]
+
+This process can continue indefinitely, where the path expression used denotes an indirect adjacency between the root and the resultant elements.
+
+bc. gremlin> ./outEdges/inVertex/outEdges/inVertex
+==>vertex[id:3]
+==>vertex[id:5]
+
+If the Gremlin graph data structure was only a directed graph, then outgoing/incoming edge and outgoing/incoming vertices would be the limits of what could be expressed. However, given that vertices and edges have properties, it is possible to use these properties within a path expression. For example, suppose you want to know the name of vertex 1.
+
+bc. gremlin> ./@name
+==>marko
+
+The component @@name@ denotes the key of @name@ for the result of the first component. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 "knows" and that are older than 30 years of age, is expressed as such.
+
+bc. gremlin> ./outEdges[@label="knows"]/inVertex[@age > 30]/@name
+==>josh
+
+In this expression, the @[ ]@ notation serves to filter results of previous step in the path. Thus, @./outEdges@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagram, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30. Given the diagram, this only leaves vertex 4. In the final step of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
+
+
+
+
+
+ 
