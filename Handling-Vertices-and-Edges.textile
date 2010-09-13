@@ -23,8 +23,6 @@ gremlin> $g/V
 gremlin> $g/E
 ==>e[2][0-adjacent_to->1]
 
-Visit the section on [[handling vertex and edge properties]] for the constructs to manipulate these element properties.
-
 Lets do a batch of edge connections. For example, suppose that some long path expression is taken that starts at some root vertex and ends at some sink vertices. Now, the root vertex is related to the sink vertices by the semantics of the path expression (see [[Graph Rewriting]]). For example, people in the toy graph diagrammed in [[Defining a Property Graph]] are related to each other if they share the same created software. This path expression is
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
