@@ -26,6 +26,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:assign-key-value(element?, string, object)@ (*path*)
   ** @boolean g:assign-key(element, string)@ (*path*)
   ** @boolean g:assign-value(element, object)@ (*path*)
+  ** @object g:unassign(element, string?)@ (*path*)
 # "List Functions":#list_functions
   ** @list g:list(object?)@
   ** @list g:dedup(list)@
@@ -42,7 +43,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:assign-index-value(list, number, object)@
   ** @boolean g:assign-index(list, number)@ (*path*)
   ** @boolean g:assign-value(list, object)@ (*path*)
-  ** @object g:unassign(list, number)@
+  ** @object g:unassign(list, number?)@ (*path*)
   ** @list g:sort(list, boolean)@
 # "Map Functions":#map_functions
   ** @map g:map()@
@@ -54,7 +55,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:assign-key-value(map, object, object)@
   ** @boolean g:assign-key(map, object)@ (*path*)
   ** @boolean g:assign-value(map, object)@ (*path*)
-  ** @object g:unassign(map, object)@
+  ** @object g:unassign(map, object?)@
   ** @map g:sort(map, string, boolean)@
 # "Number Functions":#number_functions
   ** @number g:rand-nat(number?)@ (*path*)
@@ -356,6 +357,28 @@ gremlin> g:map(.)
 ==>name=marko
 ==>age=30.0
 
+h3. Unassign @object g:unassign(element, string?)@ (*path*)
+
+This function will remove a property from an element.
+
+bc. gremlin> g:map(.)
+==>name=marko
+==>age=29
+gremlin> g:unassign(.,'age')
+==>29
+gremlin> g:map(.)
+==>name=marko
+
+If no key is provided, then the current path context object is assumed to be the key.
+
+bc. gremlin> g:map(.) 
+==>name=marko
+==>age=29
+gremlin> g:append('name','age')[g:unassign($_)]
+==>name
+==>age
+gremlin> g:map(.) 
+
 h2(#list_functions). List Functions
 
 h3. List @list g:list(object?)@
@@ -590,7 +613,7 @@ gremlin> $i
 ==>josh
 ==>3.0
 
-h3. Unassign @object g:unassign(list,number)@
+h3. Unassign @object g:unassign(list,number?)@
 
 This function removes the element in the list indexed by the provided number. Note that the index starts at 1.
 
@@ -601,6 +624,18 @@ bc. gremlin> $i := g:append(1,'marko',3)
 gremlin> g:unassign($i,2)
 ==>marko
 gremlin> $i
+==>1.0
+==>3.0
+
+If no index is provided, the current path context object is assumed to be the index.
+
+bc. gremlin> $i := g:append(1,'marko',3)  
+==>1.0
+==>marko
+==>3.0
+gremlin> 2[g:unassign($i)]          
+==>2.0
+gremlin> $i                         
 ==>1.0
 ==>3.0
 
@@ -783,7 +818,7 @@ gremlin> $m
 ==>jen=1000.0
 ==>josh=2.0
 
-h3. Unassign @object g:unassign(map,object)@
+h3. Unassign @object g:unassign(map,object?)@ (*path*)
 
 This function removes the value in the map indexed by the provided key object.
 
@@ -796,6 +831,19 @@ gremlin> g:unassign($m,'marko')
 gremlin> $m
 ==>peter=3.0
 ==>josh=2.0
+
+If no object key is provided, the current path context object is assumed to be the key.
+
+bc. gremlin> $m
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:append('marko','peter')[g:unassign($m)]
+==>marko
+==>peter
+gremlin> $m
+==>josh=2.0
+
 
 h3. Sort @map g:sort(map, string, boolean)@
 
