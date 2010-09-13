@@ -53,7 +53,6 @@ bc. gremlin> $_g := sail:open()
 Next, you will most likely want to register a namespace with that graph. 
 
 bc. sail:add-ns('tg', 'http://tinkerpop.com#')
-==>true
 
 This is important because it enables you to write out the prefix-form of a URI instead of having to deal with long namespaces. For example, before registering @tg@ as @http://tinkerpop.com#@, grabbing a vertex would look like the following.
 
