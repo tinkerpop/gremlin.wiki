@@ -181,3 +181,5 @@ bc. g:sort($m,'value',true())
 ==>UNCLE JOHNS BAND=1.4761904761904765
 ==>THE OTHER ONE=1.3333333333333337
 ==>THROWING STONES=1.3333333333333337
+
+While perhaps less readable, if you become proficient with "XPath 1.0":http://www.w3.org/TR/xpath  and the [[Gremlin Extension Functions]], then its possible to do "one-liner" graph algorithms.
