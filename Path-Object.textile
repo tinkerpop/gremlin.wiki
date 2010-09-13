@@ -1,9 +1,9 @@
 The current path object is denoted @.@ and, like any other object, can be provided as an argument to a function or processed during a stage of a path expression. Understanding how to use path objects in both these situations is important when traversing a graph in Gremlin.
 
-# "Path Objects as Function Arguments":#arguments
-# "Path Objects in Path Stages":#stages
+# "Path Object as Function Argument":#argument
+# "Path Object in Path Stages":#stages
 
-h2(#arguments). Path Objects as Function Arguments
+h2(#argument). Path Object as Function Argument
 
 Before demonstrating how path context objects work, let's first perform some "set up" code that will be used for all the examples in the remainder of this section. Let's set the root object list (i.e. the start of objects for a path expression) to the vertex with the id of 1 diagrammed in [[Defining a Property Graph]]. To do so, Gremlin provides the reserved variable @$_@.
 
@@ -30,7 +30,7 @@ gremlin> g:list(.,.,.)
 ==>v[1]
 ==>v[1]
 
-h2(#stages). Path Objects in Path Stages
+h2(#stages). Path Object in Path Stages
 
 As different stages (i.e. @/@ and @[ ]@ components) of a path expression are evaluated, the objects that @.@ reference changes. In the following two examples below, each stage of the path expressions make a call to the @g:print(object*)@ function for each object in the path context. Note that the appending @false@ simply ensures that no objects are returned at the end of the expression (in order to reduce the amount of information printed in the Gremlin console).
 
