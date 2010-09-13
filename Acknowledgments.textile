@@ -5,4 +5,6 @@ This section provides a list of the people that have contributed in some way to 
 # "Joshua Shinavier":http://fortytwo.net -- aided in design of Gremlin.
 # "Ketrina Yim":http://csillustrated.berkeley.edu -- designed the Gremlin logo
 
+Please review Gremlin's "pom.xml":http://github.com/tinkerpop/gremlin/blob/master/trunk/pom.xml. Gremlin would not be possible without the work done by others to create these useful packages.
+
 Join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users.
