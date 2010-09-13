@@ -62,7 +62,32 @@ bc. gremlin> g:sort($m,'value',true())
 ==>BIRD SONG=10.0
 ...
 
-The resultant map converges to the PageRank of the @followed_by@ sub-graph of the Grateful Dead graph. 
+The resultant map converges to the PageRank of the @followed_by@ sub-graph of the Grateful Dead graph. Realize that your results may differ as the algorithm is a random process. To conclude this sub-section, lets represent the above Gremlin code in a more concise form.
+
+bc. repeat 1000
+  $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
+  .[g:cont(count($_) > 0.0)]/@name[g:add-value($m,1.0)][g:cont(g:rand-real() > 0.85)][g:assign('$_', g:key($g, 'type', 'song')[g:rand-nat()])]
+  true()[g:cont(count($_) = 0.0)][g:assign('$_', g:key($g, 'type', 'song')[g:rand-nat()])]
+end
+
+The results of the computation are the "same" (given random variations due to the random walk).
+
+bc. gremlin> g:sort($m,'value',true())
+==>PROMISED LAND=17.0
+==>SUGAR MAGNOLIA=16.0
+==>JACK STRAW=15.0
+==>TERRAPIN STATION=15.0
+==>AROUND AND AROUND=13.0
+==>CUMBERLAND BLUES=13.0
+==>ITS ALL OVER NOW=13.0
+==>NEW MINGLEWOOD BLUES=13.0
+==>PLAYING IN THE BAND=13.0
+==>EL PASO=12.0
+==>NOT FADE AWAY=12.0
+==>SUGAREE=12.0
+==>TRUCKING=12.0
+==>BERTHA=11.0
+==>DRUMS=11.0
 
 h2(#jerry_garcia_pagerank). Defining a Jerry Garcia Followed-By Grammar over the Grateful Dead Graph
 
