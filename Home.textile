@@ -30,7 +30,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Grammar-Based Random Walkers]]
       ****** [[Spreading Activation]]
       ****** [[PageRank]]
-      ****** Handling Probability Distributions
+      ****** [[Handling Probability Distributions]]
     **** Breadth-Depth Search
     **** Other Graph Analysis Algorithms
     **** Graph Pattern Queries
