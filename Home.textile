@@ -5,7 +5,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users.
 
 ==<hr/>==
-
+# [[Why use Gremlin?]]
 # [[Getting Started]]
   ** [[Building Gremlin from Source]]
 # Basic Concepts
