@@ -248,11 +248,17 @@ gremlin> g:values(.)
 ==>marko
 
 h3. Get @object g:get(element, object)@
+
 h3. Add Value @object g:add-value(element, object?, number)@ (*path*)
+
 h3. Multiply Value @object g:mult-value(element, object? number)@ (*path*)
+
 h3. Assign @object g:assign(element, object, object)@
+
 h3. Assign Key @boolean g:assign-key(element, object)@ (*path*)
+
 h3. Assign Value @boolean g:assign-value(element, object)@ (*path*)
+
 
 h2(#list_functions). List Functions
 
