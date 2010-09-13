@@ -728,7 +728,7 @@ h3. Print @boolean g:print(object*)@ (*path*)
 
 This function prints a string representation of the provided argument objects. If no objects are provided, what is printed is the objects of the current path context.
 
-gremlin> g:print('marko')
+bc. gremlin> g:print('marko')
 marko
 ==>true
 gremlin> g:print(1,'marko',g:set())
