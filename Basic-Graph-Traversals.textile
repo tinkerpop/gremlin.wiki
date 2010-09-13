@@ -73,5 +73,5 @@ With the root vertex being vertex 1, this path expression returns the age of tho
 
 This expression does the same thing without backtracking.
 
-gremlin> ./outEdges[@label='knows']/inVertex[@age > 30 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
+bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 30 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
 ==>32
