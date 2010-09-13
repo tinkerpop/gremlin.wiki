@@ -12,7 +12,7 @@ The common conception of a word in a formal language is a linear sequence of ele
 * *grammar*: a schema that generates sub-graphs in the graph.
 * *automata*: a mechanical graph walker that recognizes sub-graphs.
 
-A grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph (see [[Complex Graph Traversals]]) may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize words of this form would follow the path expression:
+A grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph (see [[Defining a More Complex Property Graph]]) may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize words of this form would follow the path expression:
 
 bc. .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@type='song' and @song_type='cover']
 
@@ -20,7 +20,13 @@ bc. .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@ty
 
 Given the vertex named "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29 in the Grateful Dead graph as the root vertex, we can traverse the set of grammatically correct paths emanating from this vertex to a set of sink vertices at the tail end of these paths.
 
-bc. gremlin> ./@name
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> g:load('data/graph-example-2.xml')
+==>true
+gremlin> $_ := g:key-v('name','DARK STAR')
+==>v[89]
+gremlin> ./@name
 ==>DARK STAR
 gremlin> .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@type='song' and @song_type='cover']
 ==>v[206]
