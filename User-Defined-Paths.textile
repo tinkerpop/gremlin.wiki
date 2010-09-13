@@ -24,7 +24,7 @@ bc. path co-developer
 
 Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
 
-!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/grammar-example-1.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-example-1.jpg!
 
 bc. gremlin> .
 ==>v[1]
