@@ -25,7 +25,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** Graph Pattern Queries
   ** Writing to a Graph
     **** [[Handling Vertex and Edge Properties]]
-    **** Adding Vertices and Edges
+    **** [[Adding/Removing Vertices and Edges]]
     **** [[Graph Rewriting]]
 # Graph Framework Connectors
   ** [[The General Graph Model]]
