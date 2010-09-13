@@ -40,6 +40,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Modeling Undirected and Unlabeled Graphs]]
     **** Modeling Conceptual Graphs
     **** [[Modeling HyperGraphs]]
+    **** Modeling Nested Graphs
   ** JSON Input and Output
 # Graph Framework Connectors
   ** [[The General Graph Model]]
