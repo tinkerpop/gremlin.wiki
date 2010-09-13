@@ -32,6 +32,7 @@
 {background:#ddd}. | set the root to element with ID 2 | @$_ := g:id($g,'2')@ |
 | get the property map of an element | @g:map($v)@ |
 {background:#ddd}. | show all the properties and edges (for vertices) and vertices (for edges) | @$e/*@ |
+| define functions, paths, and variables when evaluator starts | add statements to @.gremlinrc@ |
 
 |_. statement |_. example |
 {background:#ddd}. | comment | @# this is a comment@ |
