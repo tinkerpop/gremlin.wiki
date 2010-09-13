@@ -756,4 +756,4 @@ gremlin> g:time($x)
 
 h3. Path @boolean g:p(object*)@ (*path*)
 
-This function will take zero or more arguments and will always return true. This function is useful for forcing any function into a [[path function]].
+This function will take zero or more arguments and will always return true. This function is useful for forcing any function into a path function (see [[Path Functions]]).
