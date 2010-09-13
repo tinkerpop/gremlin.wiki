@@ -29,7 +29,7 @@ bc. $_ := g:key('type', 'song')[g:rand-nat()]
 From these pieces we can now implement the PageRank algorithm. Here is the algorithm all together, where we let the walker walk for 2500 timesteps. Note that this is not the most efficient implementation. For one, with every random selection of a song vertex we are re-querying the index as opposed to saving the set of song vertices in memory as a variable.
 
 bc. $_g := tg:open()
-g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+g:load('data/graph-example-2.xml')
 $m := g:map()
 $_ := g:key('type', 'song')[g:rand-nat()]
 repeat 2500
