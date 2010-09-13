@@ -4,15 +4,15 @@ A "grammar":http://en.wikipedia.org/wiki/Formal_grammar is a description of a fo
 
 h2. Automata for Graphs
 
-The common conception of a word in a formal language is a linear sequence of elements from the language's alphabet. For example, "regular expressions":http://en.wikipedia.org/wiki/Regular_expression were developed to identify legal strings in an ASCII character sequence (i.e. they define an automata to recognize legal words in !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}!). As chracter strings, these words have a "left-right" adjacency --- a linear topology. In a graph, words can be created from elements connected in any arbitrary topology.[1] Thus, an automata to recognize a property graph grammar must move in multiple directions to determine a legal word. The following itemization presents the previously defined terms with respect to the property graphs processed by Gremlin.
+The common conception of a word in a formal language is a linear sequence of elements from the language's alphabet. For example, "regular expressions":http://en.wikipedia.org/wiki/Regular_expression were developed to identify legal strings in an ASCII character sequence (i.e. they define an automata to recognize legal words in !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}!). As character strings, these words have a "left-right" adjacency --- a linear topology. In a graph, words can be created from elements connected in any arbitrary topology.[1] Thus, an automata to recognize a property graph grammar must move in multiple directions to determine a legal word. The following itemization presents the previously defined terms with respect to the property graphs processed by Gremlin.
 
-* *alphabet*: the set of vertices, edges, and properties in a graph.
-* *word*: a sub-graph of vertices, edges and properties in a graph.
-* *language*: the set of legal words within the graph.
-* *grammar*: the schema that generates legal sub-graphs in the graph.
-* *automata*: a mechanical graph walker that recognizes legal sub-graphs.
+* *alphabet*: a set of vertices, edges, and properties.
+* *word*: a sub-graph of vertices, edges and properties.
+* *language*: a set of legal sub-graphs of vertices, edges, and properties.
+* *grammar*: a schema that generates sub-graphs in the graph.
+* *automata*: a mechanical graph walker that recognizes sub-graphs.
 
-A grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph (see [[Complex Graph Traversals]]) may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize this words of this form would follow the path expression:
+A grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph (see [[Complex Graph Traversals]]) may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize words of this form would follow the path expression:
 
 bc. .[@type="song" and @song_type="original"]/outE[@label="followed_by"]/inV[@type="song" and @song_type="cover"]
 
