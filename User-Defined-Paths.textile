@@ -84,7 +84,7 @@ bc. public class CoDeveloperPath implements Path {
    }
 }
 
-Now we need to create a path library for the previously defined path and any other paths you wish to define.
+Note that if the @root@ parameter is not the type expected by the path definition, simply return @null@. Do not throw an exception like one would for a function definition (see [[User Defined Functions]]). If the path does not yield results, then @null@ is the result. Now we need to create a path library for the previously defined path and any other paths you wish to define.
 
 bc. public class ExamplePaths extends PathLibrary {
    public ExamplePaths() {
@@ -100,3 +100,5 @@ gremlin> .
 gremlin> ./co-developer
 ==>v[4]
 ==>v[6]
+
+A useful file is @.gremlinrc@ (recommended by "Ian Holsman":http://twitter.com/IanHolsman). Feel free to add common @include@, function definitions, path definitions, and variable definitions to this file. It will allow you to bypass always executing these behaviors when the Gremlin evaluator loads -- an auto-import of sorts.
