@@ -98,7 +98,7 @@ gremlin> $g/V
 
 h2(#maps). Handling Properties Like Maps 
 
-Vertices and edges both inherit from element in Gremlin (see [[The General Graph Model]]). All elements maintain a key/value pair map. The keys of an element are identified by strings and the values of an element are identified by objects. Manipulating element properties in Gremlin is relatively straightforward.
+Vertices and edges both inherit from element in Gremlin (see [[Property Graph Model]]). All elements maintain a key/value pair map. The keys of an element are identified by strings and the values of an element are identified by objects. Manipulating element properties in Gremlin is relatively straightforward.
 
 The best way to explain how to deal with element properties is by way of example. Lets first create an empty [[TinkerGraph]] graph.
 
