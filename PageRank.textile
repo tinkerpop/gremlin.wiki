@@ -18,28 +18,23 @@ But its not the edges we are arriving to, its the vertex, thus, we need to get t
 
 bc. ./outE[@label='followed_by'][g:rand-nat()]/inV
 
-Also, sometimes the walker will need to teleport to a random vertex in !http://chart.apis.google.com/chart?cht=tx&chl=V!. This is accomplished by randomly selecting a vertex. This is a bit tricky, but if we use numbers as our ids for elements, its easy to do. For instance, we know that there are 809 vertices in the Grateful Dead graph.
+Also, sometimes the walker will need to teleport to a random vertex in !http://chart.apis.google.com/chart?cht=tx&chl=V!. This is accomplished by randomly selecting a vertex. We know that we want to only rank song vertices, so lets select a random vertex from the set of song vertices. If we have indexing on, then we can do the following.
 
-bc. gremlin> $g
-==>tinkergraph[vertices:809]
-
-Thus, to get a random vertex, do the following.
-
-bc. g:id($g,g:rand-nat(810))
+bc. $_ := g:key($g, 'type', 'song')[g:rand-nat()]
 
 So these are the pieces we need to implement the PageRank algorithm. Here is the algorithm all together, where we let the walker walk for 1000 timesteps.
 
 bc. $g := tg:open()
 g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
 $m := g:map()
-$_ := g:id($g,g:rand-nat(810))
+$_ := g:key($g, 'type', 'song')[rand-nat()]
 repeat 1000
   $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
   if count($_) > 0
     g:add-value($m,$_[1]/@name, 1.0)
   end
   if g:rand-real() > 0.85 or count($_) = 0
-    $_ := g:id($g,g:rand-nat(810))
+    $_ := g:key($g, 'type', 'song')[g:rand-nat()]
   end
 end
 
