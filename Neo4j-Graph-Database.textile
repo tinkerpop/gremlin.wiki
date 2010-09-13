@@ -1,0 +1,3 @@
+!http://www.opencauses.org/images/18.18807cf811e0c0bbd6480001166/Neo+Technology.png!
+
+"Neo Technology":http://neotechnology.com are the developers of the "Neo4j graph database":http://neo4j.org. Neo4j makes use of the property graph data model in its purest form.
