@@ -14,9 +14,9 @@ $vf := g:add-v('f')
 $e1 := g:add-v('1')
 $e2 := g:add-v('2')
 $e3 := g:add-v('3')
-g:append($va,$vb,$vc)[g:add-e($e1,'contains',.)]
-g:append($vb,$vd,$ve)[g:add-e($e2,'contains',.)]
-g:append($vc,$vf)[g:add-e($e3,'contains',.)]
+g:list($va,$vb,$vc)[g:add-e($e1,'contains',.)]
+g:list($vb,$vd,$ve)[g:add-e($e2,'contains',.)]
+g:list($vc,$vf)[g:add-e($e3,'contains',.)]
 
 Given this pseudo-hypergraph, lets define a path to help us navigate. To determine the hyperedges adjacent to a vertex, lets define the path @hyperE@.
 
