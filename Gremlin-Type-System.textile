@@ -1,0 +1,12 @@
+The Gremlin type system is simple. The following diagram represents each type in Gremlin and its inheritance relationship within a simple type hierarchy.
+
+!http://tinkerpop.com/docs/gremlin-type-system.jpg!
+
+* Graph: A graph is composed of a set of vertices and a set of edges.
+* Vertex: A vertex is composed of a set of outgoing edges, incoming edges, and a map of properties.
+* Edge: An edge is composed of a outgoing vertex, incoming vertex, and a map of properties.
+* Boolean: A boolean can either be true or false.
+* Integer: An integer is a natural number.
+* Double: A double is a real number.
+* List: A list is an ordered collection of potentially duplicate elements.
+* Set: A set is an unordered collection of unique elements.
