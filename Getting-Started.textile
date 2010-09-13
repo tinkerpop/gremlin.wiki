@@ -17,9 +17,9 @@ gremlin> $j := 'self'
 gremlin> concat($i, ' ', $j)
 ==>goodbye self
 
-We will use a built-in graph for our examples. This simple, 6 vertex/6 edge, built-in graph is provided with TinkerGraph and is fully diagrammed in [[Defining a Property Graph]]. This graph can be loaded at any time using the provided @tg:open_tg()@ function.
+We will use a built-in graph for our examples. This simple, 6 vertex/6 edge, built-in graph is provided with TinkerGraph and is fully diagrammed in [[Defining a Property Graph]]. This graph can be loaded at any time using the provided @tg:open-tg()@ function.
 
-bc. gremlin> $g := tg:open_tg()
+bc. gremlin> $g := tg:open-tg()
 ==>tinkergraph[vertices:6]
 gremlin> g:type($g)
 ==>graph
@@ -74,4 +74,4 @@ gremlin> ./inEdges[@label='knows']
 gremlin> ./inEdges[@label='knows']/outVertex/@name
 ==>marko
 
-What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements  (e.g. @if/else@, @foreach@, @while@, etc.), extension functions (e.g. @union(a,b)@, @retain(a)@, @rand_real()@, etc.), and their use in performing graph algorithms on complicated graph structures.
+What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements  (e.g. @if/else@, @foreach@, @while@, etc.), extension functions (e.g. @union(a,b)@, @retain(a)@, @rand-real()@, etc.), and their use in performing graph algorithms on complicated graph structures.
