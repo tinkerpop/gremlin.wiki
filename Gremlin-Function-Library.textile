@@ -21,8 +21,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @list g:values(element)@
   ** @map g:map(element)@
   ** @object g:get(element, string)@
-  ** @object g:add-value(element, string, number)@
-  ** @object g:mult-value(element, string, number)@
+  ** @object g:op-value(string, element, string, number)@
   ** @object g:assign(element, string, object)@
   ** @object g:unassign(element, string)@
 # "List Functions":#list_functions
@@ -36,8 +35,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @list g:append(object, object+)@
   ** @list g:remove(object, object+)@
   ** @object g:get(list, number)@
-  ** @object g:add-value(list, number, number)@
-  ** @object g:mult-value(list, number, number)@
+  ** @object g:op-value(string, list, number, number)@
   ** @object g:assign(list, number, object)@
   ** @object g:unassign(list, number)@
   ** @list g:sort(list, boolean)@
@@ -46,8 +44,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:keys(map)@
   ** @list g:values(map)@
   ** @object g:get(map, object)@
-  ** @object g:add-value(map, object, number)@
-  ** @object g:mult-value(map, object, number)@
+  ** @object g:op-value(string, map, object, number)@
   ** @object g:assign(map, object, object)@
   ** @object g:unassign(map, object)@
   ** @map g:sort(map, string, boolean)@
@@ -267,23 +264,16 @@ bc. gremlin> .
 gremlin> g:get(.,'name')
 ==>marko
 
-h3. Add Value @object g:add-value(element, string, number)@
+h3. Operate Value @object g:op-value(string, element, string, number)@
 
-This function will add the provided number to the element and key.
+This function performs an operation (specified by the first argument) on the property value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
 
 bc. gremlin> ./@age
 ==>29
-gremlin> g:add-value(.,'age',1)
+gremlin> g:op-value('+',.,'age',1)
 ==>30.0
-
-h3. Multiply Value @object g:mult-value(element, string, number)@
-
-This function will multiply the provided number to the element and key.
-
-bc. gremlin> ./@age
-==>29
-gremlin> g:mult-value(.,'age',2)
-==>58.0
+gremlin> g:mult-value('*',.,'age',2)
+==>60.0
 
 h3. Assign @object g:assign(element, string, object)@
 
@@ -434,36 +424,19 @@ gremlin> g:get($i,2)
 gremlin> $i[2]
 ==>marko
 
-h3. Add Value @object g:add-value(list, number, number)@
+h3. Operate Value @object g:op-value(string, list, number, number)@
 
-This function adds a value to a list identified by an index.
-
-bc. gremlin> $i := g:append(1,2,3,4)
-==>1.0
-==>2.0
-==>3.0
-==>4.0
-gremlin> g:add-value($i,1,1000)
-==>1001.0
-gremlin> $i
-==>1001.0
-==>2.0
-==>3.0
-==>4.0
-
-h3. Multiply Value @object g:mult-value(list, number, number)@
-
-This function multiplies a value of a list identified by an index.
+This function performs an operation (specified by the first argument) on the value indexed in the list and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
 
 bc. gremlin> $i := g:append(1,2,3,4)
 ==>1.0
 ==>2.0
 ==>3.0
 ==>4.0
-gremlin> g:mult-value($i,1,1000)
-==>1000.0
+gremlin> g:op-value('+',$i,1,1000)
+==>1001.0
 gremlin> $i
-==>1000.0
+==>1001.0
 ==>2.0
 ==>3.0
 ==>4.0
@@ -571,34 +544,25 @@ gremlin> g:get($m,'marko')
 gremlin> $m/@marko
 ==>1.0
 
-h3. Add Value @object g:add-value(map, object, number)@
+h3. Operate Value @object g:add-value(string, map, object, number)@
 
-This function adds a value to a map value given a key.
+This function performs an operation (specified by the first argument) on the key value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
 
 bc. gremlin> $m
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
-gremlin> g:add-value($m, 'peter', -1)
+gremlin> g:op-value('-', $m, 'peter', 1)
 ==>2.0
 gremlin> $m
 ==>marko=1.0
 ==>peter=2.0
 ==>josh=2.0
-
-h3. Multiply Value @object g:mult-value(map, object, number)@
-
-This function multiplies a value of a map value given a key.
-
-bc. gremlin> $m
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:mult-value($m, 'peter', 2)
-==>6.0
+gremlin> g:op-value('*', $m, 'peter', 2)
+==>4.0
 gremlin> $m
 ==>marko=1.0
-==>peter=6.0
+==>peter=4.0
 ==>josh=2.0
 
 h3. Assign @object g:assign(map,object,object)@
