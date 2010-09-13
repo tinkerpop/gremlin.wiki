@@ -676,202 +676,26 @@ This function converts characters in the second string that are found in the fir
 bc. gremlin> g:translate('marko','ar','ie')
 ==>mieko
 
-
-==<hr/>==
-==<hr/>==
-==<hr/>==  
-
-h2(#variable_functions). Variable Functions
-
-h3. Assign @object g:assign(string, object)@
-
-This function assigns a value to a variable. The provided variable must be a string representation of the variable name. The @:=@ operation effects the same result as this function.
-
-bc. gremlin> g:assign('$i', 6)
-==>6.0
-gremlin> $i := 6
-==>6.0
-
-h3. Assign @boolean g:assign(string)@
-
-This function assigns a value to a variable. That provided variable must be a string representation of the variable name. Within a path expression, the @g:assign@ function is useful for updating variables in mid-path. It is important to use parenthesis appropriately in order to assign variables for aggregated results. The two examples below demonstrate the effect of parenthesis use.
-
-bc. gremlin> ./outE/inV[g:assign('$i')]/outE
-==>e[10][4-created->5]
-==>e[11][4-created->3]
-gremlin> $i
-==>v[4]
-
-bc. gremlin> (./outE/inV)[g:assign('$i')]/outE
-==>e[10][4-created->5]
-==>e[11][4-created->3]
-gremlin> $i                                            
-==>v[2]
-==>v[3]
-==>v[4]
-
-h3. Unassign @object g:unassign(string)@
-
-This function deallocates memory for a provided variable. The provided variable must be the string representation of the variable name.
-
-bc. gremlin> $x := g:list(1,2)    
-==>1.0
-==>2.0
-gremlin> g:unassign('$x')
-==>1.0
-==>2.0
-gremlin> $x
-
-
-h2(#element_functions). Element Functions
-
-h3. Map @map g:map(element)@
-
-This function returns a new map that is created from the element's (i.e. vertex or edge) properties.
-
-bc. gremlin> .
-==>v[1]
-gremlin> g:map(.)
-==>name=marko
-==>age=29
-
-
-h3. Keys @list g:keys(element)@
-
-This function returns a list of all the keys used in the provided element.
-
-bc. gremlin> .
-==>v[1]
-gremlin> g:keys(.)
-==>age
-==>name
-
-
-h3. Values @list g:values(element)@
-
-This function returns a list of all the values used in the provided element.
-
-bc. gremlin> .
-==>v[1]
-gremlin> g:values(.)
-==>29
-==>marko
-
-h3. Get @object g:get(element, string)@
-
-This function will get the value of the provide element and key.
-
-bc. gremlin> .
-==>v[1]
-gremlin> g:get(.,'name')
-==>marko
-
-h3. Operate Value @object g:op-value(string, element, string, number)@
-
-This function performs an operation (specified by the first argument) on the property value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
-
-bc. gremlin> ./@age
-==>29
-gremlin> g:op-value('+',.,'age',1)
-==>30.0
-gremlin> g:mult-value('*',.,'age',2)
-==>60.0
-
-h3. Assign @object g:assign(element, string, object)@
-
-This function will assign a key/value pair to an element's properties.
-
-bc. gremlin> g:assign-key-value(.,'a_key','a_value')
-==>a_value
-gremlin> g:map(.)
-==>name=marko
-==>age=29
-==>a_key=a_value
-
-h3. Unassign @object g:unassign(element, string)@
-
-This function will remove a property from an element.
-
-bc. gremlin> g:map(.)
-==>name=marko
-==>age=29
-gremlin> g:unassign(.,'age')
-==>29
-gremlin> g:map(.)
-==>name=marko
-
-
-
-
 h2(#utility_functions). Utility Functions
 
-h3. Type Check @string g:type(object)@
+h3. Assign @boolean g:assign(variable, object?, object)@
 
-This function returns a string representation of the object type.
+This function assigns a value to a variable. If the variable references a list, map or element, then the second argument can serve as a key or index.
 
-bc. gremlin> g:type('marko')
-==>string
-gremlin> g:type(1+2)       
-==>number
-gremlin> g:type(/outE)
-==>list
-gremlin> g:type(/outE[1])
-==>edge
-gremlin> g:type(/outE/inV)
-==>list
-gremlin> g:type((/outE/inV)[1])
-==>vertex
-
-
-
-h3. Time @number g:time(number?)@
-
-This function handles the current system time in milliseconds. If no number parameter is provided, then what is returned is the current system time in milliseconds. If the a number parameter is provided, it should represent time in milliseconds. What is returned is the number of milliseconds since that provided time.
-
-bc. gremlin> g:time()
-==>1.260118574947E12
-gremlin> g:time()
-==>1.260118576643E12
-
-bc. gremlin> $x := g:time()
-==>1.260118593748E12
-gremlin> g:time($x)
-==>4464.0
-gremlin> g:time($x)
-==>6207.0
-gremlin> g:time($x)
-==>7616.0
-
-h3. Path @boolean g:p(object*)@
-
-This function will take zero or more arguments and will always return @true@. This function is useful for forcing any function into a path function (see [[Path Functions]]) and thus, being able to utilize any function within a graph traversal.
-
-h3. To JSON @string g:to-json(object)@
-
-This function converts a Gremlin list, map, vertex, and edge into a string representation of a JSON document. 
-
-bc. gremlin> g:to-json(g:id('1')) 
-==>{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"}
-gremlin> g:to-json(g:id('1')/outE[1])
-==>{"outV":"1","_id":"7","inV":"2","properties":{"weight":0.5},"type":"edge"}
-gremlin> g:to-json($_g)              
-==>tinkergraph[vertices:6]
-gremlin> g:to-json('a string')
-==>a string
-gremlin> g:to-json(1.23)      
-==>1.23
-gremlin> g:to-json(g:list(1,'pavel',3,4,'marko'))
-==>[1.0,"pavel",3.0,4.0,"marko"]
-gremlin> g:to-json(g:list(1,g:id('1'),g:id('1')/outE[1],'peter'))
-==>[1.0,{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"},{"outV":"1","_id":"7","inV":"2","properties":{"weight":0.5},"type":"edge"},"peter"]
-gremlin> g:to-json(g:map('key1','value1','key2',g:list(1,2,3,4)))
-==>{"key2":[1.0,2.0,3.0,4.0],"key1":"value1"}
-gremlin> g:to-json(g:map('key1','value1','key2',g:id('1')))
-==>{"key2":{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"},"key1":"value1"}
+bc. gremlin> g:assign($x, 10)
+==>10
+gremlin> $x
+==>10
+gremlin> $m := g:map('marko',0)
+==>marko=0
+gremlin> g:assign($m,'marko',1)              
+==>1
+gremlin> $m
+==>marko=1
 
 h3. From JSON @string g:from-json(object)@
 
-This function returns a Gremlin object representation of a JSON document. The "JSON.simple library":http://code.google.com/p/json-simple/ is used to do the mapping. For information on how this mapping is accomplished see "this documentation":http://code.google.com/p/json-simple/wiki/MappingBetweenJSONAndJavaEntities.
+This function returns a Gremlin object representation of a JSON document. The "JSON.simple library":http://code.google.com/p/json-simple/ is used to do the mapping.
 
 bc. gremlin> $a := '{"key1":[1,{"key0" : 123},3], "key2":"marko"}'
 ==>{"key1":[1,{"key0" : 123},3], "key2":"marko"}
@@ -882,9 +706,99 @@ gremlin> g:from-json($a)/@key1
 ==>1
 ==>{key0=123}
 ==>3
-gremlin> g:from-json($a)/@key1[2]
-==>key0=123
-gremlin> g:from-json($a)/@key1[2]/@key0
+gremlin> g:from-json($a)/@key1[0][2]
+==>3
+gremlin> g:from-json($a)/@key1[0][1]/@key0 
 ==>123
 gremlin> g:to-json(g:from-json($a))
 ==>{"key2":"marko","key1":[1,{"key0":123},3]}
+
+h3. Group @list g:g(object*)@
+
+This function groups all the objects in a path segment together. This is important for doing breadth-first traversals, where it is important to gather all objects in a set together and perform some logic.
+
+bc. gremlin> g:g(./outE/inV)   
+==><v[2], v[3], v[4]>
+
+h3. Path @boolean g:p(object*)@
+
+This function will take zero or more arguments and will always return @true@. This function is useful for forcing any function into a path function (see [[Path Functions]]) and thus, being able to utilize any function within a graph traversal.
+
+bc. gremlin> ./outE/inV[g:p(1+2)]
+==>v[2]
+==>v[3]
+==>v[4]
+
+h3. Time @double g:time(number?)@
+
+This function handles the current system time in milliseconds to nanosecond precision. If no number parameter is provided, then what is returned is the current system time in milliseconds. If a number parameter is provided, it should represent time in milliseconds. What is returned is the number of milliseconds since that provided time.
+
+bc. gremlin> g:time() 
+==>1.282145334544244E12
+gremlin> g:time()
+==>1.282145335120183E12
+
+bc. gremlin> $x := g:time()
+==>1.282145346079303E12
+gremlin> g:time($x)
+==>3201.68798828125
+gremlin> g:time($x)
+==>3968.10400390625
+gremlin> g:time($x)
+==>5137.21484375
+
+h3. To JSON @string g:to-json(object)@
+
+This function converts a Gremlin list, map, vertex, and edge into a string representation of a JSON document. 
+
+bc. gremlin> g:to-json(g:id-v('1'))
+==>{"_type":"vertex","_id":"1","_properties":{"age":29,"name":"marko"},"inE":[],"outE":["7","9","8"]}
+gremlin> g:to-json($_g)  
+==>tinkergraph[vertices:6]
+gremlin> g:to-json('a string')
+==>a string
+gremlin> g:to-json(1.23)     
+==>1.23
+gremlin> g:to-json(g:list(1,'pavel',3,4,'marko'))
+==>[1,"pavel",3,4,"marko"]
+gremlin> g:to-json(g:list(1,g:id-v('1'),g:id-v('1')/outE[1],'peter'))
+==>[1,{"_type":"vertex","_id":"1","_properties":{"age":29,"name":"marko"},"inE":[],"outE":["7","9","8"]},{"_type":"edge","outV":"1","_id":"9","_properties":{"weight":0.4},"inV":"3"},"peter"]
+
+h3. Type @string g:type(object)@
+
+This function returns a string representation of the object type.
+
+bc. gremlin> g:type('marko')
+==>string
+gremlin> g:type(1+2)
+==>integer
+gremlin> g:type(1+1.2)
+==>float
+gremlin> g:type(./outE[0])
+==>edge
+
+h3. Unassign @object g:unassign(variable, object?)@
+
+This function deallocates memory for a provided variable. If the variable references a list, map, or element, then the second argument serves as a key or index.
+
+bc. gremlin> $x := 'marko'
+==>marko
+gremlin> g:unassign($x)
+==>true
+gremlin> $x
+gremlin> $x := g:list(1,2,3)
+==>1
+==>2
+==>3
+gremlin> g:unassign($x,0)
+==>true
+gremlin> $x
+==>2
+==>3
+
+h3. Version @string g:version()@
+
+This function returns version information pertaining to the running Gremlin instance.
+
+bc. gremlin> g:version()
+==>Gremlin 0.5
