@@ -2,7 +2,7 @@ Gremlin was designed specifically for the analysis and manipulation of key/value
 
 !http://tinkerpop.com/docs/graph-example-1.jpg!
 
-A property graph has these properties:
+A property graph has these elements:
   # a set of vertices
   ** each vertex has a unique identifier.
   ** each vertex has a set of outgoing edges.
@@ -15,4 +15,4 @@ A property graph has these properties:
   ** each edge has a label that denotes the type of relationship between its two vertices.
   ** each edge has a collection of properties defined by a map from key to value.
 
-Gremlin was designed specifically for this abstract data model. Many graph forms can be represented as a property graph. In light of this, the current version of Gremlin has connectors to support Gremlin over "Neo4j":http://neo4j.org, TinkerGraph, and "Sesame SAIL":http://www.openrdf.org/ RDF quad-stores.
+Gremlin was designed specifically for this abstract data model. Many graph forms can be represented as a property graph. In light of this, the current version of Gremlin has connectors to support Gremlin over "Neo4j":http://neo4j.org, TinkerGraph, and "Sesame SAIL":http://www.openrdf.org/ RDF quad-stores. Moreover, by implementing the General Graph API provided with Gremlin, it is possible to use Gremlin over other graph frameworks.
