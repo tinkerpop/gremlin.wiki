@@ -15,7 +15,7 @@ h3. Version 0.2 (Gremicide -- NOT OFFICIALLY RELEASE YET, 2010)
 bc. <dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
-  <version>0.2</version>
+  <version>0.2-SNAPSHOT</version>
 </dependency>
 
 * Added user defined functions
