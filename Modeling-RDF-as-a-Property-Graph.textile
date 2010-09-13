@@ -37,7 +37,7 @@ Statements can only have a single property. Namely, the named graph property (@n
 
 h2(#working_rdf). Working with Named Graph RDF
 
-This section will demonstrate some examples of how to work with a SAIL-based graph in Gremlin. Note that beyond the [[Gremlin function library]], SAIL graphs have a collection of SAIL-specific functions. These functions are presented in the section entitled [[Sesame SAIL Quad Store]]. Also, before proceeding with the examples in this section, it is important to understand how quad-based RDF is modeled using a property graph. This is discussed in [[Modeling RDF as a Property Graph]]. Finally, all the examples in this section are run in a SAIL "MemoryStore":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html#d0e705. The sub-sections of this section of documentation are itemized below.
+This section will demonstrate some examples of how to work with a SAIL-based graph in Gremlin. Note that beyond the [[Gremlin function library]], SAIL graphs have a collection of SAIL-specific functions. These functions are presented in the section entitled [[Sesame SAIL Quad Store]]. All the examples in this section are run against a SAIL "MemoryStore":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html#d0e705. The sub-sections of this section of documentation are itemized below.
 
 # "Opening a SAIL-Based Graph and Loading RDF Data":#open_graph
 # "Handling Literal-Based Vertices and their Properties":#literal_vertices
