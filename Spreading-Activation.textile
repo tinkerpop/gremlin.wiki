@@ -97,5 +97,51 @@ bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='foll
 ==>UNCLE JOHNS BAND
 ==>HES GONE
 ==>I KNOW YOU RIDER
+ 
+So, now that we have our co-followed_by grammar defined. Lets diffuse energy over the Grateful Dead graph according to this grammar. With all the parts combined together, here are those songs most "similar" to Terrapin Station as defined by the co-followed_by abstract relationship over 25 iterations of energy diffusion.
 
-So, now that we have our co-followed_by grammar defined. Lets diffuse energy over the Grateful Dead graph according to this grammar.
+bc. $g := tg:open()
+g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+$e := 1.0
+$m := g:map()
+$_ := g:key($g, 'name', 'TERRAPIN STATION')  
+repeat 25
+  $_ := (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]
+  foreach $v in $_
+    g:add-value($m,$v/@name,$e div count($_))
+    end
+  end
+
+The resultant !http://chart.apis.google.com/chart?cht=tx&chl=V%20\rightarrow%20\mathbb{R}! map is shown below.
+
+bc. gremlin> $m
+==>SAINT OF CIRCUMSTANCE=1.4761904761904765
+==>I KNOW YOU RIDER=1.4761904761904765
+==>UNCLE JOHNS BAND=1.4761904761904765
+==>HES GONE=1.4761904761904765
+==>THE OTHER ONE=1.3333333333333337
+==>TERRAPIN STATION=4.0
+==>DRUMS=4.0
+==>SPACE=4.0
+==>THROWING STONES=1.3333333333333337
+==>EYES OF THE WORLD=1.4761904761904765
+==>PLAYING IN THE BAND=1.4761904761904765
+==>TRUCKING=1.4761904761904765
+
+Now lets rank the results by their values.
+
+bc. gremlin> g:sort($m,'value',true())
+==>DRUMS=4.0
+==>SPACE=4.0
+==>TERRAPIN STATION=4.0
+==>EYES OF THE WORLD=1.4761904761904765
+==>HES GONE=1.4761904761904765
+==>I KNOW YOU RIDER=1.4761904761904765
+==>PLAYING IN THE BAND=1.4761904761904765
+==>SAINT OF CIRCUMSTANCE=1.4761904761904765
+==>TRUCKING=1.4761904761904765
+==>UNCLE JOHNS BAND=1.4761904761904765
+==>THE OTHER ONE=1.3333333333333337
+==>THROWING STONES=1.3333333333333337
+
+For those that know the Grateful Dead, Terrapin Station is a classic second set song. In the second set of their concets, the Grateful Dead are known to play with an improvisational, explorative nature, and thus, we see drums and space rising as songs that are very similar to Terrapin Station as defined by co-followed_by. 
