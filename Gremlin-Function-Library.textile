@@ -5,7 +5,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
 # "Variable Functions":#variable_functions
   ** @object g:assign(string, object)@
   ** @boolean g:assign(string)@ (*path*)
-  ** @boolean g:unassign(string)@ (*path*)
+  ** @object g:unassign(string)@
 # "Graph Functions":#graph_functions
   ** @vertex g:id(graph, object)@
   ** @set g:key(graph, string, object)@
@@ -92,12 +92,17 @@ gremlin> $i
 ==>v[3]
 ==>v[4]
 
-h3. Unassign @boolean g:unassign(string)@
+h3. Unassign @object g:unassign(string)@
 
-This function deallocates memory for a provide variable. The provided variable must be the string representation of the variable name.
+This function deallocates memory for a provided variable. The provided variable must be the string representation of the variable name.
 
-bc. gremlin> g:unassign('$i')
-==>true
+bc. gremlin> $x := g:append(1,2)    
+==>1.0
+==>2.0
+gremlin> g:unassign('$x')
+==>1.0
+==>2.0
+gremlin> $x
 
 h2(#graph_functions). Graph Functions
 
