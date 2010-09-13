@@ -55,7 +55,7 @@ bc. gremlin> func ex:undirect($edges)
 
 In this function, only edges that do not share the same label and tail and head vertices are returned.
 
-bc. ex:undirect($v/bothE)
+bc. gremlin> ex:undirect($v/bothE)
 ==>e[3][1-related->0]
 
 Thus, the degree of this vertex is $1$ as @e[3][1-related->0]@ and @e[2][0-related->1]@ are considered the same edge. There are many variations to this idea. In short, its important to define what one means when two edges of opposing directionality are "the same." For example, does edge label, edge properties, etc. matter? This is up to the developer.
@@ -101,6 +101,7 @@ bc. gremlin> $v/outE
 gremlin> ex:unlabel($v/outE)
 ==>e[3][0-related-2->1]
 
+<hr>
 
 fn2. This is not completely true, as its possible to model a labeled graph with an unlabeled graph by encoding the labels as topological features in the unlabeled graph. 
   Rodriguez, M.A., "Mapping Semantic Networks to Undirected Networks"http://arxiv.org/abs/0804.0277, International Journal of Applied Mathematics and Computer Sciences, volume 5, issue 1, pages 39-42, ISSN:2070-3902, World Academy of Science Engineering and Technology, LA-UR-07-5287, 2009.
