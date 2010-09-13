@@ -18,6 +18,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
       ****** Spreading Activation
       ****** PageRank 
     **** Other Graph Analysis Algorithms
+    **** Graph Pattern Queries
 # Graph Framework Connectors
   ** Neo4j Graph Database
   ** Sesame SAIL Quad Store
