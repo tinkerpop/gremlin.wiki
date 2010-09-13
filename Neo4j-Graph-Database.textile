@@ -20,7 +20,7 @@ The following is the list of @neo4j@ namespace functions that are provided with 
   ** @boolean neo4j:auto-tx(boolean)@
   ** @boolean neo4j:start-tx()@
   ** @boolean neo4j:stop-tx(boolean)@
-@ "Working with Neo4j":working_neo4j
+# "Working with Neo4j":working_neo4j
 
 h2(#neo4j_functions). Neo4j Functions
 
