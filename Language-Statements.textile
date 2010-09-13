@@ -9,14 +9,23 @@ variable ::= '$' ('_' | [a..z] | [A..Z]) ([a..z] | [A..Z] | [0..9] | '_' | '-' |
 
 The remaining sections will define the the the various statements presented above as production rules and with examples. Note that a @xpath_?@ denotes that an @xpath@ statement must be provided that returns a value of type @?@.
 
-h3. Comment
+# "Comment":#comment
+# "XPath":#xpath
+# "Assignment":#assignment
+# "If/Else":#ifelse
+# "Repeat":#repeat
+# "While":#while
+# "Foreach":#foreach
+# "Script":#script
+
+h3(#comment). Comment
 
 A comment is an unevaluated line of code. A comment is proceeded by a @#@ symbol.
 
 bc. gremlin> # this is a comment
 gremlin> 
 
-h3. XPath
+h3(#xpath). XPath
 
 The XPath 1.0 grammar can be found at its "specification":http://www.w3.org/TR/xpath. In short, with XPath it is possible to do simple numeric operations like addition, subtraction, multiplication, etc. (see [[Math Operations]] for more information on numeric operations).
 
@@ -32,7 +41,7 @@ bc. gremlin> matches('marko','josh')
 
 XPath is intended to define paths through a tree structure. More specifically, XPath was intended for querying an "XML document":http://en.wikipedia.org/wiki/XML. However, in Gremlin, XPath has been generalized to support path expressions for an arbitrary "graph":http://en.wikipedia.org/wiki/Graph_%28mathematics%29. Path expressions are discussed at length in later sections of this documentation.
 
-h3. Assignment
+h3(#assignment). Assignment
 
 The assignment operator is @:=@ and it is used to assign a value to a variable or an element to a list or map. Variables in Gremlin must be proceeded by a @$@ character.
 
@@ -45,7 +54,7 @@ gremlin> $i
 
 For more information on assignment with respects to lists and maps, visit [[Handling Lists and Maps]].
 
-h3. If/Else
+h3(#ifelse). If/Else
 
 The @if/else@ statement will execute its if-body if a condition is true or else it will execute its else-body. The generic structure and example of @if/else@ is provided below.
 
@@ -68,7 +77,7 @@ bc. gremlin> if true()
 ==>1.0
 
 
-h3. Repeat
+h3(#repeat). Repeat
 
 The @repeat@ statement will loop over its body for the provided number of time steps. The generic structure and example of @repeat@ is provided below.
 
@@ -83,7 +92,7 @@ gremlin> repeat 2 + 8
            end
 ==>10.0
 
-h3. While
+h3(#while). While
 
 The @while@ statement will loop over its body until the provided condition is met. The generic structure and example of @while@ is provided below.
 
@@ -98,7 +107,7 @@ gremlin> while not(matches($i,'ggg'))
            end
 ==>ggg
 
-h3. Foreach
+h3(#foreach). Foreach
 
 The @foreach@ statement will loop over its body the number of times as there are values in the provided loop list. Each item in the list is assigned to a variable and that variable can be referenced in the loop body. The generic structure and example of @foreach@ is provided below.
 
@@ -114,3 +123,24 @@ gremlin> foreach $j in 1 | 2 | 3
 ==>6.0
 
 The language statements can be composed to create complex Gremlin programs.
+
+h3(#script). Script
+
+The @script@ statement is used to load a Gremlin script file.
+
+bc. script xpath_string
+
+Here is an example of a script in the file @example.grm@.
+
+bc. $i := 10
+repeat 10
+  $i := $i + 1
+  end
+$i
+
+Now, you can load it with @script@ as such.
+
+bc. gremlin> script 'example.grm'
+==>10.0
+
+What is returned is the result of the final evaluation.
