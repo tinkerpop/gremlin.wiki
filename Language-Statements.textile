@@ -1,4 +1,4 @@
-Gremlin is a simple language that makes extensive use of the "XPath 1.0":http://www.w3.org/TR/xpath language for its operation. However, given that XPath is not "Turing Complete":http://en.wikipedia.org/wiki/Turing_completeness, various programming constructs have been provided by Gremlin. These constructs are demonstrated on this page by way of example.
+Gremlin is a relatively simple language that makes extensive use of "XPath 1.0":http://www.w3.org/TR/xpath for its operation. Given that XPath is not "Turing Complete":http://en.wikipedia.org/wiki/Turing_completeness, various programming constructs have been provided by Gremlin. These constructs are demonstrated on this page by way of example.
 
 h3. Gremlin Grammar
 
