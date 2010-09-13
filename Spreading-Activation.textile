@@ -24,7 +24,7 @@ gremlin> repeat 2
            $_ := ./outEdges[@label='followed_by']/inVertex
            # for each of the new roots, update their energy value in the map
            foreach $v in $_
-             $m[@name=$v/name] := $m[@name=$v/name] + ($e div count($_))
+             $m[@name=$v/@name] := $m[@name=$v/@name] + ($e div count($_))
              end
            # decay the energy by 15%
            $e := $e * 0.75  
