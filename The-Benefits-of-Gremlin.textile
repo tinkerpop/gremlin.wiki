@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-standing.png!
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-standing-small.png!
 
 Before diving into the specifics of Gremlin, its good to know what you are getting yourself into. Moreover, it's important to know if Gremlin can be of use to you. Below is a list of a few key reasons to use Gremlin.
 
