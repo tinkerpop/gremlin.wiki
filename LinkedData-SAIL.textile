@@ -1,0 +1,31 @@
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/lod-cloud.png!
+
+The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data Web":http://linkeddata.org/. [2] The Web of Data can be queried using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net. This SAIL implementation allows users to resolve Linked Data resource vertices in order to find the incoming and outgoing edges between resource vertices out there on the Web of Data.
+
+Here is how it works. First lets open up a LinkedData SAIL connection in Gremlin.
+
+bc. gremlin> $_g := sail:open-lod()
+==>sesamegraph[linkeddatasail]
+
+Next, lets find a LinkedData URI. We will use "Chris Bizer":http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/ (one of the main advocates of LinkedData). His URI is @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@.
+
+bc. gremlin> $_ := g:id('http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4')
+==>v[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4]
+
+Now, lets find all the people that Chris Bizer knows.
+
+bc. gremlin> ./outE[@label=sail:ns('foaf:knows')]                                           
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person11]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person10]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person13]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person12]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person9]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person7]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+
+What just happened is that the URI "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 was resolved (try it, by click on the link in your web browser). That RDF document that is located at @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@ is resolved by the LinkedData SAIL and turned into an RDF graph on your local machine. This process can continue indefinitely as you walk the Web of Data.
+
+fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of Data":http://arxiv.org/abs/0908.0373, Bulletin of the American Society for Information Science and Technology, volume 35, number 6, pages 38-43, American Society for Information Science and Technology, doi:10.1002/bult.2009.1720350611, ISSN:1550-8366, LA-UR-09-03724, August 2009.
+
+fn2. Rodriguez, M.A., "Interpretations of the Web of Data":http://arxiv.org/abs/0905.3378, Data Management in the Semantic Web, eds. H. Jin and Z. Lv, Nova Publishing, LA-UR-09-03344, in press, 2009.
