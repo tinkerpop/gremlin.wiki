@@ -55,7 +55,7 @@ bc. ./co-developer
 
 h2(#definejava). Defining a Path in Java
 
-It is also possible to define paths in Java and then load the paths into the Gremlin evaluator using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating paths and path libraries: @Path@ and @Paths@ (both are in the package @com.tinkerpop.gremlin.paths@). Here is the previous @co-developer@ path written in Java. Note that the parameter to the @invoke@ method is the current path object being evaluated.
+It is also possible to define paths in Java and then load the paths into the Gremlin evaluator using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating paths and path libraries: @Path@ and @Paths@ (both are in the package @com.tinkerpop.gremlin.paths@). Here is the previous @co-developer@ path written in Java. Note that the parameter to the @invoke@ method is the current path object being evaluated (see [[Path Context Objects]]).
 
 bc. public class CoDeveloperPath implements Path {
    public List invoke(Object root) {
