@@ -22,8 +22,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** User Defined Functions
     **** [[Handling Lists and Maps]]
     **** [[Handling Graphs]]
-      ****** [[Adding/Removing Vertices and Edges]]
-      ******** [[Handling Vertex and Edge Properties]]
+      ****** [[Handling Vertices and Edges]]
       ****** [[Handling Graph Indices]]
   ** [[Complex Graph Traversals]]
     **** [[Handling Path Elements]]
