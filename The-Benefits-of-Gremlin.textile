@@ -10,4 +10,4 @@ Before diving into the specifics of Gremlin, its good to know what you are getti
 
 ==<hr/>==
 
-fn1. This is not completely true. There are a few tweaks here and there you may have to do to make sure your same Gremlin code will work identically over different backends. For example, each graph database has its own unique @open()@ function to creating a connection to the graph.
+fn1. This is not completely true. There are a few tweaks here and there you may have to do to make sure your same Gremlin code will work identically over different backends. For example, each graph database has its own unique @open()@ function to create a connection to the graph.
