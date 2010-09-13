@@ -59,7 +59,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
   ** [[Release Notes]]
-  ** [[Known Bugs]]
 
 *ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED ([[DOCUMENTATION REQUESTS]])*
 
