@@ -1,0 +1,59 @@
+Gremlin comes with a connector to the "Java Universal Network/Graph Framework":http://jung.sourceforge.net/ (JUNG) that allows you to make use of the JUNG algorithms package on Gremlin property graphs. Below is a description of the JUNG algorithms package.
+
+bq. The current distribution of JUNG includes implementations of a number of algorithms from graph theory, data mining, and social network analysis, such as routines for clustering, decomposition, optimization, random graph generation, statistical analysis, and calculation of network distances, flows, and importance measures (centrality, PageRank, HITS, etc.). ("JUNG development team":http://jung.sourceforge.net/team.html)
+
+JUNG is intended, for the most part, for single-relational graphs -- that is, graphs that do not contain edge labels. However, given the extensible nature of JUNG, it is possible to apply the JUNG libraries to multi-relational graphs like the property graphs used by Gremlin. 
+
+The following is a collection of Gremlin functions provided in the @jung@  namespace.
+
+# "JUNG Functions":#jung_functions
+  ** @map jung:pagerank(graph?, map?)@
+
+h2(#jung_functions). JUNG Functions
+
+h3. PageRank @map jung:pagerank(graph?, map?)@
+
+"PageRank":http://en.wikipedia.org/wiki/PageRank is an algorithm use to determine which vertices in a graph are most central/important. This algorithms returns a probability distribution created by a random walker moving from vertex to vertex. However, in order to ensure a strongly connected graph, an 'teleportation' probability is included to allow the walker to randomly teleport from any vertex to any other vertex.
+
+The function to execute PageRank takes a graph and a map of configuration parameters. Below is the parameters that can be provided.
+
+* @alpha@: teleportation probability (defaults to @0.15@)
+* @labels@: labels to allow or disallow (defaults to @null@)
+* @filter@: whether to allow or disallow the provided labels (defaults to @false@)
+* @weight-key@: an edge property key denoting a weight (defaults to @null@)
+* @normalize@: whether a normalization is required to form a probability distribution over an outgoing edge set (defaults to @false@)
+
+The function returns a ranking that maps a vertex to a number, where the number is the PageRank score for the vertex. Here are some examples of @map jung:pagerank(graph?, map?)@ in action.
+
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> g:load('data/graph-example-1.xml')
+==>true
+gremlin> jung:pagerank() 
+==>v[3]=0.30472082661863664
+==>v[2]=0.14598540145985392
+==>v[1]=0.11375485828040566
+==>v[6]=0.11375485828040566
+==>v[5]=0.1757986539008436
+==>v[4]=0.14598540145985392
+gremlin> jung:pagerank(g:map('alpha', 1.0))
+==>v[3]=0.16666666666666666
+==>v[2]=0.16666666666666666
+==>v[1]=0.16666666666666666
+==>v[6]=0.16666666666666666
+==>v[5]=0.16666666666666666
+==>v[4]=0.16666666666666666
+gremlin> jung:pagerank(g:map('labels', g:list('knows')))
+==>v[3]=0.04856333468231485
+==>v[2]=0.06920275192229866
+==>v[1]=0.04856333468231485
+==>v[6]=0.04856333468231485
+==>v[5]=0.04856333468231485
+==>v[4]=0.06920275192229866
+gremlin> jung:pagerank(g:map('labels', g:list('knows'),'filter',true()))
+==>v[3]=0.3654970760233916
+==>v[2]=0.1169590643274853
+==>v[1]=0.1169590643274853
+==>v[6]=0.1169590643274853
+==>v[5]=0.16666666666666657
+==>v[4]=0.1169590643274853
