@@ -5,7 +5,9 @@ Gremlin was designed to work in concert with [[the General Graph Model]] which m
 
 h2(#undirected). Undirected Graphs
 
-An undirected graph is a graph in which the directionality of the edges is not important. A simple way to accomplish this in Gremlin, is to ignore edge directionality when selecting edges by simply using @bothE@. For example, suppose the following graph.
+An undirected graph is a graph in which the directionality of the edges is not important. A directed graph is defined as !http://chart.apis.google.com/chart?cht=tx&chl=G=%28V,E\subseteq%28V%20\times%20V%29%29!, while an undirected graph is defined as !http://chart.apis.google.com/chart?cht=tx&chl=G=%28V,E\subseteq\{V%20\times%20V\}%29!. The distinction to realize is that an edge set is unordered for undirected graphs.
+
+A simple way to model undirected edges in Gremlin is to ignore edge directionality when selecting edges by using @bothE@. For example, suppose the following graph.
 
 bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
