@@ -211,7 +211,7 @@ This function loads a GraphML representation of a graph into the provided graph 
 
 bc. gremlin> $g                    
 ==>tinkergraph[vertices:0]
-gremlin> g:load($g, 'graph-example-1.xml')
+gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')
 ==>true
 gremlin> $g
 ==>tinkergraph[vertices:6]
