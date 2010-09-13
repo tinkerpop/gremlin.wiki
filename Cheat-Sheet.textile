@@ -7,3 +7,8 @@
 | edge | @outV@ | the outgoing tail vertex of the edge | @$e/outV@ |
 {background:#ddd}. | edge | @inV@ | the incoming head vertex of the edge | @$e/outV@ |
 | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
+
+
+|_. action |_. example |
+{background:#ddd}. | goto element with ID 2 | @$_ := g:id($g,'2')@ |
+| list the keys and values of the current element | @g:map(.)@ |
