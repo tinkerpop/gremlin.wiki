@@ -32,13 +32,13 @@ gremlin> ./co-developer
 ==>v[4]
 ==>v[6]
 
-Realize, that this path definition can be used like any other path definition.
+Realize that this path definition can be used like any other path definition.
 
 bc. gremlin> ./co-developer/@name
 ==>josh
 ==>peter
 
-Thus, the co-developers of vertex @1@ (marko) are named josh and peter.
+From the above, we know that the co-developers of vertex @1@ (marko) are named josh and peter.
 
 What path definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
