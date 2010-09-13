@@ -16,7 +16,7 @@ gremlin> $u := g:add-v()
 gremlin> g:add-e($v,'related',$u)
 ==>e[2][0-related->1]
 
-To get the "undirected" edges adjacent to this vertex, use @bothE@, instead of the directed forms @inE@ or @outE@ (where it might not be known apriori whether the "undirected" edge is outgoing or incoming to the vertex).
+To get the "undirected" edges adjacent to vertex @0@, use @bothE@, instead of the directed forms @inE@ or @outE@ (where it might not be known apriori whether the "undirected" edge is outgoing or incoming to the vertex).
 
 bc. gremlin> $v/inE
 gremlin> $v/outE
@@ -29,13 +29,13 @@ However, sometimes an edge is repeated in both directions to denote a symmetric 
 bc. gremlin> g:add-e($u,'related',$v)
 ==>e[3][1-related->0]
 
-Now when calling @bothE@, the "same" edge is returned (one for each direction of the relationship).
+Now when calling @bothE@, the "same" edge is returned twice (one for each direction of the relationship).
 
 bc. gremlin> $v/bothE
 ==>e[3][1-related->0]
 ==>e[2][0-related->1]
 
-In many cases this is not an issue, but for such computations as vertex "degree":http://en.wikipedia.org/wiki/Degree_%28graph_theory%29, these repeated directed edges should be ignored. Lets define a function that will create an undirected edge set of a vertex.
+In many cases this is not an issue, but for such computations as vertex "degree":http://en.wikipedia.org/wiki/Degree_%28graph_theory%29 or "random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs, these repeated directed edges should be ignored. Lets define a function that will create an undirected edge set of a vertex.
 
 bc. gremlin> func ex:undirect($edges) 
   $l := g:list()
