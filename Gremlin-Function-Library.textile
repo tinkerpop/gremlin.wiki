@@ -27,7 +27,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:get(list | map | element, object, object)@
   ** @boolean g:includes(object, object)@
   ** @set g:intersect(object, object+)@
-  ** @list g:keys(map)@
+  ** @list g:keys(map | element)@
   ** @list g:list(object*)@
   ** @map g:map(object*)@
   ** @object g:op-value(string, list | map | element, object, number)@
@@ -35,7 +35,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:set(object*)@
   ** @map g:sort(iterable | map, string, boolean)@
   ** @set g:union(object, object+)@
-  ** @list g:values(map)@
+  ** @list g:values(map | element)@
 # "Input/Output Functions":#io_functions
  ** @boolean g:print(object*)@
 # "Number Functions":#number_functions
@@ -339,7 +339,7 @@ bc. gremlin> g:intersect(g:list(1,2,3),g:set(2,3,4))
 ==>2
 ==>3
 
-h3. Keys @list g:keys(map)@
+h3. Keys @list g:keys(map | element)@
 
 This function returns a set of all the keys used in the provided map.
 
@@ -366,6 +366,12 @@ bc. gremlin> g:map('marko',1,'josh',2,'peter',3,'pavel',4)
 ==>peter=3
 ==>josh=2
 ==>pavel=4
+
+If there is a single argument, then it must be an element.
+
+bc. gremlin> g:map(g:id-v(1))
+==>name=marko
+==>age=29
 
 Note that the provided argument list size must be 0 or equal 0 when modulo 2. 
 
@@ -446,7 +452,7 @@ bc. gremlin> g:union(g:list(1,2),2,2,3)
 ==>2
 ==>3
 
-h3. Values @list g:values(map)@
+h3. Values @list g:values(map | element)@
 
 This function returns a list of all the values used in the provided map.
 
