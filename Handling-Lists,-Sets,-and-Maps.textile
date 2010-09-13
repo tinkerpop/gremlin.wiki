@@ -70,11 +70,13 @@ gremlin> g:values($m)
 ==>20
 ==>30
 gremlin> g:assign($m,'key with space', 50)
-==>50.0
+==>50
 gremlin> $m
 ==>key with space=50
 ==>key2=20
 ==>key1=30
+gremlin> g:get($m,'key with space')
+==>50
 
 It is possible to use lists in maps. Below are some examples of dealing with these more complicated data structures.
 
