@@ -9,22 +9,12 @@
 | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
 
 |_. action |_. example |
-{background:#ddd}. | goto element with ID 2 | @$_ := g:id($g,'2')@ |
-| list the keys and values of the current element | @g:map($v)@ |
+{background:#ddd}. | set the root to element with ID 2 | @$_ := g:id($g,'2')@ |
+| get the property map of an element | @g:map($v)@ |
 
-{background:#ddd}. | assign |
-bc. $i := ././.
-| if/else |
-bc. if ././.
-  ././.
-  else
-  ././.
-  end
-{background:#ddd}. | repeat |
-bc. repeat 10
-  ././.
-  end
-| while |
-bc. while ././.
-  ././.
-  end
+|_. statement |_. example |
+{background:#ddd}. | assign | @$i := ././.@ |
+| if/else | @if ././.@ |
+{background:#ddd}. | foreach | @foreach $i in ././.@ |
+| repeat | @repeat 25@ |
+{background:#ddd}. | while | @while ././.@ |
