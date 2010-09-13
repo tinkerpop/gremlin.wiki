@@ -120,3 +120,5 @@ What was presented is some of the basic functionality in Gremlin. The remainder 
 For an extended review of some of the thinking that went behind the development of Gremlin, please view the following slide show.
 
 Rodriguez, M.A., "Multi-Relational Graph Structures: From Algebra to Application":http://markorodriguez.com/Lectures_files/mit-ll-2009.pdf, Invited Speaker, MIT Lincoln Laboratory, Lexington, Massachusetts, October 2009.
+
+Rodriguez, M.A., "Gremlin: A Graph-Based Programming Language":http://markorodriguez.com/Lectures_files/cnls-gremlin-2010.pdf, Center for Nonlinear Studies Post Doctorate Seminar, Los Alamos National Laboratory, Los Alamos, New Mexico, February 2010.
