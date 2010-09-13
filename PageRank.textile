@@ -66,7 +66,7 @@ A classic (i.e. centrally located) set of Grateful Dead songs. As more and more 
 
 bc. repeat 2500
   $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
-  .[g:cont(count($_) > 0.0)]/@name[g:add-value($m,1.0)][g:cont(g:rand-real() > 0.85)][g:assign('$_', g:key($g, 'type', 'song')[g:rand-nat()])]
+  .[g:cont(count($_) > 0.0)]/@name[g:p(g:add-value($m,.,1.0))][g:cont(g:rand-real() > 0.85)][g:assign('$_', g:key($g, 'type', 'song')[g:rand-nat()])]
   true()[g:cont(count($_) = 0.0)][g:assign('$_', g:key($g, 'type', 'song')[g:rand-nat()])]
 end
 
