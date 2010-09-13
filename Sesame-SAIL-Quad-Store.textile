@@ -10,9 +10,7 @@
 # "Open Virtuoso":http://docs.openlinksw.com/virtuoso/
 # "Neo4j":http://neo4j.org
 
-Any of these stores can be manipulated with Gremlin through their SAIL interfaces. For the examples presented in this section, we will use the MemoryStore repository provided by OpenRDF. Finally, its important to understand how triple and quad-based RDF is modeled as a property graph. Be sure to read the section [[Modeling RDF as a Property Graph]].
-
-These are the functions that are provided in the @sail@ namespace. 
+Any of these stores can be manipulated with Gremlin through their SAIL interfaces. Next, the following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@).
 
 # "Sail Functions":#variable_functions
   ** @graph sail:open(string?)@
