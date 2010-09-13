@@ -5,27 +5,27 @@ Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. XPa
 In Gremlin, there exists a set of root vertices. This set can be a singleton. For example, assume that the root vertex is vertex 1 from the above diagram. The root can be queried in Gremlin using a directory structure-like notation. For example, the current root is identified with the following expression.
 
 bc. gremlin> .
-==>vertex[id:1]
+==>v[1]
 
 To determine all of the outgoing edges from the root, the following query suffices.
 
 bc. gremlin> ./outEdges
-==>1--knows-->2
-==>1--created-->3
-==>1--knows-->4
+==>e[7][1--knows-->2]
+==>e[9][1--created-->3]
+==>e[8][1--knows-->4]
 
 To get the vertices at the head of these edges (known as the incoming vertices), apply another step in the path.
 
 bc. gremlin> ./outEdges/inVertex
-==>vertex[id:2]
-==>vertex[id:3]
-==>vertex[id:4]
+==>v[2]
+==>v[3]
+==>v[4]
 
 This process can continue indefinitely, where the path expression used denotes an indirect adjacency between the root and the resultant elements.
 
 bc. gremlin> ./outEdges/inVertex/outEdges/inVertex
-==>vertex[id:3]
-==>vertex[id:5]
+==>v[3]
+==>v[5]
 
 If the Gremlin graph data structure was only a directed graph, then outgoing/incoming edge and outgoing/incoming vertices would be the limits of what could be expressed. However, given that vertices and edges have properties, it is possible to use these properties within a path expression. For example, suppose you want to know the name of vertex 1.
 
