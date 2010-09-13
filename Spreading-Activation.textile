@@ -175,4 +175,4 @@ bc. gremlin> g:sort($m,'value',true())
 ==>TERRAPIN STATION=0.43229842478650793
 ==>UNCLE JOHNS BAND=0.43229842478650793
 
-While perhaps less readable, if you become proficient with "XPath 1.0":http://www.w3.org/TR/xpath  and the [[Gremlin Extension Functions]], then its possible to do "one-liner" graph algorithms.
+While perhaps less readable, if you become proficient with "XPath 1.0":http://www.w3.org/TR/xpath  and the [[Gremlin function library]], then its possible to do "one-liner" graph algorithms.
