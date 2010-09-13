@@ -1,14 +1,19 @@
 |_. object |_. property |_. description |_. example |
 {background:#ddd}. | graph | @V@ | the vertex iterator of the graph | @$g/V@ |
 | graph | @E@ | the edge iterator of the graph | @$g/E@ |
-{background:#ddd}. | vertex | @outE@ | the outgoing edge set of the vertex | @$v/outE@ |
-| vertex | @inE@ | the incoming edge set of the vertex | @$v/inE@ |
-{background:#ddd}. | vertex | @bothE@ | both incoming and outgoing edge sets of the vertex | @$v/bothE@ |
-| edge | @outV@ | the outgoing tail vertex of the edge | @$e/outV@ |
-{background:#ddd}. | edge | @inV@ | the incoming head vertex of the edge | @$e/outV@ |
-| edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
-{background:#ddd}. | edge | @@label@| the label of the edge | @$e/@@@label@ |
-| vertex/edge | @@id@ | the identifier of the element | @$v/@@@id@ |
+{background:#ddd}. | vertex/edge | @@id@ | the identifier of the element | @$v/@@@id@ |
+| vertex | @outE@ | the outgoing edge set of the vertex | @$v/outE@ |
+{background:#ddd}. | vertex | @inE@ | the incoming edge set of the vertex | @$v/inE@ |
+| vertex | @bothE@ | both incoming and outgoing edge sets of the vertex | @$v/bothE@ |
+{background:#ddd}. | edge | @outV@ | the outgoing tail vertex of the edge | @$e/outV@ |
+| edge | @inV@ | the incoming head vertex of the edge | @$e/outV@ |
+{background:#ddd}. | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
+| edge | @@label@| the label of the edge | @$e/@@@label@ |
+|_. rdf graphs |
+{background:#ddd}. | rdf literal vertex | @@lang@| the language of the literal | @$v/@@@lang@ |
+| rdf literal vertex | @@type@| the data type of the literal | @$v/@@@type@ |
+{background:#ddd}. | rdf literal vertex | @@value@| the typecasted value of the literal | @$v/@@@value@ |
+| rdf edge | @@ng@| the named graph of the edge | @$e/@@@ng@ |
 
 |_. operation |_. example ||_. operation |_. example |
 {background:#ddd}. | add | @1 + 2@ || subtract | @1 - 2@ |
