@@ -1,4 +1,4 @@
-Graphs in the [[property graph model]] support the indexing of vertices and edges by their properties. The index model is very simple and will form the point of discussion for this section of documentation. When working with indices within Gremlin, there are a set of index-based functions to be aware of.
+Graphs in the property graph model provided by "Blueprints":http://blueprints.tinkerpop.com support the indexing of vertices and edges by their properties. The index model is very simple and will form the point of discussion for this section of documentation. When working with indices within Gremlin, there are a set of index-based functions to be aware of.
 
 # "Index All":#idx-all @boolean g:idx-all(graph?, boolean)@: whether or not to index every property of every vertex and edge.
 # "Add Index":#add-idx @boolean g:add-idx(graph?, string)@: if you don't index everything, you can specify which properties (by key) to add to the index.
