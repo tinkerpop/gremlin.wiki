@@ -37,7 +37,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:union(object, object+)@
   ** @list g:values(map | element)@
 # "Input/Output Functions":#io_functions
- ** @boolean g:print(object*)@
+ ** @null g:print(object*)@
 # "Number Functions":#number_functions
   ** @long g:ceiling(number)@
   ** @long g:count(object)@
@@ -71,7 +71,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @double g:time(number?)@
   ** @string g:to-json(object)@
   ** @string g:type(object)@
-  ** @object g:unassign(string)@
+  ** @object g:unassign(variable | list | map | element, object?)@
   ** @string g:version()@
 
 h2(#boolean_functions). Boolean Functions
@@ -457,16 +457,14 @@ bc. gremlin> g:values(g:map('marko',1,'josh',2,'peter',3))
 
 h2(#io_functions). Input/Output Functions
 
-h3. Print @boolean g:print(object*)@
+h3. Print @null g:print(object*)@
 
 This function prints a string representation of the provided argument objects.
 
 bc. gremlin> g:print('josh')
 josh
-==>true
 gremlin> g:print('marko',' a ','rodriguez')
 marko a rodriguez
-==>true
 
 h2(#number_functions). Number Functions
 
@@ -771,21 +769,21 @@ gremlin> g:type(1+1.2)
 gremlin> g:type(./outE[0])
 ==>edge
 
-h3. Unassign @object g:unassign(variable, object?)@
+h3. Unassign @object g:unassign(variable | list | map | element, object?)@
 
-This function deallocates memory for a provided variable. If the variable references a list, map, or element, then the second argument serves as a key or index.
+This function deallocates memory for a provided variable, list, map, or element. If the variable references a list, map, or element, then the second argument serves as a key or index.
 
 bc. gremlin> $x := 'marko'
 ==>marko
 gremlin> g:unassign($x)
-==>true
+==>marko
 gremlin> $x
 gremlin> $x := g:list(1,2,3)
 ==>1
 ==>2
 ==>3
 gremlin> g:unassign($x,0)
-==>true
+==>1
 gremlin> $x
 ==>2
 ==>3
