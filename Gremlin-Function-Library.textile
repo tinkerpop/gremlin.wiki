@@ -20,7 +20,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:remove-ve(graph?, element)@
   ** @boolean g:save(graph?, string)@
 # "Iterable, Map, Edge Functions":#ime_functions
-  ** @set g:dedupliate(object+)@
+  ** @set g:dedup(object+)@
   ** @set g:difference(object, object+)@
   ** @boolean g:except(object)@ [*path*]
   ** @list g:flatten(object+)@
@@ -269,102 +269,81 @@ gremlin> g:save('data2/graph-example-1.xml')
 ==>true
 
 
+h2(#ime_functions). Iterable, Map, Element Functions
 
+h3. Deduplicate @set g:dedup(object+)@
 
+This function removes duplicates in the arguments. For iterables, it recurssively analyzes objects and returns a single flattened list of non-duplicated objects.
 
+bc. gremlin> g:dedup(g:list(1,2,2,3,g:set(2,3,4)),3,3,4)
+==>1
+==>2
+==>3
+==>4
 
-h2(#ime_functions.) Iterable, Map, Element Functions
+h3. Difference @set g:diff(object, object+)@
 
-h3. Deduplicate @list g:dedup(list)@
+This function takes two or more objects and returns a non-duplicate list containing the first object minus all the objects in the remaining arguments. If any of the arguments are lists, then the individual objects of that list are utilized in the set-minus.
 
-This function removes duplicates in a list.
-
-bc. gremlin> $i
-==>1.0
-==>2.0
-==>2.0
-==>3.0
-gremlin> g:dedup($i)
-==>3.0
-==>2.0
-==>1.0
-
-h3. Difference @list g:difference(object, object+)@
-
-This function takes two or more objects and returns a non-duplicate list containing the first object (as a list) minus all the objects in the remaining arguments. If any of the arguments are lists, then the individual objects of that list are utilized in the set-minus. In other words, a list containing non-list objects is returned.
-
-bc. gremlin> $i := g:union(1,2,3)                      
-==>3.0
-==>2.0
-==>1.0
-gremlin> g:difference($i,1,2)
-==>3.0
+bc. gremlin> g:diff(g:list(1,2,3),2,3)
+==>1
 
 h3. Except @boolean g:except(object+)@ (*path*)
 
-This function will not allow those mid-path results that are the provided arguments or in the provided arguments (if an argument is a list) through to the next step in the path. In other words, @g:except(object+)@ is an in-path difference/set-minus.
+This function will not allow those mid-path results that are in the provided arguments through to the next step in the path. In other words, @g:except(object+)@ is an in-path difference/set-minus.
 
-bc. gremlin> $i
+bc. gremlin> ./outE/inV
 ==>v[2]
-==>e[9][1-created->3]
-gremlin> ./outE[g:except($i)]
-==>e[7][1-knows->2]
-==>e[8][1-knows->4]
+==>v[3]
+==>v[4]
+gremlin> ./outE/inV[g:except(g:id-v(2))]
+==>v[3]
+==>v[4]
 
 h3. Flatten @list g:flatten(object+)@
 
-h3. Get @object g:get(list,number)@
+This function creates a list of all the argument objects. If an argument is an iterable, it recurssively adds objects of that iterable into the return list.
 
-This function returns the object in the list indexed by the provided number. Note that the index starts at 1. This function is equivalent to calling the @list[number]@ XPath expression.
+bc. gremlin> g:flatten(g:list(1,2),3,g:set(4,g:list(5)))
+==>1
+==>2
+==>3
+==>4
+==>5
 
-bc. gremlin> $i := g:list(1,'marko',3)
-==>1.0
+h3. Get @object g:get(list | map | element, object)@
+
+This function returns an object from a list or map. The second argument is an index number if the first is a list. The second argument is an object key, if the first is a map or element.
+
+bc. gremlin> g:get(g:list(1,'marko',3),1)
 ==>marko
-==>3.0
-gremlin> g:get($i,2)
+gremlin> g:get(g:map('marko',0,'pavel',1),'marko')
+==>0
+gremlin> g:get(g:id-v(1),'name')
 ==>marko
-gremlin> $i[2]
-==>marko
 
+h3. Includes @boolean g:includes(iterable, object)@
 
-gremlin> $m  := g:map('marko',1,'josh',2,'peter',3)        
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:get($m,'marko')
-==>1.0
-gremlin> $m/@marko
-==>1.0
+This function determines if the second argument object is contained in the first argument iterable.
 
-h3. Includes @boolean g:includes(iterable)@
+bc. gremlin> g:includes(g:list(1,2,3),4)
+==>false
+gremlin> g:includes(g:set(1,2,3),2) 
+==>true
 
-h3. Intersection @list g:intersect(object, object+)@
+h3. Intersection @set g:intersect(object, object+)@
 
-This function takes two or more objects and returns a non-duplicate list containing their intersection. If any of the arguments are lists, then the individual objects of that list are intersected. In other words, a list containing non-list objects is returned.
+This function takes two or more objects and returns a set containing their intersection. If any of the arguments are iterables, then the individual objects of that iterable are intersected.
 
-bc. gremlin> $i := g:union(1,2,3)
-==>3.0
-==>2.0
-==>1.0
-gremlin> $j := g:union(2,3,4)
-==>3.0
-==>2.0
-==>4.0
-gremlin> g:intersect($i,$j)        
-==>3.0
-==>2.0
-gremlin> g:intersect($i,$j,2)
-==>2.0
+bc. gremlin> g:intersect(g:list(1,2,3),g:set(2,3,4))
+==>2
+==>3
 
 h3. Keys @list g:keys(map)@
 
 This function returns a set of all the keys used in the provided map.
 
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:keys($m)
+bc. gremlin> g:keys(g:map('marko',1,'josh',2,'peter',3))
 ==>marko
 ==>peter
 ==>josh
