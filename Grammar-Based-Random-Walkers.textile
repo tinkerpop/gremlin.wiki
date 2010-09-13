@@ -1,16 +1,12 @@
-"Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges and so on and so on in a breadth-first manner, it is possible to only traverse along a single path. Moreover, the selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph.
+h2. A Grammar
 
-Grammar-based random walkers are random walkers that are applied to edge labeled graphs. The property graphs exploited by Gremlin are edge labeled. This section will discuss the basic principle behind grammar-based random walkers while more in-depth discussion of this technique can be found in the following two articles.
-
-Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, volume 21, issue 7, pages 727-739, ISSN:0950-7051, Elsevier, doi:10.1016/j.knosys.2008.03.030, LA-UR-06-7791, October 2008. 
-
-Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, in press, 2009.
-
-A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract path through a multi-relational graph. Given some source vertex, a set of sink vertices may be reached from the source given a grammar. In other words, a grammar defines a "higher-order" adjacency. With a grammar, a vertex can be adjacent to another vertex by a path, not necessarily by a single edge. For example, given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an abstract path denoted "co-developer." A co-developer relationship connects a person to another person if they have both worked on the same software project. Lets set the source vertex to vertex 1 (marko) and define the abstract path as:
+A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract path through a multi-relational graph[1]. Given a source vertex and a grammar, a set of sink vertices may be reached. A grammar defines a "higher order"/indirect adjacency, where vertex can be adjacent to another vertex by a path, not necessarily by a single edge[2]. For example, given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an abstract path denoted "co-developer." A co-developer relationship connects a person to another person if they have both worked on the same software project. If the source vertex is vertex 1 (i.e. @marko@)  and the abstract path is defined as
 
 bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex
 
-This path will go from the marko vertex to all the vertices that have co-developed software with marko. Namely, the josh, peter, and marko vertices by way of the intermediate vertex "lop":http://linkedprocess.org. Thus, a new edge (a new definition of adjacency) is defined. To complicate the matter, it is not possible for marko to be a co-developer with himself. Thus, you can augment the grammar to only include those vertices that are not the source vertex.
+then a traversal according to this abstract path will go from @marko@ to all the vertices that have co-developed software with @marko@. Namely, it will arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). This path can be seen as a new edge -- a new definition of adjacency. 
+
+To complicate the matter, it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path to only include those vertices that are not the source vertex.
 
 bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex[g:except(.)]
 
@@ -18,4 +14,16 @@ This traversal is diagrammed in the image below, where @.@ is the marko vertex.
 
 !http://tinkerpop.com/docs/grammar-example-1.jpg!
 
+If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted "co-developed."
+
 In "regular expressions":http://en.wikipedia.org/wiki/Regular_expression for strings, a "path" is a sequence of characters. For grammar of a graph, a "path" is a sequence of edges and vertices. By defining a grammar, you are defining the type of walk that is legal for a walker to take.  A walker, in this context, is something the traverses from element to element obeying the rules of the grammar. Gremlin is suited for expressing grammars for graphs and for performing random walks based on the results of the stages of the grammar production.
+
+h3. A Random Walk
+
+"Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges and so on and so on in a breadth-first manner, it is possible to only traverse along a single path. Moreover, the selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph.
+
+Grammar-based random walkers are random walkers that are applied to edge labeled graphs. The property graphs exploited by Gremlin are edge labeled. This section will discuss the basic principle behind grammar-based random walkers while more in-depth discussion of this technique can be found in the following two articles.
+
+fn1. Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, volume 21, issue 7, pages 727-739, ISSN:0950-7051, Elsevier, doi:10.1016/j.knosys.2008.03.030, LA-UR-06-7791, October 2008. 
+
+fn2. Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, in press, 2009.
