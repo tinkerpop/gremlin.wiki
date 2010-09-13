@@ -1,10 +1,29 @@
 The "Resource Description Framework":http://www.w3.org/RDF/ can be modeled as a property graph. Moreover, it is possible to model "RDF quads":http://www.w3.org/2004/03/trix/ (triples within a named graph) as a property graph. This page articulates the mapping between RDF quads and the property graph model used by Gremlin.
 
-An RDF quad statement is denoted by a subject, a predicate, an object, and a graph. The set of subjects is the set of all Uniform Resource Identifiers (URIs) and blank nodes. The set of predicates is the set of all URIs. The set of all objects is the set of all URIs, blank nodes, and literals. Finally, the set of all graphs is the set of all URIs and blank nodes. As a property graph, only vertices can be URIs and blank nodes. Literals are treated as property values of a vertex. For example, suppose the following quads:
+An RDF quad statement is denoted by a subject, a predicate, an object, and a graph (the "spog" model for short). The set of subjects is the set of all Uniform Resource Identifiers (URIs) and blank nodes. The set of predicates is the set of all URIs. The set of all objects is the set of all URIs, blank nodes, and literals. Finally, the set of all graphs is the set of all URIs and blank nodes. The following diagram demonstrates this is modeled as a property graph.
 
-bc. 
-<http://tinkerpop.com#1> <http://tinkerpop.com#knows> <http://tinkerpop.com#2> <http://tinkerpop.com#ng> .
-<http://tinkerpop.com#1> <http://tinkerpop.com#name> "marko"^^<http://www.w3.org/2001/XMLSchema#string> <http://tinkerpop.com#ng> .
-<http://tinkerpop.com#2> <http://tinkerpop.com#name> "vadas"^^<http://www.w3.org/2001/XMLSchema#string> <http://tinkerpop.com#ng> .
+!http://tinkerpop.com/docs/rdf-graph-model.jpg!
 
-@http://tinkerpop.com#1@ and @http://tinkerpop.com#2@ are both considered vertices. There exists a directed edge from @http://tinkerpop.com#1@ to @http://tinkerpop.com#2@ with the label @http://tinkerpop.com#knows@. Next, @"marko"^^<http://www.w3.org/2001/XMLSchema#string>@ is considered the value of the property @http://tinkerpop.com#name@ of @http://tinkerpop.com#1@. Likewise, @"vadas"^^<http://www.w3.org/2001/XMLSchema#string>@ is considered the value of the property @http://tinkerpop.com#name@ of @http://tinkerpop.com#2@.
+The identifier of a vertex is the string representation of the RDF value that it is modeling/representing. A few examples are provided below:
+
+# URI
+  ** http://markorodriguez.com
+  ** http://tinkerpop.com#ripple
+  ** urn:uuid:aa9d07d7-8ccf-454a-b08a-5e5a8c560154
+# Blank Node
+  ** _:A12345
+  ** _:anonymous-node
+# Literal
+  ** "hello"
+  ** "hello"@en
+  ** "hello"^^<http://www.w3.org/2001/XMLSchema#string>
+
+Only literal-based vertices can have properties. There are three properties, only two of which can be set. These properties are the language, the datatype, and the typecasted value of the literal label. Note that in RDF, a literal can have either a language, a datatype, or neither. Never, can a literal have all three together.
+
+Finally, an edge is represents an RDF statement. The identifier of an edge is the string representation of the RDF statement. Two examples are provided below. One where the RDF statement is a triple and another where its a quad.
+
+# Statement
+  ** (http://markorodriguez.com#marko, http://someontology.com#age, "30"^^<http://www.w3.org/2001/XMLSchema#int>)
+  ** (_:1234, http://www.w3.org/2002/07/owl#sameAs, _:1234) [http://tinkerpop.com#named_graph]
+
+Statements can only have a single property. Namely, the named graph property.
