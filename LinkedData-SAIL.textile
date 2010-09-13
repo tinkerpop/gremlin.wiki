@@ -229,6 +229,8 @@ Finally, note that we used the Grateful Dead in our examples, but any musical ac
 * "http://dbpedia.org/resource/Ryan_Adams":http://dbpedia.org/resource/Ryan_Adams (not Brian Adams)
 * "http://dbpedia.org/resource/Michael_Jackson":http://dbpedia.org/resource/Michael_Jackson
 
+==<hr/>==
+
 fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of Data":http://arxiv.org/abs/0908.0373, Bulletin of the American Society for Information Science and Technology, volume 35, number 6, pages 38-43, American Society for Information Science and Technology, doi:10.1002/bult.2009.1720350611, ISSN:1550-8366, LA-UR-09-03724, August 2009.
 
 fn2. Rodriguez, M.A., "Interpretations of the Web of Data":http://arxiv.org/abs/0905.3378, Data Management in the Semantic Web, eds. H. Jin and Z. Lv, Nova Publishing, LA-UR-09-03344, in press, 2009.
