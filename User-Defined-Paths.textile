@@ -40,7 +40,7 @@ bc. gremlin> ./co-developer/@name
 
 Thus, the co-developers of vertex @1@ (marko) are named josh and peter.
 
-What @path@s allow you to do is to define "higher order" relationships in through your graph. Thus, instead of working at the level of 
+What path definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
