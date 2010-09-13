@@ -1,0 +1,11 @@
+"Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges and so on and so on in a breadth-first manner, it is possible to only traverse along a single path. Moreover, the selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph.
+
+Grammar-based random walkers are random walkers that are applied to edge labeled graphs. The property graphs exploited by Gremlin are edge labeled. This section will discuss the basic principle behind grammar-based random walkers while more in-depth discussion of this technique can be found in the following two articles.
+
+Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, volume 21, issue 7, pages 727-739, ISSN:0950-7051, Elsevier, doi:10.1016/j.knosys.2008.03.030, LA-UR-06-7791, October 2008. 
+
+Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, in press, 2009.
+
+A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract "path." In "regular expressions":http://en.wikipedia.org/wiki/Regular_expression for strings, a "path" is a sequence of characters. For grammar of a graph, a "path" is a sequence of edges and vertices. By defining a grammar, you are defining the type of walk that is legal for a walker to take.  A walker, in this context, is something the traverses from element to element obeying the rules of the grammar.
+
+Gremlin is suited for expressing grammars for graphs and for performing random walks based on the results of the stages of the grammar production.
