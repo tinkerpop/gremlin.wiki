@@ -14,7 +14,7 @@ To perform this transformation in Gremlin, we first need to represent the previo
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV)[g:except($_)]
 
-Next, we need to find all occurrences of this expression in the graph !http://chart.apis.google.com/chart?cht=tx&chl=G!. One way to do this is to iterate through all vertices in !http://chart.apis.google.com/chart?cht=tx&chl=V! and locate all matches of the path expression emanating from !http://chart.apis.google.com/chart?cht=tx&chl=i%20\in%20V!. For each match, write the tail and head of that path expression to a new graph !http://chart.apis.google.com/chart?cht=tx&chl=H!. The Gremlin code to perform this graph rewrite transformation is presented below.
+Next, we need to find all occurrences of this expression in the graph !http://chart.apis.google.com/chart?cht=tx&chl=G!. One way to do this is to iterate through all vertices in !http://chart.apis.google.com/chart?cht=tx&chl=V! and locate all matches of the path expression emanating from !http://chart.apis.google.com/chart?cht=tx&chl=i%20\in%20V!. For each match, write the tail and head of that path expression to a new graph !http://chart.apis.google.com/chart?cht=tx&chl=H! with the corresponding edge labeled @co-developer@. The Gremlin code to perform this graph rewrite transformation is presented below.
 
 bc. $g := tg:open()
 $h := tg:open()
@@ -35,3 +35,9 @@ gremlin> $h/E
 ==>e[8][6-co-developer->4]
 ==>e[10][4-co-developer->6]
 ==>e[9][4-co-developer->1]
+
+Some things to note about the above code is that it will create all vertices in the original graph !http://chart.apis.google.com/chart?cht=tx&chl=G! over to the new graph !http://chart.apis.google.com/chart?cht=tx&chl=H!. Second, when creating the new vertices, it will preserve their properties (i.e. their key/value maps).
+
+bc. gremlin> g:map(g:id($h,'1'))
+==>age=29
+==>name=marko
