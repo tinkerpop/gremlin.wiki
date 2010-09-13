@@ -1,0 +1,3 @@
+A "hypergraph":http://en.wikipedia.org/wiki/Hypergraph is a generalization of a graph in which an edge can connect 0 or more vertices. The property graphs articulated in [[the General Graph Model]] and visualized in [[Defining a Property Graph]] can only connect pairs of vertices. Thus, in order to model a hypergraph with a property graph, its important to provide an edge the ability to connect any arbitrary number of vertices. To do this, make edges vertices. This idea is diagrammed in the figure below, where edge @1@ connects vertices @a@,@b@, and @c@. Moreover, vertex @b@ is connected by edges @1@ and @2@ and thus, is adjacent to vertices @a@, @c@, @d@, and @e@.
+
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/hypergraph-example.jpg!
