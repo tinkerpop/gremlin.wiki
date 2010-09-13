@@ -9,7 +9,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
 # "Graph Functions":#graph_functions
   ** @vertex g:id(graph?, object)@
   ** @set g:key(graph?, string, object)@
-  ** @vertex g:add-v(graph?, object?)@
+  ** @vertex g:add-v(graph?, object?, object?)@
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
   ** @boolean g:remove-ve(graph?, element)@
   ** @boolean g:idx-all(graph?, boolean)@
@@ -133,7 +133,7 @@ gremlin> g:key($g, 'import_type', 'package')
 
 h3. Add Vertex @vertex g:add-v(graph?, object?)@
 
-This function adds a vertex to the provided graph. If an object is provided, that object is attempted to be used as the id of the vertex. However, if the provided argument object is a vertex, then the provided vertex is duplicated (equivalent properties and id).
+This function adds a vertex to the provided graph. If a non-vertex/map object is provided as the second argument, that object is attempted to be used as the id of the vertex. However, if the provided argument object is a vertex, then the provided vertex is duplicated (equivalent properties and id). If the provided argument is a map, then the map is added as the vertex properties, where @id@ is selected from the map as the id to use when constructing the vertex.
 
 bc. gremlin> $g
 ==>tinkergraph[vertices:0]
@@ -141,19 +141,29 @@ gremlin> g:add-v($g,'1')
 ==>v[1]
 gremlin> g:add-v($g)    
 ==>v[2]
+gremlin> $v := g:add-v($g,g:map('id','123','name','marko'))
+==>v[123]
+gremlin> $v/@name
+==>marko
+
 
 h3. Add Edge @edge g:add-e(graph?, object?, vertex, string, vertex)@
 
-This function adds an edge to the provided graph. If an object is provided, that object is attempted to be used as the id of the edge.
+This function adds an edge to the provided graph. If an object is provided, that object is attempted to be used as the id of the edge. If that object is a map, then the map is used to provide the properties to the edge, where the key @id@ is used as the identifier for the edge (if possible).
 
 bc. gremlin> $v1
 ==>v[1]
 gremlin> $v2
 ==>v[2]
 gremlin> g:add-e($g,'1',$v1,'knows',$v2)
-==>e[1][1-knows->2]
+==>e[3][1-knows->2]
 gremlin> g:add-e($g,$v1,'works_with',$v2)
-==>e[2][1-works_with->2]
+==>e[4][1-works_with->2]
+gremlin> $e := g:add-e($g,g:map('weight',0.123),$v1,'realized',$v2)
+==>e[5][1-realized->2]
+gremlin> $e/@weight
+==>0.123
+
 
 h3. Remove Vertex Edge @boolean g:remove-ve(graph?, element)@
 
