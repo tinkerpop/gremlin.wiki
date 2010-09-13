@@ -7,17 +7,17 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:not(boolean)@
 # "Graph Functions":#graph_functions
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
-  ** @boolean g:add-idx(graph?, string)@  
+  ** @null g:add-idx(graph?, string)@  
   ** @vertex g:add-v(graph?, object?, object?)@
-  ** @boolean g:clear(graph?)@
+  ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
   ** @edge g:id-e(graph?, object)@
   ** @vertex g:id-v(graph?, object)@
-  ** @boolean g:idx-all(graph?, boolean)@
+  ** @null g:idx-all(graph?, boolean)@
   ** @list g:key-v(graph?, string, object)@
   ** @boolean g:load(graph?, string)@
-  ** @boolean g:remove-idx(graph?, string)@
-  ** @boolean g:remove-ve(graph?, element)@
+  ** @null g:remove-idx(graph?, string)@
+  ** @null g:remove-ve(graph?, element)@
   ** @boolean g:save(graph?, string)@
 # "Iterable, Map, Edge Functions":#ime_functions
   ** @set g:dedup(object+)@
@@ -115,12 +115,11 @@ gremlin> $e := g:add-e(g:map('weight',0.123),$v1,'realized',$v2)
 gremlin> $e/@weight
 ==>0.123
 
-h3. Add Index @boolean g:add-idx(graph?, string)@
+h3. Add Index @null g:add-idx(graph?, string)@
 
 This function adds a key to be used for indexing elements in the graph.
 
 bc. gremlin> g:idx-all(false)
-==>true
 gremlin> $v := g:add-v(1) 
 ==>v[1]
 gremlin> $v/@name := 'marko'
@@ -129,7 +128,6 @@ gremlin> $v/@age := 29
 ==>29
 gremlin> g:key-v('name', 'marko')
 gremlin> g:add-idx('name')
-==>true
 gremlin> $v/@name := 'marko'       
 ==>marko
 gremlin> g:key-v('name', 'marko')
@@ -158,14 +156,13 @@ gremlin> $v := g:add-v(g:map('_id',123,'name','marko'))
 gremlin> $v/@name
 ==>marko
 
-h3. Clear @boolean g:clear(graph?)@
+h3. Clear @null g:clear(graph?)@
 
 This function clears the graph of all of its vertices and edges.
 
 bc. gremlin> $_g
 ==>tinkergraph[vertices:6]
 gremlin> g:clear()
-==>true
 gremlin> $_g
 ==>tinkergraph[vertices:0]
 
@@ -190,21 +187,19 @@ This function retrieves a vertex from a graph based on its provided object id.
 bc. gremlin> g:id-v(1)
 ==>v[1]
 
-h3. Index All @boolean g:idx-all(graph?, boolean)@
+h3. Index All @null g:idx-all(graph?, boolean)@
 
 This function will (or will not) index all properties for the those properties created after the evaluation of this function.
 
 bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
 gremlin> g:idx-all(false)
-==>true
 gremlin> $v := g:add-v(1)
 ==>v[1]
 gremlin> $v/@name := 'marko'
 ==>marko
 gremlin> g:key-v('name','marko')
-gremlin> g:idx-all(true)        
-==>true
+gremlin> g:idx-all(true)
 gremlin> $v/@name := 'marko'    
 ==>marko
 gremlin> g:key-v('name','marko')
@@ -235,11 +230,11 @@ gremlin> g:load('data/graph-example-1.xml')
 gremlin> $_g
 ==>tinkergraph[vertices:6]
 
-h3. Remove Index @boolean g:remove-idx(graph?, string)@
+h3. Remove Index @null g:remove-idx(graph?, string)@
 
 This function removes an index from the graph's index.
 
-h3. Remove Vertex Edge @boolean g:remove-ve(graph?, element)@
+h3. Remove Vertex Edge @null g:remove-ve(graph?, element)@
 
 This function can be used to remove vertices and/or edges from a graph.
 
@@ -252,7 +247,6 @@ gremlin> ./outE
 gremlin> ./outE[0]
 ==>e[7][1-knows->2]
 gremlin> g:remove-ve(./outE[0])
-==>true
 gremlin> ./outE
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
