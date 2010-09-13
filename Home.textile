@@ -13,7 +13,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
   ** [[Basic Graph Traversals]]
 # Advanced Concepts
   ** [[Gremlin Extension Functions]]
-  ** Complex Graph Traversals
+  ** [[Complex Graph Traversals]]
     **** Constrained Spreading Activation
     **** Grammar-Based Random Walkers
     **** Other Graph Analysis Algorithms
