@@ -155,17 +155,18 @@ bc. gremlin> g:dedup(./outE[g:includes($labels,./@label)]/inV/outE[@label=sail:n
 ==>Vince Welnick
 ==>Ron "Pigpen" McKernan
 
-For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 25 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
+For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 5 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
 
-bc. g:p()[g:p($e := 1.0)][g:p($m := g:map())][g:p($_ := g:id-v('http://dbpedia.org/resource/Grateful_Dead'))]
-repeat 25
-  $_ := ./outE[g:includes($labels, ./@label)]/inV[g:rand-real() > 0.5d][g:print(.)][g:p(g:op-value('+',$m,./outE[@label=sail:ns('foaf:name')]/inV/@value,$e))]
+bc. g:p()[g:p($e := 1.0d)][g:p($m := g:map())][g:p($_ := g:id-v('http://dbpedia.org/resource/Grateful_Dead'))]
+repeat 100
+  $_ := ./outE[g:includes($labels, ./@label)]/inV[g:rand-real() < $e][g:print(.)][g:p(g:op-value('+',$m,./outE[@label=sail:ns('foaf:name')]/inV/@value,$e))]
   $e := $e * 0.85
 end
 
 The results of the spreading activation are stored in the map referenced by @$m@. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
-bc. gremlin> g:sort($m,'value',true())
+bc. gremlin> g:remove($m,null) 
+gremlin> g:sort($m,'value',true)
 ==>Bob Dylan=1.0076307595947895
 ==>Jerry Garcia Acoustic Band=0.5220062499999999
 ==>Jerry Garcia Band=0.4437053124999999
@@ -201,7 +202,7 @@ For those familiar with the Grateful Dead, this is a good representation of rela
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/structures-processes.jpg!
 
-Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set @$artist_uri@ to another band. For example, try:
+Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set @$_@ to another band. For example, try:
 
 * "http://dbpedia.org/resource/The_Postal_Service":http://dbpedia.org/resource/The_Postal_Service
 * "http://dbpedia.org/resource/Ryan_Adams":http://dbpedia.org/resource/Ryan_Adams (not Brian Adams)
