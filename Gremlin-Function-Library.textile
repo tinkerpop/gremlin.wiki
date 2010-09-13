@@ -24,9 +24,9 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:difference(object, object+)@
   ** @boolean g:except(object)@ [*path*]
   ** @list g:flatten(object+)@
-  ** @object g:get(list | map | element, object, object)
+  ** @object g:get(list | map | element, object, object)@
   ** @boolean g:includes(object, object)@
-  ** @set g:intersect(object, object+)
+  ** @set g:intersect(object, object+)@
   ** @list g:keys(map)@
   ** @list g:list(object*)@
   ** @map g:map(object*)@
@@ -34,7 +34,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:retain(object)@ [*path*]
   ** @set g:set(object*)@
   ** @map g:sort(iterable | map, string, boolean)@
-  ** @set g:union(object, object+)
+  ** @set g:union(object, object+)@
   ** @list g:values(map)@
 # "Input/Output":#io_functions
  ** @boolean g:print(object*)@
@@ -66,7 +66,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
 # "Utility Functions":#utility_functions
   ** @object g:assign(string, object)@ 
   ** @object g:from-json(string)@
-  ** @iterable g:g(iterable)
+  ** @iterable g:g(iterable)@
   ** @boolean g:p(object*)@
   ** @double g:time(number?)@
   ** @string g:to-json(object)@
