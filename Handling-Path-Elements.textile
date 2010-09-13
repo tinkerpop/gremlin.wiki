@@ -9,43 +9,43 @@ gremlin> ./@name
 
 Lets find all the vertices connected to the Dark Star vertex. However, for the sake of brevity, instead of displaying all these vertices, lets just display the count.
 
-bc. gremlin> count(./outEdges/inVertex)
+bc. gremlin> count(./outE/inV)
 ==>36.0
 
 The collection of vertices adjacent to the Dark Star vertex does not contain duplicates. This can be demonstrated by the following example. This example uses the @g:set()@ function to create a non-duplicate set of the results of the path expression.
 
-bc. gremlin> count(g:set(./outEdges/inVertex))               
+bc. gremlin> count(g:set(./outE/inV))               
 ==>36.0
 
 Now, lets find all the vertices adjacent to those vertices adjacent to the Dark Star vertex.
 
-bc. gremlin> count(./outEdges/inVertex/outEdges/inVertex)
+bc. gremlin> count(./outE/inV/outE/inV)
 ==>1629.0
 
 This result has duplicates. For one, there are only 809 vertices in the graph. Lets call the first collection of adjacent vertices to Dark Star collection @A@. Lets call the second collection of adjacent vertices to collection @A@ collection @B@. With respects to the 1629 vertices returned in the previous example (collection @B@), what happened is that the out-edges emanating from @A@ point to many of the same vertices. Thus, @B@ repeats vertices. How many unique vertices are there in @B@?
 
-bc. gremlin> count(g:set(./outEdges/inVertex/outEdges/inVertex))
+bc. gremlin> count(g:set(./outE/inV/outE/inV))
 ==>271.0
 
 Its possible to ensure no duplicates using @( )@ grouping.
 
-bc. gremlin> count((./outEdges/inVertex/outEdges/inVertex)/.)
+bc. gremlin> count((./outE/inV/outE/inV)/.)
 ==>271.0
 
 This is important because as a path is traversed, and with the potential for graphs having loops, its possible to run into a combinatorial explosion as the same vertices are traversed over and over again. Thus, its important to be aware of when duplicates exist in sub-sections of a path expression.
 
-bc. gremlin> count(./outEdges/inVertex/outEdges/inVertex/outEdges/inVertex)
+bc. gremlin> count(./outE/inV/outE/inV/outE/inV)
 ==>70307.0
-gremlin> count((./outEdges/inVertex/outEdges/inVertex)/outEdges/inVertex)
+gremlin> count((./outE/inV/outE/inV)/outE/inV)
 ==>7203.0
-gremlin> count(((./outEdges/inVertex/outEdges/inVertex)/outEdges/inVertex)/.)
+gremlin> count(((./outE/inV/outE/inV)/outE/inV)/.)
 ==>412.0
 
 Here is the same resulting behavior using @g:set()@.
 
-bc. gremlin> count(./outEdges/inVertex/outEdges/inVertex/outEdges/inVertex)
+bc. gremlin> count(./outE/inV/outE/inV/outE/inV)
 ==>70307.0
-gremlin> count(g:set(./outEdges/inVertex/outEdges/inVertex)/outEdges/inVertex)
+gremlin> count(g:set(./outE/inV/outE/inV)/outE/inV)
 ==>7203.0
-gremlin> count(g:set(./outEdges/inVertex/outEdges/inVertex/outEdges/inVertex))
+gremlin> count(g:set(./outE/inV/outE/inV/outE/inV))
 ==>412.0
