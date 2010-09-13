@@ -11,3 +11,4 @@ The Gremlin type system is simple. The following diagram represents each type in
 * String: A string is an array of characters.
 * List: A list is an ordered collection of potentially duplicate elements.
 * Set: A set is an unordered collection of unique elements.
+* Map: A map is a functional map from a set of keys to a collection of values.
