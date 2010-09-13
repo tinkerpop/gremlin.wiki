@@ -41,6 +41,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** [[Traversing an RDF Graph]]
     **** [[SPARQL vs. Gremlin]]
   ** [[MongoDB Document Database]]
+    **** [[Traversing a Mongo Graph]]
 # Conclusion
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
