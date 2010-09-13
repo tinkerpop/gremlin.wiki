@@ -16,7 +16,7 @@ bc. path string
   statement*
   end
 
-The @string@ component is the name of the path and the @statement*@ body the algorithm to execute when this path is used in an expression. In many ways, a path definition looks like a function. However, unlike a function, it has no arguments. In fact, it only takes one argument and that argument is the current path context object @.@ (see [[Path Context Objects]]). The variable @$_@ is automatically set for when the path definition is executed. Below is an example @path@.
+The @string@ component is the name of the path and the @statement*@ body the algorithm to execute when this path is used in an expression. In many ways, a path definition looks like a function. However, unlike a function, it has no arguments. In fact, it only takes one argument and that argument is the current path context object @.@ (see [[Path Context Objects]]). The variable @$_@ is automatically set  when the path definition is executed. Below is an example @path@.
 
 bc. path co-developer
   ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
