@@ -109,27 +109,10 @@ bc. <plugin>
                 <name>neo4jDirectory</name>
                 <value>/tmp/gremlin_test</value>
             </property>
-            <!-- SESAME TEST PROPERTIES -->
+            <!-- SAIL TEST PROPERTIES -->
             <property>
-                <name>testSesame</name>
+                <name>testSail</name>
                 <value>true</value>
-            </property>
-            <!-- MONGODB TEST PROPERTIES -->
-            <property>
-                <name>testMongoDB</name>
-                <value>true</value>
-            </property>
-            <property>
-                <name>mongoIP</name>
-                <value>127.0.0.1</value>
-            </property>
-            <property>
-                <name>mongoPort</name>
-                <value>27017</value>
-            </property>
-            <property>
-                <name>mongoDatabase</name>
-                <value>gremlin_test</value>
             </property>
         </systemProperties>
     </configuration>
