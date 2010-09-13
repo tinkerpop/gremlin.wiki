@@ -1,6 +1,6 @@
 Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. Gremlin wraps XPath with language constructs that make it "Turing-complete":http://en.wikipedia.org/wiki/Turing_completeness as well as oriented towards graph traversals. XPath is generalized from its intended use for traversing a document object model (tree structure). Gremlin applies XPath to graphs with an arbitrary topology. This section will present basic graph traversals by way of examples on the simple property graph diagrammed below.
 
-!http://tinkerpop.com/docs/graph-example-1.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/graph-example-1.jpg!
 
 In Gremlin, there exists a root list. This list can be a singleton. For example, assume a root list with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation. More specifically, XPath notation. For example, the current root is identified with the following expression.
 
