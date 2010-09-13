@@ -19,7 +19,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Language Statements]]
     **** [[Math Operations]]
   ** [[Basic Graph Traversals]]
-# Advanced Concepts
+# Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
@@ -31,10 +31,12 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Handling Path Elements]]
   ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
   ** JSON Input and Output
+* Advanced Concepts
   ** Modeling Other Graph Structures
     **** Modeling Conceptual Graphs
     **** [[Modeling HyperGraphs]]
     **** Modeling Nested Graphs
+  ** [[Graph Grammars and Automata]]
 # Graph Framework Connectors
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
@@ -67,7 +69,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
     **** [[Modeling Undirected and Unlabeled Graphs]]
 
-    **** [[Graph Grammars and Automata]]
     **** [[Grammar-Based Random Walkers]]
       ****** [[Spreading Activation]]
       ****** [[PageRank]]
