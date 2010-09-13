@@ -36,6 +36,7 @@ repeat 2500
   $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
   if count($_) > 0
     g:op-value('+',$m,$_[1]/@name, 1.0)
+    $_=$_[1]
   end
   if g:rand-real() > 0.85 or count($_) = 0
     $_ := g:key('type', 'song')[g:rand-nat()]
