@@ -127,7 +127,7 @@ gremlin> ./outE
 
 h3. SPARQL @list sail:sparql(graph?, string)@
 
-This function executes a "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ query on the provided SAIL-based graph. The results of the function is a list of maps. Each map provides a binding set from a string key to a vertex value for the desired wildcarded results. The graph used for the example below is diagrammed in [[Traversing an RDF Graph]].
+This function executes a "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ query on the provided SAIL-based graph. The results of the function is a list of maps. Each map provides a binding set from a string key to a vertex value for the desired wildcarded results. The graph used for the example below is diagrammed in [[Modeling RDF as a Property Graph]].
 
 bc. gremlin> $g
 ==>sailgraph[memorystore]
