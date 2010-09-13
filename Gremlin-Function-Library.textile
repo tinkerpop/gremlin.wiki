@@ -1,0 +1,759 @@
+Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure. These functions are broken into groups and presented below. Some of these functions have been denoted as *path* functions. [[Path functions]] can be used in-line with a path expression in order to consume intermediate results and, potentially, alter the flow of a traversal.
+
+The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with a namespace prefix of @g@.
+
+# "Variable Functions":#variable_functions
+  ** @object g:assign(string, object)@
+  ** @boolean g:assign(string)@ (*path*)
+  ** @boolean g:unassign(string)@ (*path*)
+# "Graph Functions":#graph_functions
+  ** @vertex g:id(graph, object)@
+  ** @set g:key(graph, string, object)@
+  ** @vertex g:add-v(graph, object?)@
+  ** @edge g:add-e(graph, object?, vertex, string, vertex)@
+  ** @boolean g:remove-ve(graph, [element | list]+)@ (*path*)
+  ** @boolean g:add-idx(graph, [string | list]?)@
+  ** @boolean g:remove-idx(graph, [string | list]?)@
+  ** @boolean g:load(graph, string)@
+  ** @boolean g:shutdown(graph)@
+# "Element Functions":#element_functions
+  ** @set g:keys(element)@
+  ** @list g:values(element)@
+  ** @map g:map(element)@
+# "List Functions":#list_functions
+  ** @list g:list(object?)@
+  ** @list g:dedup(list)@
+  ** @list g:union(object, object+)@
+  ** @list g:intersect(object, object+)@
+  ** @list g:difference(object, object+)@
+  ** @boolean g:retain(object+)@ (*path*)
+  ** @boolean g:except(object+)@ (*path*)
+  ** @list g:append(object, object+)@
+  ** @list g:remove(object, object+)@
+  ** @object g:get(list, number?,)@
+  ** @object g:add-value(list, number, number?)@ (*path*)
+  ** @object g:mult-value(list, number, number?)@ (*path*)
+  ** @object g:assign(list, number, object)@
+  ** @boolean g:assign-index(list, number)@ (*path*)
+  ** @boolean g:assign-value(list, object)@ (*path*)
+  ** @object g:unassign(list, number)@
+  ** @list g:sort(list, boolean)@
+# "Map Functions":#map_functions
+  ** @map g:map()@
+  ** @set g:keys(map)@
+  ** @list g:values(map)@
+  ** @object g:get(map, object)@
+  ** @object g:add-value(map, object?, number)@ (*path*)
+  ** @object g:mult-value(map, object? number)@ (*path*)
+  ** @object g:assign(map, object, object)@
+  ** @boolean g:assign-key(map, object)@ (*path*)
+  ** @boolean g:assign-value(map, object)@ (*path*)
+  ** @object g:unassign(map, object)@
+  ** @map g:sort(map, string, boolean)@
+# "Number Functions":#number_functions
+  ** @number g:rand-nat(number?)@ (*path*)
+  ** @number g:rand-real()@
+# "Flow Control Functions":#flow_control_functions
+  ** @boolean g:cont(boolean)@ (*path*)
+  ** @boolean g:halt(boolean)@ (*path*)
+# "Utility Functions":#utility_functions
+  ** @string g:type(object)@
+  ** @boolean g:print(object*)@ (*path*)
+  ** @number g:time(number?)@
+
+h2(#variable_functions). Variable Functions
+
+h3. Assign @object g:assign(string, object)@
+
+This function assigns a value to a variable. The provided variable must be a string representation of the variable name. The @:=@ operation effects the same result as this function.
+
+bc. gremlin> g:assign('$i', 6)
+==>6.0
+gremlin> $i := 6
+==>6.0
+
+h3. Assign @boolean g:assign(string)@ (*path*)
+
+This function assigns a value to a variable. That provided variable must be a string representation of the variable name. Within a path expression, the @g:assign@ function is useful for updating variables in mid-path. It is important to use parenthesis appropriately in order to assign variables for aggregated results. The two examples below demonstrate the effect of parenthesis use.
+
+bc. gremlin> ./outE/inV[g:assign('$i')]/outE
+==>e[10][4-created->5]
+==>e[11][4-created->3]
+gremlin> $i
+==>v[4]
+
+bc. gremlin> (./outE/inV)[g:assign('$i')]/outE
+==>e[10][4-created->5]
+==>e[11][4-created->3]
+gremlin> $i                                            
+==>v[2]
+==>v[3]
+==>v[4]
+
+h3. Unassign @boolean g:unassign(string)@
+
+This function deallocates memory for a provide variable. The provided variable must be the string representation of the variable name.
+
+bc. gremlin> g:unassign('$i')
+==>true
+
+h2(#graph_functions). Graph Functions
+
+h3. Id  @vertex g:id(graph, object)@
+
+This function retrieves a vertex from a graph based on its provided object id.
+
+bc. gremlin> g:id($g, '10')
+==>v[10]
+
+h3. Key @set g:id(graph, string, object)@
+
+This function retrieves the set of elements from a graph's index based on their properties as identified by the key/value arguments. 
+
+bc. gremlin> g:key($g, 'name', 'marko')        
+==>v[1]
+gremlin> g:key($g, 'lang', 'java') 
+==>v[3]
+==>v[5]
+gremlin> $e := g:add-e($g, $_last[1], 'imports', $_last[2])
+==>e[0][3-imports->5]
+gremlin> $e/@import_type := 'package'
+==>package
+gremlin> g:key($g, 'import_type', 'package')
+==>e[0][3-imports->5]
+
+h3. Add Vertex @vertex g:add-v(graph, object?)@
+
+This function adds a vertex to the provided graph. If an object is provided as the second argument, that object is attempted to be used as the id of the vertex.
+
+bc. gremlin> $g
+==>tinkergraph[vertices:0]
+gremlin> g:add-v($g,'1')
+==>v[1]
+gremlin> g:add-v($g)    
+==>v[2]
+
+h3. Add Edge @edge g:add-e(graph, object?, vertex, string, vertex)@
+
+This function adds an edge to the provided graph. If an object is provided as the second argument, that object is attempted to be used as the id of the edge.
+
+bc. gremlin> $v1
+==>v[1]
+gremlin> $v2
+==>v[2]
+gremlin> g:add-e($g,'1',$v1,'knows',$v2)
+==>e[1][1-knows->2]
+gremlin> g:add-e($g,$v1,'works_with',$v2)
+==>e[2][1-works_with->2]
+
+h3. Remove Vertex Edge @boolean g:remove-ve(graph, [element | list]+)@ (*path*)
+
+This function can be used to remove vertices and/or edges from a graph. If no elements or element lists are provided, then those elements that are in the path context are removed from the graph.
+
+bc. gremlin> $v1
+==>v[1]
+gremlin> $e1
+==>e[1][1-knows->2]
+gremlin> $v2/inE
+==>e[2][1-works_with->2]
+==>e[1][1-knows->2]
+gremlin> g:remove-ve($g, $e1)
+==>true
+gremlin> $v2/inE         
+==>e[2][1-works_with->2]
+gremlin> g:remove-ve($g, $v1)
+==>true
+gremlin> $v2/inE  
+
+h3. Add Index @boolean g:add-idx(graph, [string | list]?)@
+
+This function adds a key or set of keys to be used for indexing elements in the graph. If second argument is provided, then all element keys will be indexed.
+
+bc. gremlin> g:remove-idx($g)
+==>true
+gremlin> $v := g:add-v($g, '1') 
+==>v[1]
+gremlin> $v/@name := 'marko'
+==>marko
+gremlin> $v/@age := 29      
+==>29.0
+gremlin> g:key($g, 'name', 'marko')
+gremlin> g:add-idx($g, 'name')
+==>true
+gremlin> $v/@name := 'marko'       
+==>marko
+gremlin> g:key($g, 'name', 'marko')
+==>v[1]
+gremlin> g:key($g, 'age', '29')    
+gremlin> 
+
+h3. Remove Index @boolean g:remove-idx(graph, [string | list]?)@
+
+h3. Load @boolean g:load(graph, string)@
+
+This function loads a GraphML representation of a graph into the provided graph object.
+
+bc. gremlin> $g                    
+==>tinkergraph[vertices:0]
+gremlin> g:load($g, 'graph-example-1.xml')
+==>true
+gremlin> $g
+==>tinkergraph[vertices:6]
+
+h3. Shutdown @boolean g:shutdown(graph)@
+
+This function shutdowns a graph instance. For in-memory graphs like TinkerGraph, this is not required. For disk-based graphs, this is necessary to ensure a proper shutdown.
+
+bc. gremlin> g:shutdown($g)                    
+==>true
+
+h2(#element_functions). Element Functions
+
+h3. Map @set g:map(element)@
+
+This function returns a new map that is created from the element's (i.e. vertex or edge) properties.
+
+bc. gremlin> .
+==>v[1]
+gremlin> g:map(.)
+==>name=marko
+==>age=29
+
+
+h3. Keys @set g:keys(element)@
+
+This function returns a set of all the keys used in the provided element.
+
+bc. gremlin> .
+==>v[1]
+gremlin> g:keys(.)
+==>age
+==>name
+
+
+h3. Values @list g:values(element)@
+
+This function returns a list of all the values used in the provided element.
+
+bc. gremlin> .
+==>v[1]
+gremlin> g:values(.)
+==>29
+==>marko
+
+h2(#list_functions). List Functions
+
+h3. List @list g:list(object?)@
+
+This function creates an empty list. A list is an ordered collection of objects. Lists allow duplicates.
+
+bc. gremlin> g:list()        
+
+If this function is provided an object, then it returns a list. If the argument object is a list, then the provided list is turned into a list (an exact copy of the original list).
+
+bc. gremlin> g:list(1)
+==>1.0
+
+h3. Deduplicate @set g:dedup(list)@
+
+This function removes duplicates in a list.
+
+bc. gremlin> $i
+==>1.0
+==>2.0
+==>2.0
+==>3.0
+gremlin> g:dedup($i)
+==>3.0
+==>2.0
+==>1.0
+
+h3. Union @list g:union(object, object+)@
+
+This function takes two or more objects and returns a non-duplicate list containing those objects. If any of the arguments are lists, then the individual objects of that list are unioned together. In other words, a set containing non-list objects is returned.
+
+bc. gremlin> $i := g:union(1,2)
+==>2.0
+==>1.0
+gremlin> g:union($i,2,2,3) 
+==>3.0
+==>2.0
+==>1.0
+
+h3. Intersection @list g:intersect(object, object+)@
+
+This function takes two or more objects and returns a non-duplicate list containing their intersection. If any of the arguments are lists, then the individual objects of that list are intersected. In other words, a set containing non-list objects is returned.
+
+bc. gremlin> $i := g:union(1,2,3)
+==>3.0
+==>2.0
+==>1.0
+gremlin> $j := g:union(2,3,4)
+==>3.0
+==>2.0
+==>4.0
+gremlin> g:intersect($i,$j)        
+==>3.0
+==>2.0
+gremlin> g:intersect($i,$j,2)
+==>2.0
+
+h3. Difference @list g:difference(object, object+)@
+
+This function takes two or more objects and returns a non-duplicate list containing the first object (as a list) minus all the objects in the remaining arguments. If any of the arguments are lists, then the individual objects of that list are utilized in the set-minus. In other words, a list containing non-list objects is returned.
+
+bc. gremlin> $i := g:union(1,2,3)                      
+==>3.0
+==>2.0
+==>1.0
+gremlin> g:difference($i,1,2)
+==>3.0
+
+h3. Retain @boolean g:retain(object+)@ (*path*)
+
+This function will only allow those mid-path results that are the arguments or in the arguments (if an argument is a list) through to the next step in the path. In other words, @g:retain@ is an in-path intersection.
+
+bc. gremlin> $i
+==>v[2]
+==>e[9][1-created->3]
+gremlin> ./outE[g:retain($i)]
+==>e[9][1-created->3]
+
+h3. Except @boolean g:except(object+)@ (*path*)
+
+This function will not allow those mid-path results that are the provided arguments or in the provided arguments (if an argument is a list) through to the next step in the path. In other words, @g:except@ is an in-path difference/set-minus.
+
+bc. gremlin> $i
+==>v[2]
+==>e[9][1-created->3]
+gremlin> ./outE[g:except($i)]
+==>e[7][1-knows->2]
+==>e[8][1-knows->4]
+
+h3. Append @list g:append(object, object*)@
+
+This function takes two or more objects and returns a list containing those objects. If any of the arguments are lists, then the individual objects of those lists are appended together. In other words, a list containing non-list objects is returned.
+
+bc. gremlin> $i := g:append(1,2)  
+==>1.0
+==>2.0
+gremlin> g:append($i,3,4)   
+==>1.0
+==>2.0
+==>3.0
+==>4.0
+
+h3. Remove @list g:remove(object,object*)@
+
+This function takes two or more objects and returns the a list representation of the first object minus the objects in all the remaining arguments. If any of the latter arguments are lists, then the individual objects of those lists are removed from the first object list.
+
+bc. gremlin> $i := g:append(1,2,3)      
+==>1.0
+==>2.0
+==>3.0
+gremlin> g:remove($i,2,3)           
+==>1.0
+
+h3. Get @object g:get(list,number)@
+
+This function returns the object in the list indexed by the provided number. Note that the index starts at 1. This function is equivalent to calling the @list[number]@ XPath expression.
+
+bc. gremlin> $i := g:append(1,'marko',3)
+==>1.0
+==>marko
+==>3.0
+gremlin> g:get($i,2)
+==>marko
+gremlin> $i[2]
+==>marko
+
+h3. Add Value @object g:add-value(list, number, number?)@ (*path*)
+
+This function adds a value to a list value given an index. The indexed values whose value are added to are either provided in the argument or taken from the path context objects.
+
+bc. gremlin> $i := g:append(1,2,3,4)
+==>1.0
+==>2.0
+==>3.0
+==>4.0
+gremlin> $i := g:append(1,2,3,4)
+==>1.0
+==>2.0
+==>3.0
+==>4.0
+gremlin> g:add-value($i,1,1000)
+==>1001.0
+gremlin> $i
+==>1001.0
+==>2.0
+==>3.0
+==>4.0
+gremlin> g:append(2,3)[g:add-value($i, 50)]  
+==>2.0
+==>3.0
+gremlin> $i
+==>1001.0
+==>52.0
+==>53.0
+==>4.0
+
+h3. Multiply Value @object g:mult-value(list, number, number?)@ (*path*)
+
+h3. Assign @object g:assign(list,number,object)@
+
+This function sets the object in the list indexed by the provided number to the provided object. Note that the index starts at 1. This function is equivalent to calling the @list[number] := object@ XPath expression.
+
+bc. gremlin> $i := g:append(1,'marko',3)
+==>1.0
+==>marko
+==>3.0
+gremlin> g:assign($i,2,'josh')
+==>josh
+gremlin> $i
+==>1.0
+==>josh
+==>3.0
+gremlin> $i[2] := 'peter'           
+==>peter
+gremlin> $i
+==>1.0
+==>peter
+==>3.0
+
+h3. Assign Index @boolean g:assign-index(list,number)@ (*path*)
+
+This function assigns the incoming path context object to the provided list and index.
+
+bc. gremlin> $i := g:append(1,2,3)
+==>1.0
+==>2.0
+==>3.0
+gremlin> 'marko'[g:assign-index($i,3)]
+==>marko
+gremlin> $i
+==>1.0
+==>2.0
+==>marko
+
+h3. Assign Value @boolean g:assign-value(list,object)@ (*path*)
+
+This function assigns the provided object value to the list given the index provided by the incoming path context object.
+
+bc. gremlin>  $i := g:append(1,2,3)       
+==>1.0
+==>2.0
+==>3.0
+gremlin> g:append(1,2)[g:assign-value($i,'josh')]
+==>1.0
+==>2.0
+gremlin> $i
+==>josh
+==>josh
+==>3.0
+
+h3. Unassign @object g:unassign(list,number)@
+
+This function removes the element in the list indexed by the provided number. Note that the index starts at 1.
+
+bc. gremlin> $i := g:append(1,'marko',3)
+==>1.0
+==>marko
+==>3.0
+gremlin> g:unassign($i,2)
+==>marko
+gremlin> $i
+==>1.0
+==>3.0
+
+h3. Sort @list g:sort(list, boolean)@
+
+This function sorts a list when the values of the list can be compared. The boolean parameter, if true, reverse sorts the list. Note that a new list is created --- the original list is not altered.
+
+bc. gremlin> $i := g:append(2,3,1) 
+==>2.0
+==>3.0
+==>1.0
+gremlin> g:sort($i,true())
+==>3.0
+==>2.0
+==>1.0
+gremlin> g:sort($i,false())
+==>1.0
+==>2.0
+==>3.0
+gremlin> $i
+==>2.0
+==>3.0
+==>1.0
+
+h2(#map_functions). Map Functions
+
+h3. Map @map g:map()@
+
+This function creates an empty map. A map is an unordered collection of object pairs. Maps can not have duplicate keys.
+
+bc. gremlin> g:map()
+
+h3. Keys @set g:keys(map)@
+
+This function returns a set of all the keys used in the provided map.
+
+bc. gremlin> $m
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:keys($m)
+==>marko
+==>peter
+==>josh
+
+h3. Values @list g:values(map)@
+
+This function returns a list of all the values used in the provided map.
+
+bc. gremlin> $m           
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:values($m)
+==>1.0
+==>3.0
+==>2.0
+
+h3. Get @object g:get(map,object)@
+
+This function returns the element in the list indexed by the provided key object. For maps with *string* keys, this function is equivalent to calling the map/@object XPath expression.
+
+bc. gremlin> $m           
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:get($m,'marko')
+==>1.0
+gremlin> $m/@marko
+==>1.0
+
+h3. Add Value @object g:add-value(map, object?, number)@ (*path*)
+
+This function adds a value to a map value given a key. The key values to added value to are either provided in the argument or taken from the path context objects.
+
+bc. gremlin> $m
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:add-value($m, 'peter', -1)
+==>2.0
+gremlin> $m
+==>marko=1.0
+==>peter=2.0
+==>josh=2.0
+gremlin> g:append('marko','josh')[g:add-value($m,1000)]
+==>marko
+==>josh
+gremlin> $m
+==>marko=1001.0
+==>peter=2.0
+==>josh=1002.0
+
+h3. Multiply Value @object g:mult-value(map, object?, number)@ (*path*)
+
+h3. Assign @object g:assign(map,object,object)@
+
+This function assign the the map key the provided object value. For maps with *string* keys, this function is equivalent to calling the map/@object := object XPath expression.
+
+bc. gremlin> $m           
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:assign($m,'marko',2)
+==>2.0
+gremlin> $m/@marko
+==>2.0
+gremlin> $m
+==>marko=2.0
+==>peter=3.0
+==>josh=2.0
+gremlin> $m/@marko := 1000
+==>1000.0
+gremlin> $m
+==>marko=1000.0
+==>peter=3.0
+==>josh=2.0
+
+h3. Assign Key @boolean g:assign-key(map,object)@ (*path*)
+
+This function assigns the incoming path context object to the provided map with the provided key.
+
+bc. gremlin> $m
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> (1+5)[g:assign-key($m,'marko')]
+==>6.0
+gremlin> $m
+==>marko=6.0
+==>peter=3.0
+==>josh=2.0
+
+h3. Assign Value @boolean g:assign-value(map,object)@ (*path*)
+
+This function uses the incoming path context object as the key to the provided map and value.
+
+bc. gremlin> $m
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> 'marko'[g:assign-value($m,1+5)]
+==>marko
+gremlin> $m                             
+==>marko=6.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:append('peter','jen')[g:assign-value($m,1000)]
+==>peter
+==>jen
+gremlin> $m
+==>marko=6.0
+==>peter=1000.0
+==>jen=1000.0
+==>josh=2.0
+
+h3. Unassign @object g:unassign(map,object)@
+
+This function removes the value in the map indexed by the provided key object.
+
+bc. gremlin> $m           
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:unassign($m,'marko')
+==>1.0
+gremlin> $m
+==>peter=3.0
+==>josh=2.0
+
+h3. Sort @map g:sort(map, string, boolean)@
+
+This function sorts a map by its keys or its values. The second string parameter should be either 'key' or 'value' to denote which part of the map to sort by. The boolean parameter, if true, reverse sorts the map. Note that a new map is created --- the original map is not altered.
+
+bc. gremlin> $m
+==>marko=2.0
+==>peter=3.0
+==>josh=1.0
+gremlin> g:sort($m,'value',true())
+==>peter=3.0
+==>marko=2.0
+==>josh=1.0
+gremlin> g:sort($m,'key',false()) 
+==>josh=1.0
+==>marko=2.0
+==>peter=3.0
+gremlin> $m
+==>marko=2.0
+==>peter=3.0
+==>josh=1.0
+
+
+h2(#number_functions). Number Functions
+
+h3. Random Natural @number g:rand-nat(number?)@ (*path*)
+
+This function returns a number between 1 and the provided number.
+
+bc. gremlin> g:rand-nat(10)
+==>7
+gremlin> g:rand-nat(10)
+==>9
+
+If no number is provided, then it returns a number between 1 and the number of elements currently in the context. Thus, it is useful for selecting a single element in a set and has applications to random walks on graphs.
+
+bc. gremlin> ./outE[g:rand-nat()]
+==>e[8][1-knows->4]
+gremlin> ./outE[g:rand-nat()]
+==>e[7][1-knows->2]
+
+h3. Random Real @number g:rand-real()@
+
+This function will return a real value between 0 and 1.
+
+bc. gremlin> g:rand-real()
+==>0.38383379089246306
+gremlin> g:rand-real()
+==>0.09625979405897689
+gremlin> g:rand-real()
+==>0.638947099433485
+
+
+h2(#flow_control_functions). Flow Control Functions
+
+h3. Continue @boolean g:cont(boolean)@ (*path*)
+
+This function will either continue or halt a path. This function is useful for performing in-path @if@ statements. In the example below, if the argument passed into @g:cont@ is false, then the remainder of the path is not evaluated.
+
+bc. gremlin> $i := 9            
+==>9.0
+gremlin> ./outE/inV[g:cont($i < 10)]/outE
+==>e[10][4-created->5]
+==>e[11][4-created->3]
+
+h3. Halt @boolean g:halt(boolean)@ (*path*)
+
+This function is the opposite of the @g:cont@ function. In certain circumstances, the semantics of "halting" a path evaluation is more intuitive than continuing a path evaluation.
+
+bc. gremlin> $i := 9
+==>9.0
+gremlin> ./outE/inV[g:cont($i >= 10)]/outE
+
+
+h2(#utility_functions). Utility Functions
+
+h3. Type Check @string g:type(object)@
+
+This function returns a string representation of the object type.
+
+bc. gremlin> g:type('marko')
+==>string
+gremlin> g:type(1+2)       
+==>number
+gremlin> g:type(/outE)
+==>list
+gremlin> g:type(/outE[1])
+==>edge
+gremlin> g:type(/outE/inV)
+==>list
+gremlin> g:type((/outE/inV)[1])
+==>vertex
+
+h3. Print @boolean g:print(object*)@ (*path*)
+
+This function prints a string representation of the provided argument objects. If no objects are provided, what is printed is the objects of the current path context.
+
+gremlin> g:print('marko')
+marko
+==>true
+gremlin> g:print(1,'marko',g:set())
+1.0
+marko
+[]
+==>true
+gremlin> (1+2)[g:print()]
+3.0
+==>3.0
+
+h3. Time @number g:time(number?)@
+
+This function handles the current system time in milliseconds. If no number parameter is provided, then what is returned is the current system time in milliseconds. If the a number parameter is provided, it should represent time in milliseconds. What is returned is the number of milliseconds since that provided time.
+
+bc. gremlin> g:time()
+==>1.260118574947E12
+gremlin> g:time()
+==>1.260118576643E12
+
+bc. gremlin> $x := g:time()
+==>1.260118593748E12
+gremlin> g:time($x)
+==>4464.0
+gremlin> g:time($x)
+==>6207.0
+gremlin> g:time($x)
+==>7616.0
