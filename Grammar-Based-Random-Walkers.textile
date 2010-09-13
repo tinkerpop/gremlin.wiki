@@ -48,7 +48,7 @@ Grammar-based random walkers are automata that are made to recognize a graph gen
 
 bc. ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 
-The function @g:rand-nat()@ returns a randomly generated natural number (i.e. a positive integer) that is in the range of 1 to the size of the edge set returned by the previous path component (see [[Gremlin Extension Functions]]). Thus, a single @created@ edge is chosen. The same behavior occurs later when selecting an incoming @created@ edge out of @lop@.
+The function @g:rand-nat()@ returns a randomly generated natural number (i.e. a positive integer) that is in the range of 1 to the size of the edge set returned by the previous path component (see [[Gremlin Function Library]]). Thus, a single @created@ edge is chosen. The same behavior occurs later when selecting an incoming @created@ edge out of @lop@.
 
 bc. gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 ==>v[4]
