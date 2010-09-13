@@ -19,9 +19,13 @@ gremlin> $j := 'self'
 gremlin> concat($i, ' ', $j)
 ==>goodbye self
 
-We will use a built-in graph for our examples. This simple, 6 vertex/6 edge, built-in graph is provided with TinkerGraph and is fully diagrammed in [[Defining a Property Graph]]. This graph can be loaded at any time using the provided @tg:open-tg()@ function.
+We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and is fully diagrammed in [[Defining a Property Graph]].
 
-bc. gremlin> $g := tg:open-tg()
+bc. gremlin> $g := tg:open()                                                                        
+==>tinkergraph[vertices:0]
+gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')
+==>true
+gremlin> $g
 ==>tinkergraph[vertices:6]
 gremlin> g:type($g)
 ==>graph
