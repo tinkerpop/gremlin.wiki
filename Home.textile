@@ -20,7 +20,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Math Operations]]
   ** [[Basic Graph Traversals]]
 # Advanced Concepts
-  ** [[Path Context Objects]]
+  ** [[Path Object]]
   ** [[Path Functions]]
   ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
