@@ -1,0 +1,76 @@
+Welcome to Gremlin. Gremlin is a domain specific programming language for "graphs":http://en.wikipedia.org/wiki/Graph. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with property graphs which are defined in the [[Defining a Property Graph]] section of this documentation. More specifically, Gremlin has an abstract interface that enables it to be connected to various underling graph frameworks. The current distribution of Gremlin comes with built connectors for the "Neo4j":http://neo4j.org/ graph database, "Sesame-2.0":http://www.openrdf.org/ SAIL-enabled quad stores, and a homegrown, in-memory property graph framework known as TinkerGraph.
+
+There are two ways of using Gremlin. Through the provided Gremlin console or through its Java API. This "getting started," section will use the Gremlin console to explain the basic of loading up Gremlin and doing some operations.
+
+Gremlin comes with a shell script to load the Gremlin console up in Unix-based systems.
+
+bc. marko$ ./gremlin.sh 
+         \,,,/
+         (o o)
+-----oOOo-(_)-oOOo-----
+gremlin> 
+
+Thats it. The Gremlin interpreter is loaded and reader for commands.
+
+bc. gremlin> $i := 'goodbye'
+==>goodbye
+gremlin> $j := 'self'
+==>self
+gremlin> concat($i, ' ', $j)
+==>goodbye self
+
+We will use a built in graph for our examples. This graph is diagrammed in [[Defining a Property Graph]].
+
+bc. gremlin> $g := tg:open_tg()
+==>tinkergraph[vertices:6]
+gremlin> g:type($g)
+==>graph
+gremlin> # the reserved variable $_ is the root vertex set   
+gremlin> $_ := g:id($g,'1')
+==>v[1]
+gremlin> g:keys(.)
+==>age
+==>name
+gremlin> # use the at symbol to refer to properties of a particular vertex or edge
+gremlin> ./@name
+==>marko
+gremlin> ./@age
+==>29
+gremlin> # lets do a walk from the '1' marko vertex to its out going edges.
+gremlin> ./outEdges
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+gremlin> # what are the weight values on those edges
+gremlin> ./outEdges/@weight
+==>0.5
+==>0.4
+==>1.0
+gremlin> # lets only traverse to the vertices on the ends of those edges that have a weight that is less than 1.0
+gremlin> ./outEdges[@weight < 1.0]/inVertex
+==>v[2]
+==>v[3]
+gremlin> # lets make these vertices the new root set.
+gremlin> # $_last is a reserved variable that is the last result computed.
+gremlin> $_ := $_last
+==>v[2]
+==>v[3]
+gremlin> # lets check the property values on these vertices.
+gremlin> g:values($_[1])
+==>27
+==>vadas
+gremlin> g:values($_[2])
+==>lop
+==>java
+gremlin> # lets get their incoming edge sets.
+gremlin> ./inEdges
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[11][4-created->3]
+==>e[12][6-created->3]
+gremlin> ./inEdges[@label='knows']
+==>e[7][1-knows->2]
+gremlin> ./inEdges[@label='knows']/outVertex/@name
+==>marko
+
+These are some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements  (e.g. @if/else@, @foreach@, @while@, etc.), extension functions (e.g. @union(a,b)@, @retain(a)@, @rand_real()@, etc.), and their use in performing graph algorithms on complicated graph structures.
