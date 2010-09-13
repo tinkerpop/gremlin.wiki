@@ -34,6 +34,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
   ** [[The General Graph Model]]
     **** [[GraphML Reader and Writer Library]]
     **** [[The General Graph Model Test Suite]]
+    **** Using Gremlin Through Java
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
     **** [[Traversing a Neo Graph]]
