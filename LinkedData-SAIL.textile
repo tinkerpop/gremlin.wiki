@@ -24,7 +24,7 @@ bc. gremlin> ./outE[@label=sail:ns('foaf:knows')]
 ==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
 ==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
 
-What just happened is that the URI "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 was resolved. You can resolve a URI by clicking on the link in your web browser. The RDF document that is returned is the same RDF document processed by Gremlin. All the quads in that document are stored in an RDF graph on your local machine. This process can continue indefinitely as you walk the Web of Data.
+What just happened is that the URI "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 was resolved. You can resolve a Linked Data URI by clicking on the link in your web browser. The RDF document that is returned is the same RDF document processed by Gremlin. All the quads in that document are stored in an RDF graph on your local machine. This provides links from Chris Bizer's URI to other URIs and lilterals according to various URI predicates. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin.
 
 Lets add the @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/@ URI namespace to the SAIL so as to make the results look cleaner.
 
