@@ -177,7 +177,7 @@ Running com.tinkerpop.gremlin.functions.graph.IdFunctionTest
 
 h2(#run). Running Gremlin
 
-Once you have a compiled version of the source code on your local machine, you can either use the @gremlin-xx.jar@ as a dependency in another one of your projects, or use the shell script that comes with Gremlin to work in the Gremlin console.
+Once Gremlin is built, you will have created @gremlin-xx.jar@ and @gremlin-xx-standalone.jar@ in the @target/@ directory. The standalone has all the jar dependencies included. You can either use the @gremlin-xx.jar@ as a dependency in another one of your projects, or use the shell script that comes with Gremlin to work in the Gremlin console. Finally, the Gremlin JavaDoc can be found in @target/site/apidocs/@ if you execute the @mvn site@ command.
 
 bc. marko$ ./gremlin.sh 
          \,,,/
