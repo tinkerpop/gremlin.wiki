@@ -71,7 +71,7 @@ gremlin> (./outE/@weight)[g:prob()]
 gremlin> (./outE/@weight)[g:prob()]
 ==>1.0
 
-When no argument list is provided to @g:prob(?list)@, it is assumed that the current path context object is the list of numbers to use. Finally, lets use this function to traverse to a new vertex based biased by edge weight.
+When no argument list is provided to @g:prob(list?)@, it is assumed that the current path context object is the list of numbers to use. Finally, lets use this function to traverse to a new vertex based biased by edge weight.
 
 bc. gremlin> (./outE/@weight)[g:prob()]/../inV
 ==>v[4]
