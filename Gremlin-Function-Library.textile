@@ -509,7 +509,7 @@ gremlin> g:map('marko',1,'josh',2,'peter',3)
 ==>peter=3.0
 ==>josh=2.0
 
-Note that the provided object list size must equals 0 when modulo 2. 
+Note that the provided argument list size must be 0 or equal 0 when modulo 2. 
 
 bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3,'jen')
 Evaluation error: g:map does not support provided parameters
