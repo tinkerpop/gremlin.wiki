@@ -16,7 +16,7 @@ Finally, you can learn more about JSR 223 from the articles below.
 
 h2(#gremlin). The Gremlin Implementation of JSR 223
 
-While it's possible to use Gremlin via the @GremlinEvaluator@ class, it is not recommended. Gremlin instead provides two classes that should be communicated with directly when using the Gremlin virtual machine from within a Java application.
+Gremlin provides two classes that should be communicated with directly when using the Gremlin virtual machine from within a Java application.
 
 * @GremlinScriptEngine implements ScriptEngine@
 * @GremlinScriptEngineFactory implements ScriptEngineFactory@
