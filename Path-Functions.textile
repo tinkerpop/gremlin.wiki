@@ -1,4 +1,4 @@
-Path functions are functions that return either a boolean or number. These are called path functions because they determine whether the objects in a path traversal are continued on to the next stage of the path. In short, they can be used to control which actual paths in an abstract path expression are taken.
+Path functions are functions that return either a *boolean* or *number*. These are called path functions because they determine whether the objects in a path traversal are continued on to the next stage of the path. In short, they can be used to control which actual paths in an abstract path expression are taken.
 
 bc. gremlin> .
 ==>v[1]
@@ -7,7 +7,13 @@ gremlin> ./outE
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-Gremlin applies each stage of an expression (each @/@ component) to the objects returned from the previous stage. These objects are called *path context objects* as they are the objects currently in the context of the executing path expression. For example, given some root object list (@.@), @outE@ is applied and to that root set to yield the outgoing edges of the objects in the root list. This also changes the @.@ to this new list. Now, with functions in a path stage, its possible to exclude some of the objects in the path context from being considered in the next path context (the next stage of the path -- in the next definition of @.@). These types of functions are called path functions and must return either a boolean or a number. First let us demonstrate boolean path functions.
+Gremlin applies each stage of an expression (each @/@ and @[ ]@ component) to the objects returned from the previous stage. These objects are called *path context objects* as they are the objects currently in the context of the executing path expression. For example, given some root list (@.@), @outE@ is applied to that root list to yield the outgoing edges of the objects in the root list. This also alters @.@ to denote this new list. Now, with functions in a path stage, its possible to exclude some of the objects in the path context from being considered in the next path context (the next stage of the path -- in the next definition of @.@). These types of functions are called path functions and must return either a boolean or a number.
+
+# "Boolean Path Functions":#boolean
+# "Number Path Functions":#number
+# "Forcing Path Functions":#force
+
+h2(#boolean). Boolean Path Functions
 
 bc. gremlin> ./outE[false()]
 gremlin> ./outE[true()] 
@@ -20,7 +26,7 @@ gremlin> ./outE[@weight <= 0.5]
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 
-The previous functions @false()@, @true()@, @=@, and @<=@ are executed on each object of the path context. If that function returns true for that object, that object is passed to the next stage of the path. Moreover, it is possible to chain functions together within one stage as such.
+The previous functions @false()@, @true()@, @=@, and @<=@ are executed on each object of the path context. If that function returns @true@ for that object, that object is passed to the next stage of the path (is included in @.@). Moreover, it is possible to chain functions together within one stage as such.
 
 bc. gremlin> ./outE[true()][true()]
 ==>e[7][1-knows->2]
@@ -30,6 +36,8 @@ gremlin> ./outE[true()][false()]
 gremlin> ./outE[false()][true()] 
 
 The objects kept after the first function are passed as the path context objects for the second function.
+
+h2(#number). Number Path Functions
 
 Path functions can also be functions that return a number. Numbers are treated specially in XPath as they refer to an index of the path context object collection and can be "expanded" from @path[number]@ to @path[position() = number]@
 
@@ -56,6 +64,8 @@ Now, its possible to do ranges by working directly with the extended form.
 bc. gremlin> ./outE[position() > 2 and position() < 4]
 ==>e[8][1-knows->4]
 
+h3(#force). Forcing Path Functions
+
 Finally, to turn a non-boolean/number function into a path function, its possible to augment the function with a @and/or true()@ or @and/or false()@ expression.
 
 bc. gremlin> ./outE[g:assign('$x', false())] 
@@ -64,7 +74,7 @@ gremlin> ./outE[g:assign('$x', false()) or true()]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-*NOTE*: There is a very useful function in the [[Gremlin function library]] that turns any function into a path function. This function is called @g:p(object*)@ and it takes any number of arguments and always returns true. Thus, for in-line functions that return numbers (but not indices), false (but not with semantics aimed at the current path object), or non-number/boolean objects, @g:p(object*)@ will ensure that the function does not interrupt the flow of the path expression. Moreover, @g:p(object*)@ allows you to compute with any function, in-line.
+However, for the sake of syntactic brevity, there is a very useful function in the [[Gremlin function library]] that turns any function into a path function. This function is called @g:p(object*)@ and it takes any number of arguments and always returns @true@. Thus, for in-line functions that return numbers (but not indices), false (but not with semantics aimed at the current path object), or non-number/boolean objects, @g:p(object*)@ will ensure that the function does not interrupt the flow of the path expression. Moreover, @g:p(object*)@ allows you to compute with any function, in-line.
 
 bc. gremlin> ./outE[g:p(g:assign('$x',false()))]
 ==>e[7][1-knows->2]
