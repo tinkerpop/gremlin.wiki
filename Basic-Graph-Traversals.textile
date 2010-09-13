@@ -23,7 +23,7 @@ bc. gremlin> ./outE/inV
 
 It is important to note that in Gremlin, vertices are adjacent to edges and edges are adjacent to vertices. The reason for this will become apparent later when making use of element properties in path expressions. The reserved terms for denoting adjacency selection are @outE@, @inE@, @bothE@, @outV@, @inV@, and @bothV@. The components of a property graph are diagrammed in the example sub-graph below.
 
-!http://tinkerpop.com/docs/graph-model.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/graph-model.jpg!
 
 The process of traversing a graph, in this manner, can continue indefinitely (granted, if there are loops in the graph).
 
