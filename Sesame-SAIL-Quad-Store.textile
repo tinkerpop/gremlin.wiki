@@ -14,16 +14,16 @@ Any of these stores can be manipulated with Gremlin through their SAIL interface
 
 # *No duplicate edges*: RDF considers two edges the same if they share the same subject, predicate, object, and graph. Thus, edges with these in common are, in fact, the same edge.
 
-The following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@).
+The following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@). Please see [[Handling Graphs]] for more information on working with graph functions.
 
 # "Sail Functions":#sail_functions
   ** @graph sail:open(string?)@
-  ** @boolean sail:add-ns(graph, string, string)@
-  ** @boolean sail:remove-ns(graph, string)@
-  ** @map sail:get-ns(graph)@
-  ** @string sail:ns(graph, string)@
-  ** @string sail:prefix(graph, string)@
-  ** @boolean sail:load(graph, string, string, string?)@
+  ** @boolean sail:add-ns(graph?, string, string)@
+  ** @boolean sail:remove-ns(graph?, string)@
+  ** @map sail:get-ns(graph?)@
+  ** @string sail:ns(graph?, string)@
+  ** @string sail:prefix(graph?, string)@
+  ** @boolean sail:load(graph?, string, string, string?)@
 
 h2(#sail_functions). Sail Functions
 
@@ -37,7 +37,7 @@ bc. gremlin> $g := sail:open()
 bc. gremlin> $g := sail:open('/tmp/native')                     
 ==>sesamegraph[nativestore]
 
-h3. Add Namespace @boolean sail:add-ns(graph, string, string)@
+h3. Add Namespace @boolean sail:add-ns(graph?, string, string)@
 
 This function adds a new prefix and namespace to the provided graph.
 
@@ -51,7 +51,7 @@ gremlin> sail:get-ns($g)
 ==>owl=http://www.w3.org/2002/07/owl#
 ==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
 
-h3. Remove Namespace @boolean sail:remove-ns(graph, string)@
+h3. Remove Namespace @boolean sail:remove-ns(graph?, string)@
 
 This function removes a registered namespace by its prefix.
 
@@ -66,7 +66,7 @@ gremlin> sail:get-ns($g)
 ==>owl=http://www.w3.org/2002/07/owl#
 ==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
 
-h3. Get Namespaces @map sail:get-ns(graph)@
+h3. Get Namespaces @map sail:get-ns(graph?)@
 
 This function returns a prefix-to-namespace map for the provided graph. All SAIL-based graphs come with "RDF":http://www.w3.org/1999/02/22-rdf-syntax-ns, "RDFS":http://www.w3.org/2000/01/rdf-schema, "XSD":http://www.w3.org/2001/XMLSchema, "OWL":http://www.w3.org/2002/07/owl, and "FOAF":http://xmlns.com/foaf/0.1/ as pre-loaded namespaces.
 
@@ -77,7 +77,7 @@ bc. gremlin> sail:get-ns($g)
 ==>owl=http://www.w3.org/2002/07/owl#
 ==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
 
-h3. Namespace @string sail:ns(graph, string)@
+h3. Namespace @string sail:ns(graph?, string)@
 
 This function will expand a prefixed URI to its full namespace form. This only works for those prefix/namespace pairs that are registered with the graph.
 
@@ -88,7 +88,7 @@ gremlin> sail:ns($g, 'tg:marko')
 gremlin> sail:ns($g, 'xx:test')
 ==>xx:test
 
-h3. Prefix @string sail:prefix(graph, string)@
+h3. Prefix @string sail:prefix(graph?, string)@
 
 This function will prefix the provided URI. This only works for those prefix/namespace pairs that are registered with the graph.
 
@@ -99,7 +99,7 @@ gremlin> sail:prefix($g, 'http://tinkerpop.com#marko')
 gremlin> sail:prefix($g, 'http://unknown.com#marko')  
 ==>http://unknown.com#marko
 
-h3. Load @boolean sail:load(graph, string, string, string?)@
+h3. Load @boolean sail:load(graph?, string, string, string?)@
 
 This function loads an RDF file into the graph. The first argument is the graph for the data to be loaded into. The second argument is the location of the file. The third argument is the RDF file format. The forth and final argument is the base URI for any local reference URIs in the directory. The supported RDF file formats are "RDF/XML":http://www.w3.org/TR/REC-rdf-syntax, "N-Triples":http://www.w3.org/2001/sw/RDFCore/ntriples, "Turtle":http://www.dajobe.org/2004/01/turtle, "N3":http://www.w3.org/DesignIssues/Notation3, "TriX":http://www.w3.org/2004/03/trix, and "TriG":http://www4.wiwiss.fu-berlin.de/bizer/TriG. Note that some of these formats only support triple-based RDF.
 
