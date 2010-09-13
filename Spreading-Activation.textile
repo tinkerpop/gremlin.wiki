@@ -1,11 +1,11 @@
 This section discusses the use of "spreading activation":http://en.wikipedia.org/wiki/Spreading_activation for ranking vertices in a local region of a graph. The outline of this section is as follows.
 
-# Defining Spreading Activation
-# Defining a Co-Followed By Grammar for the Grateful Dead Graph
-# Spreading Activation over the Grateful Dead Graph
-# A Concise Representation of the Spreading Activation Code
+# "Defining Spreading Activation":#define_spreading_activation
+# "Defining a Co-Followed By Grammar for the Grateful Dead Graph":#define_co_followed_by
+# "Executing Spreading Activation over the Grateful Dead Graph":#executing_spreading_activation
+# "A Concise Representation of the Spreading Activation Code":#concise_representation
 
-h2. Defining Spreading Activation
+h2(#define_spreading_activation). Defining Spreading Activation
 
 "Spreading activation":http://en.wikipedia.org/wiki/Spreading_activation is a technique for searching a local region of graph starting from a root set of vertices. There are various forms of spreading activation, but in general, a spreading activation algorithm requires, as input, a graph !http://chart.apis.google.com/chart?cht=tx&chl=G=(V,E)%20!, a root set of vertices !http://chart.apis.google.com/chart?cht=tx&chl=R%20\subseteq%20V!, and some "energy" (i.e. some numeric quantity) to diffuse !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon%20\in%20\mathbb{R}!. In exchange for this input, the algorithm returns a functional map !http://chart.apis.google.com/chart?cht=tx&chl=\lambda:V%20\rightarrow%20\mathbb{R}!, where those vertices with the highest !http://chart.apis.google.com/chart?cht=tx&chl=\mathbb{R}! value are considered most "similar" or "related" to the root set vertices !http://chart.apis.google.com/chart?cht=tx&chl=R!.
 
@@ -22,7 +22,7 @@ Initially, at timestep !http://chart.apis.google.com/chart?cht=tx&chl=t=0!, ener
 
 What was described was a spreading activation where vertex adjacency was simply determined by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to each other. Thus, in Gremlin, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Moreover, if a graph has a high branch rate, then its possible to run into a combinitorial explosion as energy takes many branches repeatedly over each iterations. Thus, using a random walk version of the spreading activation algorithm is a fine way to get convergence without running into memory (space) and running time (time) issues (see [[Grammar-Based Random Walkers]]).
 
-h2. Defining a Co-Followed By Grammar for the Grateful Dead Graph
+h2(#define_co_followed_by). Defining a Co-Followed By Grammar for the Grateful Dead Graph
 
 !http://upload.wikimedia.org/wikipedia/en/3/36/GDterrapinstation.jpg!
 
@@ -110,7 +110,7 @@ bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='foll
 ==>HES GONE
 ==>I KNOW YOU RIDER
 
-h2. Spreading Activation over the Grateful Dead Graph
+h2(#executing_spreading_activation). Executing Spreading Activation over the Grateful Dead Graph
 
 Now that we have our co-followed_by grammar defined. Lets diffuse energy over the Grateful Dead graph according to this grammar. With all the parts combined together, here are those songs most "similar" to Terrapin Station as defined by the co-followed_by abstract relationship over 25 iterations of energy diffusion.
 
@@ -160,7 +160,7 @@ bc. gremlin> g:sort($m,'value',true())
 
 For those that know the Grateful Dead, Terrapin Station is a classic second set song. In the second set of their concets, the Grateful Dead are known to play with an improvisational, explorative nature, and thus, we see drums and space rising as songs that are very similar to Terrapin Station as defined by co-followed_by. 
 
-h2. A Concise Representation of the Spreading Activation Gremlin Code
+h2(#concise_representation). A Concise Representation of the Spreading Activation Gremlin Code
 
 The previous spreading activation code can be simplified syntactically. First, what is repeated verbatim from previous is the set up code that creates a graph, load the Grateful Dead dataset into that graph, initializes the energy, creates the !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map, and sets the root vertex set to Terrapin Station.
 
