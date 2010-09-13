@@ -1,4 +1,4 @@
-!http://tinkerpop.com/docs/gremlin-logo.png!
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/gremlin-logo.png!
 
 Gremlin is a graph-based programming language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation.
 
@@ -40,7 +40,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** [[Traversing an RDF Graph]]
     **** [[SPARQL vs. Gremlin]]
   ** [[TinkerGraph]]
-  ** MongoDB Document Database
+  ** [[MongoDB Document Database]]
 # Conclusion
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
