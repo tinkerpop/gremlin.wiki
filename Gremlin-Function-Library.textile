@@ -106,7 +106,7 @@ This function retrieves a vertex from a graph based on its provided object id.
 bc. gremlin> g:id($g, '10')
 ==>v[10]
 
-h3. Key @set g:id(graph, string, object)@
+h3. Key @set g:key(graph, string, object)@
 
 This function retrieves the set of elements from a graph's index based on their properties as identified by the key/value arguments. 
 
@@ -124,7 +124,7 @@ gremlin> g:key($g, 'import_type', 'package')
 
 h3. Add Vertex @vertex g:add-v(graph, object?)@
 
-This function adds a vertex to the provided graph. If an object is provided as the second argument, that object is attempted to be used as the id of the vertex.
+This function adds a vertex to the provided graph. If an object is provided as the second argument, that object is attempted to be used as the id of the vertex. However, if the provided argument object is a vertex, then the provided vertex is duplicated (equivalent properties and id).
 
 bc. gremlin> $g
 ==>tinkergraph[vertices:0]
