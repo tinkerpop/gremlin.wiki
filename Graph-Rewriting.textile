@@ -18,7 +18,7 @@ Next, we need to find all occurrences of this expression in the graph !http://ch
 
 bc. $g := tg:open()
 $h := tg:open()
-g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')
+g:load($g, 'data/graph-example-1.xml')
 foreach $v_g in $g/V
   $v_h := g:add-v($h,$v_g)
   foreach $u_g in ($v_g/outE[@label='created']/inV/inE[@label='created']/outV)[g:except($v_g)]
