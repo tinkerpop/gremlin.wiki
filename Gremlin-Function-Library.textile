@@ -9,9 +9,10 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
   ** @null g:add-idx(graph?, string)@  
   ** @vertex g:add-v(graph?, object?, object?)@
-  ** @null g:auto-tx(boolean)@
+  ** @null g:set-tx-mode(string)@
   ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
+  ** @string g:get-tx-mode(graph?)@
   ** @edge g:id-e(graph?, object)@
   ** @vertex g:id-v(graph?, object)@
   ** @null g:idx-all(graph?, boolean)@
@@ -21,7 +22,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @null g:remove-ve(graph?, element)@
   ** @boolean g:save(graph?, string)@
   ** @boolean g:start-tx()@
-  ** @boolean g:stop-tx(boolean)@
+  ** @boolean g:stop-tx(string)@
 # "Iterable, Map, Edge Functions":#ime_functions
   ** @set g:dedup(object+)@
   ** @set g:difference(object, object+)@
@@ -159,10 +160,6 @@ gremlin> $v := g:add-v(g:map('_id',123,'name','marko'))
 gremlin> $v/@name
 ==>marko
 
-h3. Automatic Transactions @null g:auto-tx(boolean)@
-
-This function determines whether you want to have Gremlin handle transactions for your automatically. Auto-transactions are inefficient because a transaction is stopped and started for each write to the graph. However, the benefit is that user code is less bulky as there are not stop and start transaction calls.
-
 h3. Clear @null g:clear(graph?)@
 
 This function clears the graph of all of its vertices and edges.
@@ -179,6 +176,10 @@ This function shuts down a graph instance. For in-memory graphs like TinkerGraph
 
 bc. gremlin> g:close()                    
 ==>true
+
+h3. Get Transaction Mode @string g:get-tx-mode()@
+
+This function returns "automatic" or "manual" depending on the transaction mode of the graph.
 
 h3. Id Edge  @edge g:id-e(graph?, object)@
 
@@ -269,13 +270,19 @@ gremlin> g:load('data/graph-example-1.xml')
 gremlin> g:save('data2/graph-example-1.xml')
 ==>true
 
-h3. Start Transaction @boolean g:start-tx()@
+
+h3. Set Transaction Mode @null g:set-tx-mode(string)@
+
+States whether to use "automatic" or "manual" transaction mode. Automatic transactions will commit after every mutation to the graph. Manual transactions require the developer to make use of @g:start-tx()@ and @g:stop-tx()@ to handle transactions.
+
+
+h3. Start Transaction @null g:start-tx()@
 
 This function will start a transaction. This function can not be executed if automatic transactions is set to @true@.
 
-h3. Stop Transaction @boolean g:stop-tx(boolean)@
+h3. Stop Transaction @boolean g:stop-tx(string)@
 
-This function will stop a transaction. This function can not be executed if automatic transactions is set to @true@. The boolean argument states whether the transactions was successful/commit (@true@) or unsuccessful/rollback (@false@).
+This function will stop a transaction. This function can not be executed if automatic transactions is set to @true@. The string argument states whether the transactions was successful/commit (@success@) or unsuccessful/rollback (@failure@).
 
 h2(#ime_functions). Iterable, Map, Element Functions
 
