@@ -29,6 +29,22 @@ gremlin> $g
 ==>tinkergraph[vertices:6]
 gremlin> g:type($g)
 ==>graph
+gremlin> # lets look at all the vertices
+gremlin> $g/V
+==>v[3]
+==>v[2]
+==>v[1]
+==>v[6]
+==>v[5]
+==>v[4]
+gremlin> # lets look at all the edges
+gremlin> $g/E
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+==>e[12][6-created->3]
+==>e[10][4-created->5]
+==>e[11][4-created->3]
 gremlin> # the reserved variable $_ is the root vertex set   
 gremlin> $_ := g:id($g,'1')
 ==>v[1]
