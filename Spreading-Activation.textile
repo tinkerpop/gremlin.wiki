@@ -8,4 +8,40 @@ where
 
 !http://tinkerpop.com/docs/sa-equation-2.jpg!
 
-In Gremlin, it is important to define the types of paths that the energy can take through the graph. Thus, the typical definition of spreading activation is augmented with a grammar.
+In Gremlin, it is important to define the types of paths that the energy can take through the graph. Thus, the typical definition of spreading activation is augmented with a grammar. Lets define a simple grammar. This grammar says that an adjacent vertex is one that is connected by a "followed_by" edge. The following code presents a breadth-depth spreading activation with vertex 89 (Dark Star) as the root. Comments are provided in the code to explain each step.
+
+bc. gremlin> # get vertex 89 from the graph -- Dark Star.
+gremlin> $_ := g:id($g, '89')
+==>v[89]
+gremlin> # create an empty map
+gremlin> $m := g:map()
+gremlin> # create an initial energy of 1.0
+gremlin> $e := 1.0
+==>1.0
+# traverse for only two steps
+gremlin> repeat 2
+           # set the vertex root set to the "followed_by" connected vertices of the current root set
+           $_ := ./outEdges[@label='followed_by']/inVertex
+           # for each of the new roots, update their energy value in the map
+           foreach $v in $_
+             $m[@name=$v/name] := $m[@name=$v/name] + ($e div count($_))
+             end
+           # decay the energy by 15%
+           $e := $e * 0.75  
+           end
+==>0.5625
+gremlin> # sort the map by their values in reverse order
+gremlin> g:sort($m,'value', true())
+==>PLAYING IN THE BAND=0.04187182860364589
+==>SUGAR MAGNOLIA=0.04091336214997177
+==>DRUMS=0.039954895696297656
+==>EYES OF THE WORLD=0.0394756624694606
+==>STELLA BLUE=0.03851719601578648
+==>ME AND MY UNCLE=0.03803796278894942
+==>HES GONE=0.03755872956211236
+==>MORNING DEW=0.037079496335275304
+==>DEAL=0.036600263108438245
+...
+gremlin> 
+
+The map is much larger, but is concatenated with the @...@ for the sake of brevity. 
