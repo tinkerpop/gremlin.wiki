@@ -174,7 +174,8 @@ bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('rdfs:label'
 
 For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a [[grammar-based random walk]] [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels in @$labels@.
 
-bc. $_ := g:id('http://dbpedia.org/resource/Grateful_Dead')
+bc. $artist_uri := 'http://dbpedia.org/resource/Grateful_Dead'
+$_ := g:id($band_uri)
 $e := 1.0
 $m := g:map()
 repeat 100
@@ -184,7 +185,7 @@ repeat 100
     $m[@name=$name] := $m[@name=$name] + $e
     end
   if count($_) = 0
-    $_ := g:id('http://dbpedia.org/resource/Grateful_Dead')
+    $_ := g:id($artist_uri)
     end
   $e := $e * 0.85
   end
@@ -221,6 +222,13 @@ bc. gremlin> g:sort($m,'value',true())
 For those familiar with the Grateful Dead, this is a good representation of bands related to the Grateful Dead. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
 
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/structures-processes.jpg!
+
+Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set @$band_uri@ to another band. For example, try:
+
+* "http://dbpedia.org/resource/The_Postal_Service":http://dbpedia.org/resource/The_Postal_Service
+* "http://dbpedia.org/resource/Ryan_Adams":http://dbpedia.org/resource/Ryan_Adams (not Brian Adams)
+* "http://dbpedia.org/resource/Michael_Jackson":http://dbpedia.org/resource/Michael_Jackson
+* Any other band/musician you like.
 
 fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of Data":http://arxiv.org/abs/0908.0373, Bulletin of the American Society for Information Science and Technology, volume 35, number 6, pages 38-43, American Society for Information Science and Technology, doi:10.1002/bult.2009.1720350611, ISSN:1550-8366, LA-UR-09-03724, August 2009.
 
