@@ -64,7 +64,7 @@ h2(#unlabeled). Unlabeled Graphs
 
 Adding labels to edges greatly increases the ability to model one's domain.[2] However, most graph theorists and original studies and applications of graphs were oriented towards unlabeled graphs. Unlabeled graphs are also known as single-relational graphs as there is only one type of relationship. In other words, all edges have the same meaning -- they can mean "friendship," "collaboration," "kinship," etc., but not all meanings together in the same graph. 
 
-In order to model an unlabeled graph with a labeled graph, simply only use one edge label. To view an already labeled graph (one with more than one edge label) as an unlabeled graph, do no make reference to the @@label@ attribute of the edges. However, like undirected edges, we may want to only see those edges that don't "repeat". For example, the graph below how two edges emanating from vertex @0@ and going to vertex @1@. From a labeled edge perspective, these are two different edges as they have two different labels. From an unlabeled perspective, they are the same edge.
+In order to model an unlabeled graph with a labeled graph, simply use only one edge label. To view an already labeled graph (one with more than one edge label) as an unlabeled graph, do no make reference to the @@label@ attribute of the edges. However, like undirected edges, we may want to only see those edges that don't "repeat". For example, the graph below how two edges emanating from vertex @0@ and going to vertex @1@. From a labeled edge perspective, these are two different edges as they have two different labels. From an unlabeled perspective, they are the same edge.
 
 bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
