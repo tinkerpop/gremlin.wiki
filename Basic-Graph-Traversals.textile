@@ -48,8 +48,8 @@ bc. gremlin> repeat 2
            $_ := ./outE/inV
            end
 gremlin> .
-==>v[3]
 ==>v[5]
+==>v[3]
 
 The variable @$_@ is a reserved variable that denotes the root list. In this way, the root list can be redefined.
 
