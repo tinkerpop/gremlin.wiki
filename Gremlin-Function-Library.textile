@@ -9,10 +9,10 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
 # "Graph Functions":#graph_functions
   ** @vertex g:id(graph?, object)@
   ** @set g:key(graph?, string, object)@
-  ** @vertex g:add-v(graph, object?)@
-  ** @edge g:add-e(graph, object?, vertex, string, vertex)@
-  ** @boolean g:remove-ve(graph, element)@
-  ** @boolean g:add-idx(graph, string)@
+  ** @vertex g:add-v(graph?, object?)@
+  ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
+  ** @boolean g:remove-ve(graph?, element)@
+  ** @boolean g:add-idx(graph?, string)@
   ** @boolean g:remove-idx(graph?, string)@
   ** @boolean g:load(graph?, string)@
   ** @boolean g:save(graph?, string)@
@@ -105,7 +105,7 @@ gremlin> $x
 
 h2(#graph_functions). Graph Functions
 
-All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@.
+All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@. The examples provided below will demonstrate the respective graph functions with the graph argument provided.
 
 h3. Id  @vertex g:id(graph?, object)@
 
@@ -128,9 +128,9 @@ gremlin> $e/@import_type := 'package'
 gremlin> g:key($g, 'import_type', 'package')
 ==>e[0][3-imports->5]
 
-h3. Add Vertex @vertex g:add-v(graph, object?)@
+h3. Add Vertex @vertex g:add-v(graph?, object?)@
 
-This function adds a vertex to the provided graph. If an object is provided as the second argument, that object is attempted to be used as the id of the vertex. However, if the provided argument object is a vertex, then the provided vertex is duplicated (equivalent properties and id).
+This function adds a vertex to the provided graph. If an object is provided, that object is attempted to be used as the id of the vertex. However, if the provided argument object is a vertex, then the provided vertex is duplicated (equivalent properties and id).
 
 bc. gremlin> $g
 ==>tinkergraph[vertices:0]
@@ -139,9 +139,9 @@ gremlin> g:add-v($g,'1')
 gremlin> g:add-v($g)    
 ==>v[2]
 
-h3. Add Edge @edge g:add-e(graph, object?, vertex, string, vertex)@
+h3. Add Edge @edge g:add-e(graph?, object?, vertex, string, vertex)@
 
-This function adds an edge to the provided graph. If an object is provided as the second argument, that object is attempted to be used as the id of the edge.
+This function adds an edge to the provided graph. If an object is provided, that object is attempted to be used as the id of the edge.
 
 bc. gremlin> $v1
 ==>v[1]
@@ -152,7 +152,7 @@ gremlin> g:add-e($g,'1',$v1,'knows',$v2)
 gremlin> g:add-e($g,$v1,'works_with',$v2)
 ==>e[2][1-works_with->2]
 
-h3. Remove Vertex Edge @boolean g:remove-ve(graph, element)@
+h3. Remove Vertex Edge @boolean g:remove-ve(graph?, element)@
 
 This function can be used to remove vertices and/or edges from a graph.
 
@@ -174,9 +174,9 @@ gremlin> (./outE/inV)[g:remove-ve($g,.)]
 ==>v[4]
 gremlin> ./outE
 
-h3. Add Index @boolean g:add-idx(graph, string)@
+h3. Add Index @boolean g:add-idx(graph?, string)@
 
-This function adds a key to be used for indexing elements in the graph. If second argument is not provided, then all element keys will be indexed.
+This function adds a key to be used for indexing elements in the graph. If the string argument is not provided, then all element keys will be indexed.
 
 bc. gremlin> g:remove-idx($g)
 ==>true
@@ -202,7 +202,6 @@ gremlin> $v/@age := 29
 gremlin> g:key($g, 'age', 29.0)                 
 ==>v[1]
 
-
 h3. Remove Index @boolean g:remove-idx(graph, string)@
 
 h3. Load @boolean g:load(graph?, string)@
@@ -218,7 +217,7 @@ gremlin> $g
 
 h3. Save @boolean g:save(graph?, string)@
 
-This function saves a GraphML representation of a graph into the provided file name.
+This function saves a GraphML representation of a graph into the provided string file name.
 
 bc. gremlin> $g := tg:open()
 ==>tinkergraph[vertices:0]
