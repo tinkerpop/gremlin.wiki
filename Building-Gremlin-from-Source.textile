@@ -57,10 +57,10 @@ h2(#test). Configuring System Properties for Testing
 
 Gremlin uses "Maven":http://maven.apache.org/ as its build manager. Before building the Gremlin source code, you must have Maven installed on your local machine. Once you have Maven installed, you can do a *non-testing* build of the Gremlin source code using the following command.
 
-bc. nenofhat:gremlin marko$ ls
+bc. marko$ ls
 README.textile	trunk
-nenofhat:gremlin marko$ cd trunk/
-nenofhat:trunk marko$ mvn clean install -Dmaven.test.skip=true
+marko$ cd trunk/
+marko$ mvn clean install -Dmaven.test.skip=true
 [INFO] Scanning for projects...
 [INFO] ------------------------------------------------------------------------
 [INFO] Building Gremlin: A Graph Programming Language
@@ -138,7 +138,7 @@ bc. <plugin>
 
 Once these properties are set, you can now build the Gremlin source once all the test cases pass. To do so, execute the following Maven command.
 
-bc. nenofhat:trunk marko$ mvn clean install
+bc. marko$ mvn clean install
 [INFO] Scanning for projects...
 [INFO] ------------------------------------------------------------------------
 [INFO] Building Gremlin: A Graph Programming Language
