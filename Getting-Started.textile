@@ -37,18 +37,18 @@ gremlin> ./@name
 gremlin> ./@age
 ==>29
 gremlin> # lets do a walk from the '1' marko vertex to its out going edges.
-gremlin> ./outEdges
+gremlin> ./outE
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 gremlin> # what are the weight values on those edges
-gremlin> ./outEdges/@weight
+gremlin> ./outE/@weight
 ==>0.5
 ==>0.4
 ==>1.0
 gremlin> # lets only traverse to the head vertices of those edges
 gremlin> # that have a weight that is less than 1.0
-gremlin> ./outEdges[@weight < 1.0]/inVertex
+gremlin> ./outE[@weight < 1.0]/inV
 ==>v[2]
 ==>v[3]
 gremlin> # lets make these vertices the new root set.
@@ -64,14 +64,14 @@ gremlin> g:values($_[2])
 ==>lop
 ==>java
 gremlin> # lets get their incoming edge sets.
-gremlin> ./inEdges
+gremlin> ./inE
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
-gremlin> ./inEdges[@label='knows']
+gremlin> ./inE[@label='knows']
 ==>e[7][1-knows->2]
-gremlin> ./inEdges[@label='knows']/outVertex/@name
+gremlin> ./inE[@label='knows']/outV/@name
 ==>marko
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements  (e.g. @if/else@, @foreach@, @while@, etc.), extension functions (e.g. @union(a,b)@, @retain(a)@, @rand-real()@, etc.), and their use in performing graph algorithms on complicated graph structures.
