@@ -60,7 +60,7 @@ gremlin> jung:pagerank(g:map('labels', g:list('knows'),'filter',true()))
 
 ==<hr/>==
 
-fn1. A future release of this connector will allow for more  path defintions to be used. That is, instead of allowing or disallowing an edge, it will be possible to make use of a path definitions to define an edge on the fly. See the following articles for more information on this technique. 
+fn1. A future release of this connector will allow for path definitions to be used. That is, instead of allowing or disallowing an edge based on label, it will be possible to make use of a path definitions to define an edge on the fly. See the following articles for more information on this technique. 
 
 Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, 2009.
 
