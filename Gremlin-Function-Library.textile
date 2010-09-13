@@ -11,7 +11,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:key(graph, string, object)@
   ** @vertex g:add-v(graph, object?)@
   ** @edge g:add-e(graph, object?, vertex, string, vertex)@
-  ** @boolean g:remove-ve(graph, [element | list]+)@ (*path*)
+  ** @boolean g:remove-ve(graph, element)@ (*path*)
   ** @boolean g:add-idx(graph, [string | list]?)@
   ** @boolean g:remove-idx(graph, [string | list]?)@
   ** @boolean g:load(graph, string)@
@@ -153,24 +153,27 @@ gremlin> g:add-e($g,'1',$v1,'knows',$v2)
 gremlin> g:add-e($g,$v1,'works_with',$v2)
 ==>e[2][1-works_with->2]
 
-h3. Remove Vertex Edge @boolean g:remove-ve(graph, [element | list]+)@ (*path*)
+h3. Remove Vertex Edge @boolean g:remove-ve(graph, element)@
 
-This function can be used to remove vertices and/or edges from a graph. If no elements or element lists are provided, then those elements that are in the path context are removed from the graph.
+This function can be used to remove vertices and/or edges from a graph.
 
-bc. gremlin> $v1
+bc. gremlin> .
 ==>v[1]
-gremlin> $e1
-==>e[1][1-knows->2]
-gremlin> $v2/inE
-==>e[2][1-works_with->2]
-==>e[1][1-knows->2]
-gremlin> g:remove-ve($g, $e1)
+gremlin> ./outE
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+gremlin> ./outE[1]
+==>e[7][1-knows->2]
+gremlin> g:remove-ve($g, ./outE[1])
 ==>true
-gremlin> $v2/inE         
-==>e[2][1-works_with->2]
-gremlin> g:remove-ve($g, $v1)
-==>true
-gremlin> $v2/inE  
+gremlin> ./outE
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+gremlin> (./outE/inV)[g:remove-ve($g,.)]
+==>v[3]
+==>v[4]
+gremlin> ./outE
 
 h3. Add Index @boolean g:add-idx(graph, [string | list]?)@
 
