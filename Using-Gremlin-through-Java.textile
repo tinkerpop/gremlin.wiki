@@ -33,7 +33,7 @@ String script = "$i := 0\n" +
                 "repeat 10\n" +
                 "  $i := $i + 1\n" +
                 "end\n";
-engine.eval(script)
+engine.eval(script);
 engine.eval(new FileReader("script.grm"));
 
 * *ENGINE_SCOPE*:  Engine scope variables/bindings are visible during the lifetime of a single @ScriptEngine@ and a set of variables is maintained for each engine. This is equivalent to the @GremlinEvaluator@ 's @VariableLibrary@.
