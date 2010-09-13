@@ -64,7 +64,7 @@ Now, its possible to do ranges by working directly with the extended form.
 bc. gremlin> ./outE[position() > 2 and position() < 4]
 ==>e[8][1-knows->4]
 
-h3(#force). Forcing Path Functions
+h2(#force). Forcing Path Functions
 
 Finally, to turn a non-boolean/number function into a path function, its possible to augment the function with a @and/or true()@ or @and/or false()@ expression.
 
