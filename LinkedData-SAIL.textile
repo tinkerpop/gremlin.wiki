@@ -15,12 +15,12 @@ h3. Open @graph lds:open(graph?)@
 
 This function opens a LinkedData SAIL connection to the Web of Data. If no graph parameter is provided, then a new MemoryStore repository is created as the local cache. If a graph parameter is provided, then that graph must be a SailGraph and that is used as the local cache for the LinkedData SAIL.
 
-bc. gremlin> $g := lds:open()
+bc. gremlin> $_g := lds:open()
 ==>sailgraph[linkeddatasail]
 
-bc. gremlin> $g := sail:open('/tmp/native')                             
+bc. gremlin> $_g := sail:open('/tmp/native')                             
 ==>sailgraph[nativestore]
-gremlin> $g := lds:open($g)                                         
+gremlin> $_g := lds:open($_g)                                         
 ==>sailgraph[linkeddatasail]
 
 h2(#mechanics). The Mechanics of the LinkedData SAIL 
@@ -32,72 +32,63 @@ bc. gremlin> $_g := lds:open()
 
 Next, lets set the root vertex to a Linked Data URI. We will use "Chris Bizer":http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/ (one of the main advocates of Linked Data). One of his URIs is @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@.
 
-bc. gremlin> $_ := g:id('http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4')
-==>v[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4]
+bc. gremlin> $_ := g:id-v('http://data.semanticweb.org/person/christian-bizer')
+==>v[http://data.semanticweb.org/person/christian-bizer]
 
-Now, lets find all the people that Chris Bizer knows.
+Now lets locate some of the articles that Bizer has written.
 
-bc. gremlin> gremlin> ./outE[@label=sail:ns('foaf:knows')]  
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person11]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person10]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person13]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person12]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person9]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person7]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+bc. gremlin> ./outE[@label=sail:ns('foaf:made')]/inV
+==>v[http://data.semanticweb.org/conference/iswc-aswc/2007/tracks/in-use/papers/715]
+==>v[http://data.semanticweb.org/conference/eswc/2007/demo-3]
+==>v[http://data.semanticweb.org/conference/iswc/2006/paper-24]
+==>v[http://data.semanticweb.org/workshop/LDOW/2008/paper/6]
+==>v[http://data.semanticweb.org/workshop/ssws/2008/paper/main/4]
+==>v[http://data.semanticweb.org/conference/iswc/2009/paper/research/301]
+==>v[http://data.semanticweb.org/conference/iswc/2009/paper/research/306]
 
-What just happened is that the URI @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@ was resolved. That is, it was treated as an address to a location where a document resource could be retrieved. This addressed document is an RDF document and thus, contains RDF statements. You can resolve a Linked Data URI by clicking on the link in your web browser. For example, click this link  "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 and note the data that is returned. The RDF document that is returned is the same RDF document processed by Gremlin. A subset of this RDF document is presented below.
+What just happened is that the URI @http://data.semanticweb.org/person/christian-bizer@ was resolved. That is, it was treated as an address to a location where a document resource could be retrieved. This addressed document is an RDF document and thus, contains RDF statements. You can resolve a Linked Data URI by clicking on the link in your web browser. For example, click this link  "http://data.semanticweb.org/person/christian-bizer":http://data.semanticweb.org/person/christian-bizer and note the data that is returned. The RDF document that is returned is the same RDF document processed by Gremlin. A subset of this RDF document is presented below.
 
 bc. <rdf:RDF>
   ...
-  <rdf:Description rdf:about="http://www4.wiwiss.fu-berlin.de/is-group/resource/publications/Publication17">
-    <dc:creator>
-      <foaf:Person rdf:about="http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4">
-        <vcard:ROLE rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/positions/3"/>
-        <foaf:based_near rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/cities/City1"/>
-        <iswc:research_topic rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/topics/12"/>
-        <foaf:firstname rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chris</foaf:firstname>
-        <iswc:research_topic rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/topics/8"/>
-        <foaf:knows>
-          <rdf:Description rdf:about="http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6">
-            <foaf:knows rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4"/>
-          </rdf:Description>
-        </foaf:knows>
-        <foaf:surname rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bizer</foaf:surname>
-        ...
+  <ns1:Person rdf:about="http://data.semanticweb.org/person/christian-bizer">
+   <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+   <ns2:affiliation rdf:resource="http://data.semanticweb.org/organization/freie-universitaet-berlin"/>
+   <ns2:affiliation rdf:resource="http://data.semanticweb.org/organization/freie-universitaet-berlin"/>
+   <rdfs:seeAlso rdf:resource="http://ontoworld.org/wiki/Special:ExportRDF/Chris_Bizer"/>
+   <rdfs:seeAlso rdf:resource="http://ontoworld.org/wiki/Special:ExportRDF/Chris_Bizer"/>
+   <owl:sameAs rdf:resource="http://ontoworld.org/wiki/Special:URIResolver/Chris_Bizer"/>
+   ...
+   <owl:sameAs rdf:resource="http://ontoworld.org/wiki/Special:URIResolver/Chris_Bizer"/>
+   <ns1:made rdf:resource="http://data.semanticweb.org/conference/iswc-aswc/2007/tracks/in-use/papers/715"/>
+   <ns1:made rdf:resource="http://data.semanticweb.org/conference/iswc-aswc/2007/tracks/in-use/papers/715"/>
+   <ns1:mbox_sha1sum>50c02ff93e7d477ace450e3fbddd63d228fb23f3</ns1:mbox_sha1sum>
+   <ns1:mbox_sha1sum>50c02ff93e7d477ace450e3fbddd63d228fb23f3</ns1:mbox_sha1sum>
+   <ns1:name>Chris Bizer</ns1:name>
+   <ns1:name>Chris Bizer</ns1:name>
+   ...
 </rdf:RDF>
 
-For those not comfortable with the RDF/XML syntax, below is a sample of the previously presented RDF/XML document but in N-Triples format.
-
-bc. <http://www4.wiwiss.fu-berlin.de/is-group/data/persons/Person4> <http://webns.net/mvcb/errorReportsTo> <mailto:richard@cyganiak.de> .
-<http://www4.wiwiss.fu-berlin.de/is-group/data/persons/Person4> <http://www.w3.org/2000/01/rdf-schema#label> "RDF Description of Chris Bizer" .
-<http://www4.wiwiss.fu-berlin.de/is-group/data/persons/Person4> <http://xmlns.com/foaf/0.1/primaryTopic> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
-<http://www4.wiwiss.fu-berlin.de/is-group/resource/events/Event1> <http://swrc.ontoware.org/ontology#participant> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
-<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> <http://xmlns.com/foaf/0.1/workplaceHomepage> <http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/> .
-<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
-<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person7> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
-<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
-<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person9> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
-...
 
 All the statements in the retrieved RDF document are stored in an RDF graph on your local machine. This RDF graphs grows as more URIs are resolved (as more RDF documents are processed) and serves as a cache to the Web of Data. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin -- pulling RDF data over the wire and building up a local view of the Web of Data. This architecture is diagrammed below where each RDF document is identified by a Linked Data URI and the overlap of two documents signifies shared URI references.
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/ldsail-arch.jpg!
 
-Lets add the @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/@ URI namespace to the SAIL so as to make the results look a bit cleaner.
+Lets determine the titles of these articles written by Chris Bizer.
 
-bc. gremlin> sail:add-ns('berlin','http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/')
-==>true
-gremlin> ./outE[@label=sail:ns('foaf:knows')]                                              
-==>e[berlin:Person4 - foaf:knows -> berlin:Person11]<berlin:Person4>
-==>e[berlin:Person4 - foaf:knows -> berlin:Person10]<berlin:Person4>
-==>e[berlin:Person4 - foaf:knows -> berlin:Person13]<berlin:Person4>
-==>e[berlin:Person4 - foaf:knows -> berlin:Person12]<berlin:Person4>
-==>e[berlin:Person4 - foaf:knows -> berlin:Person9]<berlin:Person4>
-==>e[berlin:Person4 - foaf:knows -> berlin:Person7]<berlin:Person4>
-==>e[berlin:Person4 - foaf:knows -> berlin:Person8]<berlin:Person4>
-==>e[berlin:Person4 - foaf:knows -> berlin:Person6]<berlin:Person4>
+bc. gremlin> ./outE[@label=sail:ns('foaf:made')]/inV/outE[@label=sail:ns('dcterms:title')]/inV/@id
+==>"DBpedia: A Nucleus for a Web of Open Data"
+==>"Fresnel: A Browser-Independent Presentation Vocabulary for RDF"
+==>"DBpedia Mobile: A Location-Enabled Linked Data Browser"
+==>"Benchmarking the Performance of Storage Systems that expose SPARQL Endpoints"
+==>"Executing SPARQL Queries over the Web of Linked Data"
+==>"Discovering and Maintaining Links on the Web of Data"
+==>"DBpedia: A Nucleus for a Web of Open Data"
+==>"Fresnel: A Browser-Independent Presentation Vocabulary for RDF"
+==>"DBpedia Mobile: A Location-Enabled Linked Data Browser"
+==>"Benchmarking the Performance of Storage Systems that expose SPARQL Endpoints"
+==>"Executing SPARQL Queries over the Web of Linked Data"
+==>"Discovering and Maintaining Links on the Web of Data"
+
 
 h2(#recommendation). A Recommendation Algorithm over DBPedia
 
