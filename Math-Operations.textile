@@ -1,23 +1,23 @@
-Gremlin supports the basic math operations provided in "XPath 1.0":http://www.w3.org/TR/xpath#numbers. This section of the documentation will review these operations by way of examples.
+Gremlin supports typical math operations and relations. This section of the documentation will review these operations by way of examples.
 
 h2. Addition
 
 bc. gremlin> 1 + 2 
-==>3.0
+==>3
 gremlin> 1.23 + 2 
 ==>3.23
 
 h2. Subtraction
 
 bc. gremlin> 1 - 2
-==>-1.0
+==>-1
 gremlin> 1.23 - 2
 ==>-0.77
 
 h2. Multiplication
 
 bc. gremlin> 1 * 2
-==>2.0
+==>2
 gremlin> 1.23 * 2
 ==>2.46
 
@@ -26,14 +26,14 @@ h2. Division
 bc. gremlin> 1 div 2
 ==>0.5
 gremlin> 1.23 div 2
-==>0.615
+==>0.6150000095367432
 
 h2. Modulo
 
 bc. gremlin> 1 mod 2
-==>1.0
+==>1
 gremlin> 1.23 mod 2
-==>1.0
+==>1
 
 h2. Greater Than, Less Than, Equal To
 
