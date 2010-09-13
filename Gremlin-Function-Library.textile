@@ -116,9 +116,7 @@ h3. Key @set g:key(graph, string, object)@
 
 This function retrieves the set of elements from a graph's index based on their properties as identified by the key/value arguments. 
 
-bc. gremlin> g:key($g, 'name', 'marko')        
-==>v[1]
-gremlin> g:key($g, 'lang', 'java') 
+bc. gremlin> g:key($g, 'lang', 'java') 
 ==>v[3]
 ==>v[5]
 gremlin> $e := g:add-e($g, $_last[1], 'imports', $_last[2])
