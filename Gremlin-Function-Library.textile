@@ -63,7 +63,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:print(object+)@
   ** @number g:time(number?)@
   ** @boolean g:p(object*)@
-  ** @string g:json(object)@
+  ** @string g:to-json(object)@
+  ** @object g:from-json(string)@
 
 h2(#variable_functions). Variable Functions
 
@@ -792,25 +793,45 @@ h3. Path @boolean g:p(object*)@
 
 This function will take zero or more arguments and will always return @true@. This function is useful for forcing any function into a path function (see [[Path Functions]]) and thus, being able to utilize any function within a graph traversal.
 
-h3. JSON @string g:json(object)@
+h3. To JSON @string g:to-json(object)@
 
 This function converts a Gremlin list, map, vertex, and edge into a string representation of a JSON document. 
 
-bc. gremlin> g:json(g:id('1')) 
+bc. gremlin> g:to-json(g:id('1')) 
 ==>{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"}
-gremlin> g:json(g:id('1')/outE[1])
+gremlin> g:to-json(g:id('1')/outE[1])
 ==>{"outV":"1","_id":"7","inV":"2","properties":{"weight":0.5},"type":"edge"}
-gremlin> g:json($_g)              
+gremlin> g:to-json($_g)              
 ==>tinkergraph[vertices:6]
-gremlin> g:json('a string')
+gremlin> g:to-json('a string')
 ==>a string
-gremlin> g:json(1.23)      
+gremlin> g:to-json(1.23)      
 ==>1.23
-gremlin> g:json(g:append(1,'pavel',3,4,'marko'))
+gremlin> g:to-json(g:append(1,'pavel',3,4,'marko'))
 ==>[1.0,"pavel",3.0,4.0,"marko"]
-gremlin> g:json(g:append(1,g:id('1'),g:id('1')/outE[1],'peter'))
+gremlin> g:to-json(g:append(1,g:id('1'),g:id('1')/outE[1],'peter'))
 ==>[1.0,{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"},{"outV":"1","_id":"7","inV":"2","properties":{"weight":0.5},"type":"edge"},"peter"]
-gremlin> g:json(g:map('key1','value1','key2',g:append(1,2,3,4)))
+gremlin> g:to-json(g:map('key1','value1','key2',g:append(1,2,3,4)))
 ==>{"key2":[1.0,2.0,3.0,4.0],"key1":"value1"}
-gremlin> g:json(g:map('key1','value1','key2',g:id('1')))
+gremlin> g:to-json(g:map('key1','value1','key2',g:id('1')))
 ==>{"key2":{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"},"key1":"value1"}
+
+h3. From JSON @string g:from-json(object)@
+
+This function returns a Gremlin object representation of a JSON document. The "JSON.simple library":http://code.google.com/p/json-simple/ is used to do the mapping. For information on how this mapping is accomplished see "this documentation":http://code.google.com/p/json-simple/wiki/MappingBetweenJSONAndJavaEntities.
+
+bc. gremlin> $a := '{"key1":[1,{"key0" : 123},3], "key2":"marko"}'
+==>{"key1":[1,{"key0" : 123},3], "key2":"marko"}
+gremlin> g:from-json($a)
+==>key2=marko
+==>key1=[1, {key0=123}, 3]
+gremlin> g:from-json($a)/@key1
+==>1
+==>{key0=123}
+==>3
+gremlin> g:from-json($a)/@key1[2]
+==>key0=123
+gremlin> g:from-json($a)/@key1[2]/@key0
+==>123
+gremlin> g:to-json(g:from-json($a))
+==>{"key2":"marko","key1":[1,{"key0":123},3]}
