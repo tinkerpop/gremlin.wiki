@@ -48,10 +48,8 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** Using Gremlin Through Java
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
-    **** [[Traversing a Neo4j Graph]]
   ** [[Sesame SAIL Quad Store]]
     **** [[Modeling RDF as a Property Graph]]
-    **** [[Traversing an RDF Graph]]
     **** [[SPARQL vs. Gremlin]]
     **** Specific SAIL Connectors
       ****** [[MemoryStore and NativeStore SAIL]]
@@ -59,7 +57,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** AllegroGraph SAIL
       ****** Neo4j SAIL
   ** [[MongoDB Document Database]]
-    **** [[Traversing a Mongo Graph]]
+  ** FileSystem Graph
 # Conclusion
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
