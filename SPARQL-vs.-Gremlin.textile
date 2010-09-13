@@ -7,6 +7,7 @@ bc. SELECT ?x WHERE {
 }
 
 In Gremlin, this is accomplished by a filtered path traversal out of vertex 1.
+
 bc. gremlin> .
 ==>v[http://tinkerpop.com#1]
 gremlin> ./outE[@label=sail:ns($g,'tg:knows')]/inV
