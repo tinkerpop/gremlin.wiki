@@ -96,13 +96,16 @@ bc. (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' 
 
 h2(#executing_spreading_activation). Executing Spreading Activation over the Grateful Dead Graph
 
-Now that we have our co-followed_by grammar defined. Lets diffuse energy over the Grateful Dead graph according to this grammar. With all the parts combined together, here are those songs most "similar" to Terrapin Station as defined by the co-followed_by abstract relationship over 25 iterations of energy diffusion.
+Now that we have defined the @co-followed_by@ grammar, lets diffuse energy over the Grateful Dead graph according to this grammar. The first set of Gremlin statements is "set up code" that creates a graph !http://chart.apis.google.com/chart?cht=tx&chl=G!, loads the Grateful Dead dataset into that graph, initializes the energy !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon!, creates the !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map, and sets the root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! to Terrapin Station.
 
 bc. $g := tg:open()
 g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
 $e := 1.0
 $m := g:map()
 $_ := g:key($g, 'name', 'TERRAPIN STATION')  
+
+The second set of Gremlin statements executes the spreading activation algorithm algorithm. The algorithm returns a ranked set of those songs most "similar" to Terrapin Station as defined by the abstract @co-followed_by@ edge over 25 iterations of energy diffusion.
+
 repeat 25
   $_ := (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]
   foreach $v in $_
@@ -126,7 +129,7 @@ bc. gremlin> $m
 ==>PLAYING IN THE BAND=1.4761904761904765
 ==>TRUCKING=1.4761904761904765
 
-Now lets rank the results by their values.
+Now lets sort the result map by its values.
 
 bc. gremlin> g:sort($m,'value',true())
 ==>DRUMS=4.0
@@ -142,19 +145,11 @@ bc. gremlin> g:sort($m,'value',true())
 ==>THE OTHER ONE=1.3333333333333337
 ==>THROWING STONES=1.3333333333333337
 
-For those that know the Grateful Dead, Terrapin Station is a classic second set song. In the second set of their concets, the Grateful Dead are known to play with an improvisational, explorative nature, and thus, we see drums and space rising as songs that are very similar to Terrapin Station as defined by co-followed_by. 
+For those that know the Grateful Dead, Terrapin Station is a classic second set song. In the second set of their concerts, the Grateful Dead are known to play with an improvisational, explorative nature, and thus, we see drums and space rising as songs that are very similar to Terrapin Station as defined by @co-followed_by@. In other words, our definition of "similarity" is a function of the structure of their concert set lists and more specifically, their second set behavior.
 
 h2(#concise_representation). A Concise Representation of the Spreading Activation Gremlin Code
 
-The previous spreading activation code can be simplified syntactically. First, what is repeated verbatim from previous is the set up code that creates a graph, load the Grateful Dead dataset into that graph, initializes the energy, creates the !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map, and sets the root vertex set to Terrapin Station.
-
-bc. $g := tg:open()
-g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
-$e := 1.0
-$m := g:map()
-$_ := g:key($g, 'name', 'TERRAPIN STATION')  
-
-Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
+The previous spreading activation code can be simplified syntactically. Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
 
 bc. repeat 25
   (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:add-value($m, $e div count($_))]
