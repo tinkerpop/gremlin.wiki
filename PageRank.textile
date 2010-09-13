@@ -32,7 +32,7 @@ bc. $g := tg:open()
 g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
 $m := g:map()
 $_ := g:key($g, 'type', 'song')[g:rand-nat()]
-repeat 5000
+repeat 2500
   $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
   if count($_) > 0
     g:add-value($m,$_[1]/@name, 1.0)
@@ -100,7 +100,7 @@ bc. ./outE[@label='followed_by'][g:rand-nat()]/inV
 
 we will use
 
-bc. (./outE[@label='followed_by']/inV/outE[@label='sung_by']/inV[matches(@name,'Garcia')]/../..)[g:rand-nat()]
+bc. (./outE[@label='followed_by']/inV/outE[@label='sung_by']/inV[name='Garcia']/../..)[g:rand-nat()]
 
 This is what this path expression does. Given some root vertex (@.@), it will get all the outgoing @followed_by@ edges (denote this set @A@). It will then get the head vertices of those edges in set @A@ (denote this set @B@). Next, it will get the outgoing @sung_by@ edges of those vertices in @B@ (denote this set @C@). For all the vertices at the head of set @C@ (denote this set @D@), it will filter out those whose @name@ property does not match 'Garcia'. It then goes back to those paths that have matched so far two steps ago -- @/../..@. Two steps ago means that given that it is currently at set @D@, it will get the valid results in set @B@. Finally, of the vertices in set @B@, it will randomly select one vertex using @g:rand-nat()@. A diagram is provided below to help explain what the path expression is doing.
 
@@ -109,21 +109,21 @@ This is what this path expression does. Given some root vertex (@.@), it will ge
 Now using the same body of code from previous, but with the new grammar, the resultant ranked map is as follows.
 
 bc. gremlin> g:sort($m,'value',true())
-==>HES GONE=106.0
-==>CRAZY FINGERS=97.0
-==>CHINA CAT SUNFLOWER=84.0
-==>UNCLE JOHNS BAND=83.0
-==>BERTHA=77.0
-==>GOING DOWN THE ROAD FEELING BAD=67.0
-==>WHARF RAT=61.0
-==>CASEY JONES=59.0
-==>COLD RAIN AND SNOW=58.0
-==>TERRAPIN STATION=58.0
-==>EYES OF THE WORLD=56.0
-==>MORNING DEW=54.0
-==>DARK STAR=51.0
-==>RIPPLE=48.0
-==>SHAKEDOWN STREET=47.0
+==>CRAZY FINGERS=98.0
+==>HES GONE=85.0
+==>CHINA CAT SUNFLOWER=79.0
+==>BERTHA=76.0
+==>UNCLE JOHNS BAND=74.0
+==>TERRAPIN STATION=72.0
+==>GOING DOWN THE ROAD FEELING BAD=71.0
+==>WHARF RAT=71.0
+==>EYES OF THE WORLD=65.0
+==>COLD RAIN AND SNOW=62.0
+==>SHIP OF FOOLS=58.0
+==>RAMBLE ON ROSE=53.0
+==>CASEY JONES=51.0
+==>DARK STAR=47.0
+==>DEAL=46.0
 ...
 
 A classic (i.e. centrally located) set of songs sung primarily by Jerry Garcia.
