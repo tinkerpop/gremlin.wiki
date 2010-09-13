@@ -1,8 +1,6 @@
-Welcome to Gremlin. Gremlin is a domain specific programming language for "graphs":http://en.wikipedia.org/wiki/Graph. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with property graphs which are defined in the [[Defining a Property Graph]] section of this documentation. More specifically, Gremlin has an abstract interface that enables it to be connected to various underling graph frameworks. The current distribution of Gremlin comes with built connectors for the "Neo4j":http://neo4j.org/ graph database, "Sesame-2.0":http://www.openrdf.org/ SAIL-enabled quad stores, and a homegrown, in-memory property graph framework known as TinkerGraph.
+Welcome to Gremlin. Gremlin is a domain specific programming language for "graphs":http://en.wikipedia.org/wiki/Graph. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with a type of graph called a property graph. Property graphs are defined, in detail, in the [[Defining a Property Graph]] section of this documentation. Implementation-wise, Gremlin has an abstract interface that enables it to be connected to various underling graph frameworks. The current distribution of Gremlin comes with built-in connectors for the "Neo4j":http://neo4j.org/ graph database, "Sesame-2.0":http://www.openrdf.org/ SAIL-enabled quad stores, and a homegrown, in-memory property graph framework known as TinkerGraph.
 
-There are two ways of using Gremlin. Through the provided Gremlin console or through its Java API. This "getting started," section will use the Gremlin console to explain the basic of loading up Gremlin and doing some operations.
-
-Gremlin comes with a shell script to load the Gremlin console up in Unix-based systems.
+There are two ways of using Gremlin. Through the provided Gremlin console or through its Java API. This "getting started" section will use the Gremlin console to explain the basics of loading up Gremlin and performing some basic operations.
 
 bc. marko$ ./gremlin.sh 
          \,,,/
@@ -19,7 +17,7 @@ gremlin> $j := 'self'
 gremlin> concat($i, ' ', $j)
 ==>goodbye self
 
-We will use a built in graph for our examples. This simple, 6 vertex/6 edge, built-in graph is provided with TinkerGraph and is fully diagrammed in [[Defining a Property Graph]].
+We will use a built-in graph for our examples. This simple, 6 vertex/6 edge, built-in graph is provided with TinkerGraph and is fully diagrammed in [[Defining a Property Graph]]. This graph can be loaded at any time using the provided @tg:open_tg()@ function.
 
 bc. gremlin> $g := tg:open_tg()
 ==>tinkergraph[vertices:6]
