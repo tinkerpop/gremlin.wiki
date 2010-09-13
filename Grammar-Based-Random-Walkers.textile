@@ -2,13 +2,13 @@ h2. A Grammar
 
 A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract path through a multi-relational graph[1]. Given a source vertex and a grammar, a set of sink vertices may be reached. A grammar defines a "higher order"/indirect adjacency, where vertex can be adjacent to another vertex by a path, not necessarily by a single edge[2]. For example, given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an abstract path denoted @co-developed@. A co-developer relationship connects a person to another person if they have both worked on the same software project. If the source vertex is vertex 1 (i.e. @marko@)  and the abstract path is defined as
 
-bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex
+bc. ./outE[@label='created']/inV/inE[@label='created']/outV
 
 then a traversal according to this abstract path will go from @marko@ to all the vertices that have co-developed software with @marko@. Namely, it will arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). This path can be seen as a new edge -- a new definition of adjacency. 
 
 bc. gremlin> .
 ==>v[1]
-gremlin> ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex
+gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV
 ==>v[1]
 ==>v[4]
 ==>v[6]
@@ -19,7 +19,7 @@ gremlin> $_last/@name
 
 To complicate the matter, it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path to only include those vertices that are not the source vertex. This is accomplished by appending the @g:expect()@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the source vertex set.
 
-bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex[g:except($_)]
+bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
 This traversal is diagrammed in the image below, where @.@ is the @marko@ vertex.
 
@@ -27,7 +27,7 @@ This traversal is diagrammed in the image below, where @.@ is the @marko@ vertex
 
 bc. gremlin> .                                                                        
 ==>v[1]
-gremlin> ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex[g:except($_)]
+gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 ==>v[4]
 ==>v[6]
 gremlin> $_last/@name                                                                           
@@ -44,17 +44,17 @@ h2. A Random Walk
 
 Grammar-based random walkers are random walkers that obey a particular abstract path, but randomly choose a path when there is more than one path that meets the requirements of the grammar[1]. Given the @co-developed@ path defined previously, it is possible to augment the path to only take a particular edge out of the source vertex @marko@ and into the intermediate vertex @lop@. This path is defined as
 
-bc. ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='created'][g:rand-nat()]/outVertex[g:except($_)]
+bc. ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 
 The function @g:rand-nat()@ returns a randomly generated natural number (i.e. a positive integer) that is in the range of 1 to the size of the edge set returned by the previous path component (see [[Gremlin Extension Functions]]). Thus, a single @created@ edge is chosen. The same behavior occurs later when selecting an incoming @created@ edge out of @lop@.
 
-bc. gremlin> ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='created'][g:rand-nat()]/outVertex[g:except($_)]
+bc. gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 ==>v[4]
-gremlin> ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='created'][g:rand-nat()]/outVertex[g:except($_)]
+gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 ==>v[6]
-gremlin> ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='created'][g:rand-nat()]/outVertex[g:except($_)]
+gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 ==>v[4]
-gremlin> ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='created'][g:rand-nat()]/outVertex[g:except($_)]
+gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 gremlin>
 
 In the first three executions of the grammar, what is returned is vertex 4 (@josh@), 6 (@peter@), and 4 (@josh@). In the last run, nothing is returned. This is because the path that was selected was the path leading back to @marko@, but unfortunately, this vertex is excluded as a result due to the @g:except()@ function.
