@@ -32,16 +32,16 @@ gremlin> concat($i, ' ', $j)
 
 We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and is fully diagrammed in [[Defining a Property Graph]].
 
-bc. gremlin> $g := tg:open()                                                                        
+bc. gremlin> $_g := tg:open()                                                                        
 ==>tinkergraph[vertices:0]
-gremlin> g:load($g, 'data/graph-example-1.xml')
+gremlin> g:load('data/graph-example-1.xml')
 ==>true
-gremlin> $g
+gremlin> $_g
 ==>tinkergraph[vertices:6]
-gremlin> g:type($g)
+gremlin> g:type($_g)
 ==>graph
 gremlin> # lets look at all the vertices
-gremlin> $g/V
+gremlin> $_g/V
 ==>v[3]
 ==>v[2]
 ==>v[1]
@@ -49,7 +49,7 @@ gremlin> $g/V
 ==>v[5]
 ==>v[4]
 gremlin> # lets look at all the edges
-gremlin> $g/E
+gremlin> $_g/E
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
@@ -57,7 +57,7 @@ gremlin> $g/E
 ==>e[10][4-created->5]
 ==>e[11][4-created->3]
 gremlin> # the reserved variable $_ is the root list
-gremlin> $_ := g:id($g,'1')
+gremlin> $_ := g:id('1')
 ==>v[1]
 gremlin> .
 ==>v[1]
