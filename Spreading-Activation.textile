@@ -93,7 +93,7 @@ bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='foll
 The abstract/implicit @co-followed_by-40@ edge is now defined and can be applied within the larger context of diffusing energy over it.
 
 bc. path co-followed_by-40
-  g:dedup(./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]
+  ./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV[g:except($_)]
   end
 
 h2(#executing_spreading_activation). Executing Spreading Activation over the Grateful Dead Graph
@@ -179,4 +179,4 @@ bc. gremlin> g:sort($m,'value',true())
 ==>THE OTHER ONE=0.39183455008210666
 ==>THROWING STONES=0.39183455008210666
 
-While perhaps less readable, if you become proficient with "XPath 1.0":http://www.w3.org/TR/xpath, [[user defin and the [[Gremlin function library]], then its possible to do "one-liner" graph algorithms.
+While perhaps less readable, if you become proficient with "XPath 1.0":http://www.w3.org/TR/xpath and the [[Gremlin function library]], then its possible to do "one-liner" graph algorithms.
