@@ -268,6 +268,234 @@ gremlin> g:load('data/graph-example-1.xml')
 gremlin> g:save('data2/graph-example-1.xml')
 ==>true
 
+
+
+
+
+
+h2(#ime_functions.) Iterable, Map, Element Functions
+
+h3. Deduplicate @list g:dedup(list)@
+
+This function removes duplicates in a list.
+
+bc. gremlin> $i
+==>1.0
+==>2.0
+==>2.0
+==>3.0
+gremlin> g:dedup($i)
+==>3.0
+==>2.0
+==>1.0
+
+h3. Difference @list g:difference(object, object+)@
+
+This function takes two or more objects and returns a non-duplicate list containing the first object (as a list) minus all the objects in the remaining arguments. If any of the arguments are lists, then the individual objects of that list are utilized in the set-minus. In other words, a list containing non-list objects is returned.
+
+bc. gremlin> $i := g:union(1,2,3)                      
+==>3.0
+==>2.0
+==>1.0
+gremlin> g:difference($i,1,2)
+==>3.0
+
+h3. Except @boolean g:except(object+)@ (*path*)
+
+This function will not allow those mid-path results that are the provided arguments or in the provided arguments (if an argument is a list) through to the next step in the path. In other words, @g:except(object+)@ is an in-path difference/set-minus.
+
+bc. gremlin> $i
+==>v[2]
+==>e[9][1-created->3]
+gremlin> ./outE[g:except($i)]
+==>e[7][1-knows->2]
+==>e[8][1-knows->4]
+
+h3. Flatten @list g:flatten(object+)@
+
+h3. Get @object g:get(list,number)@
+
+This function returns the object in the list indexed by the provided number. Note that the index starts at 1. This function is equivalent to calling the @list[number]@ XPath expression.
+
+bc. gremlin> $i := g:list(1,'marko',3)
+==>1.0
+==>marko
+==>3.0
+gremlin> g:get($i,2)
+==>marko
+gremlin> $i[2]
+==>marko
+
+
+gremlin> $m  := g:map('marko',1,'josh',2,'peter',3)        
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:get($m,'marko')
+==>1.0
+gremlin> $m/@marko
+==>1.0
+
+h3. Includes @boolean g:includes(iterable)@
+
+h3. Intersection @list g:intersect(object, object+)@
+
+This function takes two or more objects and returns a non-duplicate list containing their intersection. If any of the arguments are lists, then the individual objects of that list are intersected. In other words, a list containing non-list objects is returned.
+
+bc. gremlin> $i := g:union(1,2,3)
+==>3.0
+==>2.0
+==>1.0
+gremlin> $j := g:union(2,3,4)
+==>3.0
+==>2.0
+==>4.0
+gremlin> g:intersect($i,$j)        
+==>3.0
+==>2.0
+gremlin> g:intersect($i,$j,2)
+==>2.0
+
+h3. Keys @list g:keys(map)@
+
+This function returns a set of all the keys used in the provided map.
+
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:keys($m)
+==>marko
+==>peter
+==>josh
+
+h3. List @list g:list(object*)@
+
+This function takes two or more objects and returns a list containing those objects. If any of the arguments are lists, then the individual objects of those lists are appended together. In other words, a list containing non-list objects is returned.
+
+bc. gremlin> $i := g:list(1,2)  
+==>1.0
+==>2.0
+gremlin> g:list($i,3,4)   
+==>1.0
+==>2.0
+==>3.0
+==>4.0
+
+h3. Map @map g:map(object*)@
+
+This function creates a map. A map is an unordered collection of object pairs. Maps can not have duplicate keys.
+
+bc. gremlin> g:map()
+gremlin> g:map('marko',1,'josh',2,'peter',3)
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+
+Note that the provided argument list size must be 0 or equal 0 when modulo 2. 
+
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3,'jen')
+Evaluation error: g:map does not support provided parameters
+
+
+h3. Operate Value @object g:op-value(string, map, object, number)@
+
+This function performs an operation (specified by the first argument) on the key value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
+
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:op-value('-', $m, 'peter', 1)
+==>2.0
+gremlin> $m
+==>marko=1.0
+==>peter=2.0
+==>josh=2.0
+gremlin> g:op-value('*', $m, 'peter', 2)
+==>4.0
+gremlin> $m
+==>marko=1.0
+==>peter=4.0
+==>josh=2.0
+
+h3. Retain @boolean g:retain(object+)@ (*path*)
+
+This function will only allow those mid-path results that are the arguments or in the arguments (if an argument is a list) through to the next step in the path. In other words, @g:retain(object+)@ is an in-path intersection.
+
+bc. gremlin> $i
+==>v[2]
+==>e[9][1-created->3]
+gremlin> ./outE[g:retain($i)]
+==>e[9][1-created->3]
+
+h3. Set @set g:set(object*)@
+
+h3. Sort @map g:sort(map, string, boolean)@
+
+This function sorts a map by its keys or its values. The second string parameter should be either 'key' or 'value' to denote which part of the map to sort by. The boolean parameter, if true, reverse sorts the map. Note that a new map is created --- the original map is not altered.
+
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
+==>marko=2.0
+==>peter=3.0
+==>josh=1.0
+gremlin> g:sort($m,'value',true())
+==>peter=3.0
+==>marko=2.0
+==>josh=1.0
+gremlin> g:sort($m,'key',false()) 
+==>josh=1.0
+==>marko=2.0
+==>peter=3.0
+gremlin> $m
+==>marko=2.0
+==>peter=3.0
+==>josh=1.0
+
+gremlin> $i := g:list(2,3,1) 
+==>2.0
+==>3.0
+==>1.0
+gremlin> g:sort($i,true())
+==>3.0
+==>2.0
+==>1.0
+gremlin> g:sort($i,false())
+==>1.0
+==>2.0
+==>3.0
+gremlin> $i
+==>2.0
+==>3.0
+==>1.0
+
+
+
+h3. Union @list g:union(object, object+)@
+
+This function takes two or more objects and returns a non-duplicate list containing those objects. If any of the arguments are lists, then the individual objects of that list are unioned together. In other words, a list containing non-list objects is returned.
+
+bc. gremlin> $i := g:union(1,2)
+==>2.0
+==>1.0
+gremlin> g:union($i,2,2,3) 
+==>3.0
+==>2.0
+==>1.0
+
+h3. Values @list g:values(map)@
+
+This function returns a list of all the values used in the provided map.
+
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)        
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+gremlin> g:values($m)
+==>1.0
+==>3.0
+==>2.0
+
 h2(#io_functions). Input/Output Functions
 
 h3. Print @boolean g:print(object*)@
@@ -488,39 +716,6 @@ bc. gremlin> g:translate('marko','ar','ie')
 ==<hr/>==
 ==<hr/>==  
 
-
-# "Element Functions":#element_functions
-  ** @list g:keys(element)@
-  ** @list g:values(element)@
-  ** @map g:map(element)@
-  ** @object g:get(element, string)@
-  ** @object g:op-value(string, element, string, number)@
-  ** @object g:assign(element, string, object)@
-  ** @object g:unassign(element, string)@
-# "List Functions":#list_functions
-  ** @list g:list(object*)@
-  ** @list g:dedup(list)@
-  ** @list g:union(object, object+)@
-  ** @list g:intersect(object, object+)@
-  ** @list g:difference(object, object+)@
-  ** @boolean g:retain(object+)@ (*path*)
-  ** @boolean g:except(object+)@ (*path*)
-  ** @list g:remove(object, object+)@
-  ** @object g:get(list, number)@
-  ** @object g:op-value(string, list, number, number)@
-  ** @object g:assign(list, number, object)@
-  ** @object g:unassign(list, number)@
-  ** @list g:sort(list, boolean)@
-# "Map Functions":#map_functions
-
-# "Number Functions":#number_functions
-
-  ** @number g:prob()@
-# "Flow Control Functions":#flow_control_functions
-  ** @boolean g:cont(boolean)@
-  ** @boolean g:halt(boolean)@
-
-
 h2(#variable_functions). Variable Functions
 
 h3. Assign @object g:assign(string, object)@
@@ -640,328 +835,6 @@ gremlin> g:unassign(.,'age')
 gremlin> g:map(.)
 ==>name=marko
 
-h2(#list_functions). List Functions
-
-h3. List @list g:list(object*)@
-
-This function takes two or more objects and returns a list containing those objects. If any of the arguments are lists, then the individual objects of those lists are appended together. In other words, a list containing non-list objects is returned.
-
-bc. gremlin> $i := g:list(1,2)  
-==>1.0
-==>2.0
-gremlin> g:list($i,3,4)   
-==>1.0
-==>2.0
-==>3.0
-==>4.0
-
-h3. Deduplicate @list g:dedup(list)@
-
-This function removes duplicates in a list.
-
-bc. gremlin> $i
-==>1.0
-==>2.0
-==>2.0
-==>3.0
-gremlin> g:dedup($i)
-==>3.0
-==>2.0
-==>1.0
-
-h3. Union @list g:union(object, object+)@
-
-This function takes two or more objects and returns a non-duplicate list containing those objects. If any of the arguments are lists, then the individual objects of that list are unioned together. In other words, a list containing non-list objects is returned.
-
-bc. gremlin> $i := g:union(1,2)
-==>2.0
-==>1.0
-gremlin> g:union($i,2,2,3) 
-==>3.0
-==>2.0
-==>1.0
-
-h3. Intersection @list g:intersect(object, object+)@
-
-This function takes two or more objects and returns a non-duplicate list containing their intersection. If any of the arguments are lists, then the individual objects of that list are intersected. In other words, a list containing non-list objects is returned.
-
-bc. gremlin> $i := g:union(1,2,3)
-==>3.0
-==>2.0
-==>1.0
-gremlin> $j := g:union(2,3,4)
-==>3.0
-==>2.0
-==>4.0
-gremlin> g:intersect($i,$j)        
-==>3.0
-==>2.0
-gremlin> g:intersect($i,$j,2)
-==>2.0
-
-h3. Difference @list g:difference(object, object+)@
-
-This function takes two or more objects and returns a non-duplicate list containing the first object (as a list) minus all the objects in the remaining arguments. If any of the arguments are lists, then the individual objects of that list are utilized in the set-minus. In other words, a list containing non-list objects is returned.
-
-bc. gremlin> $i := g:union(1,2,3)                      
-==>3.0
-==>2.0
-==>1.0
-gremlin> g:difference($i,1,2)
-==>3.0
-
-h3. Retain @boolean g:retain(object+)@ (*path*)
-
-This function will only allow those mid-path results that are the arguments or in the arguments (if an argument is a list) through to the next step in the path. In other words, @g:retain(object+)@ is an in-path intersection.
-
-bc. gremlin> $i
-==>v[2]
-==>e[9][1-created->3]
-gremlin> ./outE[g:retain($i)]
-==>e[9][1-created->3]
-
-h3. Except @boolean g:except(object+)@ (*path*)
-
-This function will not allow those mid-path results that are the provided arguments or in the provided arguments (if an argument is a list) through to the next step in the path. In other words, @g:except(object+)@ is an in-path difference/set-minus.
-
-bc. gremlin> $i
-==>v[2]
-==>e[9][1-created->3]
-gremlin> ./outE[g:except($i)]
-==>e[7][1-knows->2]
-==>e[8][1-knows->4]
-
-h3. Remove @list g:remove(object,object*)@
-
-This function takes two or more objects and returns the a list representation of the first object minus the objects in all the remaining arguments. If any of the latter arguments are lists, then the individual objects of those lists are removed from the first object list.
-
-bc. gremlin> $i := g:list(1,2,3)      
-==>1.0
-==>2.0
-==>3.0
-gremlin> g:remove($i,2,3)           
-==>1.0
-
-h3. Get @object g:get(list,number)@
-
-This function returns the object in the list indexed by the provided number. Note that the index starts at 1. This function is equivalent to calling the @list[number]@ XPath expression.
-
-bc. gremlin> $i := g:list(1,'marko',3)
-==>1.0
-==>marko
-==>3.0
-gremlin> g:get($i,2)
-==>marko
-gremlin> $i[2]
-==>marko
-
-h3. Operate Value @object g:op-value(string, list, number, number)@
-
-This function performs an operation (specified by the first argument) on the value indexed in the list and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
-
-bc. gremlin> $i := g:list(1,2,3,4)
-==>1.0
-==>2.0
-==>3.0
-==>4.0
-gremlin> g:op-value('+',$i,1,1000)
-==>1001.0
-gremlin> $i
-==>1001.0
-==>2.0
-==>3.0
-==>4.0
-
-h3. Assign @object g:assign(list,number,object)@
-
-This function sets the object in the list indexed by the provided number to the provided object. Note that the index starts at 1. This function is equivalent to calling the @list[number] := object@ XPath expression.
-
-bc. gremlin> $i := g:list(1,'marko',3)
-==>1.0
-==>marko
-==>3.0
-gremlin> g:assign-index-value($i,2,'josh')
-==>josh
-gremlin> $i
-==>1.0
-==>josh
-==>3.0
-gremlin> $i[2] := 'peter'           
-==>peter
-gremlin> $i
-==>1.0
-==>peter
-==>3.0
-
-h3. Unassign @object g:unassign(list, number)@
-
-This function removes the element in the list indexed by the provided number. Note that the index starts at 1.
-
-bc. gremlin> $i := g:list(1,'marko',3)
-==>1.0
-==>marko
-==>3.0
-gremlin> g:unassign($i,2)
-==>marko
-gremlin> $i
-==>1.0
-==>3.0
-
-h3. Sort @list g:sort(list, boolean)@
-
-This function sorts a list when the values of the list can be compared. The boolean parameter, if true, reverse sorts the list. Note that a new list is created --- the original list is not altered.
-
-bc. gremlin> $i := g:list(2,3,1) 
-==>2.0
-==>3.0
-==>1.0
-gremlin> g:sort($i,true())
-==>3.0
-==>2.0
-==>1.0
-gremlin> g:sort($i,false())
-==>1.0
-==>2.0
-==>3.0
-gremlin> $i
-==>2.0
-==>3.0
-==>1.0
-
-h2(#map_functions). Map Functions
-
-h3. Map @map g:map(object*)@
-
-This function creates a map. A map is an unordered collection of object pairs. Maps can not have duplicate keys.
-
-bc. gremlin> g:map()
-gremlin> g:map('marko',1,'josh',2,'peter',3)
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-
-Note that the provided argument list size must be 0 or equal 0 when modulo 2. 
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3,'jen')
-Evaluation error: g:map does not support provided parameters
-
-h3. Keys @list g:keys(map)@
-
-This function returns a set of all the keys used in the provided map.
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:keys($m)
-==>marko
-==>peter
-==>josh
-
-h3. Values @list g:values(map)@
-
-This function returns a list of all the values used in the provided map.
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)        
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:values($m)
-==>1.0
-==>3.0
-==>2.0
-
-h3. Get @object g:get(map,object)@
-
-This function returns the element in the list indexed by the provided key object. For maps with *string* keys, this function is equivalent to calling the map/@object XPath expression.
-
-bc. gremlin> $m  := g:map('marko',1,'josh',2,'peter',3)        
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:get($m,'marko')
-==>1.0
-gremlin> $m/@marko
-==>1.0
-
-h3. Operate Value @object g:op-value(string, map, object, number)@
-
-This function performs an operation (specified by the first argument) on the key value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:op-value('-', $m, 'peter', 1)
-==>2.0
-gremlin> $m
-==>marko=1.0
-==>peter=2.0
-==>josh=2.0
-gremlin> g:op-value('*', $m, 'peter', 2)
-==>4.0
-gremlin> $m
-==>marko=1.0
-==>peter=4.0
-==>josh=2.0
-
-h3. Assign @object g:assign(map,object,object)@
-
-This function assign the the map key the provided object value. For maps with *string* keys, this function is equivalent to calling the map/@object := object XPath expression.
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)          
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:assign-key-value($m,'marko',2)
-==>2.0
-gremlin> $m/@marko
-==>2.0
-gremlin> $m
-==>marko=2.0
-==>peter=3.0
-==>josh=2.0
-gremlin> $m/@marko := 1000
-==>1000.0
-gremlin> $m
-==>marko=1000.0
-==>peter=3.0
-==>josh=2.0
-
-h3. Unassign @object g:unassign(map,object)@ 
-
-This function removes the value in the map indexed by the provided key object.
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)         
-==>marko=1.0
-==>peter=3.0
-==>josh=2.0
-gremlin> g:unassign($m,'marko')
-==>1.0
-gremlin> $m
-==>peter=3.0
-==>josh=2.0
-
-h3. Sort @map g:sort(map, string, boolean)@
-
-This function sorts a map by its keys or its values. The second string parameter should be either 'key' or 'value' to denote which part of the map to sort by. The boolean parameter, if true, reverse sorts the map. Note that a new map is created --- the original map is not altered.
-
-bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
-==>marko=2.0
-==>peter=3.0
-==>josh=1.0
-gremlin> g:sort($m,'value',true())
-==>peter=3.0
-==>marko=2.0
-==>josh=1.0
-gremlin> g:sort($m,'key',false()) 
-==>josh=1.0
-==>marko=2.0
-==>peter=3.0
-gremlin> $m
-==>marko=2.0
-==>peter=3.0
-==>josh=1.0
 
 
 
