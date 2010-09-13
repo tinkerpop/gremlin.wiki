@@ -66,7 +66,12 @@ In this expression, the @[ ]@ notation serves to filter results of previous step
 
 For conclusion, lets do a more complicate graph traversal that uses backtracking and an in-line regular expression.
 
-bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 21]/@name[matches(.,'(jo.{2}|JO.{2})')]/../@age
+bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 21]/@name[matches(.,'jo.{2}|JO.{2}')]/../@age
 ==>32
 
 With the root vertex being vertex 1, this path expression returns the age of those vertices that vertex 1 knows, are older than 21, and whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates regular expression matching using the function @matches()@ on string properties as well as backtracking @../@ to a vertex previously visited.
+
+This expression does the same thing without backtracking.
+
+gremlin> ./outEdges[@label='knows']/inVertex[@age > 30 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
+==>32
