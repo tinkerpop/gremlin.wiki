@@ -37,15 +37,15 @@ bc. gremlin> $_ := g:id('http://www4.wiwiss.fu-berlin.de/is-group/resource/perso
 
 Now, lets find all the people that Chris Bizer knows.
 
-bc. gremlin> ./outE[@label=sail:ns('foaf:knows')]                                           
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person11]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person10]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person13]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person12]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person9]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person7]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
-==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+bc. gremlin> gremlin> ./outE[@label=sail:ns('foaf:knows')]  
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person11]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person10]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person13]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person12]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person9]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person7]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
+==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 - foaf:knows -> http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
 
 What just happened is that the URI @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@ was resolved. That is, it was treated as an address to a location where a document resource could be retrieved. This addressed document is an RDF document and thus, contains RDF statements. You can resolve a Linked Data URI by clicking on the link in your web browser. For example, click this link  "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 and note the data that is returned. The RDF document that is returned is the same RDF document processed by Gremlin. A subset of this RDF document is presented below.
 
@@ -90,14 +90,14 @@ Lets add the @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/@ URI na
 bc. gremlin> sail:add-ns('berlin','http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/')
 ==>true
 gremlin> ./outE[@label=sail:ns('foaf:knows')]                                              
-==>e[berlin:Person4-foaf:knows->berlin:Person11]<berlin:Person4>
-==>e[berlin:Person4-foaf:knows->berlin:Person10]<berlin:Person4>
-==>e[berlin:Person4-foaf:knows->berlin:Person13]<berlin:Person4>
-==>e[berlin:Person4-foaf:knows->berlin:Person12]<berlin:Person4>
-==>e[berlin:Person4-foaf:knows->berlin:Person9]<berlin:Person4>
-==>e[berlin:Person4-foaf:knows->berlin:Person7]<berlin:Person4>
-==>e[berlin:Person4-foaf:knows->berlin:Person8]<berlin:Person4>
-==>e[berlin:Person4-foaf:knows->berlin:Person6]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person11]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person10]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person13]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person12]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person9]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person7]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person8]<berlin:Person4>
+==>e[berlin:Person4 - foaf:knows -> berlin:Person6]<berlin:Person4>
 
 h2(#recommendation). A Recommendation Algorithm over DBPedia
 
@@ -117,25 +117,20 @@ gremlin> sail:add-ns('dbpedia','http://dbpedia.org/resource/')
 Just to get an idea of the data associated with the Grateful Dead, lets look at all the outgoing edges emanating from the Grateful Dead URI vertex.
 
 bc. gremlin> ./outE
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:MusicalArtist/associatedMusicalArtist->dbpedia:Bruce_Hornsby]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:MusicalArtist/associatedBand->dbpedia:Jerry_Garcia_Acoustic_Band]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpprop:associatedActs->dbpedia:Kingfish_%28band%29]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-rdfs:label->"The Grateful Dead"@ru]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:MusicalArtist/associatedMusicalArtist->dbpedia:Phil_Lesh_and_Friends]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:Artist/label->dbpedia:Rhino_Entertainment]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:homeTown->dbpedia:San_Francisco%2C_California]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpprop:pastMembers->dbpedia:Tom_Constanten]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:MusicalArtist/associatedBand->dbpedia:Rhythm_Devils]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:associatedMusicalArtist->dbpedia:The_Dead_%28band%29]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:Person/homeTown->dbpedia:San_Francisco%2C_California]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:associatedBand->dbpedia:Donna_Jean_Godchaux_Band]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:associatedMusicalArtist->dbpedia:The_Tubes]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpprop:pastMembers->dbpedia:Bob_Weir]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:associatedMusicalArtist->dbpedia:Furthur_%28band%29]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpprop:label->dbpedia:Arista_Records]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpedia-owl:MusicalArtist/associatedBand->dbpedia:Bruce_Hornsby]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpprop:associatedActs->dbpedia:The_Dead_%28band%29]<dbpedia:Grateful_Dead>
-==>e[dbpedia:Grateful_Dead-dbpprop:associatedActs->dbpedia:Bobby_and_the_Midnites]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:associatedBand -> dbpedia:The_Tubes]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:MusicalArtist/associatedMusicalArtist -> dbpedia:Bruce_Hornsby]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:MusicalArtist/associatedBand -> dbpedia:Jerry_Garcia_Acoustic_Band]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpprop:associatedActs -> dbpedia:Kingfish_%28band%29]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - rdfs:label -> "The Grateful Dead"@ru]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:MusicalArtist/associatedMusicalArtist -> dbpedia:Phil_Lesh_and_Friends]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:Artist/label -> dbpedia:Rhino_Entertainment]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:homeTown -> dbpedia:San_Francisco%2C_California]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - rdf:type -> http://sw.opencyc.org/2008/06/10/concept/Mx4r_HDs9FM-QdeX1oNHy2gkOw]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpprop:pastMembers -> dbpedia:Tom_Constanten]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:MusicalArtist/associatedBand -> dbpedia:Rhythm_Devils]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:associatedMusicalArtist -> dbpedia:The_Dead_%28band%29]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:Person/homeTown -> dbpedia:San_Francisco%2C_California]<dbpedia:Grateful_Dead>
+==>e[dbpedia:Grateful_Dead - dbpedia-owl:associatedBand -> dbpedia:Donna_Jean_Godchaux_Band]<dbpedia:Grateful_Dead>
 ...
 
 The edge list goes on and on. However, lets identify a set of predicates (i.e. edge labels) that we feel is telling of band "relatedness." Again, we are trying to create a recommendation engine using the Web of Data. Thus, lets identify what types of relationships would help to determine if one band is similar to another? Here is a subjectively determined list.
