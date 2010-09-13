@@ -59,7 +59,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @string g:type(object)@
   ** @boolean g:print(object)@
   ** @number g:time(number?)@
-  ** @number g:ctx-count()@
+  ** @number g:ctx-count()@ (*path*)
   ** @boolean g:p(object*)@ (*path*)
 
 h2(#variable_functions). Variable Functions
@@ -744,7 +744,7 @@ gremlin> g:time($x)
 gremlin> g:time($x)
 ==>7616.0
 
-h3. Context Count @number g:ctx-count()@
+h3. Context Count @number g:ctx-count()@ (*path*)
 
 This function returns the size of the current context --- the number of elements at a particular stage in a path expression.
 
