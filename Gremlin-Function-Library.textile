@@ -57,7 +57,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:halt(boolean)@
 # "Utility Functions":#utility_functions
   ** @string g:type(object)@
-  ** @boolean g:print(object)@
+  ** @boolean g:print(object+)@
   ** @number g:time(number?)@
   ** @boolean g:p(object*)@
 
@@ -714,16 +714,19 @@ gremlin> g:type(/outE/inV)
 gremlin> g:type((/outE/inV)[1])
 ==>vertex
 
-h3. Print @boolean g:print(object)@
+h3. Print @boolean g:print(object+)@
 
 This function prints a string representation of the provided argument objects.
 
-bc. gremlin> g:print('marko')
-marko
+bc. gremlin> g:print('josh')
+josh
 ==>true
 gremlin> (1+2)[g:print(.)]
 3.0
 ==>3.0
+gremlin> g:print('marko',' a ','rodriguez')
+marko a rodriguez
+==>true
 
 h3. Time @number g:time(number?)@
 
