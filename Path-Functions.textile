@@ -64,4 +64,4 @@ gremlin> ./outE[g:assign('$x', false()) or true()]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-The section entitled [[Gremlin Extension Functions]] discusses all the functions provided with Gremlin and those that are aimed at aiding in the manipulation of path context objects.
+Many functions in the [[Gremlin function library]] are aimed at aiding in the manipulation of path context objects.
