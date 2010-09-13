@@ -5,7 +5,7 @@ The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Oth
 The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com. LinkedData SAIL was originally developed to work with the functional language "Ripple":http://ripple.googlecode.com, but is generally useful for creating a SAIL representation of the Web of Data.[3] To recap, SAIL is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/ (see [[Sesame SAIL Quad Store]]). LinkedData SAIL is a particular implementation of the SAIL interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through SAIL, it is possible to process the Web of Data.
 
 # "LinkedData SAIL Functions":#lds_functions
-  ** @graph sail:open(graph?)@
+  ** @graph lds:open(graph?)@
 # "The Mechanics of the LinkedData SAIL":#mechanics
 # "A Recommendation Algorithm over DBPedia":#recommendation
 
