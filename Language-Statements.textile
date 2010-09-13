@@ -1,0 +1,116 @@
+Gremlin is a simple language that makes extensive use of the "XPath 1.0":http://www.w3.org/TR/xpath language for its operation. However, given that XPath is not "Turing Complete":http://en.wikipedia.org/wiki/Turing_completeness, various programming constructs have been provided by Gremlin. These constructs are demonstrated on this page by way of example.
+
+h3. Gremlin Grammar
+
+bc. statement ::= simple_statement | compound_statement
+simple_statement ::= comment | xpath | assignment
+compound_statement ::= if/else | repeat | while | foreach
+variable ::= '$' ('_' | [a..z] | [A..Z]) ([a..z] | [A..Z] | [0..9] | '_' | '-' | '.' )*
+
+The remaining sections will define the the the various statements presented above as production rules and with examples. Note that a @xpath_?@ denotes that an @xpath@ statement must be provided that returns a value of type @?@.
+
+h3. Comment
+
+A comment is an unevaluated line of code. A comment is proceeded by a @#@ symbol.
+
+bc. gremlin> # this is a comment
+gremlin> 
+
+h3. XPath
+
+The XPath 1.0 grammar can be found at its "specification":http://www.w3.org/TR/xpath. In short, with XPath it is possible to do simple numeric operations like addition, subtraction, multiplication, etc. (see [[Basic Math Operations]] for more information on numeric operations).
+
+bc. gremlin> 1 + 2
+==>3.0
+gremlin> 2 * 3
+==>6.0
+
+Functions can be called in XPath using the functional syntax of $function(argument (, argument)*)$ (see [[Core Function Library]] for more information on XPath functions).
+
+bc. gremlin> matches('marko','josh')
+==>false
+
+XPath is intended to define paths through a tree structure. More specifically, XPath was intended for querying an "XML document":http://en.wikipedia.org/wiki/XML. However, in Gremlin, XPath has been generalized to support path expressions for an arbitrary "graph":http://en.wikipedia.org/wiki/Graph_%28mathematics%29. Path expressions are discussed at length in later sections of this documentation.
+
+h3. Assignment
+
+The assignment operator is @:=@ and it is used to assign a value to a variable or an element to a list or map. Variables in Gremlin must be proceeded by a @$@ character.
+
+bc. (variable | xpath_list-element | xpath_map-key) := xpath
+
+bc. gremlin> $i := 1 + 5
+==>6.0
+gremlin> $i
+==>6.0
+
+For more information on assignment with respects to lists and maps, visit [[Handling Lists and Maps]].
+
+h3. If/Else
+
+The @if/else@ statement will execute its if-body if a condition is true or else it will execute its else-body. The generic structure and example of @if/else@ is provided below.
+
+bc. if xpath_boolean
+  statement*
+  (else 
+    statement *)?
+  end
+
+bc. gremlin> if true()
+           $i := 1
+           else   
+           $i := 2
+           end
+==>1.0
+
+bc. gremlin> if true()
+           $i := 1
+           end
+==>1.0
+
+
+h3. Repeat
+
+The @repeat@ statement will loop over its body for the provided number of time steps. The generic structure and example of @repeat@ is provided below.
+
+bc. repeat xpath_integer
+  statement*
+  end
+
+bc. gremlin> $i := 0
+==>0.0
+gremlin> repeat 2 + 8
+           $i := $i + 1
+           end
+==>10.0
+
+h3. While
+
+The @while@ statement will loop over its body until the provided condition is met. The generic structure and example of @while@ is provided below.
+
+bc. while xpath_boolean
+  statement*
+  end
+
+bc. gremlin> $i := 'g'
+==>g
+gremlin> while not(matches($i,'ggg'))
+           $i := concat($i,'g')
+           end
+==>ggg
+
+h3. Foreach
+
+The @foreach@ statement will loop over its body the number of times as there are values in the provided loop list. Each item in the list is assigned to a variable and that variable can be referenced in the loop body. The generic structure and example of @foreach@ is provided below.
+
+bc. foreach variable in xpath_list
+  statement*
+  end
+
+bc. gremlin> $i := 0
+==>0.0
+gremlin> foreach $j in 1 | 2 | 3
+           $i := $i + $j
+           end
+==>6.0
+
+The language statements can be composed to create complex Gremlin programs.
