@@ -3,8 +3,8 @@ Gremlin is a simple language that makes extensive use of the "XPath 1.0":http://
 h3. Gremlin Grammar
 
 bc. statement ::= simple_statement | compound_statement
-simple_statement ::= comment | xpath | assignment
-compound_statement ::= if/else | repeat | while | foreach
+simple_statement ::= comment | xpath | assignment | script
+compound_statement ::= if/else | repeat | while | foreach | func
 variable ::= '$' ('_' | [a..z] | [A..Z]) ([a..z] | [A..Z] | [0..9] | '_' | '-' | '.' )*
 
 The remaining sections will define the the the various statements presented above as production rules and with examples. Note that a @xpath_?@ denotes that an @xpath@ statement must be provided that returns a value of type @?@.
@@ -16,6 +16,7 @@ The remaining sections will define the the the various statements presented abov
 # "Repeat":#repeat
 # "While":#while
 # "Foreach":#foreach
+# "Function":#function
 # "Script":#script
 
 h3(#comment). Comment
@@ -123,6 +124,21 @@ gremlin> foreach $j in 1 | 2 | 3
 ==>6.0
 
 The language statements can be composed to create complex Gremlin programs.
+
+h3(#function). Function
+
+The @function@ statement is used to define functions in Gremlin. The generic structure of the statement is below.
+
+bc. func string:string(variable?, variable*)
+  statement*
+  end
+
+bc. gremlin> func ex:hello($name)    
+           concat('hello ', $name) 
+           end
+gremlin> ex:hello('pavel')
+==>hello pavel
+
 
 h3(#script). Script
 
