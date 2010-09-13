@@ -2,6 +2,13 @@ Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. Gre
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1.jpg!
 
+bc. gremlin> gremlin> $_g := tg:open()                         
+==>tinkergraph[vertices:0]
+gremlin> g:load('data/graph-example-1.xml')       
+==>true
+gremlin> $_ := g:id('1')
+==>v[1]
+
 In Gremlin, there exists a root list. This list can be a singleton. For example, assume a root list with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation. More specifically, XPath notation. For example, the current root is identified with the following expression.
 
 bc. gremlin> .
