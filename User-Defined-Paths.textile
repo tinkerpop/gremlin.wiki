@@ -15,7 +15,7 @@ Gremlin comes with a collection of built-in path definitions. These are itemized
 * @outV@: the outgoing/tail vertex of an edge.
 * @@...@: a selector for a property of a map or element.
 
-It is possible for developers to create their own path definitions. Moreover, its possible to override the built-in path definitions provided by Gremlin. The grammar for defining a path is as follows.
+It is possible for developers to create their own path definitions. The grammar for defining a path is as follows.
 
 bc. path string
   statement*
