@@ -6,6 +6,16 @@ Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxi
 
 Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, in press, 2009.
 
-A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract "path." In "regular expressions":http://en.wikipedia.org/wiki/Regular_expression for strings, a "path" is a sequence of characters. For grammar of a graph, a "path" is a sequence of edges and vertices. By defining a grammar, you are defining the type of walk that is legal for a walker to take.  A walker, in this context, is something the traverses from element to element obeying the rules of the grammar.
+A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract path through a multi-relational graph. Given some source vertex, a set of sink vertices may be reached from the source given a grammar. In other words, a grammar defines a "higher-order" adjacency. With a grammar, a vertex can be adjacent to another vertex by a path, not necessarily by a single edge. For example, given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an abstract path denoted "co-developer." A co-developer relationship connects a person to another person if they have both worked on the same software project. Lets set the source vertex to vertex 1 (marko) and define the abstract path as:
 
-Gremlin is suited for expressing grammars for graphs and for performing random walks based on the results of the stages of the grammar production.
+bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex
+
+This path will go from the marko vertex to all the vertices that have co-developed software with marko. Namely, the josh, peter, and marko vertices by way of the intermediate vertex "lop":http://linkedprocess.org. Thus, a new edge (a new definition of adjacency) is defined. To complicate the matter, it is not possible for marko to be a co-developer with himself. Thus, you can augment the grammar to only include those vertices that are not the source vertex.
+
+bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex[g:except(.)]
+
+This traversal is diagrammed in the image below, where @.@ is the marko vertex.
+
+!http://tinkerpop.com/docs/grammar-example-1.jpg!
+
+In "regular expressions":http://en.wikipedia.org/wiki/Regular_expression for strings, a "path" is a sequence of characters. For grammar of a graph, a "path" is a sequence of edges and vertices. By defining a grammar, you are defining the type of walk that is legal for a walker to take.  A walker, in this context, is something the traverses from element to element obeying the rules of the grammar. Gremlin is suited for expressing grammars for graphs and for performing random walks based on the results of the stages of the grammar production.
