@@ -34,7 +34,7 @@ bc. public class PowerFunction implements Function {
    public Edge invoke(final ExpressionContext context, final Object[] parameters) {
       Object[] objects = FunctionHelper.nodeSetConversion(parameters);      
       if (objects != null && objects.length == 2 && FunctionHelper.assertTypes(objects, new Class[]{Number.class, Number.class}) {
-         return Math.pow(((Number)objects[0]).doubleValue(), ((Number)objects[0]).doubleValue());
+         return Math.pow(((Number)objects[0]).doubleValue(), ((Number)objects[1]).doubleValue());
       } else {
         throw new EvaluationException("Incorrect parameters for the pow function");
       }
@@ -59,7 +59,7 @@ bc. gremlin> include 'com.example.ExampleFunctions'
 gremlin> ex:pow(2,3)
 ==>8.0
 
-Graph graph = GraphFunctionHelper.getGraph(context, parameters);
+There are a few benefits to writing your functions in Java. For one, you get access to the @ExpressionContext@ which allows you access to other parallel branches of the XPath expression as well as access to the @GremlinPathContext@ which gives you access to functions, paths, and variables. In short, you get more flexibility when defining functions in Java. The downside is that it requires much more effort and time to create Java-based functions over Gremlin-based functions. Finally, be sure to review the following classes @FunctionHelper@ and @GraphFunctionHelper@ for useful methods. 
 
 h2(#scope). Function Scope
 
