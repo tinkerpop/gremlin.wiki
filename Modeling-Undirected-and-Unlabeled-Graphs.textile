@@ -1,11 +1,11 @@
-Gremlin was designed to work in concert with [[the General Graph Model]] which makes use of a property graph (see [[Defining a Property Graph]]). In graph theoretic terms, a property graph can be seen as a directed, labeled, attributed multi-graph. This is a very powerful modeling construct as it can be used to model various other graph structures by simply constraining certain aspects from making themselves apparent. This section will discuss how to model common undirected and unlabeled graphs in Gremlin and thus, in [[the General Graph Model]].
+Gremlin was designed to work in concert with [[the General Graph Model]] which makes use of a property graph (see [[Defining a Property Graph]]). In graph theoretic terms, a property graph can be seen as a directed, labeled, attributed multi-graph. This is a very powerful modeling construct as it can be used to model various other graph structures by simply constraining certain aspects from making themselves apparent. This section will discuss how to model common "undirected":http://en.wikipedia.org/wiki/Graph_%28mathematics%29#Undirected_graph and unlabeled graphs in Gremlin and thus, in [[the General Graph Model]].
 
 # "Undirected Graphs":#undirected
 # "Unlabeled Graphs":#unlabeled
 
 h2(#undirected). Undirected Graphs
 
-An undirected graph is a graph in which the directionality of the edges is not important. A directed graph is defined as !http://chart.apis.google.com/chart?cht=tx&chl=G=%28V,E\subseteq%28V%20\times%20V%29%29!, while an undirected graph is defined as !http://chart.apis.google.com/chart?cht=tx&chl=G=%28V,E\subseteq\{V%20\times%20V\}%29!. The distinction to realize is that the edge set is unordered for undirected graphs.
+An undirected graph is a graph in which the directionality of the edges is not important. A directed graph is defined as !http://chart.apis.google.com/chart?cht=tx&chl=G=%28V,E\subseteq%28V%20\times%20V%29%29!, while an undirected graph is defined as !http://chart.apis.google.com/chart?cht=tx&chl=G=%28V,E\subseteq\{V%20\times%20V\}%29!. The distinction to realize is that the edge set is unordered for undirected graphs. In other words, !http://chart.apis.google.com/chart?cht=tx&chl=\{i,j\}! and !http://chart.apis.google.com/chart?cht=tx&chl=\{j,i\}! are in the same "equivalence class":http://en.wikipedia.org/wiki/Equivalence_class.
 
 A simple way to model undirected edges in Gremlin is to ignore edge directionality when selecting edges by using @bothE@. For example, suppose the following graph.
 
