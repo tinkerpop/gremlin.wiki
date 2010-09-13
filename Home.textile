@@ -49,9 +49,10 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[SPARQL vs. Gremlin]]
     **** Specific SAIL Connectors
       ****** [[MemoryStore and NativeStore SAIL]]
+      ****** [[LinkedData SAIL]]
+      ****** [[Neo4j SAIL]]
       ****** HyperGraph SAIL
       ****** AllegroGraph SAIL
-      ****** [[Neo4j SAIL]]
   ** FileSystem Graph
   ** [[Working with JUNG Algorithms]]
   ** [[Adding a Graph Framework to Gremlin]]
@@ -64,7 +65,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
     **** [[User Defined Paths]]
 
-      ****** [[LinkedData SAIL]]
+
 
     **** [[Modeling Undirected and Unlabeled Graphs]]
 
