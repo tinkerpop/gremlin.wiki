@@ -1,4 +1,4 @@
-Gremlin directly supports the [[property graph model]]. In this abstract model, vertex and edges can be added and removed and properties can be manipulated. The Gremlin functions in the [[Gremlin function library]] that support this are nearly identical to the underlying Java methods.
+Gremlin directly supports the property graph data model. In this abstract model, vertex and edges can be added and removed and properties can be manipulated. The Gremlin functions in the [[Gremlin function library]] that support this are nearly identical to the underlying Java methods.
 
 # "Adding Vertices and Edges":#add_elements
 # "Removing Vertices and Edges":#remove_elements
