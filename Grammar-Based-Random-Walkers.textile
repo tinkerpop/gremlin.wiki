@@ -6,12 +6,16 @@ bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex
 
 then a traversal according to this abstract path will go from @marko@ to all the vertices that have co-developed software with @marko@. Namely, it will arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). This path can be seen as a new edge -- a new definition of adjacency. 
 
-bc. gremlin> .                                             
+bc. gremlin> .
 ==>v[1]
-gremlin> ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex 
+gremlin> ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex
 ==>v[1]
 ==>v[4]
 ==>v[6]
+gremlin> $_last/@name                                                             
+==>marko
+==>josh
+==>peter
 
 To complicate the matter, it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path to only include those vertices that are not the source vertex.
 
@@ -21,12 +25,14 @@ This traversal is diagrammed in the image below, where @.@ is the @marko@ vertex
 
 !http://tinkerpop.com/docs/grammar-example-1.jpg!
 
-bc. gremlin> .
+bc. gremlin> .                                                                        
 ==>v[1]
 gremlin> ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex[g:except($_)]
 ==>v[4]
 ==>v[6]
-
+gremlin> $_last/@name                                                                           
+==>josh
+==>peter
 
 If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted @co-developed@.
 
