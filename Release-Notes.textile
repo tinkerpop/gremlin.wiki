@@ -1,6 +1,6 @@
 h2. Gremlin 0.1 XMas Alpha Release
 
-!http://tinkerpop.com/docs/gremlin-santa.png!
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/gremlin-santa.png!
 
 This is the first release of Gremlin which is released for general use and to get community feedback.
 
