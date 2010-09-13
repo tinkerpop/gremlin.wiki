@@ -39,6 +39,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** [[SPARQL vs. Gremlin]]
   ** [[TinkerGraph]]
 # Conclusion
+  ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
   ** [[Future Functionality]]
   ** [[Known Bugs]]
