@@ -59,3 +59,48 @@ bc. ex:undirect($v/bothE)
 ==>e[3][1-related->0]
 
 Thus, the degree of this vertex is $1$ as @e[3][1-related->0]@ and @e[2][0-related->1]@ are considered the same edge. There are many variations to this idea. In short, its important to define what one means when two edges of opposing directionality are "the same." For example, does edge label, edge properties, etc. matter? This is up to the developer.
+
+h2(#unlabeled). Unlabeled Graphs
+
+Adding labels to edges greatly increases the ability to model one's domain.[2] However, most graph theorists and original studies and applications of graphs were oriented towards unlabeled graphs. Unlabeled graphs are also known as single-relational graphs as there is only one type of relationship. In other words, all edges have the same meaning -- they can mean "friendship," "collaboration," "kinship," etc. In order to model an unlabeled graph with a labeled graph, simply only use one edge label. Or, to view a labeled graph as an unlabeled graph, do no make reference to the @@label@ attribute of the edges. However, like undirected edges, we may want to only see those edges that don't "repeat". For example, the graph below how two edges emanating from vertex @0@ and going to vertex @1@. From a labeled edge perspective, these are two different edges as they have two different labels. From an unlabeled perspective, they are the same edge.
+
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> $v := g:add-v()
+==>v[0]
+gremlin> $u := g:add-v()
+==>v[1]
+gremlin> g:add-e($v,'related-1',$u)
+==>e[2][0-related-1->1]
+gremlin> g:add-e($v,'related-2',$u)
+==>e[3][0-related-2->1]
+
+Lets define a function to view the graph from an unlabeled perspective.
+
+bc. gremlin> func ex:unlabel($edges) 
+  $l := g:list()
+  foreach $e in $edges
+    $add := true()
+    foreach $f in $l
+      if ($e/inV = $f/inV) and ($e/outV = $f/outV)
+        $add := false()
+        end
+      end
+    if $add
+      $l := g:append($l, $e)
+      end
+    end
+  $l
+  end
+
+Now, lets look at our graph from a labeled, then unlabeled perspective.
+
+bc. gremlin> $v/outE
+==>e[3][0-related-2->1]
+==>e[2][0-related-1->1]
+gremlin> ex:unlabel($v/outE)
+==>e[3][0-related-2->1]
+
+
+fn2. This is not completely true, as its possible to model a labeled graph with an unlabeled graph by encoding the labels as topological features in the unlabeled graph. 
+  Rodriguez, M.A., "Mapping Semantic Networks to Undirected Networks"http://arxiv.org/abs/0804.0277, International Journal of Applied Mathematics and Computer Sciences, volume 5, issue 1, pages 39-42, ISSN:2070-3902, World Academy of Science Engineering and Technology, LA-UR-07-5287, 2009.
