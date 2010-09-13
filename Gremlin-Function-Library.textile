@@ -395,7 +395,7 @@ gremlin> g:difference($i,1,2)
 
 h3. Retain @boolean g:retain(object+)@ (*path*)
 
-This function will only allow those mid-path results that are the arguments or in the arguments (if an argument is a list) through to the next step in the path. In other words, @g:retain@ is an in-path intersection.
+This function will only allow those mid-path results that are the arguments or in the arguments (if an argument is a list) through to the next step in the path. In other words, @g:retain(object+)@ is an in-path intersection.
 
 bc. gremlin> $i
 ==>v[2]
@@ -405,7 +405,7 @@ gremlin> ./outE[g:retain($i)]
 
 h3. Except @boolean g:except(object+)@ (*path*)
 
-This function will not allow those mid-path results that are the provided arguments or in the provided arguments (if an argument is a list) through to the next step in the path. In other words, @g:except@ is an in-path difference/set-minus.
+This function will not allow those mid-path results that are the provided arguments or in the provided arguments (if an argument is a list) through to the next step in the path. In other words, @g:except(object+)@ is an in-path difference/set-minus.
 
 bc. gremlin> $i
 ==>v[2]
