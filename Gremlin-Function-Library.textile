@@ -267,7 +267,7 @@ bc. gremlin> .
 gremlin> g:get(.,'name')
 ==>marko
 
-h3. Add Value @object g:add-value([element , string | element | string], number)@ (*path*)
+h3. Add Value @object g:add-value(element, string, number)@
 
 This function will add the provided number to the element and key.
 
@@ -276,49 +276,13 @@ bc. gremlin> ./@age
 gremlin> g:add-value(.,'age',1)
 ==>30.0
 
-If only an element and number are provided as arguments, then the string key is assumed to be the current path context object.
-
-bc. gremlin> ./@age
-==>29
-gremlin> 'age'[g:add-value($_,1)]
-==>age
-gremlin> ./@age
-==>30.0
-
-If only a string and number are provided as arguments, then the element is assumed to be the current path context object.
-
-bc.  gremlin> ./@age
-==>29
-gremlin> .[g:add-value('age',1)]
-==>v[1]
-gremlin> ./@age
-==>30.0
-
-h3. Multiply Value @object g:mult-value([element , string | element | string], number)@ (*path*)
+h3. Multiply Value @object g:mult-value(element, string, number)@
 
 This function will multiply the provided number to the element and key.
 
 bc. gremlin> ./@age
 ==>29
 gremlin> g:mult-value(.,'age',2)
-==>58.0
-
-If only an element and number are provided as arguments, then the string key is assumed to be the current path context object.
-
-bc. gremlin> ./@age
-==>29
-gremlin> 'age'[g:mult-value($_,2)]
-==>age
-gremlin> ./@age
-==>58.0
-
-If only a string and number are provided as arguments, then the element is assumed to be the current path context object.
-
-bc.  gremlin> ./@age
-==>29
-gremlin> .[g:mult-value('age',2)]
-==>v[1]
-gremlin> ./@age
 ==>58.0
 
 h3. Assign Key Value @object g:assign(element?, string, object)@ (*path*)
@@ -515,7 +479,7 @@ gremlin> g:get($i,2)
 gremlin> $i[2]
 ==>marko
 
-h3. Add Value @object g:add-value(list, number?, number)@ (*path*)
+h3. Add Value @object g:add-value(list, number, number)@
 
 This function adds a value to a list identified by an index.
 
@@ -532,18 +496,7 @@ gremlin> $i
 ==>3.0
 ==>4.0
 
-If no index is provided, then the indices are assumed to come from the path context object.
-
-bc. gremlin> g:append(2,3)[g:add-value($i, 50)]  
-==>2.0
-==>3.0
-gremlin> $i
-==>1001.0
-==>52.0
-==>53.0
-==>4.0
-
-h3. Multiply Value @object g:mult-value(list, number, number?)@ (*path*)
+h3. Multiply Value @object g:mult-value(list, number, number)@
 
 This function multiplies a value of a list identified by an index.
 
@@ -558,17 +511,6 @@ gremlin> $i
 ==>1000.0
 ==>2.0
 ==>3.0
-==>4.0
-
-If no index is provided, then the indices are assumed to come from the path context object.
-
-bc. gremlin> g:append(2,3)[g:mult-value($i, 50)]  
-==>2.0
-==>3.0
-gremlin> $i
-==>1000.0
-==>100.0
-==>150.0
 ==>4.0
 
 h3. Assign Index Value @object g:assign-index-value(list,number,object)@
@@ -717,7 +659,7 @@ gremlin> g:get($m,'marko')
 gremlin> $m/@marko
 ==>1.0
 
-h3. Add Value @object g:add-value(map, object?, number)@ (*path*)
+h3. Add Value @object g:add-value(map, object, number)@
 
 This function adds a value to a map value given a key.
 
@@ -732,17 +674,7 @@ gremlin> $m
 ==>peter=2.0
 ==>josh=2.0
 
-If no key is provided, then the key is assumed to be the path context object.
-
-bc. gremlin> g:append('marko','josh')[g:add-value($m,1000)]
-==>marko
-==>josh
-gremlin> $m
-==>marko=1001.0
-==>peter=2.0
-==>josh=1002.0
-
-h3. Multiply Value @object g:mult-value(map, object?, number)@ (*path*)
+h3. Multiply Value @object g:mult-value(map, object, number)@
 
 This function multiplies a value of a map value given a key.
 
@@ -756,16 +688,6 @@ gremlin> $m
 ==>marko=1.0
 ==>peter=6.0
 ==>josh=2.0
-
-If no key is provided, then the key is assumed to be the path context object.
-
-bc. gremlin> g:append('marko','josh')[g:mult-value($m,1000)]
-==>marko
-==>josh
-gremlin> $m
-==>marko=1000.0
-==>peter=6.0
-==>josh=2000.0
 
 h3. Assign Key Value @object g:assign-key-value(map,object,object)@
 
