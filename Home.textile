@@ -1,6 +1,6 @@
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/gremlin-logo.png!
 
-Gremlin is a graph-based programming language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation.
+Gremlin is a graph-based programming language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation.[1]
 
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users.
 
@@ -60,3 +60,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Release Notes]]
   ** [[Future Functionality]]
   ** [[Known Bugs]]
+
+==<hr/>==
+
+fn1. Gremlin documentation is up to date with the current Gremlin codebase, not with the last Gremlin release.
