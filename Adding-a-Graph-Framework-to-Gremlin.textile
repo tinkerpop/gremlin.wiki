@@ -1,4 +1,4 @@
-There are numerous graph frameworks in both the open and closed-source world. While Gremlin comes with the ability to connect to some of the frameworks, its possible to add your own extensions so as to allow Gremlin to work over frameworks currently not directly supported by the main Gremlin release. This section will discuss how to add another graph backend to Gremlin.
+There are numerous graph frameworks in both the open and closed-source world. While Gremlin comes with the ability to connect to some of the frameworks, its possible to extend Gremlin to work over others currently not supported. This section will discuss how to do so.
 
 # "Implementing the Blueprints Property Graph Model":blueprints
 # "Creating an Open Function and Function Library":functions
@@ -6,7 +6,9 @@ There are numerous graph frameworks in both the open and closed-source world. Wh
 
 h2(#blueprints). Implementing the Blueprints Property Graph Model
 
-The first task in adding a new graph backend to Gremlin, is to implement the "Blueprints":http://blueprints.tinkerpop.com "Property Graph Model":http://wiki.github.com/tinkerpop/blueprints/property-graph-model interfaces. Blueprints provides a test suite that allows you to validate your implementation in order to ensure that you implementation complies with the semantics of the property graph model interface methods.
+The first task in adding a new graph backend to Gremlin is to implement the "Blueprints":http://blueprints.tinkerpop.com "Property Graph Model":http://wiki.github.com/tinkerpop/blueprints/property-graph-model interfaces. Blueprints provides a test suite that allows you to validate your implementation in order to ensure that you implementation complies with the semantics of the property graph model interface methods. This is perhaps the biggest hurdle to overcome. 
+
+Realize that if you wish to add a SAIL-based RDF store, then you do not need to perform this step as Blueprints already has an implementation of the SAIL interface called @SailGraph@. However, you will need to perform the following two steps.
 
 h2(#functions). Creating an Open Function and Function Library
 
