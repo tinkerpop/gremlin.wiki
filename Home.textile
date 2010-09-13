@@ -6,9 +6,9 @@ Gremlin is a graph-based programming language. The documentation herein will pro
 # Basic Concepts
   ** [[Defining a Property Graph]]
   ** [[Gremlin Type System]]
-  ** [[Basic Language Statements]]
+  ** [[Language Statements]]
   ** [[Core Function Library]]
-    **** [[Basic Math Operations]]
+    **** [[Math Operations]]
   ** [[Basic Graph Traversals]]
 # Advanced Concepts
   ** [[Path Functions]]
