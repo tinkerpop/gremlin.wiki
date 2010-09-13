@@ -1,12 +1,21 @@
-"Spreading activation":http://en.wikipedia.org/wiki/Spreading_activation is a technique for searching a local region of graph starting from a root set of vertices. There are various forms of spreading activation, but in general, a spreading activation algorithms requires as input: a graph !http://chart.apis.google.com/chart?cht=tx&chl=G!, a root set of vertices !http://chart.apis.google.com/chart?cht=tx&chl=R%20\subseteq%20V!, and some "energy" (i.e. some numeric quantity) to diffuse !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon%20\in%20\mathbb{R}!. What the algorithm returns is functional map !http://chart.apis.google.com/chart?cht=tx&chl=\lambda:V%20\rightarrow%20\mathbb{R}!, where those vertices with the highest !http://chart.apis.google.com/chart?cht=tx&chl=\mathbb{R}! value are considered most "similar" or "related" to the root set vertices !http://chart.apis.google.com/chart?cht=tx&chl=R!.
+This section discusses the use of "spreading activation":http://en.wikipedia.org/wiki/Spreading_activation for ranking vertices in a local region of a graph. The outline of this section is as follows.
+
+# Defining Spreading Activation
+# Defining a Co-Followed By Grammar for the Grateful Dead Graph
+# Spreading Activation over the Grateful Dead Graph
+# A Concise Representation of the Spreading Activation Code
+
+h2. Defining Spreading Activation
+
+"Spreading activation":http://en.wikipedia.org/wiki/Spreading_activation is a technique for searching a local region of graph starting from a root set of vertices. There are various forms of spreading activation, but in general, a spreading activation algorithm requires, as input, a graph !http://chart.apis.google.com/chart?cht=tx&chl=G=(V,E)%20!, a root set of vertices !http://chart.apis.google.com/chart?cht=tx&chl=R%20\subseteq%20V!, and some "energy" (i.e. some numeric quantity) to diffuse !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon%20\in%20\mathbb{R}!. In exchange for this input, the algorithm returns a functional map !http://chart.apis.google.com/chart?cht=tx&chl=\lambda:V%20\rightarrow%20\mathbb{R}!, where those vertices with the highest !http://chart.apis.google.com/chart?cht=tx&chl=\mathbb{R}! value are considered most "similar" or "related" to the root set vertices !http://chart.apis.google.com/chart?cht=tx&chl=R!.
 
 The function signature for spreading activation is defined as:
 
-!http://chart.apis.google.com/chart?cht=tx&chl=s%20:%20\mathcal{P}(V)%20\times%20\mathbb{R}\rightarrow\Lambda!
+!http://chart.apis.google.com/chart?cht=tx&chl=s:\mathbb{G}\times\mathcal{P}(V)\times\mathbb{R}\rightarrow\Lambda!
 
 where
 
-!http://chart.apis.google.com/chart?cht=tx&chl=\Lambda! is the set of all maps !http://chart.apis.google.com/chart?cht=tx&chl=V%20\rightarrow%20\mathbb{R}!.
+!http://chart.apis.google.com/chart?cht=tx&chl=\mathbb{G}! is the set of all graphs, !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{P}(V)%20! is the powerset of vertices, and !http://chart.apis.google.com/chart?cht=tx&chl=\Lambda! is the set of all maps !http://chart.apis.google.com/chart?cht=tx&chl=V%20\rightarrow%20\mathbb{R}!.
 
 Initially, at timestep !http://chart.apis.google.com/chart?cht=tx&chl=t=0!, energy is distributed over the root set of vertices. At each time step, this energy migrates to those vertices adjacent to their current vertex location as defined by the edges !http://chart.apis.google.com/chart?cht=tx&chl=E!. A record of the amount of energy that has propagated through each vertex is updated with each time step. This record is a simple map !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}!. Once all the energy has left the graph due to decay (i.e. !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon%20\sim%200!) or a certain number of time steps has occurred (i.e. !http://chart.apis.google.com/chart?cht=tx&chl=t=x!), the spreading activation algorithm is complete and it returns the total amount of energy that propagated through each vertex. In other words, it returns !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. In many instances, those vertices with the higher energy values are considered the most "related" or "similar" to the root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R!.
 
