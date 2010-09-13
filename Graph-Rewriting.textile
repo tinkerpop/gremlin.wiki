@@ -1,0 +1,37 @@
+"Graph rewriting":http://en.wikipedia.org/wiki/Graph_rewriting is the process of taking one graph !http://chart.apis.google.com/chart?cht=tx&chl=G! and transforming it into a new graph !http://chart.apis.google.com/chart?cht=tx&chl=H!. To perform this process automatically, you need to create a machine that executes a set of *rewrite rules*. A rewrite rule, is defined as a map !http://chart.apis.google.com/chart?cht=tx&chl=r%20:%20L\rightarrow%20R!, where !http://chart.apis.google.com/chart?cht=tx&chl=L! is a sub-graph to look for in !http://chart.apis.google.com/chart?cht=tx&chl=G! and !http://chart.apis.google.com/chart?cht=tx&chl=R! is the sub-graph to write to in !http://chart.apis.google.com/chart?cht=tx&chl=H!. This section will discuss the use of such rules for the transformation of graphs using Gremlin.
+
+Given the simply 6 vertex/6 edge graph defined in [[Defining a Property Graph]] section of this documentation, one will notice that implicit in the explicit edges, exists other ways in which the vertices can be related. For example, software is related to other software if they share the same developers. Likewise, developers are related to other developers if they have created/developed the same software. For the latter example, lets denote this type of edge a @co-developer@ relationship. Moreover, lets find all examples of co-developing in the graph and create a new graph that denotes this type of relationship. This transformation is diagrammed below. 
+
+!http://tinkerpop.com/docs/grammar-map-example-1.jpg!
+
+In order to perform the above transformation, we need to define a set of rewrite rules. Actually, there is only one rewrite rule and its diagrammed below.
+
+!http://tinkerpop.com/docs/grammar-map-rewrite.jpg!
+
+The graph on the left hand side of the rule states what we are looking for in !http://chart.apis.google.com/chart?cht=tx&chl=G!. It states that we are looking for some vertex denoted @a@ (a variable vertex) that is connected to some vertex denoted @b@ by a @created@ edge. This vertex @b@ must be also connected to a vertex @c@ (which can not be vertex @a@)  by a @created@ edge as well. Note that directionality of these edges in the diagram. If the aforementioned graph pattern is found, create a new graph, that does not include vertex @b@, but instead, both vertex @a@ and @c@ connected to each other by @co-developer@ edges. 
+
+To perform this transformation in Gremlin, we first need to represent the previously graph pattern as a path expression.
+
+bc. ./outE[@label='created']/inV/inE[@label='created']/outV)[g:except($_)]
+
+Next, we need to find all occurrences of this expression in the graph !http://chart.apis.google.com/chart?cht=tx&chl=G!. One way to do this is to iterate through all vertices in !http://chart.apis.google.com/chart?cht=tx&chl=V! and locate all matches of the path expression emanating from !http://chart.apis.google.com/chart?cht=tx&chl=i%20\in%20V!. For each match, write the tail and head of that path expression to a new graph !http://chart.apis.google.com/chart?cht=tx&chl=H!. The Gremlin code to perform this graph rewrite transformation is presented below.
+
+bc. $g := tg:open()
+$h := tg:open()
+g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')
+foreach $v_g in $g/V
+  $v_h := g:add-v($h,$v_g)
+  foreach $u_g in ($v_g/outE[@label='created']/inV/inE[@label='created']/outV)[g:except($v_g)]
+    g:add-e($h, $v_h,'co-developer', g:add-v($h,$u_g))
+    end
+  end
+
+bc. gremlin> $h 
+==>tinkergraph[vertices:6]
+gremlin> $h/E
+==>e[0][1-co-developer->4]
+==>e[5][1-co-developer->6]
+==>e[7][6-co-developer->1]
+==>e[8][6-co-developer->4]
+==>e[10][4-co-developer->6]
+==>e[9][4-co-developer->1]
