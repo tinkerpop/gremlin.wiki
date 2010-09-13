@@ -12,14 +12,14 @@
 
 Any of these stores can be manipulated with Gremlin through their SAIL interfaces. Next, the following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@).
 
-# "Sail Functions":#variable_functions
+# "Sail Functions":#sail_functions
   ** @graph sail:open(string?)@
   ** @boolean sail:add-ns(graph, string, string)@
   ** @boolean sail:remove-ns(graph, string)@
   ** @map sail:get-ns(graph)@
   ** @boolean sail:load(graph, string, string, string?)@
 
-h2(#variable_functions). Sail Functions
+h2(#sail_functions). Sail Functions
 
 h3. Open @graph sail:open(string?)@
 
