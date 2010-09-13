@@ -88,9 +88,12 @@ bc. gremlin> g:sort($m,'value',true())
 ==>TRUCKING=12.0
 ==>BERTHA=11.0
 ==>DRUMS=11.0
+...
 
 h2(#jerry_garcia_pagerank). Defining a Jerry Garcia Followed-By Grammar over the Grateful Dead Graph
 
 !http://www.collider.com/uploads/imageGallery/Jerry_Garcia/jerry_garcia_image__2_.jpg!
 
 PageRank was defined for single-relational graphs. However, using Gremlin, its possible to create a single-relational graph from the composition of path expressions. In other words, using the explicit information in the graph, its possible create an implicit graph on which to compute a PageRank ranking. In this sub-section, lets find the PageRank of the @followed_by@ edges of the Grateful Dead graph for those songs that are primarily @sung_by@ Jerry Garcia. For those not familiar with the Grateful Dead, "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia was one of the lead singers of the Grateful Dead.
+
+To be continued...
