@@ -8,11 +8,11 @@ h2(#blueprints). Implementing the Blueprints Property Graph Model
 
 The first task in adding a new graph backend to Gremlin is to implement the "Blueprints":http://blueprints.tinkerpop.com "Property Graph Model":http://wiki.github.com/tinkerpop/blueprints/property-graph-model interfaces. Blueprints provides a test suite that allows you to validate your implementation in order to ensure that you implementation complies with the semantics of the property graph model interface methods. This is perhaps the biggest hurdle to overcome. 
 
-Realize that if you wish to add a SAIL-based RDF store, then you do not need to perform this step as Blueprints already has an implementation of the SAIL interface called @SailGraph@. However, you will need to perform the following two steps.
+Realize that if you wish to add a SAIL-based RDF store (see [[Sesame SAIL Quad Store]]), then you do not need to perform this step as Blueprints already has an implementation of the SAIL interface called @SailGraph@. However, you will need to perform the following two steps.
 
 h2(#functions). Creating an Open Function and Function Library
 
-In order to allow a Gremlin user to access your graph backend, you must provide a function that will instantiate the graph. This function is a Java class and an example @OpenFunction@ is provided below.
+In order to allow a Gremlin user to access your graph backend, you must provide a Gremlin function that will instantiate the graph (or connection to the graph). This function is implemented as a Java class and an example @OpenFunction@ is provided below.
 
 bc. public class OpenFunction implements Function {
     public static final String FUNCTION_NAME = "open";
@@ -27,11 +27,11 @@ bc. public class OpenFunction implements Function {
     }
 }
 
-If your graph requires some additional parameters (e.g. a directory, ip address, port, etc.), then you can convert the function @parameters@ to Gremlin types using the following method.
+If your graph requires some additional parameters (e.g. a directory, IP address, port, etc.), then you can convert the function @Object[] parameters@ array to Java objects that are Gremlin types using the following method.
 
 bc. Object[] objects = FunctionHelper.nodeSetConversion(parameters);
 
-Once you have your @open@ function implemented, you need to add it to a @FunctionLibrary@. The following class is an example implementation of a function library.
+Once you have your "open" function implemented, you need to add it to a @FunctionLibrary@. The following class is an example extension of a @FunctionLibrary@.
 
 bc. public class ExampleFunctions extends FunctionLibrary {
     public static final String NAMESPACE_PREFIX = "ex";
@@ -40,7 +40,7 @@ bc. public class ExampleFunctions extends FunctionLibrary {
     }
 }
 
-Once these two classes are in a @jar@ and in the classpath of the Gremlin user, simply load the newly created @FunctionLibrary@ as so.
+Once these two classes are in the classpath of the Gremlin user, simply load the newly created @FunctionLibrary@ as so.
 
 bc. gremlin> include 'com.example.ExampleFunctions'
 ==>true
@@ -54,7 +54,8 @@ Once you have connected your graph framework to Gremlin by
 # creating an "open" function, and 
 # creating a function library,
 
-you can add more functions to your function library as desired. For example, if your graph framework provides useful methods not provided by Gremlin, then implement a @Function@ that accesses those methods and add them to the @FunctionLibrary@. Below is a list of useful classes provided with Gremlin to help in creating Java-based functions in Gremlin.
+you can add more @Function@s to your @FunctionLibrary@ as desired. For example, if your graph framework provides useful methods not provided by Gremlin, then implement a @Function@ that accesses those methods and add them to the @FunctionLibrary@. Below is a list of useful classes provided with Gremlin to help in creating Java-based functions for Gremlin.
 
 * @FunctionHelper@: helpful static methods for asserting provided types, getting the @$_g@ graph variable, converting XPath nodes to Java objects, etc.
 * @GraphFunctionHelper@: helpful static methods for getting creating graph functions (i.e. functions that usually take a graph as the first parameter).
+* @EvaluationException@: helpful exception class that has static methods for throwing common exceptions. This is useful to ensure that error messages are consistent in Gremlin.
