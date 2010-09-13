@@ -25,7 +25,7 @@ bc. gremlin> 1 + 2
 gremlin> 2 * 3
 ==>6.0
 
-Functions can be called in XPath using the functional syntax of $function(argument (, argument)*)$ (see [[Core Function Library]] for more information on XPath functions).
+Functions can be called in XPath using the functional syntax of @function((argument (, argument)*)?)@ (see [[Core Function Library]] for more information on XPath functions).
 
 bc. gremlin> matches('marko','josh')
 ==>false
