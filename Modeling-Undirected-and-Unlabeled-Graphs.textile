@@ -1,0 +1,61 @@
+Gremlin was designed to work in concert with [[the General Graph Model]] which makes use of a property graph (see [[Defining a Property Graph]]). In graph theoretic terms, a property graph can be seen as a directed, labeled, attributed multi-graph. This is a very powerful modeling construct as it can be used to model various other graph structures by simply constraining certain aspects from making themselves apparent. This section will discuss how to model common undirected and unlabeled graphs in Gremlin and thus, in [[the General Graph Model]].
+
+# "Undirected Graphs":#undirected
+# "Unlabeled Graphs":#unlabeled
+
+h2(#undirected). Undirected Graphs
+
+An undirected graph is a graph in which the directionality of the edges is not important. A simple way to accomplish this in Gremlin, is to ignore edge directionality when selecting edges by simply using @bothE@. For example, suppose the following graph.
+
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> $v := g:add-v()
+==>v[0]
+gremlin> $u := g:add-v()
+==>v[1]
+gremlin> g:add-e($v,'related',$u)
+==>e[2][0-related->1]
+
+To get the "undirected" edges adjacent to this vertex, use @bothE@, instead of the directed forms @inE@ or @outE@ (where it might not be known apriori whether the "undirected" edge is outgoing or incoming to the vertex).
+
+bc. gremlin> $v/inE
+gremlin> $v/outE
+==>e[2][0-related->1]
+gremlin> $v/bothE
+==>e[2][0-related->1]
+
+However, sometimes an edge is repeated in both directions to denote a symmetric relationship. Lets add a new symmetric edge to the previously defined graph.
+
+bc. gremlin> g:add-e($u,'related',$v)
+==>e[3][1-related->0]
+
+Now when calling @bothE@, the "same" edge is returned (one for each direction of the relationship).
+
+bc. gremlin> $v/bothE
+==>e[3][1-related->0]
+==>e[2][0-related->1]
+
+In many cases this is not an issue, but for such computations as vertex "degree":http://en.wikipedia.org/wiki/Degree_%28graph_theory%29, these repeated directed edges should be ignored. Lets define a function that will create an undirected edge set of a vertex.
+
+bc. gremlin> func ex:undirect($edges) 
+  $l := g:list()
+  foreach $e in $edges
+    $add := true()
+    foreach $f in $l
+      if ($e/@label = $f/@label) and ($e/inV = $f/outV) and ($e/outV = $f/inV)
+        $add := false()
+        end
+      end
+    if $add
+      $l := g:append($l, $e)
+      end
+    end
+  $l
+  end
+
+In this function, only edges that do not share the same label and tail and head vertices are returned.
+
+bc. ex:undirect($v/bothE)
+==>e[3][1-related->0]
+
+Thus, the degree of this vertex is $1$ as @e[3][1-related->0]@ and @e[2][0-related->1]@ are considered the same edge. There are many variations to this idea. In short, its important to define what one means when two edges of opposing directionality are "the same." For example, does edge label, edge properties, etc. matter? This is up to the developer.
