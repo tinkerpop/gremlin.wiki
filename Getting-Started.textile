@@ -10,7 +10,7 @@ bc. marko$ ./gremlin.sh
 -----oOOo-(_)-oOOo-----
 gremlin> 
 
-Thats it. The Gremlin interpreter is loaded and reader for commands.
+Thats it. The Gremlin interpreter is loaded and ready for commands.
 
 bc. gremlin> $i := 'goodbye'
 ==>goodbye
@@ -19,7 +19,7 @@ gremlin> $j := 'self'
 gremlin> concat($i, ' ', $j)
 ==>goodbye self
 
-We will use a built in graph for our examples. This graph is diagrammed in [[Defining a Property Graph]].
+We will use a built in graph for our examples. This simple, 6 vertex/6 edge, built-in graph is provided with TinkerGraph and is fully diagrammed in [[Defining a Property Graph]].
 
 bc. gremlin> $g := tg:open_tg()
 ==>tinkergraph[vertices:6]
@@ -46,7 +46,8 @@ gremlin> ./outEdges/@weight
 ==>0.5
 ==>0.4
 ==>1.0
-gremlin> # lets only traverse to the vertices on the ends of those edges that have a weight that is less than 1.0
+gremlin> # lets only traverse to the head vertices of those edges
+gremlin> # that have a weight that is less than 1.0
 gremlin> ./outEdges[@weight < 1.0]/inVertex
 ==>v[2]
 ==>v[3]
@@ -73,4 +74,4 @@ gremlin> ./inEdges[@label='knows']
 gremlin> ./inEdges[@label='knows']/outVertex/@name
 ==>marko
 
-These are some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements  (e.g. @if/else@, @foreach@, @while@, etc.), extension functions (e.g. @union(a,b)@, @retain(a)@, @rand_real()@, etc.), and their use in performing graph algorithms on complicated graph structures.
+What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements  (e.g. @if/else@, @foreach@, @while@, etc.), extension functions (e.g. @union(a,b)@, @retain(a)@, @rand_real()@, etc.), and their use in performing graph algorithms on complicated graph structures.
