@@ -11,3 +11,83 @@
 # "Neo4j":http://neo4j.org
 
 Any of these stores can be manipulated with Gremlin through their SAIL interfaces. For the examples presented in this section, we will use the MemoryStore repository provided by OpenRDF. Finally, its important to understand how triple and quad-based RDF is modeled as a property graph. Be sure to read the section [[Modeling RDF as a Property Graph]].
+
+These are the functions that are provided in the @sail@ namespace. 
+
+# "Sail Functions":#variable_functions
+  ** @graph sail:open(string?)@
+  ** @boolean sail:add-ns(graph, string, string)@
+  ** @boolean sail:remove-ns(graph, string)@
+  ** @map sail:get-ns(graph)@
+  ** @boolean sail:load(graph, string, string, string?)
+
+h2(#variable_functions). Sail Functions
+
+h3. Open @graph sail:open(string?)@
+
+This function opens a SAIL repository. If no string parameter is provided, then a new MemoryStore repository is created. If a string parameter is provided, then the string must be a directory for where to load a NativeStore repository or to create a new NativeStore repository.
+
+bc. gremlin> $g := sail:open()
+==>sesamegraph[memorystore]
+
+bc. gremlin> $g := sail:open('/tmp/native')                     
+==>sesamegraph[nativestore]
+
+h3. Add Namespace @boolean sail:add-ns(graph, string, string)@
+
+This function adds a new prefix and namespace to the provided graph.
+
+bc. gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+==>true
+gremlin> sail:get-ns($g)
+==>rdfs=http://www.w3.org/2000/01/rdf-schema#
+==>foaf=http://xmlns.com/foaf/0.1/
+==>tg=http://tinkerpop.com#
+==>xsd=http://www.w3.org/2001/XMLSchema#
+==>owl=http://www.w3.org/2002/07/owl#
+==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+
+h3. Remove Namespace @boolean sail:remove-ns(graph, string)@
+
+This function removes a registered namespace by its prefix.
+
+bc.  gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+==>true
+gremlin> sail:remove-ns($g, 'tg')
+==>true
+gremlin> sail:get-ns($g)                               
+==>rdfs=http://www.w3.org/2000/01/rdf-schema#
+==>foaf=http://xmlns.com/foaf/0.1/
+==>xsd=http://www.w3.org/2001/XMLSchema#
+==>owl=http://www.w3.org/2002/07/owl#
+==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+
+h3. Get Namespaces @map sail:get-ns(graph)@
+
+This function returns a prefix-to-namespace map for the provided graph. All SAIL-based graphs come with "RDF"http://www.w3.org/1999/02/22-rdf-syntax-ns, "RDFS":http://www.w3.org/2000/01/rdf-schema, "XSD":http://www.w3.org/2001/XMLSchema, "OWL":http://www.w3.org/2002/07/owl, and "FOAF":http://xmlns.com/foaf/0.1/ as pre-loaded namespaces.
+
+bc. gremlin> sail:get-ns($g)
+==>rdfs=http://www.w3.org/2000/01/rdf-schema#
+==>foaf=http://xmlns.com/foaf/0.1/
+==>xsd=http://www.w3.org/2001/XMLSchema#
+==>owl=http://www.w3.org/2002/07/owl#
+==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+
+h3. Load @boolean sail:load(graph, string, string, string?)@
+
+This function loads an RDF file into the graph. The first argument is the graph for the data to be loaded into. The second argument is the location of the file. The third argument is the RDF file format. The forth and final argument is the base URI for any local reference URIs in the directory. The supported RDF file formats are "RDF/XML":http://www.w3.org/TR/REC-rdf-syntax, "N-Triples":http://www.w3.org/2001/sw/RDFCore/ntriples, "Turtle":http://www.dajobe.org/2004/01/turtle, "N3":http://www.w3.org/DesignIssues/Notation3, "TriX":http://www.w3.org/2004/03/trix, and "TriG":http://www4.wiwiss.fu-berlin.de/bizer/TriG. Note that some of these formats only support triple-based RDF.
+
+bc. gremlin> $g := sail:open()
+==>sesamegraph[memorystore]
+gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+==>true
+gremlin> sail:load($g, 'src/test/resources/com/tinkerpop/gremlin/db/sesame/graph-example-1.ntriple', 'n-triples')
+==>true
+gremlin> $_ := g:id($g, 'tg:1')
+==>v[http://tinkerpop.com#1]
+gremlin> ./outE
+==>e[tg:1-tg:knows->tg:4]
+==>e[tg:1-tg:age->"29"^^<xsd:int>]
+==>e[tg:1-tg:knows->tg:2]
+==>e[tg:1-tg:created->tg:3]
+==>e[tg:1-tg:name->"marko"^^<xsd:string>]
