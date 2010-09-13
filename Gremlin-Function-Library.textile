@@ -28,14 +28,13 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:assign(element, string, object)@
   ** @object g:unassign(element, string)@
 # "List Functions":#list_functions
-  ** @list g:list(object?)@
+  ** @list g:list(object, object+)@
   ** @list g:dedup(list)@
   ** @list g:union(object, object+)@
   ** @list g:intersect(object, object+)@
   ** @list g:difference(object, object+)@
   ** @boolean g:retain(object+)@ (*path*)
   ** @boolean g:except(object+)@ (*path*)
-  ** @list g:append(object, object+)@
   ** @list g:remove(object, object+)@
   ** @object g:get(list, number)@
   ** @object g:op-value(string, list, number, number)@
@@ -99,7 +98,7 @@ h3. Unassign @object g:unassign(string)@
 
 This function deallocates memory for a provided variable. The provided variable must be the string representation of the variable name.
 
-bc. gremlin> $x := g:append(1,2)    
+bc. gremlin> $x := g:list(1,2)    
 ==>1.0
 ==>2.0
 gremlin> g:unassign('$x')
@@ -200,7 +199,7 @@ gremlin> $v/@name := 'marko'
 gremlin> g:key($g, 'name', 'marko')
 ==>v[1]
 gremlin> g:key($g, 'age', '29')    
-gremlin> g:append('other','age')[g:add-idx($g,.)]
+gremlin> g:list('other','age')[g:add-idx($g,.)]
 ==>other
 ==>age
 gremlin> $v/@age := 29 
@@ -329,16 +328,18 @@ gremlin> g:map(.)
 
 h2(#list_functions). List Functions
 
-h3. List @list g:list(object?)@
+h3. List @list g:list(object, object*)@
 
-This function creates an empty list. A list is an ordered collection of objects. Lists allow duplicates.
+This function takes two or more objects and returns a list containing those objects. If any of the arguments are lists, then the individual objects of those lists are appended together. In other words, a list containing non-list objects is returned.
 
-bc. gremlin> g:list()        
-
-If this function is provided an object, then it returns a list. If the argument object is a list, then the provided list is turned into a list (an exact copy of the original list).
-
-bc. gremlin> g:list(1)
+bc. gremlin> $i := g:list(1,2)  
 ==>1.0
+==>2.0
+gremlin> g:list($i,3,4)   
+==>1.0
+==>2.0
+==>3.0
+==>4.0
 
 h3. Deduplicate @set g:dedup(list)@
 
@@ -416,24 +417,11 @@ gremlin> ./outE[g:except($i)]
 ==>e[7][1-knows->2]
 ==>e[8][1-knows->4]
 
-h3. Append @list g:append(object, object*)@
-
-This function takes two or more objects and returns a list containing those objects. If any of the arguments are lists, then the individual objects of those lists are appended together. In other words, a list containing non-list objects is returned.
-
-bc. gremlin> $i := g:append(1,2)  
-==>1.0
-==>2.0
-gremlin> g:append($i,3,4)   
-==>1.0
-==>2.0
-==>3.0
-==>4.0
-
 h3. Remove @list g:remove(object,object*)@
 
 This function takes two or more objects and returns the a list representation of the first object minus the objects in all the remaining arguments. If any of the latter arguments are lists, then the individual objects of those lists are removed from the first object list.
 
-bc. gremlin> $i := g:append(1,2,3)      
+bc. gremlin> $i := g:list(1,2,3)      
 ==>1.0
 ==>2.0
 ==>3.0
@@ -444,7 +432,7 @@ h3. Get @object g:get(list,number)@
 
 This function returns the object in the list indexed by the provided number. Note that the index starts at 1. This function is equivalent to calling the @list[number]@ XPath expression.
 
-bc. gremlin> $i := g:append(1,'marko',3)
+bc. gremlin> $i := g:list(1,'marko',3)
 ==>1.0
 ==>marko
 ==>3.0
@@ -457,7 +445,7 @@ h3. Operate Value @object g:op-value(string, list, number, number)@
 
 This function performs an operation (specified by the first argument) on the value indexed in the list and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
 
-bc. gremlin> $i := g:append(1,2,3,4)
+bc. gremlin> $i := g:list(1,2,3,4)
 ==>1.0
 ==>2.0
 ==>3.0
@@ -474,7 +462,7 @@ h3. Assign @object g:assign(list,number,object)@
 
 This function sets the object in the list indexed by the provided number to the provided object. Note that the index starts at 1. This function is equivalent to calling the @list[number] := object@ XPath expression.
 
-bc. gremlin> $i := g:append(1,'marko',3)
+bc. gremlin> $i := g:list(1,'marko',3)
 ==>1.0
 ==>marko
 ==>3.0
@@ -495,7 +483,7 @@ h3. Unassign @object g:unassign(list, number)@
 
 This function removes the element in the list indexed by the provided number. Note that the index starts at 1.
 
-bc. gremlin> $i := g:append(1,'marko',3)
+bc. gremlin> $i := g:list(1,'marko',3)
 ==>1.0
 ==>marko
 ==>3.0
@@ -509,7 +497,7 @@ h3. Sort @list g:sort(list, boolean)@
 
 This function sorts a list when the values of the list can be compared. The boolean parameter, if true, reverse sorts the list. Note that a new list is created --- the original list is not altered.
 
-bc. gremlin> $i := g:append(2,3,1) 
+bc. gremlin> $i := g:list(2,3,1) 
 ==>2.0
 ==>3.0
 ==>1.0
@@ -695,7 +683,7 @@ h3. Probability @number g:prob(list?)@
 
 This function returns an index into a list of numbers biased by the probability distribution created over those numbers.
 
-bc. gremlin> $x := g:append(10,50,20)
+bc. gremlin> $x := g:list(10,50,20)
 ==>10.0
 ==>50.0
 ==>20.0
@@ -807,11 +795,11 @@ gremlin> g:to-json('a string')
 ==>a string
 gremlin> g:to-json(1.23)      
 ==>1.23
-gremlin> g:to-json(g:append(1,'pavel',3,4,'marko'))
+gremlin> g:to-json(g:list(1,'pavel',3,4,'marko'))
 ==>[1.0,"pavel",3.0,4.0,"marko"]
-gremlin> g:to-json(g:append(1,g:id('1'),g:id('1')/outE[1],'peter'))
+gremlin> g:to-json(g:list(1,g:id('1'),g:id('1')/outE[1],'peter'))
 ==>[1.0,{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"},{"outV":"1","_id":"7","inV":"2","properties":{"weight":0.5},"type":"edge"},"peter"]
-gremlin> g:to-json(g:map('key1','value1','key2',g:append(1,2,3,4)))
+gremlin> g:to-json(g:map('key1','value1','key2',g:list(1,2,3,4)))
 ==>{"key2":[1.0,2.0,3.0,4.0],"key1":"value1"}
 gremlin> g:to-json(g:map('key1','value1','key2',g:id('1')))
 ==>{"key2":{"_id":"1","inE":[],"outE":["7","9","8"],"properties":{"age":29,"name":"marko"},"type":"vertex"},"key1":"value1"}
