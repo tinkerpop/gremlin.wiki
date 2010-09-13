@@ -126,11 +126,11 @@ The language statements can be composed to create complex Gremlin programs.
 
 h3(#script). Script
 
-The @script@ statement is used to load a Gremlin script file.
+The @script@ statement is used to load a Gremlin script file. The generic structure of the statement is below.
 
 bc. script xpath_string
 
-Here is an example of a script in the file @example.grm@.
+Here is an example script file called @example.grm@.
 
 bc. $i := 10
 repeat 10
