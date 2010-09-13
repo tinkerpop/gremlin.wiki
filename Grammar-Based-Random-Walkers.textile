@@ -17,7 +17,7 @@ gremlin> $_last/@name
 ==>josh
 ==>peter
 
-To complicate the matter, it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path to only include those vertices that are not the source vertex.
+To complicate the matter, it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path to only include those vertices that are not the source vertex. This is accomplished by appending the @g:expect()@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the source vertex set.
 
 bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex[g:except($_)]
 
@@ -57,7 +57,7 @@ gremlin> ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='cre
 gremlin> ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='created'][g:rand-nat()]/outVertex[g:except($_)]
 gremlin>
 
-In the first three executions of the grammar, what is returned is vertex 4 (@josh@), 6 (@peter@), and 4 (@josh@). In the last run, nothing is returned. This is because the path that was selected was the path leading back to @marko@, but unfortunately, this vertex is excluded as a result due to the @g:except($_)@ function.
+In the first three executions of the grammar, what is returned is vertex 4 (@josh@), 6 (@peter@), and 4 (@josh@). In the last run, nothing is returned. This is because the path that was selected was the path leading back to @marko@, but unfortunately, this vertex is excluded as a result due to the @g:except()@ function.
 
 fn1. Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, volume 21, issue 7, pages 727-739, ISSN:0950-7051, Elsevier, doi:10.1016/j.knosys.2008.03.030, LA-UR-06-7791, October 2008. 
 
