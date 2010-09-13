@@ -30,7 +30,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:except(object+)@ (*path*)
   ** @list g:append(object, object+)@
   ** @list g:remove(object, object+)@
-  ** @object g:get(list, number?,)@
+  ** @object g:get(list, number?)@
   ** @object g:add-value(list, number, number?)@ (*path*)
   ** @object g:mult-value(list, number, number?)@ (*path*)
   ** @object g:assign(list, number, object)@
