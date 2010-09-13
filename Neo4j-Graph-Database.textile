@@ -13,8 +13,6 @@ If you reviewed the Neo4j slides above (especially slide 15), you would have rea
 # *Indices cannot be dropped*: Neo4j does not provide functionality to drop indices for keys. When removing an index, this will only prevent future vertices from being indexed by that key.
 # *There exists one reference vertex*: Neo4j creates a single vertex called the "reference vertex" when a new database is created. This vertex can be deleted.
 
-*NOTE*: Currently, Gremlin handles all transactions. A transaction is committed for each edit to the underlying Neo4j graph. This is inefficient for many edits to the graph.  A future release of the Neo4j function library will allow users to use this "auto-transaction" model or to create and commit transactions as they please.
-
 The following is the list of @neo4j@ namespace functions that are provided with the Gremlin distribution.
 
 # "Neo4j Functions":#neo4j_functions
@@ -22,6 +20,7 @@ The following is the list of @neo4j@ namespace functions that are provided with 
   ** @boolean neo4j:auto-tx(boolean)@
   ** @boolean neo4j:start-tx()@
   ** @boolean neo4j:stop-tx(boolean)@
+@ "Working with Neo4j":working_neo4j
 
 h2(#neo4j_functions). Neo4j Functions
 
@@ -48,3 +47,81 @@ This function will start a transaction. This function can not be executed if aut
 h3. Stop Transactions @boolean neo4j:stop-tx(boolean)@
 
 This function will stop a transaction. This function can not be executed if automatic transactions is set to true. The boolean argument states whether the transactions was successful/commit (@true@) or unsuccessful/rollback (@false@)
+
+h2(#working_neo4j). Working with Neo4j
+
+This section will demonstrate Gremlin over "Neo4j":http://www.neo4j.org. Neo4j's data model is a property graph just like Gremlin's data model. Therefore, it should be relatively easy to pick up how to use Gremlin over Neo4j as opposed to a less faithful property graph representation like RDF (see [[Modeling RDF as a Property Graph]]).
+
+First lets open a Neo4j graph in the @/tmp/neo4j@ directory.
+
+bc. gremlin> $_g := neo4j:open('/tmp/neo4j')
+==>neograph[db:/tmp/neo4j, vertices:1, edges:0]
+
+If you go to this directory, you will see the files that Neo4j has created.
+
+bc. marko$ cd /tmp/neo4j/
+marko$ ls
+active_tx_log
+lucene
+neostore
+neostore.id
+neostore.nodestore.db
+neostore.nodestore.db.id
+neostore.propertystore.db
+neostore.propertystore.db.arrays
+neostore.propertystore.db.arrays.id
+neostore.propertystore.db.id
+neostore.propertystore.db.index
+neostore.propertystore.db.index.id
+neostore.propertystore.db.index.keys
+neostore.propertystore.db.index.keys.id
+neostore.propertystore.db.strings
+neostore.propertystore.db.strings.id
+neostore.relationshipstore.db
+neostore.relationshipstore.db.id
+neostore.relationshiptypestore.db
+neostore.relationshiptypestore.db.id
+neostore.relationshiptypestore.db.names
+neostore.relationshiptypestore.db.names.id
+nioneo_logical.log.1
+nioneo_logical.log.active
+tm_tx_log.1
+
+The first thing to note is that the Gremlin connector to Neo4j uses the "LuceneIndexService":http://wiki.neo4j.org/content/Indexing_with_IndexService. 
+
+bc. marko$ cd lucene/
+marko$ ls
+lucene-store.db		lucene.log.1		lucene.log.active
+
+When vertices are added to a Neo4j graph, they are indexed by their properties. Lets demonstrate how this works. Lets load the toy graph diagrammed in [[Defining a Property Graph]] into Neo4j. This uses the GraphML reader to insert data, through Gremlin, into the Neo4j graph.
+
+bc. gremlin> g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')    
+==>true
+gremlin> g:id(1)  
+==>v[1]
+
+Note that Neo4j uses @long@ (64-bit) values for their vertex identifiers. In Gremlin, you can pass a number or string and it will be converted to a long if possible.
+
+bc. gremlin> g:id('1')
+==>v[1]
+gremlin> g:id(1.0)
+==>v[1]
+
+Now, from the diagram in [[Defining a Property Graph]], we know that there are two software projects that are developed in Java. Lets get those by using the @g:key(graph?, string, object)@ function which grabs a vertex by its key/value map.
+
+bc. gremlin> $_ := g:key('lang','java')
+==>v[3]
+==>v[5]
+gremlin> ./@name
+==>lop
+==>ripple
+gremlin> ./inE/outV/@name
+==>marko
+==>josh
+==>peter
+==>josh
+
+Again, be sure that when you are finished with your Neo4j graph instance, to shut it down.
+
+bc. gremlin> g:close()
+==>true
