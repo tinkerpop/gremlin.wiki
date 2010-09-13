@@ -137,8 +137,11 @@ gremlin> $bs := sail:sparql($g, 'SELECT ?x ?y WHERE { ?x tg:knows ?y }')
 gremlin> $bs[1]
 ==>y=v[http://tinkerpop.com#2]
 ==>x=v[http://tinkerpop.com#1]
-gremlin> $bs[1]/y
+gremlin> $bs[1]/@y
 ==>v[http://tinkerpop.com#2]
-gremlin> $bs[1]/y/outE
+gremlin> $bs[1]/@y/outE
+==>e[tg:2 - tg:age -> "27"^^<xsd:int>]
+==>e[tg:2 - tg:name -> "vadas"^^<xsd:string>]
+gremlin> sail:sparql('SELECT ?x ?y WHERE { ?x tg:knows ?y }')[1]/@y/outE
 ==>e[tg:2 - tg:age -> "27"^^<xsd:int>]
 ==>e[tg:2 - tg:name -> "vadas"^^<xsd:string>]
