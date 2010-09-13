@@ -277,9 +277,6 @@ This function prints a string representation of the provided argument objects.
 bc. gremlin> g:print('josh')
 josh
 ==>true
-gremlin> (1+2)[g:print(.)]
-3
-==>3
 gremlin> g:print('marko',' a ','rodriguez')
 marko a rodriguez
 ==>true
