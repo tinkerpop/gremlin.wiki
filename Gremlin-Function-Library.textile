@@ -733,7 +733,7 @@ gremlin> g:time($x)
 gremlin> g:time($x)
 ==>7616.0
 
-h2. Context Count @number g:ctx-count()@
+h3. Context Count @number g:ctx-count()@
 
 This function returns the size of the current context --- the number of elements at a particular stage in a path expression.
 
