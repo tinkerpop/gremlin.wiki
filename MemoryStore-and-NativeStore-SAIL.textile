@@ -1,4 +1,4 @@
-The Sesame package for processing RDF data in Java comes with two SAIL implementations. One is called MemoryStore and the other is called NativeStore. The means to open either of these two types of graphs is discussed in [[Sesame SAIL Quad Store]], but repeated here to be consistent with the all the documentation sections on open various SAIL graphs.
+The "Sesame":http://www.openrdf.org/ package for processing RDF data in Java comes with two SAIL implementations. One is called MemoryStore and the other is called NativeStore. The means to open either of these two types of graphs is discussed in [[Sesame SAIL Quad Store]], but repeated here to be consistent with the all the documentation sections on open various SAIL graphs.
 
 # "Sail Functions":#sail_functions
   ** @graph sail:open(string?)@
