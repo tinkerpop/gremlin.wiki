@@ -30,11 +30,11 @@ h2(#define_co_followed_by). Defining a Co-Followed By Grammar for the Grateful D
 
 This sub-section will present a grammar-based spreading activation algorithm of the Grateful Dead graph diagrammed in [[Complex Graph Traversals]]. First, lets load the Grateful Dead graph and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station. For fun, lets make sure that this is the correct vertex by ensuring that the song is sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia. Note that we set the Terrapin Station vertex as the only vertex in our root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! by assigning it to the reserved variable @$_@.
 
-bc. gremlin> $g := tg:open()
+bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
-gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+gremlin> g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
 ==>true
-gremlin> $_ := g:key($g, 'name', 'TERRAPIN STATION')  
+gremlin> $_ := g:key('name', 'TERRAPIN STATION')  
 ==>v[91]
 gremlin> ./outE[@label='sung_by']/inV/@name 
 ==>Garcia
@@ -98,11 +98,11 @@ h2(#executing_spreading_activation). Executing Spreading Activation over the Gra
 
 Now that we have defined the @co-followed_by-40@ grammar, lets diffuse energy over the Grateful Dead graph according to this grammar. The first set of Gremlin statements is "set up code" that creates a graph !http://chart.apis.google.com/chart?cht=tx&chl=G!, loads the Grateful Dead dataset into that graph, initializes the energy !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon!, creates the !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map, and sets the root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! to Terrapin Station.
 
-bc. $g := tg:open()
-g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+bc. $_g := tg:open()
+g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
 $e := 1.0
 $m := g:map()
-$_ := g:key($g, 'name', 'TERRAPIN STATION')  
+$_ := g:key('name', 'TERRAPIN STATION')  
 
 The second set of Gremlin statements executes the spreading activation algorithm. The algorithm returns a ranked set of those songs most "similar" to Terrapin Station as defined by the abstract @co-followed_by-40@ edge over 25 iterations of energy diffusion with a 15% decay in energy each timestep.
 
