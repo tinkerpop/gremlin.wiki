@@ -94,6 +94,7 @@ bc. gremlin> $i := 0
 gremlin> repeat 2 + 8
            $i := $i + 1
            end
+gremlin> $i
 ==>10
 
 h3(#while). While
