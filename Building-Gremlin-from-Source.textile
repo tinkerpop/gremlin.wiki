@@ -23,7 +23,8 @@ bc. marko$ ls
 gremlin
 marko$ cd gremlin/
 marko$ ls
-README.textile	trunk
+README.textile	gremlin.bat	pom.xml	target
+doc	gremlin.sh	src
 
 If you have already checked out the Gremlin source previously using GIT, then use @git pull@ to grab the latest changes.
 
@@ -36,31 +37,29 @@ Archive:  tinkerpop-gremlin-238e90b.zip
 238e90bfb52be23dc4abf53344a9f8fa260d9299
    creating: tinkerpop-gremlin-238e90b/
   inflating: tinkerpop-gremlin-238e90b/README.textile  
-   creating: tinkerpop-gremlin-238e90b/trunk/
-   creating: tinkerpop-gremlin-238e90b/trunk/doc/
-   creating: tinkerpop-gremlin-238e90b/trunk/doc/images/
-  inflating: tinkerpop-gremlin-238e90b/trunk/doc/images/co-followed_by-example.jpg  
- extracting: tinkerpop-gremlin-238e90b/trunk/doc/images/co-followed_by.graffle  
- extracting: tinkerpop-gremlin-238e90b/trunk/doc/images/dbpedia-logo.png  
- extracting: tinkerpop-gremlin-238e90b/trunk/doc/images/grammar-example-1.graffle  
-  inflating: tinkerpop-gremlin-238e90b/trunk/doc/images/grammar-example-1.jpg  
-  inflating: tinkerpop-gremlin-238e90b/trunk/doc/images/grammar-map-example-1.jpg  
+   creating: tinkerpop-gremlin-238e90b/
+   creating: tinkerpop-gremlin-238e90b/doc/
+   creating: tinkerpop-gremlin-238e90b/doc/images/
+  inflating: tinkerpop-gremlin-238e90b/doc/images/co-followed_by-example.jpg  
+ extracting: tinkerpop-gremlin-238e90b/doc/images/co-followed_by.graffle  
+ extracting: tinkerpop-gremlin-238e90b/doc/images/dbpedia-logo.png  
+ extracting: tinkerpop-gremlin-238e90b/doc/images/grammar-example-1.graffle  
+  inflating: tinkerpop-gremlin-238e90b/doc/images/grammar-example-1.jpg  
+  inflating: tinkerpop-gremlin-238e90b/doc/images/grammar-map-example-1.jpg  
   ...
 
 The source code will be in the newly created directory.
 
 bc. marko$ cd tinkerpop-gremlin-238e90b
 marko$ ls
-README.textile	trunk
+README.textile	gremlin.bat	pom.xml	target
+doc	gremlin.sh	src
 
 h2(#test). Configuring System Properties for Testing
 
-Gremlin uses "Maven":http://maven.apache.org/ as its build manager. Before building the Gremlin source code, you must have Maven installed on your local machine. Once you have Maven installed, you can do a *non-testing build* of the Gremlin source code by executing the command @mvn clean install -Dmaven.test.skip=true@ in the @trunk/@ directory.
+Gremlin uses "Maven":http://maven.apache.org/ as its build manager. Before building the Gremlin source code, you must have Maven installed on your local machine. Once you have Maven installed, you can do a *non-testing build* of the Gremlin source code by executing the command @mvn clean install -Dmaven.test.skip=true@.
 
-bc. marko$ ls
-README.textile	trunk
-marko$ cd trunk/
-marko$ mvn clean install -Dmaven.test.skip=true
+bc. marko$ mvn clean install -Dmaven.test.skip=true
 [INFO] Scanning for projects...
 [INFO] ------------------------------------------------------------------------
 [INFO] Building Gremlin: A Graph Programming Language
@@ -70,7 +69,7 @@ marko$ mvn clean install -Dmaven.test.skip=true
 [INFO] [resources:resources]
 [INFO] Using default encoding to copy filtered resources.
 [INFO] [compiler:compile]
-[INFO] Compiling 111 source files to /tmp/gremlin/trunk/target/classes
+[INFO] Compiling 111 source files to /tmp/gremlin/target/classes
 [INFO] [resources:testResources]
 [INFO] Using default encoding to copy filtered resources.
 [INFO] [compiler:testCompile]
@@ -78,7 +77,7 @@ marko$ mvn clean install -Dmaven.test.skip=true
 [INFO] [surefire:test]
 [INFO] Tests are skipped.
 [INFO] [jar:jar]
-[INFO] Building jar: /tmp/gremlin/trunk/target/gremlin-0.1.jar
+[INFO] Building jar: /tmp/gremlin/target/gremlin-0.1.jar
 ...
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESSFUL
@@ -88,7 +87,7 @@ marko$ mvn clean install -Dmaven.test.skip=true
 [INFO] Final Memory: 38M/81M
 [INFO] ------------------------------------------------------------------------
 
-If you wish to run the *testing build*, then be sure to review the system properties set in the file @trunk/pom.xml@. The last part of the POM has a collection of variables that must be correctly set in order to ensure that the test cases can access certain database connections. An example of that part of POM is presented below.
+If you wish to run the *testing build*, then be sure to review the system properties set in the file @pom.xml@. The last part of the POM has a collection of variables that must be correctly set in order to ensure that the test cases can access certain database connections. An example of that part of POM is presented below.
 
 bc. <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -136,7 +135,7 @@ bc. <plugin>
     </configuration>
 </plugin>
 
-Once these properties are set according to your system setup, you can now build the Gremlin source. To do so, execute the Maven command @mvn clean install@ in the @trunk/@ directory.
+Once these properties are set according to your system setup, you can now build the Gremlin source. To do so, execute the Maven command @mvn clean install@.
 
 bc. marko$ mvn clean install
 [INFO] Scanning for projects...
@@ -145,17 +144,17 @@ bc. marko$ mvn clean install
 [INFO]    task-segment: [clean, install]
 [INFO] ------------------------------------------------------------------------
 [INFO] [clean:clean]
-[INFO] Deleting directory /tmp/gremlin/trunk/target
+[INFO] Deleting directory /tmp/gremlin/target
 [INFO] [resources:resources]
 [INFO] Using default encoding to copy filtered resources.
 [INFO] [compiler:compile]
-[INFO] Compiling 111 source files to /tmp/gremlin/trunk/target/classes
+[INFO] Compiling 111 source files to /tmp/gremlin/target/classes
 [INFO] [resources:testResources]
 [INFO] Using default encoding to copy filtered resources.
 [INFO] [compiler:testCompile]
-[INFO] Compiling 61 source files to /tmp/gremlin/trunk/target/test-classes
+[INFO] Compiling 61 source files to /tmp/gremlin/target/test-classes
 [INFO] [surefire:test]
-[INFO] Surefire report directory: /tmp/gremlin/trunk/target/surefire-reports
+[INFO] Surefire report directory: /tmp/gremlin/target/surefire-reports
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
