@@ -1,4 +1,4 @@
-Gremlin supports typical math operations and relations. This section of the documentation will review these operations by way of examples.
+Gremlin supports typical math operations and relations. This section of the documentation will review these by way of examples.
 
 h2. Addition
 
