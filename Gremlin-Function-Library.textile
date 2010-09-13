@@ -7,17 +7,17 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:assign(string)@ (*path*)
   ** @object g:unassign(string)@
 # "Graph Functions":#graph_functions
-  ** @vertex g:id(graph, object)@
-  ** @set g:key(graph, string, object)@
+  ** @vertex g:id(graph?, object)@
+  ** @set g:key(graph?, string, object)@
   ** @vertex g:add-v(graph, object?)@
   ** @edge g:add-e(graph, object?, vertex, string, vertex)@
   ** @boolean g:remove-ve(graph, element)@
   ** @boolean g:add-idx(graph, string)@
-  ** @boolean g:remove-idx(graph, string)@
-  ** @boolean g:load(graph, string)@
-  ** @boolean g:save(graph, string)@
-  ** @boolean g:clear(graph)@
-  ** @boolean g:shutdown(graph)@
+  ** @boolean g:remove-idx(graph?, string)@
+  ** @boolean g:load(graph?, string)@
+  ** @boolean g:save(graph?, string)@
+  ** @boolean g:clear(graph?)@
+  ** @boolean g:shutdown(graph?)@
 # "Element Functions":#element_functions
   ** @set g:keys(element)@
   ** @list g:values(element)@
@@ -105,14 +105,16 @@ gremlin> $x
 
 h2(#graph_functions). Graph Functions
 
-h3. Id  @vertex g:id(graph, object)@
+All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@.
+
+h3. Id  @vertex g:id(graph?, object)@
 
 This function retrieves a vertex from a graph based on its provided object id.
 
 bc. gremlin> g:id($g, '10')
 ==>v[10]
 
-h3. Key @set g:key(graph, string, object)@
+h3. Key @set g:key(graph?, string, object)@
 
 This function retrieves the set of elements from a graph's index based on their properties as identified by the key/value arguments. 
 
@@ -203,7 +205,7 @@ gremlin> g:key($g, 'age', 29.0)
 
 h3. Remove Index @boolean g:remove-idx(graph, string)@
 
-h3. Load @boolean g:load(graph, string)@
+h3. Load @boolean g:load(graph?, string)@
 
 This function loads a GraphML representation of a graph into the provided graph object.
 
@@ -214,7 +216,7 @@ gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph
 gremlin> $g
 ==>tinkergraph[vertices:6]
 
-h3. Save @boolean g:save(graph, string)@
+h3. Save @boolean g:save(graph?, string)@
 
 This function saves a GraphML representation of a graph into the provided file name.
 
@@ -225,7 +227,7 @@ gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph
 gremlin> g:save($g, 'graph-example-1.xml')
 ==>true
 
-h3. Clear @boolean g:clear(graph)@
+h3. Clear @boolean g:clear(graph?)@
 
 This function clears the provided graph of all of its vertices and edges.
 
@@ -236,7 +238,7 @@ gremlin> g:clear($g)
 gremlin> $g
 ==>tinkergraph[vertices:0]
 
-h3. Shutdown @boolean g:shutdown(graph)@
+h3. Shutdown @boolean g:shutdown(graph?)@
 
 This function shutdowns a graph instance. For in-memory graphs like TinkerGraph, this is not required. For disk-based graphs, this is necessary to ensure a proper shutdown.
 
