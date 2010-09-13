@@ -106,7 +106,7 @@ gremlin> $x
 
 h2(#graph_functions). Graph Functions
 
-All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@. The examples provided below will demonstrate the respective graph functions with the graph argument provided.
+All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@. Please see [[Handling Graphs]] for more information on the reserved working graph variable @$_g@. The examples provided below will demonstrate the respective graph functions with a graph argument provided.
 
 h3. Id  @vertex g:id(graph?, object)@
 
