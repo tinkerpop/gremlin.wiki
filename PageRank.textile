@@ -45,7 +45,6 @@ end
 Lets rank the resultant map.
 
 bc. gremlin> g:sort($m,'value',true())
-gremlin> g:sort($m,'value',true())
 ==>DRUMS=24.0
 ==>JACK STRAW=18.0
 ==>HELL IN A BUCKET=16.0
