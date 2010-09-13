@@ -36,11 +36,12 @@
 |_. statement |_. example |
 {background:#ddd}. | comment | @# this is a comment@ |
 | xpath | @././.@ |
-{background:#ddd}. | assign | @$i := ././.@ |
-| if/else | @if ././.@ |
-{background:#ddd}. | foreach | @foreach $i in ././.@ |
+{background:#ddd}. | assign | @$i := 'marko'@ |
+| if/else | @if 1=2@ |
+{background:#ddd}. | foreach | @foreach $i in $list@ |
 | repeat | @repeat 25@ |
-{background:#ddd}. | while | @while ././.@ |
-| script | @script ././.@ |
-{background:#ddd}. | function | @function ns:name($variable)@ |
-| path | @path name@ |
+{background:#ddd}. | while | @while $i < 25@ |
+| function | @function ns:name($variable)@ |
+{background:#ddd}. | path | @path name@ |
+| include | @include 'com.ex.Functions'@ |
+{background:#ddd}. | script | @script 'script.grm'@ |
