@@ -1,6 +1,6 @@
 Gremlin comes with a connector to the "Java Universal Network/Graph Framework":http://jung.sourceforge.net/ (JUNG) that allows you to make use of the JUNG algorithms package on Gremlin property graphs. Below is a description of the JUNG algorithms package.
 
-bq. The current distribution of JUNG includes implementations of a number of algorithms from graph theory, data mining, and social network analysis, such as routines for clustering, decomposition, optimization, random graph generation, statistical analysis, and calculation of network distances, flows, and importance measures (centrality, PageRank, HITS, etc.). ("JUNG development team":http://jung.sourceforge.net/team.html)
+bq. The current distribution of JUNG includes implementations of a number of algorithms from graph theory, data mining, and social network analysis, such as routines for clustering, decomposition, optimization, random graph generation, statistical analysis, and calculation of network distances, flows, and importance measures (centrality, PageRank, HITS, etc.). -- "JUNG development team":http://jung.sourceforge.net/team.html
 
 JUNG is intended, for the most part, for single-relational graphs -- that is, graphs that do not contain edge labels. However, given the extensible nature of JUNG, it is possible to apply the JUNG libraries to multi-relational graphs like the property graphs used by Gremlin. 
 
@@ -13,15 +13,15 @@ h2(#jung_functions). JUNG Functions
 
 h3. PageRank @map jung:pagerank(graph?, map?)@
 
-"PageRank":http://en.wikipedia.org/wiki/PageRank is an algorithm use to determine which vertices in a graph are most central/important. This algorithms returns a probability distribution created by a random walker moving from vertex to vertex. However, in order to ensure a strongly connected graph, an 'teleportation' probability is included to allow the walker to randomly teleport from any vertex to any other vertex.
+"PageRank":http://en.wikipedia.org/wiki/PageRank is an algorithm used to determine which vertices in a graph are most central/important. This algorithm returns a probability distribution created by a random walker moving from vertex to vertex. However, in order to ensure a strongly connected graph, an 'teleportation' probability (@alpha@) is included to allow the walker to randomly teleport from any vertex to any other vertex.
 
-The function to execute PageRank takes a graph and a map of configuration parameters. Below is the parameters that can be provided.
+The function to execute PageRank takes a graph and a map of configuration parameters. Below is the parameters that can be provided.[1]
 
-* @alpha@: teleportation probability (defaults to @0.15@)
-* @labels@: labels to allow or disallow (defaults to @null@)
-* @filter@: whether to allow or disallow the provided labels (defaults to @false@)
-* @weight-key@: an edge property key denoting a weight (defaults to @null@)
-* @normalize@: whether a normalization is required to form a probability distribution over an outgoing edge set (defaults to @false@)
+* @alpha@: teleportation probability (defaults to @0.15@) [number]
+* @labels@: labels to allow or disallow (defaults to @null@) [list]
+* @filter@: whether to allow or disallow the provided labels (defaults to @false@) [boolean]
+* @weight-key@: an edge property key denoting a weight (defaults to @null@) [string]
+* @normalize@: if a weight key is used, should outgoing edge weights be normalized to form a probability distribution (defaults to @false@) [boolean]
 
 The function returns a ranking that maps a vertex to a number, where the number is the PageRank score for the vertex. Here are some examples of @map jung:pagerank(graph?, map?)@ in action.
 
@@ -57,3 +57,11 @@ gremlin> jung:pagerank(g:map('labels', g:list('knows'),'filter',true()))
 ==>v[6]=0.1169590643274853
 ==>v[5]=0.16666666666666657
 ==>v[4]=0.1169590643274853
+
+==<hr/>==
+
+fn1. A future release of this connector will allow for more  path defintions to be used. That is, instead of allowing or disallowing an edge, it will be possible to make use of a path definitions to define an edge on the fly. See the following articles for more information on this technique. 
+
+Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, 2009.
+
+Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, volume 21, issue 7, pages 727-739, ISSN:0950-7051, Elsevier, doi:10.1016/j.knosys.2008.03.030, LA-UR-06-7791, October 2008. 
