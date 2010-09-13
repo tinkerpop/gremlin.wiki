@@ -2,7 +2,6 @@ There are numerous graph frameworks in both the open and closed-source world. Wh
 
 # "Implementing the Blueprints Property Graph Model":blueprints
 # "Creating an Open Function and Function Library":functions
-# "Adding Functions to the Function Library":functions2
 
 h2(#blueprints). Implementing the Blueprints Property Graph Model
 
@@ -47,13 +46,3 @@ Once these two classes are in the classpath of the Gremlin user, simply load the
 bc. gremlin> include 'com.example.ExampleFunctions'
 ==>true
 gremlin> $_g := ex:open()
-
-h2(#functions2). Adding Functions to the Function Library
-
-Once you have connected your graph framework to Gremlin by 
-
-# implementing the Blueprints property graph model
-# creating an "open" function, and 
-# creating a function library,
-
-you can add more @Function@s to your @Functions@ as desired.
