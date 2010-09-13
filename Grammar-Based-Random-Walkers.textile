@@ -1,6 +1,6 @@
 h2. A Grammar
 
-A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract path through a multi-relational graph[1]. Given a source vertex and a grammar, a set of sink vertices may be reached. A grammar defines a "higher order"/indirect adjacency, where vertex can be adjacent to another vertex by a path, not necessarily by a single edge[2]. For example, given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an abstract path denoted "co-developer." A co-developer relationship connects a person to another person if they have both worked on the same software project. If the source vertex is vertex 1 (i.e. @marko@)  and the abstract path is defined as
+A "grammar":http://en.wikipedia.org/wiki/Regular_grammar is representation of an abstract path through a multi-relational graph[1]. Given a source vertex and a grammar, a set of sink vertices may be reached. A grammar defines a "higher order"/indirect adjacency, where vertex can be adjacent to another vertex by a path, not necessarily by a single edge[2]. For example, given the simple example graph diagrammed in [[Defining a Property Graph]], lets define an abstract path denoted @co-developed@. A co-developer relationship connects a person to another person if they have both worked on the same software project. If the source vertex is vertex 1 (i.e. @marko@)  and the abstract path is defined as
 
 bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex
 
@@ -10,19 +10,24 @@ To complicate the matter, it is not possible for @marko@ to be a co-developer wi
 
 bc. ./outEdges[@label='created']/inVertex/inEdges[@label='created']/outVertex[g:except(.)]
 
-This traversal is diagrammed in the image below, where @.@ is the marko vertex.
+This traversal is diagrammed in the image below, where @.@ is the @marko@ vertex.
 
 !http://tinkerpop.com/docs/grammar-example-1.jpg!
 
-If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted "co-developed."
+If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted @co-developed@.
 
 In "regular expressions":http://en.wikipedia.org/wiki/Regular_expression for strings, a "path" is a sequence of characters. For grammar of a graph, a "path" is a sequence of edges and vertices. By defining a grammar, you are defining the type of walk that is legal for a walker to take.  A walker, in this context, is something the traverses from element to element obeying the rules of the grammar. Gremlin is suited for expressing grammars for graphs and for performing random walks based on the results of the stages of the grammar production.
 
-h3. A Random Walk
+h2. A Random Walk
 
-"Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges and so on and so on in a breadth-first manner, it is possible to only traverse along a single path. Moreover, the selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph.
+"Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges from a vertex to other vertices, so on in a breadth-first manner, it is possible to only traverse along a single path. Moreover, the selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph.
 
-Grammar-based random walkers are random walkers that are applied to edge labeled graphs. The property graphs exploited by Gremlin are edge labeled. This section will discuss the basic principle behind grammar-based random walkers while more in-depth discussion of this technique can be found in the following two articles.
+Grammar-based random walkers are random walkers that obey a particular abstract path[1]. Given the @co-developed@ path defined previously, it is possible to augment the path to only take a particular edge out of the source vertex @marko@. This path is defined as
+
+bc. ./outEdges[@label='created'][g:rand-nat()]/inVertex/inEdges[@label='created'][g:rand-nat()]/outVertex[g:except(.)]
+
+The function @g:rand-nat()@ returns a randomly generated natural number (i.e. a positive integer) that is in the range of 1 to the size of the edge set returned by the previous path component. Thus, a single @created@ edge is chosen. The same behavior occurs later when selecting an incoming @created@ edge.
+
 
 fn1. Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, volume 21, issue 7, pages 727-739, ISSN:0950-7051, Elsevier, doi:10.1016/j.knosys.2008.03.030, LA-UR-06-7791, October 2008. 
 
