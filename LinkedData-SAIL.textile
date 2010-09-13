@@ -143,7 +143,7 @@ The edge list goes on and on. However, lets identify a set of predicates (i.e. e
 
 Lets save all these edge labels in a list for later use.
 
-bc. gremlin> $labels := g:append(sail:ns('dbpprop:associatedActs'), sail:ns('dbpedia-owl:associatedMusicalArtist'), sail:ns('dbpedia-owl:MusicalArtist/associatedBand'), sail:ns('dbpprop:pastMembers'), sail:ns('owl:sameAs'))
+bc. gremlin> $labels := g:list(sail:ns('dbpprop:associatedActs'), sail:ns('dbpedia-owl:associatedMusicalArtist'), sail:ns('dbpedia-owl:MusicalArtist/associatedBand'), sail:ns('dbpprop:pastMembers'), sail:ns('owl:sameAs'))
 ==>http://dbpedia.org/property/associatedActs
 ==>http://dbpedia.org/ontology/associatedMusicalArtist
 ==>http://dbpedia.org/ontology/MusicalArtist/associatedBand
