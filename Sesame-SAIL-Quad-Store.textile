@@ -19,7 +19,7 @@ These are the functions that are provided in the @sail@ namespace.
   ** @boolean sail:add-ns(graph, string, string)@
   ** @boolean sail:remove-ns(graph, string)@
   ** @map sail:get-ns(graph)@
-  ** @boolean sail:load(graph, string, string, string?)
+  ** @boolean sail:load(graph, string, string, string?)@
 
 h2(#variable_functions). Sail Functions
 
@@ -64,7 +64,7 @@ gremlin> sail:get-ns($g)
 
 h3. Get Namespaces @map sail:get-ns(graph)@
 
-This function returns a prefix-to-namespace map for the provided graph. All SAIL-based graphs come with "RDF"http://www.w3.org/1999/02/22-rdf-syntax-ns, "RDFS":http://www.w3.org/2000/01/rdf-schema, "XSD":http://www.w3.org/2001/XMLSchema, "OWL":http://www.w3.org/2002/07/owl, and "FOAF":http://xmlns.com/foaf/0.1/ as pre-loaded namespaces.
+This function returns a prefix-to-namespace map for the provided graph. All SAIL-based graphs come with "RDF":http://www.w3.org/1999/02/22-rdf-syntax-ns, "RDFS":http://www.w3.org/2000/01/rdf-schema, "XSD":http://www.w3.org/2001/XMLSchema, "OWL":http://www.w3.org/2002/07/owl, and "FOAF":http://xmlns.com/foaf/0.1/ as pre-loaded namespaces.
 
 bc. gremlin> sail:get-ns($g)
 ==>rdfs=http://www.w3.org/2000/01/rdf-schema#
