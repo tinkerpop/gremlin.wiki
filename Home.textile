@@ -42,7 +42,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** Using Gremlin Through Java
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
-    **** [[Traversing a Neo Graph]]
+    **** [[Traversing a Neo4j Graph]]
   ** [[Sesame SAIL Quad Store]]
     **** [[Modeling RDF as a Property Graph]]
     **** [[Traversing an RDF Graph]]
