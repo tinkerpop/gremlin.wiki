@@ -27,7 +27,7 @@ So these are the pieces we need to implement the PageRank algorithm. Here is the
 bc. $g := tg:open()
 g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
 $m := g:map()
-$_ := g:key($g, 'type', 'song')[rand-nat()]
+$_ := g:key($g, 'type', 'song')[g:rand-nat()]
 repeat 1000
   $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
   if count($_) > 0
@@ -41,21 +41,23 @@ end
 Lets rank the resultant map.
 
 bc. gremlin> g:sort($m,'value',true())
-==>CASSIDY=18.0
-==>AROUND AND AROUND=17.0
-==>PLAYING IN THE BAND=16.0
-==>NEW MINGLEWOOD BLUES=14.0
-==>THE MUSIC NEVER STOPPED=14.0
-==>JACK STRAW=13.0
-==>BIRD SONG=12.0
-==>CRAZY FINGERS=11.0
-==>DRUMS=11.0
-==>EL PASO=11.0
-==>EYES OF THE WORLD=11.0
-==>LITTLE RED ROOSTER=11.0
+gremlin> g:sort($m,'value',true())
+==>DRUMS=24.0
+==>JACK STRAW=18.0
+==>HELL IN A BUCKET=16.0
+==>PLAYING IN THE BAND=14.0
+==>EL PASO=13.0
+==>ME AND MY UNCLE=13.0
+==>NOT FADE AWAY=13.0
+==>EYES OF THE WORLD=12.0
+==>I NEED A MIRACLE=12.0
+==>THE MUSIC NEVER STOPPED=12.0
+==>BERTHA=11.0
+==>COLD RAIN AND SNOW=11.0
+==>NEW MINGLEWOOD BLUES=11.0
 ==>TRUCKING=11.0
+==>BIRD SONG=10.0
 ...
-
 
 
 
