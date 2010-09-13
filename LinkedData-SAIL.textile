@@ -45,7 +45,20 @@ bc. <rdf:RDF>
         ...
 </rdf:RDF>
 
-All the statements in that document are stored in an RDF graph on your local machine. This provides links from Chris Bizer's URI to other resources (i.e. URIs, blank nodes, and literals) according to various URI predicates. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin.
+For those not comfortable with the RDF/XML syntax, below is a sample of the previously presented RDF/XML document but in N-Triples format.
+
+bc. <http://www4.wiwiss.fu-berlin.de/is-group/data/persons/Person4> <http://webns.net/mvcb/errorReportsTo> <mailto:richard@cyganiak.de> .
+<http://www4.wiwiss.fu-berlin.de/is-group/data/persons/Person4> <http://www.w3.org/2000/01/rdf-schema#label> "RDF Description of Chris Bizer" .
+<http://www4.wiwiss.fu-berlin.de/is-group/data/persons/Person4> <http://xmlns.com/foaf/0.1/primaryTopic> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
+<http://www4.wiwiss.fu-berlin.de/is-group/resource/events/Event1> <http://swrc.ontoware.org/ontology#participant> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
+<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> <http://xmlns.com/foaf/0.1/workplaceHomepage> <http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/> .
+<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
+<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person7> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
+<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
+<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person9> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
+...
+
+All the statements in the retrieved RDF document are stored in an RDF graph on your local machine. This RDF graphs grows as more URIs are resolved and more RDF documents are processed by Gremlin. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin -- pulling RDF data over the wire and building up a local view of the Web of Data.
 
 Lets add the @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/@ URI namespace to the SAIL so as to make the results look a bit cleaner.
 
