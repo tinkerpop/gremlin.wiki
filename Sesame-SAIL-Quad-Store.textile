@@ -110,7 +110,7 @@ h3. Load @boolean sail:load(graph?, string, string, string?)@
 This function loads an RDF file into the graph. The first argument is the graph for the data to be loaded into. The second argument is the location of the file. The third argument is the RDF file format. The forth and final argument is the base URI for any local reference URIs in the directory. The supported RDF file formats are "RDF/XML":http://www.w3.org/TR/REC-rdf-syntax, "N-Triples":http://www.w3.org/2001/sw/RDFCore/ntriples, "Turtle":http://www.dajobe.org/2004/01/turtle, "N3":http://www.w3.org/DesignIssues/Notation3, "TriX":http://www.w3.org/2004/03/trix, and "TriG":http://www4.wiwiss.fu-berlin.de/bizer/TriG. Note that some of these formats only support triple-based RDF.
 
 bc. gremlin> $g := sail:open()
-==>sesamegraph[memorystore]
+==>sailgraph[memorystore]
 gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
 ==>true
 gremlin> sail:load($g, 'src/test/resources/com/tinkerpop/gremlin/db/sesame/graph-example-1.ntriple', 'n-triples')
@@ -118,8 +118,8 @@ gremlin> sail:load($g, 'src/test/resources/com/tinkerpop/gremlin/db/sesame/graph
 gremlin> $_ := g:id($g, 'tg:1')
 ==>v[http://tinkerpop.com#1]
 gremlin> ./outE
-==>e[tg:1-tg:knows->tg:4]
-==>e[tg:1-tg:age->"29"^^<xsd:int>]
-==>e[tg:1-tg:knows->tg:2]
-==>e[tg:1-tg:created->tg:3]
-==>e[tg:1-tg:name->"marko"^^<xsd:string>]
+==>e[tg:1 - tg:knows -> tg:4]
+==>e[tg:1 - tg:age -> "29"^^<xsd:int>]
+==>e[tg:1 - tg:knows -> tg:2]
+==>e[tg:1 - tg:created -> tg:3]
+==>e[tg:1 - tg:name -> "marko"^^<xsd:string>]
