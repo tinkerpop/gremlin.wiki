@@ -20,7 +20,7 @@ Any of these stores can be manipulated with Gremlin through their SAIL interface
 # *No indices*: There are no indices as no elements have properties that can not be accessed simply by using @g:id(graph?, object)@.
 # *Infinite vertices*: RDF is edge based and as such, every possible vertex exists. It is only when finding outgoing or incoming edges to some vertex do you recognize it within a larger graph structure. For this reason, you can not iterate over all vertices in the graph.
 
-The following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@). Please see [[Handling Graphs]] for more information on working with graph functions.
+The following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@). Please see [[Handling Graphs]] for more information on working with graph functions. Finally, be sure to visit this "documentation":http://wiki.github.com/tinkerpop/blueprints/sesame-sail-quad-store in order to learn more about how RDF is modeled as a property graph.
 
 # "Sail Functions":#sail_functions
   ** @graph sail:open(string?)@
