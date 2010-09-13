@@ -9,10 +9,11 @@ h2(#definegremlin). Defining a Function in Gremlin
 Defining a function in Gremlin is relatively straightforward. Lets demonstrate with simple example function that raises a provided numeric value to a provided numeric power.
 
 bc. gremlin> func ex:pow($value, $power)
-  $result := 1
-  repeat $power
-    $result := $result * $value
+    $result := 1
+    repeat $power
+      $result := $result * $value
     end 
+    $result
   end
 
 What is returned by this function definition is @null@.[1] However, what is returned by the function when it is evaluated is the last result computed within the function body. Thus, for @ex:pow(number, number)@, the final call to @$result * $value@ is returned.
@@ -69,13 +70,14 @@ h2(#scope). Function Scope
 In Gremlin, its possible to define a function within a function. For example:
 
 bc. gremlin> func ex:mult($x, $y)
-  func ex:sum($x, $y)
-    $x + $y
+    func ex:sum($x, $y)
+      $x + $y
     end
-  $result := 0
-  repeat $y
-    $result := ex:sum($result, $x)
+    $result := 0
+    repeat $y
+      $result := ex:sum($result, $x)
     end
+    $result
   end
 gremlin> ex:mult(2,8)
 ==>16.0
