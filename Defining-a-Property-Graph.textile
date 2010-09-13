@@ -1,5 +1,3 @@
-!http://github.com/tinkerpop/blueprints/raw/master/doc/images/blueprints-logo.png!:http://blueprints.tinkerpop.com
-
 Gremlin was designed specifically for the analysis and manipulation of key/value-based, directed, multi-relational graphs. This long term refers to a type of graph data structure that has certain properties. These properties are described as follows. The first term, key/value, refers to the fact that both vertices and edges can have any number of properties associated with them. The second term, directed, refers to the fact that the edges in the graph have a directionality -- that is, there is a tail and head to each edge. Finally, the third term, multi-relational, refers to the fact that there can many types of edges and thus, many types of relationships can exist between the vertices. For the remainder of this documentation, and for the sake of brevity, these types of graphs will be called **property graphs**. A property graph is demonstrated in the following example.
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1.jpg!
@@ -16,3 +14,7 @@ A property graph has these elements:
   ** each edge has a incoming head vertex.
   ** each edge has a label that denotes the type of relationship between its two vertices.
   ** each edge has a collection of properties defined by a map from key to value.
+
+Learn more about the property graph data model from "Blueprints":http://blueprints.tinkerpop.com.
+
+!http://github.com/tinkerpop/blueprints/raw/master/doc/images/blueprints-logo.png!:http://blueprints.tinkerpop.com
