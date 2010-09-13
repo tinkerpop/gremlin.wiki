@@ -15,5 +15,5 @@ h3. Open @graph neo4j:open(string)@
 
 This function opens up a Neo graph in the provided string directory. If a Neo graph already exists at that directory, then that graph is loaded.
 
-bc. gremlin> $g := neo4j:open('/tmp/neo')
-==>neograph[/tmp/neo]
+bc. gremlin> $g := neo4j:open('/tmp/neo4j')
+==>neograph[/tmp/neo4j]
