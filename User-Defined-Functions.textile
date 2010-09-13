@@ -36,8 +36,7 @@ bc. public class PowerFunction implements Function {
       if (objects != null && objects.length == 2 && FunctionHelper.assertTypes(objects, new Class[]{Number.class, Number.class}) {
          return Math.pow(((Number)objects[0]).doubleValue(), ((Number)objects[1]).doubleValue());
       } else {
-        throw EvaluationException.createException(FunctionHelper.makeFunctionName("ex", "pow"), EvaluationException.EvaluationErrorType.UNSUPPORTED_PARAMETERS);
-
+         throw EvaluationException.createException(FunctionHelper.makeFunctionName("ex", "pow"), EvaluationException.EvaluationErrorType.UNSUPPORTED_PARAMETERS);
       }
     }
     public String getName() {
