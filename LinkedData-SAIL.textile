@@ -148,28 +148,37 @@ bc. gremlin> $labels := g:append(sail:ns('dbpprop:associatedActs'), sail:ns('dbp
 ==>http://dbpedia.org/property/pastMembers
 ==>http://www.w3.org/2002/07/owl#sameAs
 
-Next, just for the purpose of testing, lets find all the resources related to the Grateful Dead by these types of edges. Note that we filter to only RDF literals in the English (@en@) language.
+Next, just for the purpose of testing, lets find all the resources related to the Grateful Dead by these types of edges and return their @foaf:name@s.
 
-bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('rdfs:label')]/inV[@lang='en']/@value)
-==>Missing Man Formation (band)
+bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('foaf:name')]/inV/@value)
+==>Jerry Garcia Acoustic Band
 ==>BK3
-==>Furthur (band)
 ==>Keith Godchaux
 ==>Phil Lesh
+==>Phil Lesh and Friends
 ==>Bill Kreutzmann
+==>Old and In the Way
 ==>RatDog
-==>Reconstruction (band)
+==>The Dead
 ==>Heart of Gold Band
 ==>Tom Constanten
-==>Legion of Mary (band)
-==>Kingfish (band)
+==>Legion of Mary
+==>The Tubes
+==>Bob Dylan
+==>New Riders of the Purple Sage
+==>Bruce Hornsby
+==>Bob Weir
 ==>Mickey Hart
-==>Old and in the Way
-==>The Dead (band)
+==>Donna Jean Godchaux
+==>Ron "Pigpen" McKernan
+==>Kingfish
+==>Jerry Garcia
 ==>Jerry Garcia Band
 ==>Donna Jean Godchaux Band
 ==>The Other Ones
 ==>Bobby and the Midnites
+==>Furthur
+==>Vince Welnick
 ==>Rhythm Devils
 
 For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
@@ -180,7 +189,7 @@ $e := 1.0
 $m := g:map()
 repeat 100
   $_ := (./outE[@label=$labels]/inV)[g:rand-nat()][g:print(.)]
-  $name := (./outE[@label=sail:ns('rdfs:label')]/inV[@lang != 'ja' and @lang != 'zh']/@value)[1]
+  $name := (./outE[@label=sail:ns('foaf:name')]/inV/@value)[1]
   if count($name) = 1
     $m[@name=$name] := $m[@name=$name] + $e
     end
@@ -190,34 +199,39 @@ repeat 100
   $e := $e * 0.85
   end
 
-The results of the spreading activation are stored in the map referenced by @$m@. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Note that for @$name@, we remove those @rdfs:label@s that are in the Japanese (@ja@) and Chinese (@zh@) languages because (for me), it creates @???@ characters in my terminal. Feel free to remove this filter if you have a terminal that can deal with these characters. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
+The results of the spreading activation are stored in the map referenced by @$m@. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
 bc. gremlin> g:sort($m,'value',true())
-==>Jerry Garcia Acoustic Band=1.0238031970272774
-==>Jerry Garcia Band=0.8702327174731858
-==>Bruce Hornsby=0.5220062499999999
-==>The Dead=0.32057708828124987
-==>The Other Ones (Rockband)=0.2724905250390624
-==>The New Riders of the Purple Sage=0.17202948392576425
-==>Rhythm Devils=0.10564845800806325
-==>Deep Banana Blackout=0.08735494261458195
-==>Brent Mydland=0.038759531084514326
-==>John Kahn=0.026175276995179395
-==>Old and in the Way=0.025251658327463813
-==>David Grisman=0.0124254176182202
-==>The Grateful Dead=0.003984305603260861
-==>Mickey Hart=0.0033858085706184394
-==>Phish=0.0024462466922718223
-==>Missing Man Formation (band)=0.0015023012498914326
-==>Donna Jean Godchaux=4.8160336041147783E-4
-==>Donna Jean Godchaux Band=4.0936285634975616E-4
-==>Heart of Gold Band=2.5139996415579396E-4
-==>Reconstruction (groupe)=2.3498407149025196E-4
-==>Kingfish (band)=1.699453174837579E-5
-==>Bob Weir=1.3486705502203857E-5
-==>Vassar Clements=1.38602426752185E-6
-==>Ratdog=2.7287270207015057E-7
-==>Matthew Kelly=2.31941796759628E-7
+==>Bob Dylan=1.0076307595947895
+==>Jerry Garcia Acoustic Band=0.5220062499999999
+==>Jerry Garcia Band=0.4437053124999999
+==>Tom Constanten=0.16842865634266074
+==>Jefferson Starship=0.14224175713617204
+==>Heart of Gold Band=0.08735421910125164
+==>BK3=0.04541246082304963
+==>Rhythm Devils=0.023803197027277356
+==>Max Creek=0.01719780985220789
+==>Donna the Buffalo=0.0124254176182202
+==>Traveling Wilburys=0.006486145655571058
+==>Dark Star Orchestra=0.004213659927438214
+==>Legion of Mary=0.004114536553266677
+==>Furthur=0.0028779372850256733
+==>Bob Weir=9.759550450691419E-4
+==>Bobby and the Midnites=7.330033245672718E-4
+==>The Other Ones=6.750935103655191E-4
+==>RatDog=3.488096200505846E-4
+==>Phil Lesh=8.059306850307503E-5
+==>Vassar Clements=5.235648429957923E-5
+==>Old and In the Way=3.5759572645490814E-5
+==>Earl Scruggs=1.8666720418275234E-5
+==>Bruce Hornsby=1.7057161991472238E-5
+==>Bill Monroe=1.586671235553395E-5
+==>Phil Lesh and Friends=5.0865044475332065E-6
+==>The Tubes=3.5680771678106373E-6
+==>Kingfish=1.918372688611557E-6
+==>Jemimah Puddleduck=7.235133302980777E-7
+==>Jimmy Herring=1.9715052724568378E-7
+==>Jazz Is Dead=1.2107506754475555E-7
 
 For those familiar with the Grateful Dead, this is a good representation of related bands. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm where in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
 
