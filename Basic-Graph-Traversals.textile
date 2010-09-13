@@ -1,13 +1,13 @@
-Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. Gremlin wraps XPath with language constructs that make it Turing-complete as well as oriented towards graph traversals. XPath is generalized from its intended use for traversing a document object model (tree structure). Gremlin applies XPath to graphs with an arbitrary topology. This section will present basic graph traversals by way of examples on the simple property graph diagrammed below.
+Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. Gremlin wraps XPath with language constructs that make it "Turing-complete":http://en.wikipedia.org/wiki/Turing_completeness as well as oriented towards graph traversals. XPath is generalized from its intended use for traversing a document object model (tree structure). Gremlin applies XPath to graphs with an arbitrary topology. This section will present basic graph traversals by way of examples on the simple property graph diagrammed below.
 
 !http://tinkerpop.com/docs/graph-example-1.jpg!
 
-In Gremlin, there exists a root set. This set can be a singleton. For example, assume a root set with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation. More specifically, XPath notation. For example, the current root is identified with the following expression.
+In Gremlin, there exists a root list. This list can be a singleton. For example, assume a root list with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation. More specifically, XPath notation. For example, the current root is identified with the following expression.
 
 bc. gremlin> .
 ==>v[1]
 
-The symbol @v@ denotes that the element is a vertex and @[1]@ denotes the elements unique identifier. To determine all of the outgoing edges from the root, the following query suffices.
+The symbol @v@ denotes that the element is a vertex and @1@ denotes the elements unique identifier. To determine all of the outgoing edges from the root, the following query suffices.
 
 bc. gremlin> ./outE
 ==>e[7][1--knows-->2]
@@ -42,24 +42,14 @@ gremlin> .
 ==>v[3]
 ==>v[5]
 
-The variable @$_@ is a reserved variable that denotes the root set. In this way, the root set can be redefined. Another way of getting vertices 3 and 5 from vertex 1 is demonstrated below. In this example, the root set is not altered at the end of the @repeat@ statement.
-
-bc. gremlin> $x := .
-==>v[1]
-gremlin> repeat 2
-           $x := $x/outE/inV
-           end
-==>v[3]
-==>v[5]
-gremlin> .
-==>v[1]
+The variable @$_@ is a reserved variable that denotes the root list. In this way, the root list can be redefined.
 
 If the Gremlin graph data structure was only a directed graph, then outgoing/incoming edges and outgoing/incoming vertices would be the limits of what could be expressed. However, given that vertices and edges have properties, it is possible to use these properties within a path expression. For example, suppose you want to know the name of vertex 1.
 
 bc. gremlin> ./@name
 ==>marko
 
-The @@name@ construct denotes the property key @name@ and returns the value of that key. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
+The @@name@ construct denotes the property key @name@ and returns the value of that key (see [[Known Bugs]]). The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
 
 bc. gremlin> ./outE[@label='knows']/inV[@age > 30]/@name
 ==>josh
