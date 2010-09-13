@@ -6,13 +6,13 @@ This is the first release of Gremlin which is released for general use and to ge
 
 Quick setup:
 
-# download @gremin-0.1.zip@ from http://github.com/tinkerpop/gremlin/downloads
+# download @gremin-0.1.zip@ from "http://github.com/tinkerpop/gremlin/downloads":http://github.com/tinkerpop/gremlin/downloads
 # unzip and cd to the @gremlin/@ directory
-# run @gremlin.sh@ (unix) or @gremin.bat@ (windows)
-# follow the getting started tutorial at http://wiki.github.com/tinkerpop/gremlin/getting-started
+# run @gremlin.sh@ (*unix*) or @gremin.bat@ (*windows*)
+# follow the getting started tutorial at "http://wiki.github.com/tinkerpop/gremlin/getting-started":http://wiki.github.com/tinkerpop/gremlin/getting-started
 
 *NOTE*: @gremlin.bat@ has not been tested. Please report any issues with this script (and a fix if there is an issue).
 
-With the distribution comes both @gremlin-0.1.jar@ and @gremlin-0.1-standalone.jar@. The standalone has all the jar dependencies included. There is also javadoc of all the Gremlin classes in @gremlin/target/site/apidocs@.
+With the distribution comes both @gremlin-0.1.jar@ and @gremlin-0.1-standalone.jar@. The standalone has all the jar dependencies included. There is also javadoc of all the Gremlin classes in @gremlin/target/site/apidocs/@.
 
 Finally, this is an early release that has not been fully tested. Moreover, with community feedback, there will be future developments that will more than likely change many of the Gremlin function library function names, updates to the General Graph Model, etc. The point of this release is to get early feedback to help shape the Gremlin product for its next release. 
