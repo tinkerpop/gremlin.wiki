@@ -31,7 +31,7 @@ bc. <dependency>
 ** @string g:to-json(object)@ and @object g:from-json(string)@ added
 * Added better support for vertex and edge property indexing
 * Added working graph @$_g@ variable and updated graph functions to support it
-* Added support for SPARQL queries for SAIL-based graphs
+* Added support for "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ queries for SAIL-based graphs
 ** @list sail:sparql(string)@ was added
 * Added support for Linked Data SAIL for real-time analysis of the Web of Data
 * Added support for script loading
