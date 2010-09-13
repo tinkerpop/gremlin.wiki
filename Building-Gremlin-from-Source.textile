@@ -156,7 +156,6 @@ bc. nenofhat:trunk marko$ mvn clean install
 [INFO] Compiling 61 source files to /tmp/gremlin/trunk/target/test-classes
 [INFO] [surefire:test]
 [INFO] Surefire report directory: /tmp/gremlin/trunk/target/surefire-reports
-
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
@@ -175,7 +174,6 @@ Running com.tinkerpop.gremlin.functions.graph.IdFunctionTest
 [INFO] Finished at: Mon Jan 11 11:17:06 MST 2010
 [INFO] Final Memory: 38M/82M
 [INFO] ------------------------------------------------------------------------
-
 
 h2(#run). Running Gremlin
 
