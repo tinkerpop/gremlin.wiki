@@ -87,7 +87,7 @@ nioneo_logical.log.1
 nioneo_logical.log.active
 tm_tx_log.1
 
-The first thing to note is that the Gremlin connector to Neo4j uses the "LuceneIndexService":http://wiki.neo4j.org/content/Indexing_with_IndexService. 
+The first thing to note is that the Gremlin connector to Neo4j uses the "LuceneIndexService":http://wiki.neo4j.org/content/Indexing_with_IndexService.
 
 bc. marko$ cd lucene/
 marko$ ls
@@ -120,6 +120,8 @@ gremlin> ./inE/outV/@name
 ==>josh
 ==>peter
 ==>josh
+
+Note that when using the @list g:key(string, object)@ function in Neo4j, you can make use of the "Lucene query syntax":http://wiki.neo4j.org/content/Indexing_with_IndexService#Fulltext_indexing. Thus, you can perform more complicated index searchers than simple direct equals matches.
 
 Again, be sure that when you are finished with your Neo4j graph instance, to shut it down.
 
