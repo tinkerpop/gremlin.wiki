@@ -12,6 +12,8 @@ where
 
 What was described was a spreading activation where vertex adjacency was simply determined by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to each other. Thus, in Gremlin, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Moreover, if a graph has a high branch rate, then its possible to run into a combinitorial explosion as energy takes many branches repeatedly over each iterations. Thus, using a random walk version of the spreading activation algorithm is a fine way to get convergence without running into memory (space) and running time (time) issues (see [[Grammar-Based Random Walkers]]).
 
+h2. Defining a Co-Followed By Grammar for the Grateful Dead Graph
+
 !http://upload.wikimedia.org/wikipedia/en/3/36/GDterrapinstation.jpg!
 
 Let us load the Grateful Dead graph diagrammed in [[Complex Graph Traversals]] and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia.
@@ -97,8 +99,10 @@ bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='foll
 ==>UNCLE JOHNS BAND
 ==>HES GONE
 ==>I KNOW YOU RIDER
- 
-So, now that we have our co-followed_by grammar defined. Lets diffuse energy over the Grateful Dead graph according to this grammar. With all the parts combined together, here are those songs most "similar" to Terrapin Station as defined by the co-followed_by abstract relationship over 25 iterations of energy diffusion.
+
+h2. Spreading Activation over the Grateful Dead Graph
+
+Now that we have our co-followed_by grammar defined. Lets diffuse energy over the Grateful Dead graph according to this grammar. With all the parts combined together, here are those songs most "similar" to Terrapin Station as defined by the co-followed_by abstract relationship over 25 iterations of energy diffusion.
 
 bc. $g := tg:open()
 g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
@@ -112,7 +116,7 @@ repeat 25
     end
   end
 
-The resultant !http://chart.apis.google.com/chart?cht=tx&chl=V%20\rightarrow%20\mathbb{R}! map is shown below.
+The resultant !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}! map is shown below.
 
 bc. gremlin> $m
 ==>SAINT OF CIRCUMSTANCE=1.4761904761904765
@@ -145,3 +149,19 @@ bc. gremlin> g:sort($m,'value',true())
 ==>THROWING STONES=1.3333333333333337
 
 For those that know the Grateful Dead, Terrapin Station is a classic second set song. In the second set of their concets, the Grateful Dead are known to play with an improvisational, explorative nature, and thus, we see drums and space rising as songs that are very similar to Terrapin Station as defined by co-followed_by. 
+
+h2. A Concise Representation of the Spreading Activation Gremlin Code
+
+The previous spreading activation code can be simplified syntactically. First, what is repeated verbatim from previous is the set up code that creates a graph, load the Grateful Dead dataset into that graph, initializes the energy, creates the !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map, and sets the root vertex set to Terrapin Station.
+
+bc. $g := tg:open()
+g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
+$e := 1.0
+$m := g:map()
+$_ := g:key($g, 'name', 'TERRAPIN STATION')  
+
+Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
+
+bc. repeat 25
+  (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)][g:assign('$_')]/@name[g:add-value($m, $e div count($_))]
+  end
