@@ -10,7 +10,7 @@ Before diving into the specifics of Gremlin, its good to know what you are getti
 
 ==<hr/>==
 
-fn1. Gremlin can be used to express the operations of the path algebra presented in the article below. This algebra provides a unified means by which graph-based algorithms, knowledge-based reasoning, graph querying, etc. can be expressed for multi-relational graphs (see [[Defining a Property Graph]]).
+fn1. Gremlin naturally expresses the operations of the path algebra presented in the article below. This algebra provides a unified means by which graph-based algorithms, knowledge-based reasoning, graph querying, etc. can be expressed for multi-relational graphs (see [[Defining a Property Graph]]).
 
 Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, December 2009.
 
