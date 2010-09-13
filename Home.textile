@@ -25,6 +25,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[User Defined Functions]]
   ** [[Path Object]]
   ** [[Path Functions]]
+  ** [[Handling Lists, Sets, and Maps]]
   ** [[Handling Graphs]]
     **** [[Handling Vertices and Edges]]
     **** [[Handling Graph Indices]]
@@ -63,7 +64,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 *ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED ([[DOCUMENTATION REQUESTS]])*
 
     **** [[User Defined Paths]]
-    **** [[Handling Lists and Maps]]
 
       ****** [[LinkedData SAIL]]
 
