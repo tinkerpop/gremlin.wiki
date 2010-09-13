@@ -54,7 +54,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** [[LinkedData SAIL]]
       ****** HyperGraph SAIL
       ****** AllegroGraph SAIL
-      ****** Neo4j SAIL
+      ****** [[Neo4j SAIL]]
   ** FileSystem Graph
   ** [[Adding a Graph Framework to Gremlin]]
 # Conclusion
