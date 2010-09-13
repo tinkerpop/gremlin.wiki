@@ -1,5 +1,11 @@
 Understanding element collections during the execution of a path is important. This section will explain grouping sub-expressions of a path expression using parenthesis (@( )@) in order to create mid-path sets.  
 
+gremlin> $_g := tg:open()                         
+==>tinkergraph[vertices:0]
+gremlin> g:load('data/graph-example-2.xml')       
+==>true
+gremlin> $_ := g:id('89')
+
 Given the example Grateful Dead graph presented in [[Complex Graph Traversals]], lets demonstrate how @( )@ grouping works. For the following examples, our root vertex will be vertex 89 -- the song Dark Star.
 
 bc. gremlin> .                                 
