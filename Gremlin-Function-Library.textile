@@ -21,9 +21,9 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @list g:values(element)@
   ** @map g:map(element)@
   ** @object g:get(element, string)@
-  ** @object g:add-value(element, string?, number)@ (*path*)
-  ** @object g:mult-value(element, string? number)@ (*path*)
-  ** @object g:assign(element, string, object)@
+  ** @object g:add-value(element?, string?, number)@ (*path*)
+  ** @object g:mult-value(element?, string?, number)@ (*path*)
+  ** @object g:assign(element?, string, object)@
   ** @boolean g:assign-key(element, string)@ (*path*)
   ** @boolean g:assign-value(element, object)@ (*path*)
 # "List Functions":#list_functions
