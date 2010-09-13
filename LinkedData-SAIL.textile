@@ -75,20 +75,13 @@ All the statements in the retrieved RDF document are stored in an RDF graph on y
 
 Lets determine the titles of these articles written by Chris Bizer.
 
-bc. gremlin> ./outE[@label=sail:ns('foaf:made')]/inV/outE[@label=sail:ns('dcterms:title')]/inV/@id
-==>"DBpedia: A Nucleus for a Web of Open Data"
-==>"Fresnel: A Browser-Independent Presentation Vocabulary for RDF"
-==>"DBpedia Mobile: A Location-Enabled Linked Data Browser"
-==>"Benchmarking the Performance of Storage Systems that expose SPARQL Endpoints"
-==>"Executing SPARQL Queries over the Web of Linked Data"
-==>"Discovering and Maintaining Links on the Web of Data"
-==>"DBpedia: A Nucleus for a Web of Open Data"
-==>"Fresnel: A Browser-Independent Presentation Vocabulary for RDF"
-==>"DBpedia Mobile: A Location-Enabled Linked Data Browser"
-==>"Benchmarking the Performance of Storage Systems that expose SPARQL Endpoints"
-==>"Executing SPARQL Queries over the Web of Linked Data"
-==>"Discovering and Maintaining Links on the Web of Data"
-
+bc. gremlin> ./outE[@label=sail:ns('foaf:made')]/inV/outE[@label=sail:ns('dcterms:title')]/inV/@value
+==>DBpedia: A Nucleus for a Web of Open Data
+==>Fresnel: A Browser-Independent Presentation Vocabulary for RDF
+==>DBpedia Mobile: A Location-Enabled Linked Data Browser
+==>Benchmarking the Performance of Storage Systems that expose SPARQL Endpoints
+==>Executing SPARQL Queries over the Web of Linked Data
+==>Discovering and Maintaining Links on the Web of Data
 
 h2(#recommendation). A Recommendation Algorithm over DBPedia
 
@@ -103,7 +96,6 @@ bc. gremlin> $_g := lds:open()
 gremlin> $_ := g:id-v('http://dbpedia.org/resource/Grateful_Dead')
 ==>v[http://dbpedia.org/resource/Grateful_Dead]
 gremlin> sail:add-ns('dbpedia','http://dbpedia.org/resource/')  
-==>true
 
 Just to get an idea of the data associated with the Grateful Dead, lets look at all the outgoing edges emanating from the Grateful Dead URI vertex.
 
@@ -158,8 +150,8 @@ bc. gremlin> g:dedup(./outE[g:includes($labels,./@label)]/inV/outE[@label=sail:n
 For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 5 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
 
 bc. g:p()[g:p($e := 1.0d)][g:p($m := g:map())][g:p($_ := g:id-v('http://dbpedia.org/resource/Grateful_Dead'))]
-repeat 100
-  $_ := ./outE[g:includes($labels, ./@label)]/inV[g:rand-real() < $e][g:print(.)][g:p(g:op-value('+',$m,./outE[@label=sail:ns('foaf:name')]/inV/@value,$e))]
+repeat 5
+  $_ := ./outE[g:includes($labels, ./@label)]/inV[g:rand-real() < $e][g:p(g:print(.))][g:p(g:op-value('+',$m,./outE[@label=sail:ns('foaf:name')]/inV/@value,$e))]
   $e := $e * 0.85
 end
 
