@@ -31,7 +31,7 @@ gremlin> ./outEdges[false()][true()]
 
 The objects kept after the first function are passed as the path context objects for the second function.
 
-Path functions can also be functions that return a number. Numbers are treated specially in XPath as they refer to an index of the path context object collection and can be "expanded" to @path[number] ~ path[position() = number]@
+Path functions can also be functions that return a number. Numbers are treated specially in XPath as they refer to an index of the path context object collection and can be "expanded" from @path[number]@ to @path[position() = number]@
 
 bc. gremlin> ./outEdges[1]     
 ==>e[7][1-knows->2]
