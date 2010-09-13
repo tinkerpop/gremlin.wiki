@@ -45,7 +45,7 @@ gremlin> $g/E
 ==>e[12][6-created->3]
 ==>e[10][4-created->5]
 ==>e[11][4-created->3]
-gremlin> # the reserved variable $_ is the root vertex set   
+gremlin> # the reserved variable $_ is the root list
 gremlin> $_ := g:id($g,'1')
 ==>v[1]
 gremlin> .
@@ -58,7 +58,7 @@ gremlin> ./@name
 ==>marko
 gremlin> ./@age
 ==>29
-gremlin> # lets do a walk from the '1' marko vertex to its out going edges.
+gremlin> # lets do a walk from the '1' marko vertex to its outgoing edges.
 gremlin> ./outE
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
