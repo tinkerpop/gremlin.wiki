@@ -26,7 +26,7 @@ What was described previously was a spreading activation algorithm where vertex 
 
 h2(#define_co_followed_by). Defining a Co-Followed By Grammar for the Grateful Dead Graph
 
-!http://upload.wikimedia.org/wikipedia/en/3/36/GDterrapinstation.jpg!
+!http://upload.wikimedia.org/wikipedia/en/3/36/GDterrapinstation.jpg!  !http://www.veryicon.com/icon/preview/Media/Buttons/Button%20Play%20Icon.jpg!:http://popup.lala.com/popup/360569470942674401&ei=CTolS8imFpL7nAeSp9nwCQ&sa=X&oi=music_play_track&resnum=1&ct=result&cd=2&ved=0CAsQ0wQoADAA&usg=AFQjCNE5i2xuhFAKCcVmdv5aDuktNYxKGg "Play Terrapin Station":http://popup.lala.com/popup/360569470942674401&ei=CTolS8imFpL7nAeSp9nwCQ&sa=X&oi=music_play_track&resnum=1&ct=result&cd=2&ved=0CAsQ0wQoADAA&usg=AFQjCNE5i2xuhFAKCcVmdv5aDuktNYxKGg
 
 This sub-section will present a grammar-based spreading activation algorithm of the Grateful Dead graph diagrammed in [[Complex Graph Traversals]]. First, lets load the Grateful Dead graph and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station. For fun, lets make sure that this is the correct vertex by ensuring that the song is sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia. Note that we set the Terrapin Station vertex as the only vertex in our root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! by assigning it to the reserved variable @$_@.
 
