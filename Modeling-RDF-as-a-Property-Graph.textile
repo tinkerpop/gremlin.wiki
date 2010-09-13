@@ -25,7 +25,7 @@ The identifier (@id@) of a vertex is the string representation of the RDF value 
   ** @"hello"@ @@en@
   ** @"hello"^^<http://www.w3.org/2001/XMLSchema#string>@
 
-Only literal-based vertices have vertex properties. There are three properties, only two of which can be set. These properties are the *language* (@lang@), the *datatype* (@type@), and the *typecasted value* (@value@) of the literal label. Note that in RDF, a literal can have either a language, a datatype, or neither. Never can a literal have both a language and a datatype. The typecasted value is the object created by the casting of the label of the literal by its datatype. In other words the @value@ of @"6"^^<http://www.w3.org/2001/XMLSchema#int>@ is the integer 6.
+There are four properties that a literal has. Only two of which can be set. These properties are the *language* (@lang@), the *datatype* (@type@), the *typecasted value* (@value@) of the literal label, and the *kind* (@kind@) which is literal. Note that in RDF, a literal can have either a language, a datatype, or neither. Never can a literal have both a language and a datatype. The typecasted value is the object created by the casting of the label of the literal by its datatype. In other words the @value@ of @"6"^^<http://www.w3.org/2001/XMLSchema#int>@ is the integer 6. URIs and blank nodes have *kind* values of @"uri"@ and @"bnode"@, respectively.
 
 Finally, an edge in the [[property graph model]] represents an RDF statement. The identifier of an edge is the string representation of the RDF statement. Two examples are provided below. One where the RDF statement is a triple and the other where the statement is a quad.
 
@@ -57,17 +57,17 @@ bc. sail:add-ns('tg', 'http://tinkerpop.com#')
 
 This is important because it enables you to write out the prefix-form of a URI instead of having to deal with long namespaces. For example, before registering @tg@ as @http://tinkerpop.com#@, grabbing a vertex would look like the following.
 
-bc. gremlin> g:id('http://tinkerpop.com#1')
+bc. gremlin> g:id-v('http://tinkerpop.com#1')
 ==>v[http://tinkerpop.com#1]
 
 By registering a namespace, its possible to use the abbreviate form.
 
-bc. gremlin> g:id('tg:1')
+bc. gremlin> g:id-v('tg:1')
 ==>v[http://tinkerpop.com#1]
 
 There is something important to notice here. A new MemoryStore-based property graph was created and then it was possible to get a vertex from that graph. However, there is no data in the property graph as it was just created. This is possible because RDF does not have a notion of vertices as RDF is more edge/statement based. Thus, in theory, the number of vertices in a newly created SAIL property graph is infinite, while the number of edges is 0.
 
-bc. gremlin> $_ := g:id('tg:1')
+bc. gremlin> $_ := g:id-v('tg:1')
 ==>v[http://tinkerpop.com#1]
 gremlin> ./outE
 
@@ -94,14 +94,14 @@ bc. <http://tinkerpop.com#1> <http://tinkerpop.com#knows> <http://tinkerpop.com#
 
 First load the file into the graph and then notice how the vertex @tg:1@ now has a set of outgoing edges. Again, there is an infinite number of vertices in a SAIL-based RDF graph.
 
-bc. gremlin> sail:load('src/test/resources/com/tinkerpop/gremlin/db/sail/graph-example-1.ntriple', 'n-triples')
+bc. gremlin> sail:load('data/graph-example-1.ntriple', 'n-triples')
 ==>true
 gremlin> ./outE
-==>e[tg:1 - tg:knows -> tg:4]
-==>e[tg:1 - tg:age -> "29"^^<xsd:int>]
 ==>e[tg:1 - tg:knows -> tg:2]
+==>e[tg:1 - tg:knows -> tg:4]
 ==>e[tg:1 - tg:created -> tg:3]
 ==>e[tg:1 - tg:name -> "marko"^^<xsd:string>]
+==>e[tg:1 - tg:age -> "29"^^<xsd:int>]
 
 However, note that the property graph diagrammed in [[Defining a Property Graph]] is not the same as the graph in RDF format. For one, what were properties are not vertices. This is necessary as to ensure that literal value relationships can be specified in a named graph. The diagram of the RDF representation of the toy graph is presented below.
 
@@ -114,15 +114,24 @@ h3(#literal_vertices). Handling Literal-Based Vertices and their Properties
 Lets look at all the vertices adjacent to @tg:1@.
 
 bc. gremlin> ./outE/inV
-==>v[http://tinkerpop.com#4]
-==>v["29"^^<http://www.w3.org/2001/XMLSchema#int>]
 ==>v[http://tinkerpop.com#2]
+==>v[http://tinkerpop.com#4]
 ==>v[http://tinkerpop.com#3]
 ==>v["marko"^^<http://www.w3.org/2001/XMLSchema#string>]
+==>v["29"^^<http://www.w3.org/2001/XMLSchema#int>]
+
+What kind of vertices are these vertices?
+
+bc. gremlin> ./outE/inV/@kind
+==>uri
+==>uri
+==>uri
+==>literal
+==>literal
 
 Now, lets look at the vertex @"marko"^^<http://www.w3.org/2001/XMLSchema#string>@. A literal-based vertex has the following properties: @type@ (its datatype component), @lang@ (its language component), and @value@ (its datatype type-casted component.
 
-bc. gremlin> $_ := (./outE/inV)[5]
+bc. gremlin> $_ := ./outE/inV[3]
 ==>v["marko"^^<http://www.w3.org/2001/XMLSchema#string>]
 gremlin> .
 ==>v["marko"^^<http://www.w3.org/2001/XMLSchema#string>]
@@ -133,10 +142,12 @@ gremlin> ./@value
 ==>marko
 gremlin> g:type(./@value)
 ==>string
+gremlin> ./@kind
+==>literal
 
 Note how an integer literal gets typecasted to a Gremlin number. It is important to note that there is a distinction between the id representation of the literal vertex and its typecasted value. Also, one thing to notice is how, in the first command, the double quotes that wrap @29@ are inside the single quotes that denote a string in Gremlin.
 
-bc. gremlin> $_ := g:id('"29"^^<xsd:int>')
+bc. gremlin> $_ := g:id-v('"29"^^<xsd:int>')
 ==>v["29"^^<http://www.w3.org/2001/XMLSchema#int>]
 gremlin> .
 ==>v["29"^^<http://www.w3.org/2001/XMLSchema#int>]
@@ -146,11 +157,15 @@ gremlin> ./@lang
 gremlin> ./@value
 ==>29
 gremlin> g:type(./@value)
-==>number
+==>integer
+gremlin> ./@kind
+==>literal
 
 Finally, to deal with the language component of a literal, you can do the following.
 
-bc. gremlin> .
+bc. gremlin> $_ := g:id-v('"marko"^^<http://www.w3.org/2001/XMLSchema#string>')
+==>v["marko"^^<http://www.w3.org/2001/XMLSchema#string>]
+gremlin> .
 ==>v["marko"^^<http://www.w3.org/2001/XMLSchema#string>]
 gremlin> ./@lang := 'en'
 ==>en
@@ -165,27 +180,29 @@ gremlin> ./@value
 ==>marko
 gremlin> g:type(./@value)
 ==>string
+gremlin> ./@lang
+==>en
 
 h3(#named_graphs). Handling the Named Graph Component of an Edge
 
 The toy graph loaded from the N-Triple file does not have named graphs. This is because N-Triple does not support the named graph component in its spec. Other RDF file formats do though such as TriG and TriX. However, with the triple-based data loaded into the Gremlin graph, lets add named graph components to the edges. This is easy to do as the named graph component is simply a key/value property on the edge. The key is @ng@.
 
-bc. gremlin> .
+bc. gremlin> $_ := g:id-v('tg:1')
 ==>v[http://tinkerpop.com#1]
-gremlin> ./outE[2] 
+gremlin> ./outE[4]
 ==>e[tg:1 - tg:age -> "29"^^<xsd:int>]
-gremlin> ./outE[2]/@ng := 'tg:last_year_graph' 
+gremlin> ./outE[4]/@ng := 'tg:last_year_graph' 
 ==>tg:last_year_graph
-gremlin> ./outE[2]
+gremlin> ./outE[4]
 ==>e[tg:1 - tg:age -> "29"^^<xsd:int>]<tg:last_year_graph>
 gremlin> ./outE
-==>e[tg:1 - tg:knows -> tg:4]
-==>e[tg:1 - tg:age -> "29"^^<xsd:int>]<tg:last_year_graph>
 ==>e[tg:1 - tg:knows -> tg:2]
+==>e[tg:1 - tg:knows -> tg:4]
 ==>e[tg:1 - tg:created -> tg:3]
-==>e[tg:1 - tg:name -> "marko"^^<xsd:string>]
+==>e[tg:1 - tg:name -> "marko"@en]
+==>e[tg:1 - tg:age -> "29"^^<xsd:int>]<tg:last_year_graph>
 
-The second outgoing edge from @tg:1@ is now in the named graph @tg:last_year_graph@ which expands to the following.
+The last outgoing edge from @tg:1@ is now in the named graph @tg:last_year_graph@ which expands to the following.
 
-bc. gremlin> ./outE[2]/@ng
+bc. gremlin> ./outE[4]/@ng
 ==>http://tinkerpop.com#last_year_graph
