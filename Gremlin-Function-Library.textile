@@ -63,6 +63,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:print(object+)@
   ** @number g:time(number?)@
   ** @boolean g:p(object*)@
+  ** @string g:json(object)@
 
 h2(#variable_functions). Variable Functions
 
@@ -790,3 +791,34 @@ gremlin> g:time($x)
 h3. Path @boolean g:p(object*)@
 
 This function will take zero or more arguments and will always return @true@. This function is useful for forcing any function into a path function (see [[Path Functions]]) and thus, being able to utilize any function within a graph traversal.
+
+h3. JSON @string g:json(object)@
+
+This function converts a Gremlin list, map, vertex, and edge into a string representation of a JSON document. 
+
+Here is how to lists are rendered.
+
+bc. gremlin> g:json(g:append(1,2,3,'marko'))
+==>[1.0,2.0,3.0,"marko"]
+
+Here is how a complicated map structure is rendered.
+
+bc. gremlin> $m := g:map('marko',1,'jen',2,3,'josh','child', g:map('peter',2),'list',g:append(1,2,3,4))
+==>child={peter=2.0}
+==>3.0=josh
+==>marko=1.0
+==>jen=2.0
+==>list=[1.0, 2.0, 3.0, 4.0]
+gremlin> g:json($m)
+==>{"child":{"peter":2.0},"marko":1.0,"3.0":"josh","jen":2.0,"list":[1.0,2.0,3.0,4.0]}
+
+Here is how vertices and edges are rendered.
+
+bc. gremlin> .
+==>v[1]
+gremlin> g:json(.)        
+==>{"inEdges":[],"_id":"1","name":"marko","age":29,"outEdges":["7","9","8"]}
+gremlin> ./outE[1]        
+==>e[7][1-knows->2]
+gremlin> g:json(./outE[1])
+==>{"inVertex":"2","weight":0.5,"outVertex":"1","_id":"7"}
