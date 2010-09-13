@@ -7,7 +7,7 @@
 | edge | @outV@ | the outgoing tail vertex of the edge | @$e/outV@ |
 {background:#ddd}. | edge | @inV@ | the incoming head vertex of the edge | @$e/outV@ |
 | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
-| edge | @@label@| the labeled of the edge | @$e/@@@label@ |
+| edge | @@label@| the label of the edge | @$e/@@@label@ |
 | vertex/edge | @@id@ | the identifier of the element | @$v/@@@id@ |
 
 |_. operator |_. example |
