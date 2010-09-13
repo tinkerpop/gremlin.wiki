@@ -4,7 +4,7 @@ The Gremlin releases come in steps. In order to be up to data with the latest an
   ** "Downloading using GIT":#git
   ** "Downloading ZIP or TAR":#ziptar
 # "Configuring System Properties for Testing":#test
-# "Running Gremlin":run
+# "Running Gremlin":#run
 
 h2(#download). Downloading the Gremlin Source Code
 
