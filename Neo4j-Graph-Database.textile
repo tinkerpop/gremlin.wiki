@@ -14,7 +14,7 @@ If you reviewed the Neo4j slides above (especially slide 15), you would have rea
 
 *NOTE*: Currently, Gremlin handles all transactions. A transaction is committed for each edit to the underlying Neo4j graph. This is inefficient for many edits to the graph.  A future release of the Neo4j function library will allow users to use this "auto-transaction" model or to create and commit transactions as they please.
 
-The following is the list of @neo4j@ namespaces functions that are provided with the Gremlin distribution.
+The following is the list of @neo4j@ namespace functions that are provided with the Gremlin distribution.
 
 # "Neo4j Functions":#neo4j_functions
   ** @graph neo4j:open(string)@
