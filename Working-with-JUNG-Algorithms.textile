@@ -51,7 +51,7 @@ gremlin> jung:pagerank(g:map('labels', g:list('knows')))
 ==>v[6]=0.04856333468231485
 ==>v[5]=0.04856333468231485
 ==>v[4]=0.06920275192229866
-gremlin> jung:pagerank(g:map('labels', g:list('knows'),'filter',true()))
+gremlin> jung:pagerank(g:map('labels', g:list('knows'),'filter',true))
 ==>v[3]=0.3654970760233916
 ==>v[2]=0.1169590643274853
 ==>v[1]=0.1169590643274853
@@ -76,16 +76,12 @@ bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
 gremlin> g:load('data/graph-example-1.xml')
 ==>true
-gremlin> jung:dijkstra(g:id('1'),g:id('5'))
+gremlin> jung:dijkstra(g:id-v(1),g:id-v(5))
 ==>e[8][1-knows->4]
 ==>e[10][4-created->5]
-gremlin> jung:dijkstra(g:id('1'),g:id('3'))
+gremlin> jung:dijkstra(g:id-v(1),g:id-v(3))
 ==>e[9][1-created->3]
 
 ==<hr/>==
 
-fn1. A future release of this connector will allow for path definitions to be used. That is, instead of only allowing or disallowing an edge based on label, it will be possible to make use of a path definitions to define an edge on the fly. See the following articles for more information on this technique. 
-
-Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, 2009.
-
-Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, volume 21, issue 7, pages 727-739, ISSN:0950-7051, Elsevier, doi:10.1016/j.knosys.2008.03.030, LA-UR-06-7791, October 2008. 
+fn1. A future release of this connector will allow for path definitions to be used. That is, instead of only allowing or disallowing an edge based on label, it will be possible to make use of a path definitions to define an edge on the fly.
