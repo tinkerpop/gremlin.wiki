@@ -11,7 +11,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:key(graph, string, object)@
   ** @vertex g:add-v(graph, object?)@
   ** @edge g:add-e(graph, object?, vertex, string, vertex)@
-  ** @boolean g:remove-ve(graph, element)@ (*path*)
+  ** @boolean g:remove-ve(graph, element)@
   ** @boolean g:add-idx(graph, [string | list]?)@
   ** @boolean g:remove-idx(graph, [string | list]?)@
   ** @boolean g:load(graph, string)@
