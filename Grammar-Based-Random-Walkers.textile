@@ -25,7 +25,7 @@ bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
 This traversal is diagrammed in the image below, where @.@ is vertex 1 (@marko@).
 
-!http://tinkerpop.com/docs/grammar-example-1.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/grammar-example-1.jpg!
 
 bc. gremlin> .                                                                        
 ==>v[1]
