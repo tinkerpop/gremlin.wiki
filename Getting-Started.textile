@@ -9,13 +9,11 @@ There are two ways of using Gremlin. Through the provided Gremlin console or thr
 
 h2(#install). Installing Gremlin
 
-Here are the steps to getting Gremlin running on your computer. You can either @git pull@ from @git://github.com/tinkerpop/gremlin.git@ and build the latest version of Gremlin using @mvn install -Dmaven.test.skip=true@ or you can download a pre-built version. To do so follow the steps below.
+Here are the steps to getting Gremlin running on your computer. You can either @git pull@ from @http://github.com/tinkerpop/gremlin.git@ and build the latest version of Gremlin (see [[Building Gremlin from Source]]) or you can download a pre-built version. For the latter, follow the steps below.
 
 # Download the latest distribution of Gremlin from "downloads":http://github.com/tinkerpop/gremlin/downloads.
 # Unzip the downloaded @gremlin-xx.zip@ and @cd@ to the @gremlin-xx/@ directory it creates.
 # Run @gremlin.sh@ (unix) or @gremin.bat@ (windows) to start the Gremlin console.
-
-With the Gremlin distribution comes both @gremlin-xx.jar@ and @gremlin-xx-standalone.jar@ in the @gremlin-xx/target@ directory. The standalone has all the jar dependencies included. Finally, there is a JavaDoc of all the Gremlin classes in @gremlin-xx/target/site/apidocs/@.
 
 h2(#console). Using the Gremlin Console
 
