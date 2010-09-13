@@ -6,7 +6,7 @@ bc. SELECT ?x WHERE {
   tg:1 tg:knows ?x
 }
 
-An RDF store can be seen as a three column database table (with appropriate indices). Thus, each line of a SPARQL query is a pattern match on a three variables (or constants), where a variable name (e.g. @?x@) must hold for all lines of the query (see "Prolog":http://en.wikipedia.org/wiki/Prolog). In Gremlin, this is accomplished by a filtered path traversal out of vertex @tg:1@. First, some setup code.
+An RDF store can be seen as a three column database table (with appropriate indices). Thus, each line of a SPARQL query is a pattern match on a three variables (or constants), where a variable name (e.g. @?x@) must hold for all lines of the query (see "Prolog":http://en.wikipedia.org/wiki/Prolog). In Gremlin, this is accomplished by a filtered path traversal out of vertex @tg:1@. First, some setup code to load the graph diagrammed "at this location":http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1-rdf.jpg.
 
 bc. gremlin> $_g := sail:open()                                   
 ==>sailgraph[memorystore]
@@ -14,7 +14,7 @@ gremlin> sail:add-ns('tg','http://tinkerpop.com#')
 gremlin> sail:load('data/graph-example-1.ntriple','n-triples')
 ==>true
 
-And now the query.
+And now the traversal.
 
 bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV  
 ==>v[http://tinkerpop.com#2]
@@ -27,7 +27,7 @@ bc. SELECT ?y WHERE {
   ?x tg:name ?y
 }
 
-The related Gremlin query is as follows.
+The related Gremlin traversal is as follows.
 
 bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV/outE[@label=sail:ns('tg:name')]/inV       
 ==>v["vadas"^^<http://www.w3.org/2001/XMLSchema#string>]
@@ -39,7 +39,7 @@ bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV/outE[@label=sai
 ==>vadas
 ==>josh
 
-The general pattern for turning a SPARQL query into a Gremlin query is to find a constant in the query. For example, @tg:1@. Use that constant as the root from which to start a traversal from. If there are multiple constants, then ground the traversal as follows.
+The general pattern for turning a SPARQL query into a Gremlin traversal is to find a constant in the query. For example, @tg:1@. Use that constant as the root from which to start a traversal from. If there are multiple constants, then ground the traversal as follows.
 
 bc. SELECT ?y WHERE {
   tg:1 tg:knows tg:2 .
@@ -79,7 +79,7 @@ bc. gremlin> $_g/E/inV
 ==>v["peter"^^<http://www.w3.org/2001/XMLSchema#string>]
 ==>v["35"^^<http://www.w3.org/2001/XMLSchema#int>]
 
-If @?y@ was a constant, such as
+If @?y@, in the previous SPARQL query, is a constant, as in
 
 bc. SELECT ?z WHERE {
   ?x tg:knows ?z
