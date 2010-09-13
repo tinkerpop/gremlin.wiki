@@ -1,0 +1,47 @@
+Gremlin provides the ability for a user to define their own path definitions. This is very useful when wishing to work with your low-level graph data at a higher level of abstract.  This section will discuss how to write your own path definitions and demonstrate how they are useful for making your Gremlin code more concise and more self-explanatory.
+
+Gremlin comes with a collection of built-in path definitions. These are itemized below.
+
+* @V@: the vertices in a graph.
+* @E@: the edges in a graph.
+* @inE@: the incoming edges to a vertex.
+* @outE@: the outgoing edges from a vertex.
+* @inV@: the incoming/head vertex of an edge.
+* @outV@: the outgoing/tail vertex of an edge.
+* @@...@: a selector for a property of a map or element.
+
+It is possible for developers to create their own path definitions. Moreover, its possible to override the built-in path definitions provided by Gremlin. The grammar for defining a path is as follows.
+
+bc. path string
+  statement*
+  end
+
+The @string@ component is the name of the path and the @statement*@ body the algorithm to execute when this path is used in an expression. In many ways, a path definition looks like a function. However, unlike a function, it has no arguments. In fact, it only takes one argument and that argument is the current path context object @.@ (see [[Path Context Objects]]). Below is an example @path@.
+
+bc. path co-developer
+  ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
+  end
+
+Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
+
+bc. gremlin> .
+==>v[1]
+gremlin> ./co-developer
+==>v[4]
+==>v[6]
+
+Realize, that this path definition can be used like any other path definition.
+
+bc. gremlin> ./co-developer/@name
+==>josh
+==>peter
+
+Thus, the co-developers of vertex @1@ (marko) are named josh and peter.
+
+What @path@s allow you to do is to define "higher order" relationships in through your graph. Thus, instead of working at the level of 
+
+bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
+
+you can work at the more semantically natural level of
+
+bc. ./co-developer
