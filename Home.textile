@@ -62,22 +62,12 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Acknowledgments]]
   ** [[Release Notes]]
 
-*ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED ([[DOCUMENTATION REQUESTS]])*
+*ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT ([[DOCUMENTATION REQUESTS]])*
 
-    **** [[User Defined Paths]]
-
-
-
-    **** [[Modeling Undirected and Unlabeled Graphs]]
-
-
-
-      ****** [[PageRank]]
-      ****** [[Handling Probability Distributions]]
-
-
-
-
+ * [[User Defined Paths]]
+    * [[Modeling Undirected and Unlabeled Graphs]]
+    * [[PageRank]]
+    * [[Handling Probability Distributions]]
 
 ==<hr/>==
 
