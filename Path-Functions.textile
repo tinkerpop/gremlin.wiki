@@ -64,7 +64,7 @@ gremlin> ./outE[g:assign('$x', false()) or true()]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-*NOTE*: There is a very useful function in the [[Gremlin function library]] that turns any function into a path function. This function is called @g:p()@ and it takes any number of arguments and always returns true. Thus, for in-line functions that return numbers (but not indices), false (but not with semantics aimed at the current path object), or non-number/boolean objects, @g:p()@ will ensure that the function does not interrupt the flow of the path expression. Moreover, @g:p()@ allows you to compute with any function, in-line.
+*NOTE*: There is a very useful function in the [[Gremlin function library]] that turns any function into a path function. This function is called @g:p(object*)@ and it takes any number of arguments and always returns true. Thus, for in-line functions that return numbers (but not indices), false (but not with semantics aimed at the current path object), or non-number/boolean objects, @g:p(object*)@ will ensure that the function does not interrupt the flow of the path expression. Moreover, @g:p(object*)@ allows you to compute with any function, in-line.
 
 bc. gremlin> ./outE[g:p(g:assign('$x',false()))]
 ==>e[7][1-knows->2]
