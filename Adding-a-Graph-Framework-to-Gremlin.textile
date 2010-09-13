@@ -33,7 +33,7 @@ bc. Object[] objects = FunctionHelper.nodeSetConversion(parameters);
 
 Once you have your "open" function implemented, you need to add it to a @FunctionLibrary@. The following class is an example extension of a @FunctionLibrary@.
 
-bc. public class ExampleFunctions extends FunctionLibrary {
+bc. public class ExampleFunctionLibrary extends FunctionLibrary {
     public static final String NAMESPACE_PREFIX = "ex";
     public ExampleFunctions() {
         this.addFunction(NAMESPACE_PREFIX, new OpenFunction());
@@ -42,7 +42,7 @@ bc. public class ExampleFunctions extends FunctionLibrary {
 
 Once these two classes are in the classpath of the Gremlin user, simply load the newly created @FunctionLibrary@ as so.
 
-bc. gremlin> include 'com.example.ExampleFunctions'
+bc. gremlin> include 'com.example.ExampleFunctionLibrary'
 ==>true
 gremlin> $_g := ex:open()
 
