@@ -6,8 +6,7 @@ The Gremlin type system is simple. The following diagram represents each type in
 * Vertex: A vertex is composed of a set of outgoing edges, incoming edges, and a map of properties.
 * Edge: An edge is composed of a outgoing vertex, incoming vertex, and a map of properties.
 * Boolean: A boolean can either be true or false.
-* Integer: An integer is a natural number.
-* Double: A double is a real number.
+* Number: A number is a natural (integer) or real (double) number.
 * String: A string is an array of characters.
 * List: A list is an ordered collection of potentially duplicate elements.
 * Set: A set is an unordered collection of unique elements.
