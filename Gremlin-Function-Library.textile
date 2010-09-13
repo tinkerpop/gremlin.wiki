@@ -8,7 +8,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:unassign(string)@
 # "Graph Functions":#graph_functions
   ** @vertex g:id(graph?, object)@
-  ** @set g:key(graph?, string, object)@
+  ** @list g:key(graph?, string, object)@
   ** @vertex g:add-v(graph?, object?, object?)@
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
   ** @boolean g:remove-ve(graph?, element)@
@@ -20,7 +20,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:clear(graph?)@
   ** @boolean g:close(graph?)@
 # "Element Functions":#element_functions
-  ** @set g:keys(element)@
+  ** @list g:keys(element)@
   ** @list g:values(element)@
   ** @map g:map(element)@
   ** @object g:get(element, string)@
@@ -43,7 +43,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @list g:sort(list, boolean)@
 # "Map Functions":#map_functions
   ** @map g:map(object*)@
-  ** @set g:keys(map)@
+  ** @list g:keys(map)@
   ** @list g:values(map)@
   ** @object g:get(map, object)@
   ** @object g:op-value(string, map, object, number)@
@@ -117,9 +117,9 @@ This function retrieves a vertex from a graph based on its provided object id.
 bc. gremlin> g:id($g, '10')
 ==>v[10]
 
-h3. Key @set g:key(graph?, string, object)@
+h3. Key @list g:key(graph?, string, object)@
 
-This function retrieves the set of elements from a graph's index based on their properties as identified by the key/value arguments. 
+This function retrieves the list of elements from a graph's index based on their properties as identified by the key/value arguments. 
 
 bc. gremlin> g:key($g, 'lang', 'java') 
 ==>v[3]
@@ -261,7 +261,7 @@ bc. gremlin> g:close($g)
 
 h2(#element_functions). Element Functions
 
-h3. Map @set g:map(element)@
+h3. Map @map g:map(element)@
 
 This function returns a new map that is created from the element's (i.e. vertex or edge) properties.
 
@@ -272,9 +272,9 @@ gremlin> g:map(.)
 ==>age=29
 
 
-h3. Keys @set g:keys(element)@
+h3. Keys @list g:keys(element)@
 
-This function returns a set of all the keys used in the provided element.
+This function returns a list of all the keys used in the provided element.
 
 bc. gremlin> .
 ==>v[1]
@@ -351,7 +351,7 @@ gremlin> g:list($i,3,4)
 ==>3.0
 ==>4.0
 
-h3. Deduplicate @set g:dedup(list)@
+h3. Deduplicate @list g:dedup(list)@
 
 This function removes duplicates in a list.
 
@@ -541,7 +541,7 @@ Note that the provided argument list size must be 0 or equal 0 when modulo 2.
 bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3,'jen')
 Evaluation error: g:map does not support provided parameters
 
-h3. Keys @set g:keys(map)@
+h3. Keys @list g:keys(map)@
 
 This function returns a set of all the keys used in the provided map.
 
@@ -671,7 +671,7 @@ bc. gremlin> g:rand-nat(10)
 gremlin> g:rand-nat(10)
 ==>9
 
-If no number is provided, then it returns a number between 1 and the number of elements currently in the context. Thus, it is useful for selecting a single element in a set and has applications to random walks on graphs.
+If no number is provided, then it returns a number between 1 and the number of elements currently in the context. Thus, it is useful for selecting a single element in a list and has applications to random walks on graphs.
 
 bc. gremlin> ./outE[g:rand-nat()]
 ==>e[8][1-knows->4]
