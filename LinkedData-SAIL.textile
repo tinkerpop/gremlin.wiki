@@ -98,7 +98,7 @@ h2(#recommendation). A Recommendation Algorithm over DBPedia
 
 "DBPedia":http://dbpedia.org/ is an RDF representation of the popular "Wikipedia":http://www.wikipedia.org/ encyclopedia. For every Wikipedia entry, there is a corresponding DBPedia LinkedData URI. For example, here is the Wikipedia entry for the Grateful Dead "http://en.wikipedia.org/wiki/Grateful_Dead":http://en.wikipedia.org/wiki/Grateful_Dead. Next, here is the corresponding DBPedia entry "http://dbpedia.org/resource/Grateful_Dead":http://dbpedia.org/resource/Grateful_Dead. In general, by simply replacing @http://**.wikipedia.org/wiki/@ with @http://dbpedia.org/resource/@, you can find the RDF data associated with any particular Wikipedia entry.
 
-In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets created a LinkedData SAIL and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
+In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets create a LinkedData SAIL and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
 
 bc. gremlin> $_g := sail:open-lod()                                 
 ==>sesamegraph[linkeddatasail]
@@ -131,9 +131,9 @@ bc. gremlin> ./outE
 ==>e[dbpedia:Grateful_Dead-dbpprop:associatedActs->dbpedia:Bobby_and_the_Midnites]<dbpedia:Grateful_Dead>
 ...
 
-The amount of edges goes on and on. However, lets identify a set of predicates (i.e. edge labels) that we feel is telling of band "relatedness." Again, we are trying to create a recommendation engine using the Web of Data. Thus, lets identify what types of relationships would help to determine if one band is related to another? Here is a subjectively determined list.
+The edge list goes on and on. However, lets identify a set of predicates (i.e. edge labels) that we feel is telling of band "relatedness." Again, we are trying to create a recommendation engine using the Web of Data. Thus, lets identify what types of relationships would help to determine if one band is similar to another? Here is a subjectively determined list.
 
-* @dbpprop:associatedActs@: if a band is associated with another musical act, then they must be related in some way.
+* @dbpprop:associatedActs@: if a band is associated with another act, then they must be related in some way.
 * @dbpedia-owl:associatedMusicalArtist@: if a band is associated with another musical artist, then they must be related.
 * @dbpedia-owl:MusicalArtist/associatedBand@: if a band is associated with another band, then they must be related.
 * @dbpprop:pastMembers@: if a past member is in another band, then the two bands should be related.
@@ -172,7 +172,7 @@ bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('rdfs:label'
 ==>Bobby and the Midnites
 ==>Rhythm Devils
 
-For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels in @$labels@.
+For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
 
 bc. $artist_uri := 'http://dbpedia.org/resource/Grateful_Dead'
 $_ := g:id($artist_uri)
@@ -190,7 +190,7 @@ repeat 100
   $e := $e * 0.85
   end
 
-The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch walk happen in real-time. Please feel free to remove this without consequence to the computation. Note that for @$name@, we remove those @rdfs:labels@ that are in the Japanese (@ja@) and Chinese (@zh@) languages because (for me), it creates @???@ characters in my terminal. Feel free to remove this filter if you have a terminal that can deal with these characters. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
+The results of the spreading activation are stored in the map referenced by @$m@. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Note that for @$name@, we remove those @rdfs:label@s that are in the Japanese (@ja@) and Chinese (@zh@) languages because (for me), it creates @???@ characters in my terminal. Feel free to remove this filter if you have a terminal that can deal with these characters. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
 bc. gremlin> g:sort($m,'value',true())
 ==>Jerry Garcia Acoustic Band=1.0238031970272774
@@ -219,7 +219,7 @@ bc. gremlin> g:sort($m,'value',true())
 ==>Ratdog=2.7287270207015057E-7
 ==>Matthew Kelly=2.31941796759628E-7
 
-For those familiar with the Grateful Dead, this is a good representation of bands related to the Grateful Dead. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
+For those familiar with the Grateful Dead, this is a good representation of related bands. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm where in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
 
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/structures-processes.jpg!
 
@@ -228,6 +228,8 @@ Finally, note that we used the Grateful Dead in our examples, but any musical ac
 * "http://dbpedia.org/resource/The_Postal_Service":http://dbpedia.org/resource/The_Postal_Service
 * "http://dbpedia.org/resource/Ryan_Adams":http://dbpedia.org/resource/Ryan_Adams (not Brian Adams)
 * "http://dbpedia.org/resource/Michael_Jackson":http://dbpedia.org/resource/Michael_Jackson
+
+What was presented was a recommendation algorithm for finding musical artists related to some source artist by the labels defined in @$labels@. Using the concepts presented here, its easy to create a recommendation service for other domains (e.g. related movies, TV shows, actors, restaurants, scholarly articles, etc.). Just redefine @$labels@ and pick an appropriate source vertex. Moreover, try the code with multiple source vertices to get the intersection of two spreading activation flows.
 
 ==<hr/>==
 
