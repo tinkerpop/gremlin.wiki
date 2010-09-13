@@ -21,8 +21,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @list g:values(element)@
   ** @map g:map(element)@
   ** @object g:get(element, string)@
-  ** @object g:add-value([element | string | element, string], number)@ (*path*)
-  ** @object g:mult-value([element | string | element, string], number)@ (*path*)
+  ** @object g:add-value(element, string, number)@
+  ** @object g:mult-value(element, string, number)@
   ** @object g:assign-key-value(element?, string, object)@ (*path*)
   ** @boolean g:assign-key(element, string)@ (*path*)
   ** @boolean g:assign-value(element, object)@ (*path*)
@@ -38,8 +38,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @list g:append(object, object+)@
   ** @list g:remove(object, object+)@
   ** @object g:get(list, number)@
-  ** @object g:add-value(list, number, number?)@ (*path*)
-  ** @object g:mult-value(list, number, number?)@ (*path*)
+  ** @object g:add-value(list, number, number)@
+  ** @object g:mult-value(list, number, number)@
   ** @object g:assign-index-value(list, number, object)@
   ** @boolean g:assign-index(list, number)@ (*path*)
   ** @boolean g:assign-value(list, object)@ (*path*)
@@ -50,8 +50,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @set g:keys(map)@
   ** @list g:values(map)@
   ** @object g:get(map, object)@
-  ** @object g:add-value(map, object?, number)@ (*path*)
-  ** @object g:mult-value(map, object? number)@ (*path*)
+  ** @object g:add-value(map, object, number)@
+  ** @object g:mult-value(map, object, number)@
   ** @object g:assign-key-value(map, object, object)@
   ** @boolean g:assign-key(map, object)@ (*path*)
   ** @boolean g:assign-value(map, object)@ (*path*)
