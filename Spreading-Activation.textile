@@ -1,11 +1,12 @@
 This section discusses the use of "spreading activation":http://en.wikipedia.org/wiki/Spreading_activation for ranking vertices in a local region of a graph. The outline of this section is as follows.
 
-# "Defining Spreading Activation":#define_spreading_activation
+# "Defining Spreading Activation for Single-Relational  Graphs":#define_spreading_activation_single
+# "Defining Spreading Activation for Multi-Relational Graphs":#define_spreading_activation_multi
 # "Defining a Co-Followed By Grammar for the Grateful Dead Graph":#define_co_followed_by
 # "Executing Spreading Activation over the Grateful Dead Graph":#executing_spreading_activation
 # "A Concise Representation of the Spreading Activation Code":#concise_representation
 
-h2(#define_spreading_activation). Defining Spreading Activation
+h2(#define_spreading_activation_single). Defining Spreading Activation for Single-Relational Graphs
 
 "Spreading activation":http://en.wikipedia.org/wiki/Spreading_activation is a technique for searching a local region of graph starting from a root set of vertices. There are various forms of spreading activation, but in general, a spreading activation algorithm requires, as input, a graph !http://chart.apis.google.com/chart?cht=tx&chl=G=(V,E)%20!, a root set of vertices !http://chart.apis.google.com/chart?cht=tx&chl=R%20\subseteq%20V!, and some "energy" (i.e. some numeric quantity) to diffuse !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon%20\in%20\mathbb{R}!. In exchange for this input, the algorithm returns a functional map !http://chart.apis.google.com/chart?cht=tx&chl=\lambda:V%20\rightarrow%20\mathbb{R}!, where those vertices with the highest !http://chart.apis.google.com/chart?cht=tx&chl=\mathbb{R}! value are considered most "similar" or "related" to the root set vertices !http://chart.apis.google.com/chart?cht=tx&chl=R!.
 
@@ -17,16 +18,17 @@ where
 
 !http://chart.apis.google.com/chart?cht=tx&chl=\mathbb{G}! is the set of all graphs, !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{P}(V)%20! is the powerset of vertices, and !http://chart.apis.google.com/chart?cht=tx&chl=\Lambda! is the set of all maps !http://chart.apis.google.com/chart?cht=tx&chl=V%20\rightarrow%20\mathbb{R}!.
 
-Initially, at timestep !http://chart.apis.google.com/chart?cht=tx&chl=t=0!, energy is distributed over the root set of vertices. At each time step, this energy migrates to those vertices adjacent to their current vertex location as defined by the edges !http://chart.apis.google.com/chart?cht=tx&chl=E!. A record of the amount of energy that has propagated through each vertex is updated with each time step. This record is a simple map !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}!. Once all the energy has left the graph due to decay (i.e. !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon%20\sim%200!) or a certain number of time steps has occurred (i.e. !http://chart.apis.google.com/chart?cht=tx&chl=t=x!), the spreading activation algorithm is complete and it returns the total amount of energy that propagated through each vertex. In other words, it returns !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. In many instances, those vertices with the higher energy values are considered the most "related" or "similar" to the root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R!.
+Initially, at timestep !http://chart.apis.google.com/chart?cht=tx&chl=t=0!, energy is distributed over the root set of vertices. At each time step, this energy migrates/traverses/diffuses to those vertices adjacent to the current vertex location as defined by the edges in the graph !http://chart.apis.google.com/chart?cht=tx&chl=E!. A record of the total amount of energy that has propagated through each vertex is updated with each time step. This record is a functional map defined as !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}!. Once all the energy has left the graph due to decay (i.e. !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon%20\sim%200!) or a certain number of time steps has occurred (i.e. !http://chart.apis.google.com/chart?cht=tx&chl=t=x!), the spreading activation algorithm is complete. What is returned by the algorithm is the total amount of energy that has propagated through each vertex. In other words, it returns !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Depending on the graph, the semantics of this !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map differ, but in general, those vertices with the higher energy values are considered the most "related" or "similar" to the root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R!. Thus, spreading activation can be used to find a set of vertices more related to an input set.
 
+h2(#define_spreading_activation_multi). Defining Spreading Activation for Multi-Relational Graphs
 
-What was described was a spreading activation where vertex adjacency was simply determined by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to each other. Thus, in Gremlin, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Moreover, if a graph has a high branch rate, then its possible to run into a combinitorial explosion as energy takes many branches repeatedly over each iterations. Thus, using a random walk version of the spreading activation algorithm is a fine way to get convergence without running into memory (space) and running time (time) issues (see [[Grammar-Based Random Walkers]]).
+What was described previously was a spreading activation algorithm where vertex adjacency was determined simply by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to one another. Thus, for multi-relational graphs, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Moreover, if a graph has a high branch rate, then its possible to run into a combinatorial explosion as energy takes many branches repeatedly over each iteration. Thus, using a random walk version of the spreading activation algorithm is a fine way to get convergence without running into memory (space) and running time (time) issues (see [[Grammar-Based Random Walkers]]). Before discussing the random walk version of the spreading activation algorithm, a non-random walk version is presented first.
 
 h2(#define_co_followed_by). Defining a Co-Followed By Grammar for the Grateful Dead Graph
 
 !http://upload.wikimedia.org/wikipedia/en/3/36/GDterrapinstation.jpg!
 
-Let us load the Grateful Dead graph diagrammed in [[Complex Graph Traversals]] and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia.
+This sub-section will present a grammar-based spreading activation algorithm of the Grateful Dead graph diagrammed in [[Complex Graph Traversals]]. First, lets load the Grateful Dead graph and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station. For fun, lets make sure that this is the correct vertex by ensuring that the song is sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia. Note that we set the Terrapin Station vertex as the only vertex in our root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! by assigning it to the reserved variable @$_@.
 
 bc. gremlin> $g := tg:open()
 ==>tinkergraph[vertices:0]
@@ -37,7 +39,7 @@ gremlin> $_ := g:key($g, 'name', 'TERRAPIN STATION')
 gremlin> ./outE[@label='sung_by']/inV/@name 
 ==>Garcia
 
-Lets denote the Terrapin Station vertex the only vertex in our root vertex set. Next, lets define "similarity" as those songs that are co-followed. That is, a song is similar to another song if they both tend to be followed by the same song. This "co-followed_by" relationship is diagrammed below.
+Lets define "similarity" as those songs that are @co-followed_by@ each other. That is, a song is similar to another song if they both tend to be followed by the same song. This @co-followed_by@ relationship is diagrammed below. This definition will server as our grammar for the remainder of this section.
 
 !http://tinkerpop.com/docs/co-followed_by-example.jpg!
 
@@ -57,37 +59,15 @@ bc. gremlin> ./outE[@label='followed_by']/@weight
 ==>1
 ==>2
 ==>3
-==>1
-==>1
-==>1
-==>4
-==>4
-==>1
-==>5
-==>1
-==>2
-==>1
-==>1
-==>1
-==>1
-==>1
-==>3
-==>1
-==>1
-==>1
-==>59
-==>1
-==>3
-==>1
-==>1
+...
 
-To reduce our computational load, lets only consider those songs that have followed another song more than 40 times.
+To reduce our computational load, lets only consider those songs that were followed by another song more than 40 times. For Terrapin Station, the only songs (in our dataset) that follow it more than 40 times are Drums and Playing in the Band.
 
 bc. gremlin> ./outE[@label='followed_by' and @weight > 40]/inV/@name
 ==>DRUMS
 ==>PLAYING IN THE BAND
 
-Finally, to complete our co-followed_by grammar, we need the inverse relationship to find those songs that are co-followed_by a song.
+Finally, to complete our @co-followed_by@ grammar, we need the inverse relationship to find those songs that are @co-followed_by@ a song.
 
 bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)/@name     
 ==>EYES OF THE WORLD
@@ -99,7 +79,7 @@ bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='foll
 ==>HES GONE
 ==>I KNOW YOU RIDER
 
-For those of your familiar with the Grateful Dead and their concert behavior (see "A Grateful Dead Analysis: The Relationship Between Concert and Listening Behavior":http://arxiv.org/abs/0807.2466), this set of songs is a classic sample of their second set behavior. However, note that Terrapin Station co-follows itself. To remove this concept, you simple exclude it from the definition of co-follows.
+For those of your familiar with the Grateful Dead and their concert behavior (see "A Grateful Dead Analysis: The Relationship Between Concert and Listening Behavior":http://arxiv.org/abs/0807.2466), this set of songs is a classic sample of their second set behavior. However, note that Terrapin Station is @co-followed_by@ itself. To remove this concept, you can simply exclude it from the definition of @co-followed_by@.
 
 bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]/@name  
 ==>EYES OF THE WORLD
@@ -109,6 +89,10 @@ bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='foll
 ==>UNCLE JOHNS BAND
 ==>HES GONE
 ==>I KNOW YOU RIDER
+
+The abstract/implicit @co-followed_by@ edge is now defined and can be applied within the larger context of diffusing energy over it.
+
+bc. (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]
 
 h2(#executing_spreading_activation). Executing Spreading Activation over the Grateful Dead Graph
 
