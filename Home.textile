@@ -28,8 +28,9 @@ Gremlin is a graph-based programming language. The documentation herein will pro
   ** [[The General Graph Model]]
     **** [[The General Graph Model Test Suite]]
   ** [[Neo4j Graph Database]]
+    **** [[Traversing a Neo Graph]]
   ** [[Sesame SAIL Quad Store]]
-  **** [[Modeling RDF as a Property Graph]]
-  **** [[Traversing an RDF Graph]]
-  **** [[SPARQL vs. Gremlin]]
+    **** [[Modeling RDF as a Property Graph]]
+    **** [[Traversing an RDF Graph]]
+    **** [[SPARQL vs. Gremlin]]
   ** TinkerGraph Memory
