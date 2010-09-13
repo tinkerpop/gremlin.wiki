@@ -40,7 +40,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:unassign(list, number)@
   ** @list g:sort(list, boolean)@
 # "Map Functions":#map_functions
-  ** @map g:map()@
+  ** @map g:map(object*)@
   ** @set g:keys(map)@
   ** @list g:values(map)@
   ** @object g:get(map, object)@
@@ -499,17 +499,26 @@ gremlin> $i
 
 h2(#map_functions). Map Functions
 
-h3. Map @map g:map()@
+h3. Map @map g:map(object*)@
 
-This function creates an empty map. A map is an unordered collection of object pairs. Maps can not have duplicate keys.
+This function creates a map. A map is an unordered collection of object pairs. Maps can not have duplicate keys.
 
 bc. gremlin> g:map()
+gremlin> g:map('marko',1,'josh',2,'peter',3)
+==>marko=1.0
+==>peter=3.0
+==>josh=2.0
+
+Note that the provided object list size must equals 0 when modulo 2. 
+
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3,'jen')
+Evaluation error: g:map does not support provided parameters
 
 h3. Keys @set g:keys(map)@
 
 This function returns a set of all the keys used in the provided map.
 
-bc. gremlin> $m
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
@@ -522,7 +531,7 @@ h3. Values @list g:values(map)@
 
 This function returns a list of all the values used in the provided map.
 
-bc. gremlin> $m           
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)        
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
@@ -535,7 +544,7 @@ h3. Get @object g:get(map,object)@
 
 This function returns the element in the list indexed by the provided key object. For maps with *string* keys, this function is equivalent to calling the map/@object XPath expression.
 
-bc. gremlin> $m           
+bc. gremlin> $m  := g:map('marko',1,'josh',2,'peter',3)        
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
@@ -548,7 +557,7 @@ h3. Operate Value @object g:add-value(string, map, object, number)@
 
 This function performs an operation (specified by the first argument) on the key value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
 
-bc. gremlin> $m
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
@@ -569,7 +578,7 @@ h3. Assign @object g:assign(map,object,object)@
 
 This function assign the the map key the provided object value. For maps with *string* keys, this function is equivalent to calling the map/@object := object XPath expression.
 
-bc. gremlin> $m           
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)          
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
@@ -592,7 +601,7 @@ h3. Unassign @object g:unassign(map,object)@
 
 This function removes the value in the map indexed by the provided key object.
 
-bc. gremlin> $m           
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)         
 ==>marko=1.0
 ==>peter=3.0
 ==>josh=2.0
@@ -606,7 +615,7 @@ h3. Sort @map g:sort(map, string, boolean)@
 
 This function sorts a map by its keys or its values. The second string parameter should be either 'key' or 'value' to denote which part of the map to sort by. The boolean parameter, if true, reverse sorts the map. Note that a new map is created --- the original map is not altered.
 
-bc. gremlin> $m
+bc. gremlin> $m := g:map('marko',1,'josh',2,'peter',3)
 ==>marko=2.0
 ==>peter=3.0
 ==>josh=1.0
