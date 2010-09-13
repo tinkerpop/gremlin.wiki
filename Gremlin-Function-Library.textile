@@ -177,7 +177,7 @@ This function shuts down a graph instance. For in-memory graphs like TinkerGraph
 bc. gremlin> g:close()                    
 ==>true
 
-h3. Get Transaction Mode @string g:get-tx-mode()@
+h3. Get Transaction Mode @string g:get-tx-mode(graph?)@
 
 This function returns "automatic" or "manual" depending on the transaction mode of the graph.
 
