@@ -129,7 +129,9 @@ h3. SPARQL @list sail:sparql(graph?, string)@
 
 This function executes a "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ query on the provided SAIL-based graph. The results of the function is a list of maps. Each map provides a binding set from a string key to a vertex value for the desired wildcarded results. The graph used for the example below is diagrammed in [[Traversing an RDF Graph]].
 
-bc. gremlin> $bs := sail:sparql('SELECT ?x ?y WHERE { ?x tg:knows ?y }')
+bc. gremlin> $g
+==>sailgraph[memorystore]
+gremlin> $bs := sail:sparql($g, 'SELECT ?x ?y WHERE { ?x tg:knows ?y }')
 ==>{y=v[http://tinkerpop.com#2], x=v[http://tinkerpop.com#1]}
 ==>{y=v[http://tinkerpop.com#4], x=v[http://tinkerpop.com#1]}
 gremlin> $bs[1]
