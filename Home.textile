@@ -28,11 +28,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Handling Vertices and Edges]]
     **** [[Handling Graph Indices]]
     **** [[Handling Path Elements]]
-  ** Modeling Other Graph Structures
-    **** [[Modeling Undirected and Unlabeled Graphs]]
-    **** Modeling Conceptual Graphs
-    **** [[Modeling HyperGraphs]]
-    **** Modeling Nested Graphs
   ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
   ** JSON Input and Output
 # Graph Framework Connectors
@@ -60,6 +55,12 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[User Defined Functions]]
     **** [[User Defined Paths]]
     **** [[Handling Lists and Maps]]
+
+  ** Modeling Other Graph Structures
+    **** [[Modeling Undirected and Unlabeled Graphs]]
+    **** Modeling Conceptual Graphs
+    **** [[Modeling HyperGraphs]]
+    **** Modeling Nested Graphs
 
     **** [[Graph Grammars and Automata]]
     **** [[Grammar-Based Random Walkers]]
