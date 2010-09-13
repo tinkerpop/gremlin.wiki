@@ -28,7 +28,7 @@ gremlin> ex:pow(2,ex:pow(2,3))
 
 h2(#definejava). Defining a Function in Java
 
-It is also possible to define functions in Java and then load the functions into the Gremlin evaluator using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating functions and function libraries: @Function@ and @Functions@ (both in the package @com.tinkerpop.gremlin.functions@). Here is the previous @pow@ function written in Java.
+It is also possible to define functions in Java and then load the functions into the Gremlin evaluator using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating functions and function libraries: @Function@ and @Functions@ (both are in the package @com.tinkerpop.gremlin.functions@). Here is the previous @pow@ function written in Java.
 
 bc. public class PowerFunction implements Function {
    public Number invoke(final ExpressionContext context, final Object[] parameters) {
