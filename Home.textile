@@ -28,20 +28,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Handling Vertices and Edges]]
     **** [[Handling Graph Indices]]
     **** [[Handling Path Elements]]
-
-*ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED ([[DOCUMENTATION REQUESTS]])*
-
-    **** [[User Defined Functions]]
-    **** [[User Defined Paths]]
-    **** [[Handling Lists and Maps]]
-
-    **** [[Graph Grammars and Automata]]
-    **** [[Grammar-Based Random Walkers]]
-      ****** [[Spreading Activation]]
-      ****** [[PageRank]]
-      ****** [[Handling Probability Distributions]]
-    **** [[Graph Rewriting]]
-    **** [[Working with JUNG Algorithms]]
   ** Modeling Other Graph Structures
     **** [[Modeling Undirected and Unlabeled Graphs]]
     **** Modeling Conceptual Graphs
@@ -62,13 +48,28 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** AllegroGraph SAIL
       ****** [[Neo4j SAIL]]
   ** FileSystem Graph
-  ** [[Adding a Graph Framework to Gremlin]]
 # Conclusion
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
   ** [[Release Notes]]
   ** [[Future Functionality]]
   ** [[Known Bugs]]
+
+*ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT -- BELOW IS BEING UPDATED ([[DOCUMENTATION REQUESTS]])*
+
+    **** [[User Defined Functions]]
+    **** [[User Defined Paths]]
+    **** [[Handling Lists and Maps]]
+
+    **** [[Graph Grammars and Automata]]
+    **** [[Grammar-Based Random Walkers]]
+      ****** [[Spreading Activation]]
+      ****** [[PageRank]]
+      ****** [[Handling Probability Distributions]]
+    **** [[Graph Rewriting]]
+    **** [[Working with JUNG Algorithms]]
+
+  ** [[Adding a Graph Framework to Gremlin]]
 
 ==<hr/>==
 
