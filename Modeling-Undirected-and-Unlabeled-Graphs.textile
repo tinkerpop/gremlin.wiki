@@ -104,4 +104,4 @@ gremlin> ex:unlabel($v/outE)
 <hr>
 
 fn2. This is not completely true, as its possible to model a labeled graph with an unlabeled graph by encoding the labels as topological features in the unlabeled graph. 
-  Rodriguez, M.A., "Mapping Semantic Networks to Undirected Networks"http://arxiv.org/abs/0804.0277, International Journal of Applied Mathematics and Computer Sciences, volume 5, issue 1, pages 39-42, ISSN:2070-3902, World Academy of Science Engineering and Technology, LA-UR-07-5287, 2009.
+  Rodriguez, M.A., "Mapping Semantic Networks to Undirected Networks":http://arxiv.org/abs/0804.0277, International Journal of Applied Mathematics and Computer Sciences, volume 5, issue 1, pages 39-42, ISSN:2070-3902, World Academy of Science Engineering and Technology, LA-UR-07-5287, 2009.
