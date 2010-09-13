@@ -104,7 +104,7 @@ $e := 1.0
 $m := g:map()
 $_ := g:key($g, 'name', 'TERRAPIN STATION')  
 
-The second set of Gremlin statements executes the spreading activation algorithm algorithm. The algorithm returns a ranked set of those songs most "similar" to Terrapin Station as defined by the abstract @co-followed_by-40@ edge over 25 iterations of energy diffusion with a 15% decay in energy each timestep.
+The second set of Gremlin statements executes the spreading activation algorithm. The algorithm returns a ranked set of those songs most "similar" to Terrapin Station as defined by the abstract @co-followed_by-40@ edge over 25 iterations of energy diffusion with a 15% decay in energy each timestep.
 
 bc. repeat 25
   $_ := (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]
