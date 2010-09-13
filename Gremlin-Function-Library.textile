@@ -28,7 +28,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:assign(element, string, object)@
   ** @object g:unassign(element, string)@
 # "List Functions":#list_functions
-  ** @list g:list(object, object+)@
+  ** @list g:list(object+)@
   ** @list g:dedup(list)@
   ** @list g:union(object, object+)@
   ** @list g:intersect(object, object+)@
@@ -328,7 +328,7 @@ gremlin> g:map(.)
 
 h2(#list_functions). List Functions
 
-h3. List @list g:list(object, object*)@
+h3. List @list g:list(object+)@
 
 This function takes two or more objects and returns a list containing those objects. If any of the arguments are lists, then the individual objects of those lists are appended together. In other words, a list containing non-list objects is returned.
 
