@@ -12,8 +12,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @vertex g:add-v(graph, object?)@
   ** @edge g:add-e(graph, object?, vertex, string, vertex)@
   ** @boolean g:remove-ve(graph, element)@
-  ** @boolean g:add-idx(graph, [string | list]?)@
-  ** @boolean g:remove-idx(graph, [string | list]?)@
+  ** @boolean g:add-idx(graph, string)@
+  ** @boolean g:remove-idx(graph, string)@
   ** @boolean g:load(graph, string)@
   ** @boolean g:shutdown(graph)@
 # "Element Functions":#element_functions
@@ -175,9 +175,9 @@ gremlin> (./outE/inV)[g:remove-ve($g,.)]
 ==>v[4]
 gremlin> ./outE
 
-h3. Add Index @boolean g:add-idx(graph, [string | list]?)@
+h3. Add Index @boolean g:add-idx(graph, string)@
 
-This function adds a key or set of keys to be used for indexing elements in the graph. If second argument is not provided, then all element keys will be indexed.
+This function adds a key to be used for indexing elements in the graph. If second argument is not provided, then all element keys will be indexed.
 
 bc. gremlin> g:remove-idx($g)
 ==>true
@@ -195,9 +195,16 @@ gremlin> $v/@name := 'marko'
 gremlin> g:key($g, 'name', 'marko')
 ==>v[1]
 gremlin> g:key($g, 'age', '29')    
-gremlin> 
+gremlin> g:append('other','age')[g:add-idx($g,.)]
+==>other
+==>age
+gremlin> $v/@age := 29 
+==>29.0
+gremlin> g:key($g, 'age', 29.0)                 
+==>v[1]
 
-h3. Remove Index @boolean g:remove-idx(graph, [string | list]?)@
+
+h3. Remove Index @boolean g:remove-idx(graph, string)@
 
 h3. Load @boolean g:load(graph, string)@
 
