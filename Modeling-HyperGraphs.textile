@@ -14,14 +14,9 @@ $vf := g:add-v('f')
 $e1 := g:add-v('1')
 $e2 := g:add-v('2')
 $e3 := g:add-v('3')
-g:add-e($e1, 'contains', $va)
-g:add-e($e1, 'contains', $vb)
-g:add-e($e1, 'contains', $vc)
-g:add-e($e2, 'contains', $vb)
-g:add-e($e2, 'contains', $vd)
-g:add-e($e2, 'contains', $ve)
-g:add-e($e3, 'contains', $vc)
-g:add-e($e3, 'contains', $vf)
+g:append($va,$vb,$vc)[g:add-e($e1,'contains',.)]
+g:append($vb,$vd,$ve)[g:add-e($e2,'contains',.)]
+g:append($vc,$vf)[g:add-e($e3,'contains',.)]
 
 Given this pseudo-hypergraph, lets define some functions to help us navigate in a hypergraph. To determine the hyperedges adjacent to a vertex, use the following function.
 
@@ -39,7 +34,7 @@ In order to determine which vertices are adjacent to another set of vertices, th
 bc. gremlin> func ex:adj-v($vertex)
   $vertex/inE/outV/outE/inV[g:except($vertex)]
   end
-gremlin> ex:adj($va)
+gremlin> ex:adj-v($va)
 ==>v[c]
 ==>v[b]
 
