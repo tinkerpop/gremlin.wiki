@@ -1,24 +1,331 @@
-Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure. These functions are broken into groups and presented below. Some of these functions have been denoted as *path*. These functions directly consume the path context objects without an explicit reference to @.@. Finally, be sure to review the functions provided by the [[core function library]] and learn how [[path functions]] can be used to alter the flow of a traversal.
+Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure (as well as doing typical, general-purpose computations). These functions are broken into groups and presented below. Some of these functions have been denoted as *path*. These functions directly consume the path context objects without an explicit reference to @.@. Finally, be sure to learn how [[path functions]] can be used to alter the flow of a traversal.
 
 The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with a namespace prefix of @g@.
 
-# "Variable Functions":#variable_functions
-  ** @object g:assign(string, object)@
-  ** @boolean g:assign(string)@ (*path*)
-  ** @object g:unassign(string)@
+# "Boolean Functions":#boolean_functions
+  ** @boolean g:boolean(object)@
+  ** @boolean g:not(boolean)@
 # "Graph Functions":#graph_functions
-  ** @vertex g:id(graph?, object)@
-  ** @list g:key(graph?, string, object)@
-  ** @vertex g:add-v(graph?, object?, object?)@
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
-  ** @boolean g:remove-ve(graph?, element)@
-  ** @boolean g:idx-all(graph?, boolean)@
-  ** @boolean g:add-idx(graph?, string)@
-  ** @boolean g:remove-idx(graph?, string)@
-  ** @boolean g:load(graph?, string)@
-  ** @boolean g:save(graph?, string)@
+  ** @boolean g:add-idx(graph?, string)@  
+  ** @vertex g:add-v(graph?, object?, object?)@
   ** @boolean g:clear(graph?)@
   ** @boolean g:close(graph?)@
+  ** @edge g:id-e(graph?, object)@
+  ** @vertex g:id-v(graph?, object)@
+  ** @boolean g:idx-all(graph?, boolean)@
+  ** @list g:key-v(graph?, string, object)@
+  ** @boolean g:load(graph?, string)@
+  ** @boolean g:remove-idx(graph?, string)@
+  ** @boolean g:remove-ve(graph?, element)@
+  ** @boolean g:save(graph?, string)@
+# "Iterable, Map, Edge Functions":#ime_functions
+  ** @set g:dedupliate(object+)@
+  ** @set g:difference(object, object+)@
+  ** @boolean g:except(object)@ [*path*]
+  ** @list g:flatten(object+)@
+  ** @object g:get(list | map | element, object, object)
+  ** @boolean g:includes(object, object)@
+  ** @set g:intersect(object, object+)
+  ** @list g:keys(map)@
+  ** @list g:list(object*)@
+  ** @map g:map(object*)@
+  ** @object g:op-value(string, list | map | element, object, number)@
+  ** @boolean g:retain(object)@ [*path*]
+  ** @set g:set(object*)@
+  ** @map g:sort(iterable | map, string, boolean)@
+  ** @set g:union(object, object+)
+  ** @list g:values(map)@
+# "Input/Output":#io_functions
+ ** @boolean g:print(object*)@
+# "Number Functions":#number_functions
+  ** @long g:ceiling(number)@
+  ** @long g:count(object)@
+  ** @double g:double(object)@
+  ** @float g:float(object)@
+  ** @long g:floor(number)@
+  ** @integer g:integer(object)@
+  ** @long g:long(object)@  
+  ** @integer g:rand-nat(number?)@
+  ** @real g:rand-real()@
+  ** @long g:round(number)@
+  ** @double g:sum(list)@
+# "String Functions":#string_functions
+  ** @string g:concat(string, string, string*)@
+  ** @boolean g:contains(string, string)@
+  ** @boolean g:matches(string, string)@
+  ** @string g:normalize-space(string)@
+  ** @string g:replace(string, string, string)@
+  ** @boolean g:starts-with(string, string)@
+  ** @string g:string(object)@  
+  ** @integer g:string-length(string)@
+  ** @string g:substring-after(string, string)@
+  ** @string g:substring-before(string, string)@
+  ** @string g:substring(string, number, number?)@
+  ** @string g:translate(string, string, string)@  
+# "Utility Functions":#utility_functions
+  ** @object g:assign(string, object)@ 
+  ** @object g:from-json(string)@
+  ** @iterable g:g(iterable)
+  ** @boolean g:p(object*)@
+  ** @double g:time(number?)@
+  ** @string g:to-json(object)@
+  ** @string g:type(object)@
+  ** @object g:unassign(string)@
+  ** @string g:version()@
+
+
+==<hr/>==
+==<hr/>==
+==<hr/>==  
+
+
+
+
+
+
+
+
+
+
+h3. Last @number last()@
+
+This function returns the size of the current list being processed. It can be used to select the last item in the list.
+
+bc. gremlin> ./outE
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+gremlin> ./outE[last()]
+==>e[8][1-knows->4]
+
+bc. gremlin> g:list(1,2,3)[g:print(count(.))]  
+1.0
+1.0
+1.0
+==>1.0
+==>2.0
+==>3.0
+gremlin> g:list(1,2,3)[g:print(last())]
+3.0
+3.0
+3.0
+==>1.0
+==>2.0
+==>3.0
+
+h3. Position @number position()@
+
+This function returns the index of the current item being processed in the list.
+
+bc. gremlin> ./outE[position()=2]
+==>e[9][1-created->3]
+gremlin> ./outE[2]
+==>e[9][1-created->3]
+
+h3. Count @number count(list)@
+
+The function returns the size of argument list.
+
+bc. gremlin> count(./outE)
+==>3.0
+gremlin> count(3.0)
+==>1.0
+
+h2(#string_functions). String Functions
+
+h3. String @string string(object)@
+
+This function converts an object to its string representation.
+
+bc. gremlin> string(./outE)
+==>[e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
+
+h3. Concat @string concat(string, string, string*)@
+
+This function returns the concatenation of the argument strings.
+
+bc. gremlin> concat('gremlin', ':', ' a', ' graph', ' language')
+==>gremlin: a graph language
+
+h3. Starts With @boolean starts-with(string, string)@
+
+This function returns true if the first argument starts with the string provided in the second argument.
+
+bc. gremlin> starts-with('marko', 'ma')
+==>true
+gremlin> starts-with('peter', 'ma')
+==>false
+
+h3. Contains @boolean contains(string, string)@
+
+This function returns true if the first argument contains the string provided in the second argument.
+
+bc. gremlin> contains('marko','ar')
+==>true
+gremlin> contains('josh','ar') 
+==>false
+
+h3. Substring Before @string substring-before(string, string)@
+
+This function returns the substring in the first argument string before the occurrence of the second argument string.
+
+bc. gremlin> substring-before('marko', 'ko')
+==>mar
+
+h3. Substring After @string substring-after(string, string)@
+
+This function returns the substring in the first argument string after the occurrence of the second argument string.
+
+bc. gremlin> substring-after('marko', 'ma')
+==>rko
+
+h3. Substring @string substring(string, number, number?)@
+
+This function extracts the substring between the two provided integer values. If only one integer value is provided, then the second integer value is assumed to be the length of the string.
+
+bc. gremlin> substring('marko',2,3)
+==>ark
+gremlin> substring('marko',2)  
+==>arko 
+
+h3. String Length @number string-length(string)@
+
+This function returns the length of the provided string.
+
+bc. gremlin> string-length('marko')
+==>5.0
+
+h3. Normalize Space @string normalize-space(string)@
+
+This function trims the whitespace of the head and tail of the provided string.
+
+bc. gremlin> normalize-space('   marko   ')  
+==>marko
+
+h3. Translate @string translate(string, string, string)@
+
+This function converts characters in the second string that are found in the first string with the characters in the third string.
+
+bc. gremlin> translate('marko','ar','ie')
+==>mieko
+
+h2(#boolean_functions). Boolean Functions
+
+h3. Boolean @boolean boolean(object)@
+
+This function attempts to convert the supplied object into a boolean.
+
+bc. gremlin> boolean(0)
+==>false
+gremlin> boolean(1)
+==>true
+gremlin> boolean(2)
+==>true
+
+h3. Not @boolean not(boolean)@
+
+This function "flips" the value of the provided boolean.
+
+bc. gremlin> not(true())
+==>false
+gremlin> not(false())
+==>true
+
+h3. True @boolean true()@
+
+This function returns a true boolean value.
+
+bc. gremlin> true()
+==>true
+
+h3. False @boolean false()@
+
+This function returns a false boolean value.
+
+bc. gremlin> false()
+==>false
+
+h2(#number_functions). Number Functions
+
+h3. Sum @number sum(list)@
+
+This function sums all the values in the list.
+
+bc. gremlin> $i
+==>1.0
+==>2.0
+==>3.0
+gremlin> sum($i)
+==>6.0
+
+h3. Floor @number floor(number)@
+
+This function return the floor of the provided number.
+
+bc. gremlin> floor(1.23)
+==>1.0
+
+h3. Ceiling @number ceiling(number)@
+
+This function returns the ceiling of the provided number.
+
+bc. gremlin> ceiling(1.23)
+==>2.0
+
+h3. Round @number round(number)@
+
+This function rounds the provided number to the closet integer value.
+
+bc. gremlin> round(1.499)
+==>1.0
+gremlin> round(1.5)
+==>2.0
+
+h2(#regular_expression_functions). Regular Expression Functions
+
+h3. Matches @boolean matches(string, string)@
+
+This function takes a string (first argument) and determines if the provided regular expression (second argument) matches the first argument.
+
+bc. gremlin> matches('marko', '.*') 
+==>true
+gremlin> matches('marko', '[m][a][r][k][o]')
+==>true
+gremlin> matches('marko', 'ma..o')    
+==>true
+
+h3. Replace @string replace(string, string, string)@
+
+h2(#other_functions). Other Functions
+
+h3. Name @string name(path)@
+
+This function returns the name of current location in the provided path.
+
+bc. gremlin> name()
+==>root
+gremlin> name(./outE/inV)     
+==>inV
+
+h3. Local Name @string local-name(path)@
+
+This function returns the local name of the current location in the provided path.
+
+bc. gremlin> local-name()
+==>root
+
+h3. Null @null null()@
+
+This function returns null.
+
+bc. gremlin> $i := null()
+gremlin> $i
+==>null
+
+
+
+
 # "Element Functions":#element_functions
   ** @list g:keys(element)@
   ** @list g:values(element)@
@@ -42,28 +349,14 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:unassign(list, number)@
   ** @list g:sort(list, boolean)@
 # "Map Functions":#map_functions
-  ** @map g:map(object*)@
-  ** @list g:keys(map)@
-  ** @list g:values(map)@
-  ** @object g:get(map, object)@
-  ** @object g:op-value(string, map, object, number)@
-  ** @object g:assign(map, object, object)@
-  ** @object g:unassign(map, object)@
-  ** @map g:sort(map, string, boolean)@
+
 # "Number Functions":#number_functions
-  ** @number g:rand-nat(number?)@
-  ** @number g:rand-real()@
+
   ** @number g:prob()@
 # "Flow Control Functions":#flow_control_functions
   ** @boolean g:cont(boolean)@
   ** @boolean g:halt(boolean)@
-# "Utility Functions":#utility_functions
-  ** @string g:type(object)@
-  ** @boolean g:print(object+)@
-  ** @number g:time(number?)@
-  ** @boolean g:p(object*)@
-  ** @string g:to-json(object)@
-  ** @object g:from-json(string)@
+
 
 h2(#variable_functions). Variable Functions
 
