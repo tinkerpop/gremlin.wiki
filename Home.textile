@@ -36,6 +36,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** Other Graph Analysis Algorithms
     **** Graph Pattern Queries
     **** [[Graph Rewriting]]
+      ****** Working with JUNG Algorithms
   ** Modeling Other Graph Structures
     **** [[Modeling Undirected and Unlabeled Graphs]]
     **** Modeling Conceptual Graphs
