@@ -731,11 +731,6 @@ This function prints a string representation of the provided argument objects. I
 bc. gremlin> g:print('marko')
 marko
 ==>true
-gremlin> g:print(1,'marko',g:set())
-1.0
-marko
-[]
-==>true
 gremlin> (1+2)[g:print()]
 3.0
 ==>3.0
