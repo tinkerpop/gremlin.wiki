@@ -2,7 +2,7 @@ This section provides a list of the people that have contributed in some way to 
 
 # "Marko A. Rodriguez":http://markorodriguez.com -- designed, developed, tested, and documented Gremlin.
 # "Peter Neubauer":http://www.linkedin.com/in/neubauer -- aided in design, testing, and the evangelizing of Gremlin.
-# Pavel Yaskevich -- aided in the development of user defined functions in Gremlin.
+# "Pavel Yaskevich":http://github.com/xedin -- aided in the development of user defined functions in Gremlin.
 # "Joshua Shinavier":http://fortytwo.net -- provided initial conceptual support for Gremlin.
 # "Ketrina Yim":http://csillustrated.berkeley.edu -- designed the Gremlin logo
 
