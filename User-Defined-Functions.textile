@@ -42,7 +42,7 @@ gremlin> $l[ex:pow(2,2)]
 gremlin> $l[ex:pow(2,3)]
 ==>8.0
 
-h2(#define). Function Scope
+h2(#scope). Function Scope
 
 In Gremlin, its possible to define a function within a function. For example:
 
