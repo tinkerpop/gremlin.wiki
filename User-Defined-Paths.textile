@@ -1,4 +1,9 @@
-Gremlin provides the ability for a user to define their own path definitions. This is very useful when wishing to work with your low-level graph data at a higher level of abstract.  This section will discuss how to write your own path definitions and demonstrate how they are useful for making your Gremlin code more concise and more self-explanatory.
+Gremlin provides the ability for a user to define their own path definitions natively in Gremlin or in Java. This is very useful when wishing to work with your low-level graph data at a higher level of abstract.  This section will discuss how to write your own path definitions and demonstrate how they are useful for making your Gremlin code more concise and more self-explanatory.
+
+# "Defining a Path in Gremlin":#definegremlin
+# "Defining a Path in Java":#definejava
+
+h2(#definegremlin). Defining a Path in Gremlin
 
 Gremlin comes with a collection of built-in path definitions. These are itemized below.
 
@@ -47,3 +52,5 @@ bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 you can work at the more semantically natural level of
 
 bc. ./co-developer
+
+h2(#definejava). Defining a Path in Java
