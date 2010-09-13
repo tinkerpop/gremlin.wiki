@@ -2,7 +2,7 @@ Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. Gre
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1.jpg!
 
-bc. gremlin> gremlin> $_g := tg:open()                         
+bc. gremlin> $_g := tg:open()                         
 ==>tinkergraph[vertices:0]
 gremlin> g:load('data/graph-example-1.xml')       
 ==>true
