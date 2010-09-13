@@ -4,15 +4,31 @@ The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Oth
 
 The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com. LinkedData SAIL was originally developed to work with the functional language "Ripple":http://ripple.googlecode.com, but is generally useful for creating a SAIL representation of the Web of Data.[3] To recap, SAIL is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/ (see [[Sesame SAIL Quad Store]]). LinkedData SAIL is a particular implementation of the SAIL interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through SAIL, it is possible to process the Web of Data.
 
+# "LinkedData SAIL Functions":#lds_functions
+  ** @graph sail:open(graph?)@
 # "The Mechanics of the LinkedData SAIL":#mechanics
 # "A Recommendation Algorithm over DBPedia":#recommendation
+
+h2(#lds_functions). LinkedData SAIL Functions
+
+h3. Open @graph lds:open(graph?)@
+
+This function opens a LinkedData SAIL connection to the Web of Data. If no graph parameter is provided, then a new MemoryStore repository is created as the local cache. If a graph parameter is provided, then that graph must be a SailGraph and that is used as the local cache for the LinkedData SAIL.
+
+bc. gremlin> $g := lds:open()
+==>sailgraph[linkeddatasail]
+
+bc. gremlin> $g := sail:open('/tmp/native')                             
+==>sailgraph[nativestore]
+gremlin> $g := lds:open($g)                                         
+==>sailgraph[linkeddatasail]
 
 h2(#mechanics). The Mechanics of the LinkedData SAIL 
 
 In order to understand how Gremlin works over the Web of Data, it is important to understand the LinkedData SAIL. This explanation will come by way of examples. First lets open up a LinkedData SAIL connection.
 
-bc. gremlin> $_g := sail:open-lod()
-==>sesamegraph[linkeddatasail]
+bc. gremlin> $_g := lds:open()
+==>sailgraph[linkeddatasail]
 
 Next, lets set the root vertex to a Linked Data URI. We will use "Chris Bizer":http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/ (one of the main advocates of Linked Data). One of his URIs is @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@.
 
@@ -83,25 +99,14 @@ gremlin> ./outE[@label=sail:ns('foaf:knows')]
 ==>e[berlin:Person4-foaf:knows->berlin:Person8]<berlin:Person4>
 ==>e[berlin:Person4-foaf:knows->berlin:Person6]<berlin:Person4>
 
-Next, lets find the friends of the friend of Chris Bizer and display their names.
-
-bc. gremlin> g:dedup(./outE[@label=sail:ns('foaf:knows')]/inV/outE[@label=sail:ns('foaf:knows')]/inV[g:except($_)])/outE[@label=sail:ns('rdfs:label')]/inV/@value        
-==>Oliver Maresch
-==>Tobias Gau?
-==>Radoslaw Oldakowski
-==>Uwe Suhl
-==>Swantje Friedrich
-==>Veronika Waue
-==>Richard Cyganiak
-
 h2(#recommendation). A Recommendation Algorithm over DBPedia
 
 "DBPedia":http://dbpedia.org/ is an RDF representation of the popular "Wikipedia":http://www.wikipedia.org/ encyclopedia. For every Wikipedia entry, there is a corresponding DBPedia LinkedData URI. For example, here is the Wikipedia entry for the Grateful Dead "http://en.wikipedia.org/wiki/Grateful_Dead":http://en.wikipedia.org/wiki/Grateful_Dead. Next, here is the corresponding DBPedia entry "http://dbpedia.org/resource/Grateful_Dead":http://dbpedia.org/resource/Grateful_Dead. In general, by simply replacing @http://**.wikipedia.org/wiki/@ with @http://dbpedia.org/resource/@, you can find the RDF data associated with any particular Wikipedia entry.
 
 In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets create a LinkedData SAIL and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
 
-bc. gremlin> $_g := sail:open-lod()                                 
-==>sesamegraph[linkeddatasail]
+bc. gremlin> $_g := lds:open()                                 
+==>sailgraph[linkeddatasail]
 gremlin> $_ := g:id('http://dbpedia.org/resource/Grateful_Dead')
 ==>v[http://dbpedia.org/resource/Grateful_Dead]
 gremlin> sail:add-ns('dbpedia','http://dbpedia.org/resource/')  
