@@ -4,16 +4,16 @@
 
 <div style="width:425px;text-align:left" id="__ss_1766972"><a style="font:14px Helvetica,Arial,Sans-serif;display:block;margin:12px 0 3px 0;text-decoration:underline;" href="http://www.slideshare.net/emileifrem/neo4j-the-benefits-of-graph-databases-oscon-2009" title="Neo4j - The Benefits of Graph Databases">Neo4j - The Benefits of Graph Databases</a><object style="margin:0px" width="425" height="355"><param name="movie" value="http://static.slidesharecdn.com/swf/ssplayer2.swf?doc=neo4j-graph-databases-oscon-2009-090724211513-phpapp02&stripped_title=neo4j-the-benefits-of-graph-databases-oscon-2009" /><param name="allowFullScreen" value="true"/><param name="allowScriptAccess" value="always"/><embed src="http://static.slidesharecdn.com/swf/ssplayer2.swf?doc=neo4j-graph-databases-oscon-2009-090724211513-phpapp02&stripped_title=neo4j-the-benefits-of-graph-databases-oscon-2009" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="425" height="355"></embed></object><div style="font-size:11px;font-family:tahoma,arial;height:26px;padding-top:2px;">View more <a style="text-decoration:underline;" href="http://www.slideshare.net/">documents</a> from <a style="text-decoration:underline;" href="http://www.slideshare.net/emileifrem">Emil Eifrem</a>.</div></div>
 
-If you reviewed the Neo4j slides above (especially slide 15), you would have realized that Neo4j is a pure property graph. For this reason, there is no impedance mismatch between Gremlin and Neo4j. The following is the list of @neo@ namespaces functions that are provided with the Gremlin distribution.
+If you reviewed the Neo4j slides above (especially slide 15), you would have realized that Neo4j is a pure property graph. For this reason, there is no impedance mismatch between Gremlin and Neo4j. The following is the list of @neo4j@ namespaces functions that are provided with the Gremlin distribution.
 
-# "Neo Functions":#neo_functions
+# "Neo4j Functions":#neo4j_functions
   ** @graph neo:open(string)@
 
-h2(#neo_functions). Neo Functions
+h2(#neo4j_functions). Neo4j Functions
 
-h3. Open @graph neo:open(string)@
+h3. Open @graph neo4j:open(string)@
 
 This function opens up a Neo graph in the provided string directory. If a Neo graph already exists at that directory, then that graph is loaded.
 
-bc. gremlin> $g := neo:open('/tmp/neo')
+bc. gremlin> $g := neo4j:open('/tmp/neo')
 ==>neograph[/tmp/neo]
