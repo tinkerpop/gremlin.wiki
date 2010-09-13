@@ -32,7 +32,7 @@ Iterable results = (Iterable) engine.eval("./outE/inV[@name=$name]");
 String script = "$i := 0\n" +
                 "repeat 10\n" +
                 "  $i := $i + 1\n" +
-                "end\n";
+                "end";
 engine.eval(script);
 engine.eval(new FileReader("script.grm"));
 
