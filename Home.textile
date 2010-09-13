@@ -50,6 +50,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** [[Neo4j SAIL]]
   ** FileSystem Graph
   ** [[Working with JUNG Algorithms]]
+  ** [[Adding a Graph Framework to Gremlin]]
 # Conclusion
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
@@ -74,7 +75,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Graph Rewriting]]
 
 
-  ** [[Adding a Graph Framework to Gremlin]]
+
 
 ==<hr/>==
 
