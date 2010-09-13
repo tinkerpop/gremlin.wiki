@@ -4,10 +4,10 @@ Gremlin is a graph-based programming language. The language is oriented towards 
 
 A key/value multi-relational graph has these properties:
   # a set of vertices
-  ** each vertex has a unique identifer
+  ** each vertex has a unique identifier.
   ** each vertex has a collection of properties defined by a map from key to value.
   # a set of edges
-  ** each edge has a unique identifier
+  ** each edge has a unique identifier.
   ** each edge maintains an out/tail vertex and an in/head vertex.
   ** each edge has a label that denotes the type of relationship between its two vertices.
   ** each edge has a collection of properties defined by a map from key to value.
