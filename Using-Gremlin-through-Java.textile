@@ -33,7 +33,7 @@ engine.getBindings(ScriptContext.ENGINE_SCOPE).put("$_", graph.getVertex(1));
 engine.getBindings(ScriptContext.ENGINE_SCOPE).put("$name", "josh");
 engine.getBindings(ScriptContext.ENGINE_SCOPE).get("$name");
 ...
-Iterable results = (Iterable) engine.eval("./outE/inV[@name=$name]");
+Iterable results = (Iterable) engine.eval("./outE/inV[@name='josh']");
 String script = "$i := 0\n" +
                 "repeat 10\n" +
                 "  $i := $i + 1\n" +
