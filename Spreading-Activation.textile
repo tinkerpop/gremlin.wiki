@@ -110,9 +110,9 @@ bc. repeat 25
   $_ := (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]
   foreach $v in $_
     g:op-value('+',$m,$v/@name,$e div count($_))
-    end
-  $e := $e * 0.85
   end
+  $e := $e * 0.85
+end
 
 The resultant !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}! map is shown below.
 
