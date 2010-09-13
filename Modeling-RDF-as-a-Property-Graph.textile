@@ -17,7 +17,7 @@ The identifier of a vertex is the string representation of the RDF value that it
   ** @_:anonymous-node@
 # Literal
   ** @"hello"@
-  ** @"hello"@en@
+  ** @"hello"@ @@en@
   ** @"hello"^^<http://www.w3.org/2001/XMLSchema#string>@
 
 Only literal-based vertices can have properties. There are three properties, only two of which can be set. These properties are the *language* (@lang@), the *datatype* (@type@), and the *typecasted value* (@value@) of the literal label. Note that in RDF, a literal can have either a language, a datatype, or neither. Never, can a literal have all three together. The typecasted value is the object created by the casting of label of the literal by its datatype. In other words the @value@ of @"6"^^<http://www.w3.org/2001/XMLSchema#int>@ is the integer 6.
