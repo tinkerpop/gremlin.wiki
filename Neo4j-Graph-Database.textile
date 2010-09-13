@@ -29,7 +29,7 @@ This function opens up a Neo graph in the provided string directory. If a Neo gr
 bc. gremlin> $g := neo4j:open('/tmp/neo4j')
 ==>neograph[/tmp/neo4j, vertices:2, edges:1]
 
-While not a Neo4j function per se, its important to note that before quitting Gremlin, you should always shutdown your Neo4j graph instances to ensure that they are properly stored to disk. This rule of thumb goes for all non-memory based graph backends.
+While not a Neo4j function per se, its important to note that before quitting Gremlin, you should always shutdown your Neo4j graph instances to ensure that they are properly stored to disk. This rule of thumb goes for all non-memory based data management systems.
 
-bc. gremlin> g:shutdown($g)
+bc. gremlin> g:close($g)
 ==>true
