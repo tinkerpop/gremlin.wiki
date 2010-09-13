@@ -17,13 +17,12 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Defining a Property Graph]]
   ** [[Gremlin Type System]]
   ** [[Language Statements]]
-  ** [[Gremlin Function Library]]
     **** [[Math Operations]]
   ** [[Basic Graph Traversals]]
 # Advanced Concepts
   ** [[Path Context Objects]]
   ** [[Path Functions]]
-  ** Advanced Function Use
+  ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
     **** [[User Defined Paths]]
     **** [[Handling Lists and Maps]]
