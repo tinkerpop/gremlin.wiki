@@ -1,18 +1,20 @@
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/lod-cloud.png!
 
-The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data":http://linkeddata.org/ Web.[2] The Web of Data can be queried using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com .[3] This SAIL implementation allows users to resolve Linked Data resource vertices in order to find the incoming and outgoing edges between resource vertices. In other words, you can use Gremlin to process the Web of Data.
+The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data":http://linkeddata.org/ Web.[2] Of particular interest to this section are those URIs on the Web of Data that are Linked Data URIs. A Linked Data URI is a URI that can be resolved in order to retrieve RDF data that pertains to that URI. In many cases, what is returned is the RDF statements (triples or quads) in which that URI is the subject or object. Thus, by resolving a Linked Data URI, more URIs are returned and in effect can be resolved as well. This process of resolving Linked Data URIs is the process of walking the Web of Data.
+
+The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com .[3] To recap, SAIL is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/ (see [[Sesame SAIL Quad Store]]). LinkedData SAIL is a particular implementation of the SAIL interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through SAIL, it is possible to process the Web of Data.
 
 # "The Mechanics of LinkedData SAIL":#mechanics
 # "A Recommendation Algorithm over the DBLP":#recommendation
 
 h2(#mechanics). The Mechanics of the LinkedData SAIL 
 
-Here is how it works. First lets open up a LinkedData SAIL connection in Gremlin.
+In order to understand how Gremlin works over the Web of Data, it is important to understand the LinkedData SAIL. This explanation will come by way of examples. First lets open up a LinkedData SAIL connection.
 
 bc. gremlin> $_g := sail:open-lod()
 ==>sesamegraph[linkeddatasail]
 
-Next, lets find a Linked Data URI. We will use "Chris Bizer":http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/ (one of the main advocates of Linked Data). His URI is @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@.
+Next, lets set the root vertex to a Linked Data URI. We will use "Chris Bizer":http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/ (one of the main advocates of Linked Data). One of his URIs is @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@.
 
 bc. gremlin> $_ := g:id('http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4')
 ==>v[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4]
@@ -29,7 +31,7 @@ bc. gremlin> ./outE[@label=sail:ns('foaf:knows')]
 ==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
 ==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
 
-What just happened is that the URI "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 was resolved. You can resolve a Linked Data URI by clicking on the link in your web browser. The RDF document that is returned is the same RDF document processed by Gremlin. A subset of this RDF document is presented below.
+What just happened is that the URI @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@ was resolved. That is, it was treated as an address to a location where a document resource could be retrieved. This addressed document is an RDF document and thus, contains RDF statements. You can resolve a Linked Data URI by clicking on the link in your web browser. For example, click this link  "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 and note the data that is returned. The RDF document that is returned is the same RDF document processed by Gremlin. A subset of this RDF document is presented below.
 
 bc. <rdf:RDF>
   ...
@@ -63,7 +65,9 @@ bc. <http://www4.wiwiss.fu-berlin.de/is-group/data/persons/Person4> <http://webn
 <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person9> <http://xmlns.com/foaf/0.1/knows> <http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4> .
 ...
 
-All the statements in the retrieved RDF document are stored in an RDF graph on your local machine. This RDF graphs grows as more URIs are resolved and more RDF documents are processed by Gremlin. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin -- pulling RDF data over the wire and building up a local view of the Web of Data.
+All the statements in the retrieved RDF document are stored in an RDF graph on your local machine. This RDF graphs grows as more URIs are resolved (as more RDF documents are processed) and serves as a cache to the Web of Data. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin -- pulling RDF data over the wire and building up a local view of the Web of Data. This architecture is diagrammed below where each RDF document is identified by a Linked Data URI.
+
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/ldsail-arch.jpg!
 
 Lets add the @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/@ URI namespace to the SAIL so as to make the results look a bit cleaner.
 
