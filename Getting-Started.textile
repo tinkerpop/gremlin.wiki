@@ -1,4 +1,4 @@
-Welcome to Gremlin. Gremlin is a domain specific programming language for "graphs":http://en.wikipedia.org/wiki/Graph_%28mathematics%29. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with a type of graph called a property graph. Property graphs are defined, in detail, in the [[Defining a Property Graph]] section of this documentation. Gremlin makes extensive use of "XPath 1.0":http://www.w3.org/TR/xpath to define abstract path descriptions (path expressions) through a graph. It is important to learn and understand XPath as this will make it easier to understand Gremlin.
+Welcome to Gremlin. Gremlin is a domain specific programming language for "graphs":http://en.wikipedia.org/wiki/Graph_%28mathematics%29. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with a type of graph called a property graph. Property graphs are defined, in detail, in the [[Defining a Property Graph]] section of this documentation. Gremlin makes extensive use of "XPath-like":http://www.w3.org/TR/xpath syntax to define abstract path descriptions (path expressions) through a graph.
 
 This section will discuss the basic architecture of Gremlin, how to install Gremlin, and how to issue some simple statements into the Gremlin console.
 
@@ -34,7 +34,7 @@ bc. gremlin> $i := 'goodbye'
 ==>goodbye
 gremlin> $j := 'self'
 ==>self
-gremlin> concat($i, ' ', $j)
+gremlin> g:concat($i, ' ', $j)
 ==>goodbye self
 
 We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and is fully diagrammed in [[Defining a Property Graph]].
@@ -58,18 +58,18 @@ gremlin> $_g/V
 ==>v[4]
 gremlin> # lets look at all the edges
 gremlin> $_g/E
+==>e[10][4-created->5]
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
-==>e[12][6-created->3]
-==>e[10][4-created->5]
 ==>e[11][4-created->3]
+==>e[12][6-created->3]
 gremlin> # the reserved variable $_ is the root list
-gremlin> $_ := g:id('1')
+gremlin> $_ := g:id-v(1)
 ==>v[1]
 gremlin> .
 ==>v[1]
-gremlin> g:keys(.)
+gremlin> g:keys(.[0])
 ==>age
 ==>name
 gremlin> # use the at symbol to refer to properties of a particular vertex or edge
@@ -98,10 +98,10 @@ gremlin> $_ := $_last
 ==>v[2]
 ==>v[3]
 gremlin> # lets check the property values on these vertices.
-gremlin> g:values($_[1])
+gremlin> g:values($_[0])
 ==>27
 ==>vadas
-gremlin> g:values($_[2])
+gremlin> g:values($_[1])
 ==>lop
 ==>java
 gremlin> # lets get their incoming edge sets.
@@ -116,9 +116,3 @@ gremlin> ./inE[@label='knows']/outV/@name
 ==>marko
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements, functions, and their use in performing graph algorithms on graph structures.
-
-For an extended review of some of the thinking that went behind the development of Gremlin, please view the following slide show.
-
-Rodriguez, M.A., "Multi-Relational Graph Structures: From Algebra to Application":http://markorodriguez.com/Lectures_files/mit-ll-2009.pdf, Invited Speaker, MIT Lincoln Laboratory, Lexington, Massachusetts, October 2009.
-
-Rodriguez, M.A., "Gremlin: A Graph-Based Programming Language":http://markorodriguez.com/Lectures_files/cnls-gremlin-2010.pdf, Center for Nonlinear Studies Post Doctorate Seminar, Los Alamos National Laboratory, Los Alamos, New Mexico, February 2010.
