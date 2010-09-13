@@ -42,6 +42,11 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** [[Modeling RDF as a Property Graph]]
     **** [[Traversing an RDF Graph]]
     **** [[SPARQL vs. Gremlin]]
+    **** [[Specific SAIL Connectors]]
+      ****** MemoryStore and NativeStore SAIL
+      ****** LinkedData SAIL
+      ****** AllegroGraph SAIL
+      ****** Neo4j SAIL
   ** [[MongoDB Document Database]]
     **** [[Traversing a Mongo Graph]]
 # Conclusion
