@@ -35,6 +35,10 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** Other Graph Analysis Algorithms
     **** Graph Pattern Queries
     **** [[Graph Rewriting]]
+  ** Modeling Other Graph Structures
+    **** Modeling Undirected and Unlabeled Graphs
+    **** Modeling Conceptual Graphs
+    **** Modeling HyperGraphs
   ** JSON Input and Output
 # Graph Framework Connectors
   ** [[The General Graph Model]]
