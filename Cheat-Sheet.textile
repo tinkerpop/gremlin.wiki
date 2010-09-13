@@ -29,14 +29,13 @@
 {background:#ddd}. | @$_g@ | the current working graph |
 
 |_. action |_. example |
-{background:#ddd}. | set the root to element with ID 2 | @$_ := g:id($g,'2')@ |
+{background:#ddd}. | set the root to element with ID 2 | @$_ := g:id-v($g,2)@ |
 | get the property map of an element | @g:map($v)@ |
-{background:#ddd}. | show all the properties/elements | @$e/*@ |
-| define functions, paths, and variables at startup | add statements to @.gremlinrc@ |
+{background:#ddd}. | define functions, paths, and variables at startup | add statements to @.gremlinrc@ |
 
 |_. statement |_. example |
 {background:#ddd}. | comment | @# this is a comment@ |
-| xpath | @././.@ |
+| gpath | @././.@ |
 {background:#ddd}. | assign | @$i := 'marko'@ |
 | if/else | @if 1=2@ |
 {background:#ddd}. | foreach | @foreach $i in $list@ |
