@@ -15,6 +15,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:add-idx(graph, string)@
   ** @boolean g:remove-idx(graph, string)@
   ** @boolean g:load(graph, string)@
+  ** @boolean g:save(graph, string)@
   ** @boolean g:shutdown(graph)@
 # "Element Functions":#element_functions
   ** @set g:keys(element)@
@@ -214,6 +215,18 @@ gremlin> g:load($g, 'graph-example-1.xml')
 ==>true
 gremlin> $g
 ==>tinkergraph[vertices:6]
+
+h3. Save @boolean g:save(graph, string)@
+
+This function saves a GraphML representation of a graph into the provided file name.
+
+bc. gremlin> $g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')
+==>true
+gremlin> g:save($g, 'graph-example-1.xml')
+==>true
+
 
 h3. Shutdown @boolean g:shutdown(graph)@
 
