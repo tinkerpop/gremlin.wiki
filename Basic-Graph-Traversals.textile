@@ -31,7 +31,7 @@ bc. gremlin> ./outE/inV/outE/inV
 ==>v[3]
 ==>v[5]
 
-Moreover, it is possible to make use of Gremlin's [[basic language statements]] to repeat patterns. For example, the previous example can be denoted as follows.
+Moreover, it is possible to make use of Gremlin's [[language statements]] to repeat patterns. For example, the previous example can be denoted as follows.
 
 bc. gremlin> repeat 2
            $_ := ./outE/inV
