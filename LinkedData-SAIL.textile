@@ -100,7 +100,7 @@ In this section, we will do a music recommendation. In short, lets find all thos
 
 bc. gremlin> $_g := lds:open()                                 
 ==>sailgraph[linkeddatasail]
-gremlin> $_ := g:id('http://dbpedia.org/resource/Grateful_Dead')
+gremlin> $_ := g:id-v('http://dbpedia.org/resource/Grateful_Dead')
 ==>v[http://dbpedia.org/resource/Grateful_Dead]
 gremlin> sail:add-ns('dbpedia','http://dbpedia.org/resource/')  
 ==>true
@@ -143,55 +143,25 @@ bc. gremlin> $labels := g:list(sail:ns('dbpprop:associatedActs'), sail:ns('dbped
 
 Next, just for the purpose of testing, lets find all the resources related to the Grateful Dead by these types of edges and return their @foaf:name@s.
 
-bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('foaf:name')]/inV/@value)
-==>Jerry Garcia Acoustic Band
-==>BK3
+bc. gremlin> g:dedup(./outE[g:includes($labels,./@label)]/inV/outE[@label=sail:ns('foaf:name')]/inV/@value)
 ==>Keith Godchaux
 ==>Phil Lesh
-==>Phil Lesh and Friends
+==>Grateful Dead
 ==>Bill Kreutzmann
-==>Old and In the Way
-==>RatDog
-==>The Dead
-==>Heart of Gold Band
-==>Tom Constanten
-==>Legion of Mary
-==>The Tubes
-==>Bob Dylan
-==>New Riders of the Purple Sage
-==>Bruce Hornsby
-==>Bob Weir
-==>Mickey Hart
-==>Donna Jean Godchaux
-==>Ron "Pigpen" McKernan
-==>Kingfish
 ==>Jerry Garcia
-==>Jerry Garcia Band
-==>Donna Jean Godchaux Band
+==>Tom Constanten
+==>Bob Weir
 ==>The Other Ones
-==>Bobby and the Midnites
-==>Furthur
 ==>Vince Welnick
-==>Rhythm Devils
+==>Ron "Pigpen" McKernan
 
-For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
+For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 25 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
 
-bc. $artist_uri := 'http://dbpedia.org/resource/Grateful_Dead'
-$_ := g:id($artist_uri)
-$e := 1.0
-$m := g:map()
-repeat 100
-  $_ := (./outE[@label=$labels]/inV)[g:rand-nat()][g:print(.)]
-  if count($_) = 1
-    $name := (./outE[@label=sail:ns('foaf:name')]/inV/@value)[1]
-    if count($name) = 1
-      $m[@name=$name] := $m[@name=$name] + $e
-      end
-  else
-    $_ := g:id($artist_uri)
-    end
+bc. g:p()[g:p($e := 1.0)][g:p($m := g:map())][g:p($_ := g:id-v('http://dbpedia.org/resource/Grateful_Dead'))]
+repeat 25
+  $_ := ./outE[g:includes($labels, ./@label)]/inV[g:rand-real() > 0.5d][g:print(.)][g:p(g:op-value('+',$m,./outE[@label=sail:ns('foaf:name')]/inV/@value,$e))]
   $e := $e * 0.85
-  end
+end
 
 The results of the spreading activation are stored in the map referenced by @$m@. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
