@@ -19,10 +19,11 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Path Context Objects]]
   ** [[Path Functions]]
   ** [[Gremlin Function Library]]
+    **** User Defined Functions
     **** [[Handling Lists and Maps]]
-    **** [[Adding/Removing Vertices and Edges]]
-      ****** [[Handling Vertex and Edge Properties]]
     **** [[Handling Graphs]]
+      ****** [[Adding/Removing Vertices and Edges]]
+      ******** [[Handling Vertex and Edge Properties]]
       ****** [[Handling Graph Indices]]
   ** [[Complex Graph Traversals]]
     **** [[Handling Path Elements]]
