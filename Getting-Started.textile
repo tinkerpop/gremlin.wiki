@@ -96,7 +96,7 @@ gremlin> ./inE[@label='knows']
 gremlin> ./inE[@label='knows']/outV/@name
 ==>marko
 
-What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements, functions, and their use in performing graph algorithms on complicated graph structures.
+What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements, functions, and their use in performing graph algorithms on graph structures.
 
 For an extended review of some of the thinking that went behind the development of Gremlin, please view the following slide show.
 
