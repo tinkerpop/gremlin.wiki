@@ -18,21 +18,21 @@ However, we need to randomly select one of the outgoing edges for the walker to 
 
 bc. ./outE[@label='followed_by'][g:rand-nat()]
 
-But its not the edges we are arriving to, its the vertex, thus, we need to get the vertex at the head of that edge.
+But its not the edge we are arriving to, its the vertex, thus, we need to get the vertex at the head of that edge (i.e. the in-vertex).
 
 bc. ./outE[@label='followed_by'][g:rand-nat()]/inV
 
-Also, sometimes the walker will need to teleport to a random vertex in !http://chart.apis.google.com/chart?cht=tx&chl=V!. This is accomplished by randomly selecting a vertex. We know that we want to only rank song vertices, so lets select a random vertex from the set of song vertices. If we have indexing on, then we can do the following.
+Next, sometimes the walker will need to teleport to a random vertex in !http://chart.apis.google.com/chart?cht=tx&chl=V!. This is accomplished by randomly selecting a vertex. We know that we want to only rank song vertices, so lets select a random vertex from the set of song vertices (as there are also artist vertices in the Grateful Dead graph). If we have vertex property indexing turned on, then we can do the following.
 
 bc. $_ := g:key($g, 'type', 'song')[g:rand-nat()]
 
-So these are the pieces we need to implement the PageRank algorithm. Here is the algorithm all together, where we let the walker walk for 1000 timesteps.
+From these pieces we can now implement the PageRank algorithm. Here is the algorithm all together, where we let the walker walk for 5000 timesteps. Note that this is not the most efficient implementation. For one, with every random selection of a song vertex we are re-querying the index as opposed to saving the set of song vertices in memory as a variable.
 
 bc. $g := tg:open()
 g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-2.xml')
 $m := g:map()
 $_ := g:key($g, 'type', 'song')[g:rand-nat()]
-repeat 1000
+repeat 5000
   $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
   if count($_) > 0
     g:add-value($m,$_[1]/@name, 1.0)
@@ -45,26 +45,26 @@ end
 Lets rank the resultant map.
 
 bc. gremlin> g:sort($m,'value',true())
-==>DRUMS=24.0
-==>JACK STRAW=18.0
-==>HELL IN A BUCKET=16.0
-==>PLAYING IN THE BAND=14.0
-==>EL PASO=13.0
-==>ME AND MY UNCLE=13.0
-==>NOT FADE AWAY=13.0
-==>EYES OF THE WORLD=12.0
-==>I NEED A MIRACLE=12.0
-==>THE MUSIC NEVER STOPPED=12.0
-==>BERTHA=11.0
-==>COLD RAIN AND SNOW=11.0
-==>NEW MINGLEWOOD BLUES=11.0
-==>TRUCKING=11.0
-==>BIRD SONG=10.0
+==>DRUMS=95.0
+==>TRUCKING=67.0
+==>CUMBERLAND BLUES=57.0
+==>HES GONE=55.0
+==>PROMISED LAND=54.0
+==>ME AND MY UNCLE=50.0
+==>SUGAR MAGNOLIA=50.0
+==>JACK STRAW=49.0
+==>ONE MORE SATURDAY NIGHT=49.0
+==>DEAL=48.0
+==>EL PASO=48.0
+==>SAMSON AND DELILAH=48.0
+==>CRAZY FINGERS=47.0
+==>ESTIMATED PROPHET=47.0
+==>CHINA CAT SUNFLOWER=46.0
 ...
 
-The resultant map converges to the PageRank of the @followed_by@ sub-graph of the Grateful Dead graph. Realize that your results may differ as the algorithm is a random process. To conclude this sub-section, lets represent the above Gremlin code in a more concise form.
+A classic (i.e. centrally located) set of Grateful Dead songs. As more and more walks are taken, the resultant map converges to the PageRank of the @followed_by@ sub-graph of the Grateful Dead graph. Realize that your results may differ as the algorithm is a random process. To conclude this sub-section, lets represent the above Gremlin code in a more concise form.
 
-bc. repeat 1000
+bc. repeat 5000
   $_ := ./outE[@label='followed_by'][g:rand-nat()]/inV
   .[g:cont(count($_) > 0.0)]/@name[g:add-value($m,1.0)][g:cont(g:rand-real() > 0.85)][g:assign('$_', g:key($g, 'type', 'song')[g:rand-nat()])]
   true()[g:cont(count($_) = 0.0)][g:assign('$_', g:key($g, 'type', 'song')[g:rand-nat()])]
@@ -73,27 +73,54 @@ end
 The results of the computation are the "same" (given random variations due to the random walk).
 
 bc. gremlin> g:sort($m,'value',true())
-==>PROMISED LAND=17.0
-==>SUGAR MAGNOLIA=16.0
-==>JACK STRAW=15.0
-==>TERRAPIN STATION=15.0
-==>AROUND AND AROUND=13.0
-==>CUMBERLAND BLUES=13.0
-==>ITS ALL OVER NOW=13.0
-==>NEW MINGLEWOOD BLUES=13.0
-==>PLAYING IN THE BAND=13.0
-==>EL PASO=12.0
-==>NOT FADE AWAY=12.0
-==>SUGAREE=12.0
-==>TRUCKING=12.0
-==>BERTHA=11.0
-==>DRUMS=11.0
+==>DRUMS=91.0
+==>JACK STRAW=72.0
+==>TRUCKING=69.0
+==>CUMBERLAND BLUES=63.0
+==>ME AND MY UNCLE=60.0
+==>PLAYING IN THE BAND=59.0
+==>EL PASO=57.0
+==>PROMISED LAND=56.0
+==>RAMBLE ON ROSE=54.0
+==>BERTHA=51.0
+==>CHINA CAT SUNFLOWER=51.0
+==>EYES OF THE WORLD=51.0
+==>IKO IKO=51.0
+==>THE MUSIC NEVER STOPPED=50.0
+==>CRAZY FINGERS=48.0
 ...
 
 h2(#jerry_garcia_pagerank). Defining a Jerry Garcia Followed-By Grammar over the Grateful Dead Graph
 
 !http://www.collider.com/uploads/imageGallery/Jerry_Garcia/jerry_garcia_image__2_.jpg!
 
-PageRank was defined for single-relational graphs. However, using Gremlin, its possible to create a single-relational graph from the composition of path expressions. In other words, using the explicit information in the graph, its possible create an implicit graph on which to compute a PageRank ranking. In this sub-section, lets find the PageRank of the @followed_by@ edges of the Grateful Dead graph for those songs that are primarily @sung_by@ Jerry Garcia. For those not familiar with the Grateful Dead, "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia was one of the lead singers of the Grateful Dead.
+PageRank was defined for single-relational graphs. However, using Gremlin, its possible to create a single-relational graph from the composition of path expressions. In other words, using the explicit information in the graph, its possible create an implicit graph on which to compute a PageRank ranking. In this sub-section, lets find the PageRank of the @followed_by@ edges of the Grateful Dead graph for those songs that are primarily @sung_by@ Jerry Garcia. For those not familiar with the Grateful Dead, "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia was one of the lead singers of the Grateful Dead. The code to calculate PageRank over this grammar is identical to the previous sub-sections, but there is a new grammar that is being used. Instead of
 
-To be continued...
+bc. ./outE[@label='followed_by'][g:rand-nat()]/inV
+
+we will use
+
+bc. (./outE[@label='followed_by']/inV/outE[@label='sung_by']/inV[matches(@name,'Garcia')]/../..)[g:rand-nat()]
+
+This is what this path expression does. Given some root vertex (@.@), it will get all the outgoing @followed_by@ edges (denote this set @A@). It will then get the head vertices of those edges in set @A@ (denote this set @B@). Next, it will get the outgoing @sung_by@ edges of those vertices in @B@ (denote this set @C@). For all the vertices at the head of set @C@ (denote this set @D@), it will filter out those whose @name@ property does not match 'Garcia'. It then goes back to those paths that have matched so far two steps ago. Given that it is currently at set @D@, it will get the valid results in set @B@. Finally, of the elements in set @B@, it will randomly select one vertex using @g:rand-nat()@.
+
+Now using the same body of code from previous, but with the new grammar, the resultant ranked map is as follows.
+
+bc. gremlin> g:sort($m,'value',true())                     
+==>CRAZY FINGERS=199.0
+==>HES GONE=198.0
+==>CHINA CAT SUNFLOWER=177.0
+==>UNCLE JOHNS BAND=170.0
+==>BERTHA=159.0
+==>WHARF RAT=133.0
+==>DARK STAR=129.0
+==>GOING DOWN THE ROAD FEELING BAD=126.0
+==>SHIP OF FOOLS=121.0
+==>TERRAPIN STATION=121.0
+==>EYES OF THE WORLD=115.0
+==>COLD RAIN AND SNOW=108.0
+==>CASEY JONES=107.0
+==>MORNING DEW=92.0
+==>STELLA BLUE=88.0
+
+A classic (i.e. centrally located) set of songs sung primarily by Jerry Garcia.
