@@ -175,7 +175,7 @@ bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('rdfs:label'
 For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels in @$labels@.
 
 bc. $artist_uri := 'http://dbpedia.org/resource/Grateful_Dead'
-$_ := g:id($band_uri)
+$_ := g:id($artist_uri)
 $e := 1.0
 $m := g:map()
 repeat 100
