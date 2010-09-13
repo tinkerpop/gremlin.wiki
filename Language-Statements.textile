@@ -18,7 +18,7 @@ gremlin>
 
 h3. XPath
 
-The XPath 1.0 grammar can be found at its "specification":http://www.w3.org/TR/xpath. In short, with XPath it is possible to do simple numeric operations like addition, subtraction, multiplication, etc. (see [[Basic Math Operations]] for more information on numeric operations).
+The XPath 1.0 grammar can be found at its "specification":http://www.w3.org/TR/xpath. In short, with XPath it is possible to do simple numeric operations like addition, subtraction, multiplication, etc. (see [[Math Operations]] for more information on numeric operations).
 
 bc. gremlin> 1 + 2
 ==>3.0
