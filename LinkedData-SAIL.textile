@@ -24,9 +24,30 @@ bc. gremlin> ./outE[@label=sail:ns('foaf:knows')]
 ==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person8]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
 ==>e[http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4-foaf:knows->http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6]<http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4>
 
-What just happened is that the URI "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 was resolved. You can resolve a Linked Data URI by clicking on the link in your web browser. The RDF document that is returned is the same RDF document processed by Gremlin. All the quads in that document are stored in an RDF graph on your local machine. This provides links from Chris Bizer's URI to other URIs and lilterals according to various URI predicates. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin.
+What just happened is that the URI "http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4":http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4 was resolved. You can resolve a Linked Data URI by clicking on the link in your web browser. The RDF document that is returned is the same RDF document processed by Gremlin. A subset of this RDF document is presented below.
 
-Lets add the @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/@ URI namespace to the SAIL so as to make the results look cleaner.
+bc. <rdf:RDF>
+  ...
+  <rdf:Description rdf:about="http://www4.wiwiss.fu-berlin.de/is-group/resource/publications/Publication17">
+    <dc:creator>
+      <foaf:Person rdf:about="http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4">
+        <vcard:ROLE rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/positions/3"/>
+        <foaf:based_near rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/cities/City1"/>
+        <iswc:research_topic rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/topics/12"/>
+        <foaf:firstname rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chris</foaf:firstname>
+        <iswc:research_topic rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/topics/8"/>
+        <foaf:knows>
+          <rdf:Description rdf:about="http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person6">
+            <foaf:knows rdf:resource="http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4"/>
+          </rdf:Description>
+        </foaf:knows>
+        <foaf:surname rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bizer</foaf:surname>
+        ...
+</rdf:RDF>
+
+All the statements in that document are stored in an RDF graph on your local machine. This provides links from Chris Bizer's URI to other resources (i.e. URIs, blank nodes, and literals) according to various URI predicates. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin.
+
+Lets add the @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/@ URI namespace to the SAIL so as to make the results look a bit cleaner.
 
 bc. gremlin> sail:add-ns('berlin','http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/')
 ==>true
