@@ -18,7 +18,7 @@ bc. .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@ty
 
 !http://blog.syracuse.com/listenup/gratefuldead.jpg!
 
-Given the vertex named Dark Star in the Grateful Dead graph as the root vertex, we can traverse the set of grammatically correct paths emanating from this vertex to a set of sink vertices at the tail end of these paths.
+Given the vertex named "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29 in the Grateful Dead graph as the root vertex, we can traverse the set of grammatically correct paths emanating from this vertex to a set of sink vertices at the tail end of these paths.
 
 bc. gremlin> ./@name
 ==>DARK STAR
