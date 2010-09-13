@@ -8,7 +8,7 @@ where
 
 !http://tinkerpop.com/docs/sa-equation-2.jpg!
 
-In Gremlin, it is important to define the types of paths that the energy can take through the graph. Thus, the typical definition of spreading activation is augmented with a grammar. Lets define a simple grammar. This grammar says that an adjacent vertex is one that is connected by a "followed_by" edge. The following code presents a breadth-depth spreading activation with vertex 89 (Dark Star) as the root. Comments are provided in the code to explain each step.
+In Gremlin, it is important to define the types of paths that the energy can take through the graph. Thus, the typical definition of spreading activation is augmented with a grammar. Let us define a simple grammar. This grammar says that an adjacent vertex is one that is connected by a "followed_by" edge. The following code presents a breadth-depth spreading activation with vertex 89 (Dark Star) as the root. Comments are provided in the code to explain each step.
 
 bc. gremlin> # get vertex 89 from the graph -- Dark Star.
 gremlin> $_ := g:id($g, '89')
