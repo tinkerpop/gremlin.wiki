@@ -9,7 +9,7 @@ There are two ways of using Gremlin. Through the provided Gremlin console or thr
 
 h2(#install). Installing Gremlin
 
-Here are the steps to getting Gremlin running on your computer. You can either @git pull@ from @http://github.com/tinkerpop/gremlin.git@ and build the latest version of Gremlin (see [[Building Gremlin from Source]]) or you can download a pre-built version. For the latter, follow the steps below.
+Here are the steps to getting Gremlin running on your computer. You can either @git clone@ from @http://github.com/tinkerpop/gremlin.git@ and build the latest version of Gremlin (see [[Building Gremlin from Source]]) or you can download a pre-built version. For the latter, follow the steps below.
 
 # Download the latest distribution of Gremlin from "downloads":http://github.com/tinkerpop/gremlin/downloads.
 # Unzip the downloaded @gremlin-xx.zip@ and @cd@ to the @gremlin-xx/@ directory it creates.
