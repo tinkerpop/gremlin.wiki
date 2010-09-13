@@ -10,7 +10,7 @@ bc. <repository>
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlivich.png!
 
-h3. Version 0.5 (Gremlivich -- NOT OFFICIAL RELEASED)
+h3. Version 0.5 (Gremlivich -- NOT OFFICIALLY RELEASED)
 
 bc. <dependency>
   <groupId>com.tinkerpop</groupId>
