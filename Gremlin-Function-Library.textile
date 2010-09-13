@@ -18,7 +18,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:load(graph?, string)@
   ** @boolean g:save(graph?, string)@
   ** @boolean g:clear(graph?)@
-  ** @boolean g:shutdown(graph?)@
+  ** @boolean g:close(graph?)@
 # "Element Functions":#element_functions
   ** @set g:keys(element)@
   ** @list g:values(element)@
@@ -241,11 +241,11 @@ gremlin> g:clear($g)
 gremlin> $g
 ==>tinkergraph[vertices:0]
 
-h3. Shutdown @boolean g:shutdown(graph?)@
+h3. Close @boolean g:close(graph?)@
 
 This function shutdowns a graph instance. For in-memory graphs like TinkerGraph, this is not required. For disk-based graphs, this is necessary to ensure a proper shutdown.
 
-bc. gremlin> g:shutdown($g)                    
+bc. gremlin> g:close($g)                    
 ==>true
 
 h2(#element_functions). Element Functions
