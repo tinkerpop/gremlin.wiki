@@ -10,7 +10,11 @@
 # "Open Virtuoso":http://docs.openlinksw.com/virtuoso/
 # "Neo4j":http://neo4j.org
 
-Any of these stores can be manipulated with Gremlin through their SAIL interfaces. Next, the following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@).
+Any of these stores can be manipulated with Gremlin through their SAIL interfaces. Here is a list of aspects of RDF that should be understood when dealing with Gremlin over an RDF store.
+
+# *No duplicate edges*: RDF considers two edges the same if they share the same subject, predicate, object, and graph. Thus, edges with these in common are, in fact, the same edge.
+
+The following functions are provided in the @sail@ namespace and only work with SAIL based graphs (see @SesameGraph@).
 
 # "Sail Functions":#sail_functions
   ** @graph sail:open(string?)@
