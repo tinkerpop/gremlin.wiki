@@ -8,7 +8,23 @@
 {background:#ddd}. | edge | @inV@ | the incoming head vertex of the edge | @$e/outV@ |
 | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
 
-
 |_. action |_. example |
 {background:#ddd}. | goto element with ID 2 | @$_ := g:id($g,'2')@ |
-| list the keys and values of the current element | @g:map(.)@ |
+| list the keys and values of the current element | @g:map($v)@ |
+
+{background:#ddd}. | assign |
+bc. $i := ././.
+| if/else |
+bc. if ././.
+  ././.
+  else
+  ././.
+  end
+{background:#ddd}. | repeat |
+bc. repeat 10
+  ././.
+  end
+| while |
+bc. while ././.
+  ././.
+  end
