@@ -9,4 +9,4 @@ The Gremlin type system is simple. The following diagram represents each type in
 * *number*: a number is a natural (integer) or real (double) number.
 * *string*: a string is an array of characters.
 * *list*: a list is an ordered collection of potentially duplicate objects.
-* *map*: a map is a functional map from a set of object keys to a collection of object values.
+* *map*: a map is an "associative array":http://en.wikipedia.org/wiki/Associative_array from a set of object keys to a collection of object values.
