@@ -109,7 +109,7 @@ The second set of Gremlin statements executes the spreading activation algorithm
 bc. repeat 25
   $_ := (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]
   foreach $v in $_
-    g:add-value($m,$v/@name,$e div count($_))
+    g:op-value('+',$m,$v/@name,$e div count($_))
     end
   $e := $e * 0.85
   end
@@ -155,7 +155,7 @@ h2(#concise_representation). A Concise Representation of the Spreading Activatio
 The previous spreading activation code can be simplified syntactically. Note that the @:=@ and @foreach@ statements can be removed embedding their behavior in the path expression. 
 
 bc. repeat 25
-  (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:p(g:add-value($m,.,$e div count($_)))]
+  (((./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)])[g:assign('$_')]/@name)[g:p(g:op-value('+',$m,.,$e div count($_)))]
   $e := $e * 0.85
   end
 
