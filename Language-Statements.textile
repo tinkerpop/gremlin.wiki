@@ -39,7 +39,7 @@ gremlin> 2 * 3
 
 Functions can be called in GPath using the functional syntax of @function((argument (, argument)*)?)@ (see [[Gremlin Function Library]] for more information on functions).
 
-bc. gremlin> matches('marko','pavel')
+bc. gremlin> g:matches('marko','pavel')
 ==>false
 
 GPath statements are intended to define paths through a graph structure. Path expressions are discussed at length in later sections of this documentation.
