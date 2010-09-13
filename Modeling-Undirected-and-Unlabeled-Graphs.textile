@@ -62,7 +62,9 @@ Thus, the degree of this vertex is $1$ as @e[3][1-related->0]@ and @e[2][0-relat
 
 h2(#unlabeled). Unlabeled Graphs
 
-Adding labels to edges greatly increases the ability to model one's domain.[2] However, most graph theorists and original studies and applications of graphs were oriented towards unlabeled graphs. Unlabeled graphs are also known as single-relational graphs as there is only one type of relationship. In other words, all edges have the same meaning -- they can mean "friendship," "collaboration," "kinship," etc. In order to model an unlabeled graph with a labeled graph, simply only use one edge label. Or, to view a labeled graph as an unlabeled graph, do no make reference to the @@label@ attribute of the edges. However, like undirected edges, we may want to only see those edges that don't "repeat". For example, the graph below how two edges emanating from vertex @0@ and going to vertex @1@. From a labeled edge perspective, these are two different edges as they have two different labels. From an unlabeled perspective, they are the same edge.
+Adding labels to edges greatly increases the ability to model one's domain.[2] However, most graph theorists and original studies and applications of graphs were oriented towards unlabeled graphs. Unlabeled graphs are also known as single-relational graphs as there is only one type of relationship. In other words, all edges have the same meaning -- they can mean "friendship," "collaboration," "kinship," etc., but not all meanings together in the same graph. 
+
+In order to model an unlabeled graph with a labeled graph, simply only use one edge label. To view an already labeled graph (one with more than one edge label) as an unlabeled graph, do no make reference to the @@label@ attribute of the edges. However, like undirected edges, we may want to only see those edges that don't "repeat". For example, the graph below how two edges emanating from vertex @0@ and going to vertex @1@. From a labeled edge perspective, these are two different edges as they have two different labels. From an unlabeled perspective, they are the same edge.
 
 bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
@@ -75,7 +77,7 @@ gremlin> g:add-e($v,'related-1',$u)
 gremlin> g:add-e($v,'related-2',$u)
 ==>e[3][0-related-2->1]
 
-Lets define a function to view the graph from an unlabeled perspective.
+Lets define a function to view a graph from an unlabeled perspective.
 
 bc. gremlin> func ex:unlabel($edges) 
   $l := g:list()
@@ -93,7 +95,7 @@ bc. gremlin> func ex:unlabel($edges)
   $l
   end
 
-Now, lets look at our graph from a labeled, then unlabeled perspective.
+Now, lets look at our graph from a labeled and then unlabeled perspective.
 
 bc. gremlin> $v/outE
 ==>e[3][0-related-2->1]
