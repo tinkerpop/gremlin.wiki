@@ -60,13 +60,13 @@ It is also possible to define paths in Java and then load the paths into the Gre
 bc. public class CoDeveloperPath implements Path {
    public List invoke(Object root) {
       if(null != root && root instanceof Vertex) {
-         Set<Vertex> projects = new HashSet<Vertex>();
+         List<Vertex> projects = new ArrayList<Vertex>();
          for(Edge edge : ((Vertex)root).getOutEdges()) {
              if(edge.getLabel().equals("created")) {
                 projects.add(edge.getInVertex());    
              }
          }
-         Set<Vertex> coDevelopers = new HashSet<Vertex>();
+         List<Vertex> coDevelopers = new ArrayList<Vertex>();
          for(Vertex project : projects) {
              for(Edge edge : project.getInEdges()) {
                 if(edge.getLabel().equals("created") && edge.getOutVertex() != root) {
@@ -74,7 +74,7 @@ bc. public class CoDeveloperPath implements Path {
                 }
              }            
          }
-         return new ArrayList<Vertex>(coDevelopers);
+         return coDevelopers;
       } else {
          return null;
       }   
@@ -84,11 +84,12 @@ bc. public class CoDeveloperPath implements Path {
    }
 }
 
-Note that if the @root@ parameter is not the type expected by the path definition, simply return @null@. Do not throw an exception like one would for a function definition (see [[User Defined Functions]]). If the path does not yield results, then @null@ is the result. Now we need to create a path library for the previously defined path and any other paths you wish to define.
+If the @root@ parameter is not the type expected by the path definition, simply return @null@. Do not throw an exception like one would for a function definition (see [[User Defined Functions]]). If the path does not yield results, then @null@ is the result. Now create a path library for the previously defined path and for any other paths you wish to define.
 
 bc. public class ExamplePaths extends PathLibrary {
    public ExamplePaths() {
       this.addPath(new CoDeveloperPath());
+      // add as many paths to this library as you want
    }
 }
 
