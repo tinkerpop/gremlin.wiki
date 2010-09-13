@@ -1,6 +1,6 @@
 Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. XPath notation is generalized away from its intended document object model (tree structure) and applied to graphs with an arbitrary topology. In Gremlin, XPath expressions  are primarily used to determine "indirect adjacency." In graph theory, a vertex is directly adjacent to another vertex if there is an edge that connects the two vertices. A vertex is indirectly adjacent to another if there exists some path that can connect the two vertices. Defining the types of paths that can be used to connect two vertices is what XPath and Gremlin is all about. All the examples presented in this section are with respect to the graph data structure diagrammed below.
 
-!http://tinkerpop.com/docs/gremlin-example-1.jpg!
+!http://tinkerpop.com/docs/graph-example-1.jpg!
 
 In Gremlin, there exists a set of root vertices. This set can be a singleton. For example, assume that the root vertex is vertex 1 from the above diagram. The root can be queried in Gremlin using a directory structure-like notation. For example, the current root is identified with the following expression.
 
