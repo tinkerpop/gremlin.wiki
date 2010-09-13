@@ -1,6 +1,6 @@
 !http://tinkerpop.com/docs/gremlin-logo.png!
 
-Gremlin is a graph-based programming language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph querying, analysis, and manipulation.
+Gremlin is a graph-based programming language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation.
 
 # [[Home]]
   ** [[Getting Started]]
