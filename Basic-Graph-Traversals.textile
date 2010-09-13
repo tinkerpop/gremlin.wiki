@@ -11,8 +11,8 @@ The symbol @v@ denotes that the element is a vertex and @[1]@ denotes the elemen
 
 bc. gremlin> ./outEdges
 ==>e[7][1--knows-->2]
-==>e[9][1--created-->3]
 ==>e[8][1--knows-->4]
+==>e[9][1--created-->3]
 
 As a convenience, Gremlin prints the outgoing and incoming vertex identifiers along with the edge label. To acquire the vertices at the head of these edges (known as the incoming vertices), apply another segment in the path.
 
