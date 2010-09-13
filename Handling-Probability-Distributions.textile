@@ -1,0 +1,90 @@
+Many graph representations make use of weighted edges. That is, where the edges maintain a numeric property that denotes the strength of the relationship between the two vertices it connects. Below are some examples of when weights are used in graphs.
+
+* If vertices represent people and edges represent friendship, then a weight on these edges can denote the strength of the friendship.
+* If vertices represent neurons and edges represent synaptic connections, then a weight on the edges can denote connection strength.
+* If vertices represent documents and edges represent if a document was read after another document, then a weight on the edges can denote the number of times that this transition occurred.
+
+Weights can either be in the space of integers (counts) or in the space of reals (degrees). Either way, its possible to transform a collection of weights into a probability distribution and then randomly select one of the weights based on probability. For example, suppose the following list of numbers.
+
+bc. 12, 54, 87, 13, 1, 0
+
+Given this list of numbers, you can form a probability distribution by dividing each number by the total sum of the numbers. Which, in this case, is @167@. 
+
+bc. gremlin> $x := g:append(12,54,87,13,1,0)
+gremlin> $y := g:list()
+gremlin> foreach $z in $x
+           $y := g:append($y, $z div sum($x))
+           end
+0.0718562874251497
+0.32335329341317365
+0.5209580838323353
+0.07784431137724551
+0.005988023952095809
+0.0
+
+As you can see, the probability distribution created is highest for 87 (as this is the largest number in the list). Using the @number prob(list?)@ function, we can select an index into a list of numbers that is biased by this probability distribution.
+
+bc. gremlin> g:prob($x)
+==>3
+gremlin> g:prob($x)
+==>3
+gremlin> g:prob($x)
+==>2
+
+Thus, using this index, we can select a number from the list. Again, biased by the probability distribution over the list.
+
+gremlin> $x[g:prob($x)]
+==>87.0
+gremlin> $x[g:prob($x)]
+==>54.0
+gremlin> $x[g:prob($x)]
+==>87.0
+gremlin> $x[g:prob($x)]
+==>13.0
+
+Lets load up the toy graph diagrammed in [[Defining a Property Graph]] and demonstrate how to bias a random walker by an edge weight.
+
+bc. gremlin> $_g := tg:open()  
+==>tinkergraph[vertices:0]
+gremlin> g:load('src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')    
+==>true
+gremlin> $_ := g:id('1')
+==>v[1]
+
+Once the graph is loaded, lets look at the outgoing edges from vertex @1@ and then lets look at its outgoing edge weights.
+
+bc. gremlin> ./outE
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+gremlin> ./outE/@weight
+==>0.5
+==>0.4
+==>1.0
+
+Lets select a weight from the list based on the probability distribution formed from the list.
+
+bc. gremlin> (./outE/@weight)[g:prob()]
+==>1.0
+gremlin> (./outE/@weight)[g:prob()]
+==>0.5
+gremlin> (./outE/@weight)[g:prob()]
+==>1.0
+
+When no argument list is provided to @g:prob(?list)@, it is assumed that the current path context object is the list of numbers to use. Finally, lets use this function to traverse to a new vertex based biased by edge weight.
+
+bc. gremlin> (./outE/@weight)[g:prob()]/../inV
+==>v[4]
+gremlin> (./outE/@weight)[g:prob()]/../inV
+==>v[2]
+gremlin> (./outE/@weight)[g:prob()]/../inV
+==>v[3]
+
+
+
+
+
+
+
+
+ 
