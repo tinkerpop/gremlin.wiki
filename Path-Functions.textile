@@ -7,7 +7,7 @@ gremlin> ./outE
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-Gremlin applies each stage of an expression (each @/@ component) to the objects returned from the previous stage. These objects are called *path context objects* as they are the objects currently in the context of the executing path expression. For example, given some root object set (@.@), @outE@ is applied and to that root set to yield the outgoing edges of the objects in the root set. Now, with functions in a path stage, its possible to exclude some of the objects in the path context from being considered in the next path context (the next stage of the path). These types of functions are called path functions and must return either a boolean or a number. First let us demonstrate boolean path functions.
+Gremlin applies each stage of an expression (each @/@ component) to the objects returned from the previous stage. These objects are called *path context objects* as they are the objects currently in the context of the executing path expression. For example, given some root object list (@.@), @outE@ is applied and to that root set to yield the outgoing edges of the objects in the root list. This also changes the @.@ to this new list. Now, with functions in a path stage, its possible to exclude some of the objects in the path context from being considered in the next path context (the next stage of the path -- in the next definition of @.@). These types of functions are called path functions and must return either a boolean or a number. First let us demonstrate boolean path functions.
 
 bc. gremlin> ./outE[false()]
 gremlin> ./outE[true()] 
@@ -64,4 +64,9 @@ gremlin> ./outE[g:assign('$x', false()) or true()]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-Many functions in the [[Gremlin function library]] are aimed at aiding in the manipulation of path context objects.
+*NOTE*: There is a very useful function in the [[Gremlin function library]] that turns any function into a path function. This function is called @g:p()@ and it takes any number of arguments and always returns true. Thus, for in-line functions that return numbers (but not indices), false (but not with semantics aimed at the current path object), or non-number/boolean objects, @g:p()@ will ensure that the function does not interrupt the flow of the path expression. Moreover, @g:p()@ allows you to compute with any function, in-line.
+
+bc. gremlin> ./outE[g:p(g:assign('$x',false()))]
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
