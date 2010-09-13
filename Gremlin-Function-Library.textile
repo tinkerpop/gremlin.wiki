@@ -1,4 +1,4 @@
-Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure. These functions are broken into groups and presented below. Some of these functions have been denoted as *path* functions. [[Path functions]] can be used in-line with a path expression in order to consume intermediate results and, potentially, alter the flow of a traversal. Finally, be sure to review the functions provided by the XPath [[Core function library]].
+Gremlin provides a collection of functions to better facilitate various common idioms used when processing a graph data structure. These functions are broken into groups and presented below. Some of these functions have been denoted as *path*. These functions directly consume the path context objects without an explicit reference to @.@. Finally, be sure to review the functions provided by the XPath [[Core function library]] and learn how [[path functions]] can be used to alter the flow of a traversal.
 
 The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with a namespace prefix of @g@.
 
@@ -50,16 +50,16 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @object g:unassign(map, object)@
   ** @map g:sort(map, string, boolean)@
 # "Number Functions":#number_functions
-  ** @number g:rand-nat(number?)@ (*path*)
+  ** @number g:rand-nat(number?)@
   ** @number g:rand-real()@
 # "Flow Control Functions":#flow_control_functions
-  ** @boolean g:cont(boolean)@ (*path*)
-  ** @boolean g:halt(boolean)@ (*path*)
+  ** @boolean g:cont(boolean)@
+  ** @boolean g:halt(boolean)@
 # "Utility Functions":#utility_functions
   ** @string g:type(object)@
   ** @boolean g:print(object)@
   ** @number g:time(number?)@
-  ** @boolean g:p(object*)@ (*path*)
+  ** @boolean g:p(object*)@
 
 h2(#variable_functions). Variable Functions
 
@@ -72,7 +72,7 @@ bc. gremlin> g:assign('$i', 6)
 gremlin> $i := 6
 ==>6.0
 
-h3. Assign @boolean g:assign(string)@ (*path*)
+h3. Assign @boolean g:assign(string)@
 
 This function assigns a value to a variable. That provided variable must be a string representation of the variable name. Within a path expression, the @g:assign@ function is useful for updating variables in mid-path. It is important to use parenthesis appropriately in order to assign variables for aggregated results. The two examples below demonstrate the effect of parenthesis use.
 
@@ -646,7 +646,7 @@ gremlin> $m
 
 h2(#number_functions). Number Functions
 
-h3. Random Natural @number g:rand-nat(number?)@ (*path*)
+h3. Random Natural @number g:rand-nat(number?)@
 
 This function returns a number between 1 and the provided number.
 
@@ -676,9 +676,9 @@ gremlin> g:rand-real()
 
 h2(#flow_control_functions). Flow Control Functions
 
-h3. Continue @boolean g:cont(boolean)@ (*path*)
+h3. Continue @boolean g:cont(boolean)@
 
-This function will either continue or halt a path. This function is useful for performing in-path @if@ statements. In the example below, if the argument passed into @g:cont@ is false, then the remainder of the path is not evaluated.
+This function will either continue or halt a path. This function is useful for performing in-path @if@ statements. In the example below, if the argument passed into @g:cont(boolean)@ is @false@, then the remainder of the path is not evaluated.
 
 bc. gremlin> $i := 9            
 ==>9.0
@@ -686,9 +686,9 @@ gremlin> ./outE/inV[g:cont($i < 10)]/outE
 ==>e[10][4-created->5]
 ==>e[11][4-created->3]
 
-h3. Halt @boolean g:halt(boolean)@ (*path*)
+h3. Halt @boolean g:halt(boolean)@
 
-This function is the opposite of the @g:cont@ function. In certain circumstances, the semantics of "halting" a path evaluation is more intuitive than continuing a path evaluation.
+This function is the opposite of the @g:cont(boolean)@ function. In certain circumstances, the semantics of "halting" a path evaluation is more intuitive than continuing a path evaluation.
 
 bc. gremlin> $i := 9
 ==>9.0
@@ -743,6 +743,6 @@ gremlin> g:time($x)
 gremlin> g:time($x)
 ==>7616.0
 
-h3. Path @boolean g:p(object*)@ (*path*)
+h3. Path @boolean g:p(object*)@
 
-This function will take zero or more arguments and will always return true. This function is useful for forcing any function into a path function (see [[Path Functions]]).
+This function will take zero or more arguments and will always return @true@. This function is useful for forcing any function into a path function (see [[Path Functions]]) and thus, being able to utilize any function within a graph traversal.
