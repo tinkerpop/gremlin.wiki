@@ -68,7 +68,6 @@ bc. <rdf:RDF>
    ...
 </rdf:RDF>
 
-
 All the statements in the retrieved RDF document are stored in an RDF graph on your local machine. This RDF graphs grows as more URIs are resolved (as more RDF documents are processed) and serves as a cache to the Web of Data. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin -- pulling RDF data over the wire and building up a local view of the Web of Data. This architecture is diagrammed below where each RDF document is identified by a Linked Data URI and the overlap of two documents signifies shared URI references.
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/ldsail-arch.jpg!
@@ -155,40 +154,40 @@ repeat 5
   $e := $e * 0.85
 end
 
-The results of the spreading activation are stored in the map referenced by @$m@. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
+The results of the spreading activation are stored in the map referenced by @$m@. Note that if you have a slow internet connection, this process may take some time. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
-bc. gremlin> g:remove($m,null) 
+bc. gremlin> g:unassign($m,null)
+==>2246.0004953577536
 gremlin> g:sort($m,'value',true)
-==>Bob Dylan=1.0076307595947895
-==>Jerry Garcia Acoustic Band=0.5220062499999999
-==>Jerry Garcia Band=0.4437053124999999
-==>Tom Constanten=0.16842865634266074
-==>Jefferson Starship=0.14224175713617204
-==>Heart of Gold Band=0.08735421910125164
-==>BK3=0.04541246082304963
-==>Rhythm Devils=0.023803197027277356
-==>Max Creek=0.01719780985220789
-==>Donna the Buffalo=0.0124254176182202
-==>Traveling Wilburys=0.006486145655571058
-==>Dark Star Orchestra=0.004213659927438214
-==>Legion of Mary=0.004114536553266677
-==>Furthur=0.0028779372850256733
-==>Bob Weir=9.759550450691419E-4
-==>Bobby and the Midnites=7.330033245672718E-4
-==>The Other Ones=6.750935103655191E-4
-==>RatDog=3.488096200505846E-4
-==>Phil Lesh=8.059306850307503E-5
-==>Vassar Clements=5.235648429957923E-5
-==>Old and In the Way=3.5759572645490814E-5
-==>Earl Scruggs=1.8666720418275234E-5
-==>Bruce Hornsby=1.7057161991472238E-5
-==>Bill Monroe=1.586671235553395E-5
-==>Phil Lesh and Friends=5.0865044475332065E-6
-==>The Tubes=3.5680771678106373E-6
-==>Kingfish=1.918372688611557E-6
-==>Jemimah Puddleduck=7.235133302980777E-7
-==>Jimmy Herring=1.9715052724568378E-7
-==>Jazz Is Dead=1.2107506754475555E-7
+gremlin> g:sort($m,'value',true)
+==>Grateful Dead=882.2989548281444
+==>The Other Ones=231.74619811086842
+==>Tom Constanten=187.20120101934822
+==>Donna Jean Godchaux=183.6093130936398
+==>Vince Welnick=182.43705685194874
+==>Jerry Garcia=181.1322006099835
+==>Phil Lesh=181.11307561552672
+==>Keith Godchaux=178.40699451806705
+==>Bill Kreutzmann=175.50647526310826
+==>Bob Weir=171.83543121614593
+==>Ron "Pigpen" McKernan=165.36979937405715
+==>Mickey Hart=163.96092417444112
+==>The Dead=163.7270126459611
+==>Jerry Garcia Band=94.23376989617388
+==>Bobby and the Midnites=83.99052535966663
+==>Heart of Gold Band=82.65676901617077
+==>Legion of Mary=59.708785880267676
+==>Jerry Garcia Acoustic Band=58.43176703968054
+==>New Riders of the Purple Sage=50.72088520724779
+==>The Tubes=43.87487852269417
+==>Donna Jean Godchaux Band=43.51575343763834
+==>Old and In the Way=41.956640870297015
+==>Kingfish=41.60112817519908
+==>Rhythm Devils=37.2278779430986
+==>Brent Mydland=23.319008090984866
+==>Furthur=20.01325150167946
+==>RatDog=16.220126202762163
+==>JGB=10.998257068526767
 
 For those familiar with the Grateful Dead, this is a good representation of related bands. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm where in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
 
@@ -206,7 +205,7 @@ What was presented was a recommendation algorithm for finding musical artists re
 
 fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of Data":http://arxiv.org/abs/0908.0373, Bulletin of the American Society for Information Science and Technology, volume 35, number 6, pages 38-43, American Society for Information Science and Technology, doi:10.1002/bult.2009.1720350611, ISSN:1550-8366, LA-UR-09-03724, August 2009.
 
-fn2. Rodriguez, M.A., "Interpretations of the Web of Data":http://arxiv.org/abs/0905.3378, Data Management in the Semantic Web, eds. H. Jin and Z. Lv, Nova Publishing, LA-UR-09-03344, in press, 2009.
+fn2. Rodriguez, M.A., "Interpretations of the Web of Data":http://arxiv.org/abs/0905.3378, Data Management in the Semantic Web, eds. H. Jin and Z. Lv, Nova Publishing, LA-UR-09-03344, 2010.
 
 fn3. Shinavier, J., "Functional Programs as Linked Data":http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf, 3rd Workshop on Scripting for the Semantic Web, Innsbruck, Austria, June 2007.
 
