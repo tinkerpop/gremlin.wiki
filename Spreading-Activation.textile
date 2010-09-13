@@ -24,3 +24,78 @@ gremlin> $_ := g:key($g, 'name', 'TERRAPIN STATION')
 ==>v[91]
 gremlin> ./outE[@label='sung_by']/inV/@name 
 ==>Garcia
+
+Lets denote the Terrapin Station vertex the only vertex in our root vertex set. Next, lets define "similarity" as those songs that are co-followed. That is, a song is similar to another song if they both tend to be followed by the same song. This "co-followed_by" relationship is diagrammed below.
+
+!http://tinkerpop.com/docs/co-followed_by-example.jpg!
+
+Now, over the course of the 30 years in which the Grateful Dead played concerts, there are many songs that followed after Terrapin Station in concert -- 31 to be exact.
+
+bc. gremlin> count(./outE[@label='followed_by'])
+==>31.0
+
+However, some songs more frequently followed Terrapin Station than others.
+
+bc. gremlin> ./outE[@label='followed_by']/@weight
+==>1
+==>2
+==>3
+==>1
+==>192
+==>1
+==>2
+==>3
+==>1
+==>1
+==>1
+==>4
+==>4
+==>1
+==>5
+==>1
+==>2
+==>1
+==>1
+==>1
+==>1
+==>1
+==>3
+==>1
+==>1
+==>1
+==>59
+==>1
+==>3
+==>1
+==>1
+
+To reduce our computational load, lets only consider those songs that have followed another song more than 40 times.
+
+bc. gremlin> ./outE[@label='followed_by' and @weight > 40]/inV/@name
+==>DRUMS
+==>PLAYING IN THE BAND
+
+Finally, to complete our co-followed_by grammar, we need the inverse relationship to find those songs that are co-followed_by a song.
+
+bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)/@name     
+==>EYES OF THE WORLD
+==>TRUCKING
+==>SAINT OF CIRCUMSTANCE
+==>PLAYING IN THE BAND
+==>UNCLE JOHNS BAND
+==>TERRAPIN STATION
+==>HES GONE
+==>I KNOW YOU RIDER
+
+For those of your familiar with the Grateful Dead and their concert behavior (see "A Grateful Dead Analysis: The Relationship Between Concert and Listening Behavior":http://arxiv.org/abs/0807.2466), this set of songs is a classic sample of their second set behavior. However, note that Terrapin Station co-follows itself. To remove this concept, you simple exclude it from the definition of co-follows.
+
+bc. gremlin> (./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]/@name  
+==>EYES OF THE WORLD
+==>TRUCKING
+==>SAINT OF CIRCUMSTANCE
+==>PLAYING IN THE BAND
+==>UNCLE JOHNS BAND
+==>HES GONE
+==>I KNOW YOU RIDER
+
+So, now that we have our co-followed_by grammar defined. Lets diffuse energy over the Grateful Dead graph according to this grammar.
