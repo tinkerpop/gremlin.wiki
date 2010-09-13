@@ -44,7 +44,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** [[SPARQL vs. Gremlin]]
     **** Specific SAIL Connectors
       ****** MemoryStore and NativeStore SAIL
-      ****** LinkedData SAIL
+      ****** [[LinkedData SAIL]]
       ****** AllegroGraph SAIL
       ****** Neo4j SAIL
   ** [[MongoDB Document Database]]
