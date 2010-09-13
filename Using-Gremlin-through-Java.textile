@@ -14,7 +14,7 @@ Finally, you can learn more about JSR 223 from the articles below.
 * O'Conner, J., "Scripting for the Java Platform":http://java.sun.com/developer/technicalArticles/J2SE/Desktop/scripting/, July 2006. 
 * Wu, C., "Build Your Own Language for Java":http://www.javaworld.com/javaworld/jw-04-2006/jw-0424-scripting.html, April 2006.
 
-h2(#gremlin). The Gremlin Implementation of JSR 233
+h2(#gremlin). The Gremlin Implementation of JSR 223
 
 While its possible to use Gremlin via the @GremlinEvaluator@ class, it is not recommended. Gremlin instead provides two classes that should be communicated with directly when using the Gremlin virtual machine from within a Java application.
 
