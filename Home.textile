@@ -42,6 +42,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** AllegroGraph SAIL
       ****** [[Neo4j SAIL]]
   ** FileSystem Graph
+  ** [[Working with JUNG Algorithms]]
 # Conclusion
   ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
@@ -68,7 +69,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** [[PageRank]]
       ****** [[Handling Probability Distributions]]
     **** [[Graph Rewriting]]
-    **** [[Working with JUNG Algorithms]]
+
 
   ** [[Adding a Graph Framework to Gremlin]]
 
