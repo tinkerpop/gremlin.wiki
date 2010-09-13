@@ -202,7 +202,7 @@ gremlin> $v/@age := 29
 gremlin> g:key($g, 'age', 29.0)                 
 ==>v[1]
 
-h3. Remove Index @boolean g:remove-idx(graph, string)@
+h3. Remove Index @boolean g:remove-idx(graph?, string)@
 
 h3. Load @boolean g:load(graph?, string)@
 
