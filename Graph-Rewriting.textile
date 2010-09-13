@@ -12,7 +12,7 @@ The graph on the left hand side of the rule states what we are looking for in !h
 
 To perform this transformation in Gremlin, we first need to represent the previously graph pattern as a path expression.
 
-bc. ./outE[@label='created']/inV/inE[@label='created']/outV)[g:except($_)]
+bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
 Next, we need to find all occurrences of this expression in the graph !http://chart.apis.google.com/chart?cht=tx&chl=G!. One way to do this is to iterate through all vertices in !http://chart.apis.google.com/chart?cht=tx&chl=V! and locate all matches of the path expression emanating from !http://chart.apis.google.com/chart?cht=tx&chl=i%20\in%20V!. For each match, write the tail and head of that path expression to a new graph !http://chart.apis.google.com/chart?cht=tx&chl=H! with the corresponding edge labeled @co-developer@. The Gremlin code to perform this graph rewrite transformation is presented below.
 
