@@ -36,7 +36,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** Graph Pattern Queries
     **** [[Graph Rewriting]]
   ** Modeling Other Graph Structures
-    **** Modeling Undirected and Unlabeled Graphs
+    **** [[Modeling Undirected and Unlabeled Graphs]]
     **** Modeling Conceptual Graphs
     **** Modeling HyperGraphs
   ** JSON Input and Output
