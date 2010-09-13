@@ -8,6 +8,18 @@ bc. <repository>
 
 ==<hr/>==
 
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlivich.png!
+
+h3. Version 0.5 (Gremlivich -- NOT OFFICIAL RELEASED)
+
+bc. <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>0.5-SNAPSHOT</version>
+</dependency>
+
+==<hr/>==
+
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremicide.png!
 
 h3. Version 0.2.2 (Gremicide -- March 7, 2010)
