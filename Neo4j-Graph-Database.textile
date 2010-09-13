@@ -17,9 +17,6 @@ The following is the list of @neo4j@ namespace functions that are provided with 
 
 # "Neo4j Functions":#neo4j_functions
   ** @graph neo4j:open(string)@
-  ** @null neo4j:auto-tx(boolean)@
-  ** @boolean neo4j:start-tx()@
-  ** @boolean neo4j:stop-tx(boolean)@
 # "Working with Neo4j":#working_neo4j
 
 h2(#neo4j_functions). Neo4j Functions
@@ -35,18 +32,6 @@ While not a Neo4j function per se, its important to note that before quitting Gr
 
 bc. gremlin> g:close($_g)
 ==>true
-
-h3. Automatic Transactions @null neo4j:auto-tx(boolean)@
-
-This function determines whether you want to have Gremlin handle transactions for your automatically. Auto-transactions are inefficient because a transaction is stopped and started for each write to the graph.
-
-h3. Start Transaction @boolean neo4j:start-tx()@
-
-This function will start a transaction. This function can not be executed if automatic transactions is set to true.
-
-h3. Stop Transactions @boolean neo4j:stop-tx(boolean)@
-
-This function will stop a transaction. This function can not be executed if automatic transactions is set to true. The boolean argument states whether the transactions was successful/commit (@true@) or unsuccessful/rollback (@false@)
 
 h2(#working_neo4j). Working with Neo4j
 
