@@ -9,30 +9,32 @@ bc. gremlin> .
 
 The symbol @v@ denotes that the element is a vertex and @[1]@ denotes the elements unique identifier. To determine all of the outgoing edges from the root, the following query suffices.
 
-bc. gremlin> ./outEdges
+bc. gremlin> ./outE
 ==>e[7][1--knows-->2]
 ==>e[8][1--knows-->4]
 ==>e[9][1--created-->3]
 
 As a convenience, Gremlin prints the outgoing and incoming vertex identifiers along with the edge label. To acquire the vertices at the head of these edges (known as the incoming vertices), apply another segment in the path.
 
-bc. gremlin> ./outEdges/inVertex
+bc. gremlin> ./outE/inV
 ==>v[2]
 ==>v[3]
 ==>v[4]
 
-It is important to note that in Gremlin, vertices are adjacent to edges and edges are adjacent to vertices. The reason for this will become apparent later when making use of element properties in path expressions. The reserved terms for denoting adjacency selection are @outEdges@, @inEdges@, @bothEdges@, @outVertex@, and @inVertex@.
+It is important to note that in Gremlin, vertices are adjacent to edges and edges are adjacent to vertices. The reason for this will become apparent later when making use of element properties in path expressions. The reserved terms for denoting adjacency selection are @outE@, @inE@, @bothE@, @outV@, @inV@, and @bothV@. The components of a property graph are diagrammed in the example sub-graph below.
 
-The process of traversing a graph, in this manner, can continue indefinitely.
+!http://tinkerpop.com/docs/graph-model.jpg!
 
-bc. gremlin> ./outEdges/inVertex/outEdges/inVertex
+The process of traversing a graph, in this manner, can continue indefinitely (granted, if there are loops in the graph).
+
+bc. gremlin> ./outE/inV/outE/inV
 ==>v[3]
 ==>v[5]
 
 Moreover, it is possible to make use of Gremlin's [[basic language statements]] to repeat patterns. For example, the previous example can be denoted as follows.
 
 bc. gremlin> repeat 2
-           $_ := ./outEdges/inVertex
+           $_ := ./outE/inV
            end
 ==>v[3]
 ==>v[5]
@@ -45,7 +47,7 @@ The variable @$_@ is a reserved variable that denotes the root set. In this way,
 bc. gremlin> $x := .
 ==>v[1]
 gremlin> repeat 2
-           $x := $x/outEdges/inVertex
+           $x := $x/outE/inV
            end
 ==>v[3]
 ==>v[5]
@@ -59,19 +61,19 @@ bc. gremlin> ./@name
 
 The @@name@ construct denotes the property key @name@ and returns the value of that key. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
 
-bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 30]/@name
+bc. gremlin> ./outE[@label='knows']/inV[@age > 30]/@name
 ==>josh
 
-In this expression, the @[ ]@ notation serves to filter results of previous step in the path. Thus, @./outEdges@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagram, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30. Given the diagram, this only leaves vertex 4. In the final segment of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
+In this expression, the @[ ]@ notation serves to filter results of previous step in the path. Thus, @./outE@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagram, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30. Given the diagram, this only leaves vertex 4. In the final segment of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
 
 For conclusion, lets do a more complicate graph traversal that uses backtracking and an in-line regular expression.
 
-bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 21]/@name[matches(.,'jo.{2}|JO.{2}')]/../@age
+bc. gremlin> ./outE[@label='knows']/inV[@age > 21]/@name[matches(.,'jo.{2}|JO.{2}')]/../@age
 ==>32
 
 With the root vertex being vertex 1, this path expression returns the age of those vertices that vertex 1 knows, are older than 21, and whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates regular expression matching using the function @matches()@ on string properties as well as backtracking @../@ to a vertex previously visited.
 
 This expression does the same thing without backtracking. Both are provided in order to demonstrate the many ways in which to express the same thing.
 
-bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 21 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
+bc. gremlin> ./outE[@label='knows']/inV[@age > 21 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
 ==>32
