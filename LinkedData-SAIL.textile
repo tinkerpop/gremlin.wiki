@@ -223,12 +223,11 @@ For those familiar with the Grateful Dead, this is a good representation of band
 
 !http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/structures-processes.jpg!
 
-Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set @$band_uri@ to another band. For example, try:
+Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set @$artist_uri@ to another band. For example, try:
 
 * "http://dbpedia.org/resource/The_Postal_Service":http://dbpedia.org/resource/The_Postal_Service
 * "http://dbpedia.org/resource/Ryan_Adams":http://dbpedia.org/resource/Ryan_Adams (not Brian Adams)
 * "http://dbpedia.org/resource/Michael_Jackson":http://dbpedia.org/resource/Michael_Jackson
-* Any other band/musician you like.
 
 fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of Data":http://arxiv.org/abs/0908.0373, Bulletin of the American Society for Information Science and Technology, volume 35, number 6, pages 38-43, American Society for Information Science and Technology, doi:10.1002/bult.2009.1720350611, ISSN:1550-8366, LA-UR-09-03724, August 2009.
 
