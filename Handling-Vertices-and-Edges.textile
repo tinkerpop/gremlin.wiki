@@ -67,7 +67,6 @@ gremlin> $_g/E
 There are three edges (one incoming and two outgoing) from vertex 4. Lets remove that vertex and check the edge list again.
 
 bc. gremlin> g:remove-ve(g:id-v(4))
-==>true
 gremlin> $_g/E
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
