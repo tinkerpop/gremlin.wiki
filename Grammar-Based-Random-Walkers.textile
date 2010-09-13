@@ -19,7 +19,7 @@ gremlin> $_last/@name
 ==>josh
 ==>peter
 
-To complicate our example, lets assume that it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path expression to only include those vertices that are not the root vertex. This is accomplished by appending the @g:expect()@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the root vertex set.
+To complicate our example, lets assume that it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path expression to only include those vertices that are not the root vertex. This is accomplished by appending the @g:except(object+)@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the root vertex set.
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
