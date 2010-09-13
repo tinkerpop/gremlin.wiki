@@ -10,6 +10,20 @@ bc. <repository>
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremicide.png!
 
+h3. Version 0.2.2 (Gremicide -- March 7, 2010)
+
+bc. <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>0.2.2</version>
+</dependency>
+
+Gremlin 0.2.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2.2/api/
+
+* Fixed a bug introduced in 0.2.1 having to do with variables copied from a parent path context
+* Added dependency on Neo4j RDF and SAIL SNAPSHOTS
+* Added Neo4jSailGraph BETA to the core distribution
+
 h3. Version 0.2.1 (Gremicide -- February 25, 2010)
 
 bc. <dependency>
