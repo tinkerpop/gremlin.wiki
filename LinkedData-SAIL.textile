@@ -101,6 +101,8 @@ gremlin> ./outE[@label=sail:ns('foaf:knows')]
 
 h2(#recommendation). A Recommendation Algorithm over DBPedia
 
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/dbpedia-logo.png!
+
 "DBPedia":http://dbpedia.org/ is an RDF representation of the popular "Wikipedia":http://www.wikipedia.org/ encyclopedia. For every Wikipedia entry, there is a corresponding DBPedia LinkedData URI. For example, here is the Wikipedia entry for the Grateful Dead "http://en.wikipedia.org/wiki/Grateful_Dead":http://en.wikipedia.org/wiki/Grateful_Dead. Next, here is the corresponding DBPedia entry "http://dbpedia.org/resource/Grateful_Dead":http://dbpedia.org/resource/Grateful_Dead. In general, by simply replacing @http://**.wikipedia.org/wiki/@ with @http://dbpedia.org/resource/@, you can find the RDF data associated with any particular Wikipedia entry.
 
 In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets create a LinkedData SAIL and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
