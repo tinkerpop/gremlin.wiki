@@ -1,8 +1,12 @@
-Lets define an automata that will recognize a @co-developed@-relationship in a property graph. In plain English, a co-developer relationship connects a person to another person if they have both worked on the same software project -- this is, they both co-developed software together. An automata to recognize this type of relationship would use the following path expression.
+A graph automata can be used to recognize paths (i.e. words) in a graph. If from a particular root element there are many paths that satisfy the automata, then there can be a combinatorial explosion as all such legal paths through the graph are taken. To control such branching, a random walk can be used. Moroever, in the long-run behavior of the repeated or parallel application of automata that recognize the same language, the results of a non-random implementation emerges.
+
+h2. An Automata to Recognize Co-Developers
+
+Lets define an automata that will recognize a "co-developed" relationship in a property graph. In plain English, a co-developer relationship exists between two people if both people worked on the same software project. An automata to recognize this type of relationship in the alphabet of the loosely described in [[Defining a Property Graph]] would use the following path expression.
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV
 
-Given the simple example graph diagrammed in [[Defining a Property Graph]], if the root vertex is vertex 1 (i.e. @marko@)  and @co-developed@ is defined as above, then the automata will go from @marko@ to all the vertices that have co-developed software with @marko@. Namely, it will arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). This path can be seen as an "abstract" (non-terminal) relational -- a new definition of adjacency.  In other words, @co-developed@ is generated from the concepts of @created@.
+Given the simple graph diagrammed in [[Defining a Property Graph]], if the root vertex of the automata is vertex 1 (i.e. @marko@)  and @co-developed@ is defined as above, then the automata will start from @marko@ and arrive at the sink vertices @josh@, @peter@, and @marko@ by way of the intermediate vertex @lop@ ("Linked Process":http://linkedprocess.org). Thus, three legal paths exist. This path can be seen as an "abstract" (non-terminal) relational -- a new definition of adjacency.  In other words, @co-developed@ is generated from the concepts of @created@.
 
 bc. gremlin> .
 ==>v[1]
@@ -15,7 +19,7 @@ gremlin> $_last/@name
 ==>josh
 ==>peter
 
-To complicate our example, lets assume that it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path expression to only include those vertices that are not the source vertex. This is accomplished by appending the @g:expect()@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the root vertex set.
+To complicate our example, lets assume that it is not possible for @marko@ to be a co-developer with himself. Thus, to represent this notion, augment the path expression to only include those vertices that are not the root vertex. This is accomplished by appending the @g:expect()@ function to the end of the path expression. Note that @$_@ is a reserved variable in Gremlin denoting the root vertex set.
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
@@ -34,13 +38,13 @@ gremlin> $_last/@name
 
 If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted @co-developed@. In this way, its possible to generate a new graph from the information contained in the original graph. This is the principle of inferring more complicate relations from simpler relations.[1]
 
-By defining a grammar recognizer, you are defining the type of "walk" that is legal for a graph automata to take. Gremlin is suited for expressing such automata. Moreover, in order to sample particular regions of a graph, this automata can randomly select solutions and as such, are known as a grammar-based random walker.[2]
+By defining an automata to recognize "co-developed", you are defining the type of traversal that is legal for a graph automata to take in the graph. Gremlin is suited for expressing such automata. Moreover, in order to sample particular regions of a graph, this automata can randomly select solutions and as such, are known as a grammar-based random walker.[2]
 
 h2. Random Walk Automata on Property Graphs
 
-"Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges from a vertex to other vertices, so on in a breadth-first manner, it is possible to only traverse along a single path. Moreover, the selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph. The benefit of randomly walking a graph is that the solution to the search and rank converges to a stable solution as more walks are taken. If there are not sufficient computational resources, then an approximate solution can be found (see the "Law of Large Numbers":http://en.wikipedia.org/wiki/Law_of_large_numbers).
+"Random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs are used to sample regions of a graph. Instead of traversing a graph by taking all edges from a vertex to other vertices, so on in a breadth-first manner, it is possible to only traverse along a single path. The selection of which path to taken can be randomly determined. This type of graph traversal is known as a random walk. Random walk algorithms have applications to searching and ranking a graph. The benefit of randomly walking a graph is that the solution to the search and rank converges to a stable solution as more walks are taken. If there are not sufficient computational resources, then an approximate solution can be found (see the "Law of Large Numbers":http://en.wikipedia.org/wiki/Law_of_large_numbers).
 
-Grammar-based random walkers are random walkers that obey a particular abstract path, but randomly choose a path when there is more than one path that meets the requirements of the grammar[1]. Given the @co-developed@ path defined previously, it is possible to augment the path to only take a particular edge out of the source vertex @marko@ and into the intermediate vertex @lop@. This path is defined as
+Grammar-based random walkers are automata that are made to recognize a graph generated by a grammar.[2] Given the @co-developed@ relation defined previously, it is possible to augment the path to only take a particular edge out of the root vertex @marko@ and into the intermediate vertex @lop@. This path is defined as
 
 bc. ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 
@@ -55,7 +59,7 @@ gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand
 gremlin> ./outE[@label='created'][g:rand-nat()]/inV/inE[@label='created'][g:rand-nat()]/outV[g:except($_)]
 gremlin>
 
-In the first three executions of the grammar, what is returned is vertex 4 (@josh@), 6 (@peter@), and 4 (@josh@). In the last run, nothing is returned. This is because the path that was selected was the path leading back to @marko@, but unfortunately, this vertex is excluded as a result due to the @g:except()@ function.
+In the first three executions of the path expression, what is returned is vertex 4 (@josh@), 6 (@peter@), and 4 (@josh@). In the last run, nothing is returned. This is because the path that was selected was the path leading back to @marko@, but unfortunately, this vertex is excluded as a result due to the @g:except()@ function.
 
 fn1. Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, 2009.
 
