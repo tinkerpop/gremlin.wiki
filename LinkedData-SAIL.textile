@@ -96,9 +96,9 @@ bc. gremlin> g:dedup(./outE[@label=sail:ns('foaf:knows')]/inV/outE[@label=sail:n
 
 h2(#recommendation). A Recommendation Algorithm over DBPedia
 
-DBPedia is an RDF representation of the popular Wikipedia encyclopedia. For every Wikipedia entry, there is a corresponding DBPedia LinkedData URI. For example, here is the Wikipedia entry for the Grateful Dead "http://en.wikipedia.org/wiki/Grateful_Dead":http://en.wikipedia.org/wiki/Grateful_Dead. Next, here is the corresponding DBPedia entry "http://dbpedia.org/resource/Grateful_Dead":http://dbpedia.org/resource/Grateful_Dead. In general, by simply replacing @http://en.wikipedia.org/wiki/@ with @http://dbpedia.org/resource/@, you can find the RDF data associated with any particular Wikipedia entry.
+"DBPedia":http://dbpedia.org/ is an RDF representation of the popular "Wikipedia":http://www.wikipedia.org/ encyclopedia. For every Wikipedia entry, there is a corresponding DBPedia LinkedData URI. For example, here is the Wikipedia entry for the Grateful Dead "http://en.wikipedia.org/wiki/Grateful_Dead":http://en.wikipedia.org/wiki/Grateful_Dead. Next, here is the corresponding DBPedia entry "http://dbpedia.org/resource/Grateful_Dead":http://dbpedia.org/resource/Grateful_Dead. In general, by simply replacing @http://**.wikipedia.org/wiki/@ with @http://dbpedia.org/resource/@, you can find the RDF data associated with any particular Wikipedia entry.
 
-In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets created a LinkedData SAIL and set the DBPedia Grateful Dead URI as the root vertex. Finally, lets also add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
+In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets created a LinkedData SAIL and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
 
 bc. gremlin> $_g := sail:open-lod()                                 
 ==>sesamegraph[linkeddatasail]
@@ -107,7 +107,7 @@ gremlin> $_ := g:id('http://dbpedia.org/resource/Grateful_Dead')
 gremlin> sail:add-ns('dbpedia','http://dbpedia.org/resource/')  
 ==>true
 
-Just to get an idea of the data associated with the Grateful Dead, lets look at its outgoing edges.
+Just to get an idea of the data associated with the Grateful Dead, lets look at all the outgoing edges emanating from the Grateful Dead URI vertex.
 
 bc. gremlin> ./outE
 ==>e[dbpedia:Grateful_Dead-dbpedia-owl:MusicalArtist/associatedMusicalArtist->dbpedia:Bruce_Hornsby]<dbpedia:Grateful_Dead>
@@ -131,7 +131,7 @@ bc. gremlin> ./outE
 ==>e[dbpedia:Grateful_Dead-dbpprop:associatedActs->dbpedia:Bobby_and_the_Midnites]<dbpedia:Grateful_Dead>
 ...
 
-The amount of edges goes on and on. However, lets identify a set of predicates (i.e. edge labels) that we feel is telling of band "relatedness." That is, what types of relationships would help to determine if one band is related to another? Here is a subjectively determined list.
+The amount of edges goes on and on. However, lets identify a set of predicates (i.e. edge labels) that we feel is telling of band "relatedness." Again, we are trying to create a recommendation engine using the Web of Data. Thus, lets identify what types of relationships would help to determine if one band is related to another? Here is a subjectively determined list.
 
 * @dbpprop:associatedActs@: if a band is associated with another musical act, then they must be related in some way.
 * @dbpedia-owl:associatedMusicalArtist@: if a band is associated with another musical artist, then they must be related.
@@ -139,7 +139,7 @@ The amount of edges goes on and on. However, lets identify a set of predicates (
 * @dbpprop:pastMembers@: if a past member is in another band, then the two bands should be related.
 * @owl:sameAs@: if a band URI is the same as another band URI, then they are identical.
 
-Lets save all these edge labels in a list.
+Lets save all these edge labels in a list for later use.
 
 bc. gremlin> $labels := g:append(sail:ns('dbpprop:associatedActs'), sail:ns('dbpedia-owl:associatedMusicalArtist'), sail:ns('dbpedia-owl:MusicalArtist/associatedBand'), sail:ns('dbpprop:pastMembers'), sail:ns('owl:sameAs'))
 ==>http://dbpedia.org/property/associatedActs
@@ -148,7 +148,7 @@ bc. gremlin> $labels := g:append(sail:ns('dbpprop:associatedActs'), sail:ns('dbp
 ==>http://dbpedia.org/property/pastMembers
 ==>http://www.w3.org/2002/07/owl#sameAs
 
-Next, lets find all the resources related to the Grateful Dead by these types of edges.
+Next, just for the purpose of testing, lets find all the resources related to the Grateful Dead by these types of edges. Note that we filter to only RDF literals in the English (@en@) language.
 
 bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('rdfs:label')]/inV[@lang='en']/@value)
 ==>Missing Man Formation (band)
@@ -172,7 +172,7 @@ bc. gremlin> g:dedup(./outE[@label=$labels]/inV/outE[@label=sail:ns('rdfs:label'
 ==>Bobby and the Midnites
 ==>Rhythm Devils
 
-For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for a couple of steps. Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a [[grammar-based random walk]] [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI vertex to other vertices related to other vertices by the edge labels in @$labels@.
+For those familiar with the Grateful Dead, this is a pretty good set of related artists/bands/etc. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a [[grammar-based random walk]] [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 100 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels in @$labels@.
 
 bc. $_ := g:id('http://dbpedia.org/resource/Grateful_Dead')
 $e := 1.0
@@ -189,11 +189,11 @@ repeat 100
   $e := $e * 0.85
   end
 
-The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch walk happen in real-time. Note that we remove those @rdfs:labels@ that are in the Japanese (@ja@) and Chinese (@zh@) languages because (for me), it creates @???@ characters in my terminal. Finally, a sorted representation of the ranked results is presented below.
+The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch walk happen in real-time. Please feel free to remove this without consequence to the computation. Note that we remove those @rdfs:labels@ that are in the Japanese (@ja@) and Chinese (@zh@) languages because (for me), it creates @???@ characters in my terminal. Feel free to remove this filter if you have a terminal that can deal with these characters. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
 bc. gremlin> g:sort($m,'value',true())
 ==>Jerry Garcia Acoustic Band=1.0238031970272774
-==>Jerry Garc?a Band=0.8702327174731858
+==>Jerry Garcia Band=0.8702327174731858
 ==>Bruce Hornsby=0.5220062499999999
 ==>The Dead=0.32057708828124987
 ==>The Other Ones (Rockband)=0.2724905250390624
@@ -218,10 +218,14 @@ bc. gremlin> g:sort($m,'value',true())
 ==>Ratdog=2.7287270207015057E-7
 ==>Matthew Kelly=2.31941796759628E-7
 
-For those familiar with the Grateful Dead, this is a good representation of bands related to the Grateful Dead. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data.
+For those familiar with the Grateful Dead, this is a good representation of bands related to the Grateful Dead. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
+
+!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/structures-processes.jpg!
 
 fn1. Rodriguez, M.A., "A Reflection on the Structure and Process of the Web of Data":http://arxiv.org/abs/0908.0373, Bulletin of the American Society for Information Science and Technology, volume 35, number 6, pages 38-43, American Society for Information Science and Technology, doi:10.1002/bult.2009.1720350611, ISSN:1550-8366, LA-UR-09-03724, August 2009.
 
 fn2. Rodriguez, M.A., "Interpretations of the Web of Data":http://arxiv.org/abs/0905.3378, Data Management in the Semantic Web, eds. H. Jin and Z. Lv, Nova Publishing, LA-UR-09-03344, in press, 2009.
 
 fn3. Shinavier, J., "Functional Programs as Linked Data":http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-248/paper10.pdf, 3rd Workshop on Scripting for the Semantic Web, Innsbruck, Austria, June 2007.
+
+fn4. Rodriguez, M.A., Watkins, J., "Faith in the Algorithm, Part 2: Computational Eudaemonics":http://arxiv.org/abs/0904.0027, Proceedings of the International Conference on Knowledge-Based and Intelligent Information & Engineering Systems, Invited Session: Innovations in Intelligent Systems, eds. Velásquez, J.D., Howlett, R.J., and Jain, L.C., Lecture Notes in Artificial Intelligence, volume 5712, pages 813-820, doi:10.1007/978-3-642-04592-9_101, Springer-Verlag, LA-UR-09-02095, Santiago, Chile, ISBN:978-3-642-04591-2, April 2009.
