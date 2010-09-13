@@ -10,18 +10,17 @@
 {background:#ddd}. | edge | @@label@| the label of the edge | @$e/@@@label@ |
 | vertex/edge | @@id@ | the identifier of the element | @$v/@@@id@ |
 
-|_. operator |_. example |
-{background:#ddd}. | add | @1 + 2@ |
-| subtract | @1 - 2@ |
-{background:#ddd}. | multiply | @1 * 2@ |
-| divide | @1 div 2@ |
-{background:#ddd}. | modulo | @1 mod 2@ |
-| greater than | @1 > 2@ |
-{background:#ddd}. | less than | @1 < 2@ |
-| greater than equals | @1 >= 2@ |
-{background:#ddd}. | less than equals | @1 <= 2@ |
-| equals | @1 = 2@ |
-{background:#ddd}. | not equals | @1 != 2@ |
+|_. operation |_. example ||_. operation |_. example |
+{background:#ddd}. | add | @1 + 2@ || subtract | @1 - 2@ |
+| multiply | @1 * 2@ || divide | @1 div 2@ |
+{background:#ddd}. | modulo | @1 mod 2@ || greater than | @1 > 2@ |
+| less than | @1 < 2@ || greater than equals | @1 >= 2@ |
+{background:#ddd}. | less than equals | @1 <= 2@ || equals | @1 = 2@ |
+| not equals | @1 != 2@ ||||
+
+|_. variable |_. description |
+{background:#ddd}. | @$_@ | the root list |
+| @$_last@ | the result list of the last executed statement |
 
 |_. action |_. example |
 {background:#ddd}. | set the root to element with ID 2 | @$_ := g:id($g,'2')@ |
