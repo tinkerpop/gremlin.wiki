@@ -41,7 +41,7 @@ gremlin> count((./outEdges/inVertex/outEdges/inVertex)/outEdges/inVertex)
 gremlin> count(((./outEdges/inVertex/outEdges/inVertex)/outEdges/inVertex)/.)
 ==>412.0
 
-It is also possible to use the @g:set()@ function with the same resulting behavior.
+Here is the same resulting behavior using @g:set()@.
 
 bc. gremlin> count(./outEdges/inVertex/outEdges/inVertex/outEdges/inVertex)
 ==>70307.0
