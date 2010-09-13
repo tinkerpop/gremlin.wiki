@@ -580,7 +580,7 @@ gremlin> g:get($m,'marko')
 gremlin> $m/@marko
 ==>1.0
 
-h3. Operate Value @object g:add-value(string, map, object, number)@
+h3. Operate Value @object g:op-value(string, map, object, number)@
 
 This function performs an operation (specified by the first argument) on the key value and the last argument. The possible operations are @+@, @-@, @*@, @div@, @mod@ (as strings).
 
