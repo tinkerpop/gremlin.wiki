@@ -1,0 +1,13 @@
+!http://www.openrdf.org/images/openrdf-logo.png!  !http://www.openrdf.org/images/openrdf-text.png!
+
+"OpenRDF":http://www.openrdf.org is the creator of the "SAIL":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html interface (Storage and Inference Layer). Any triple or quad-store developer can implement the SAIL interfaces in order to allow third-party to work with different stores without having to change their code. In analogy, SAIL is like the "JDBC":http://java.sun.com/javase/technologies/database/ of the relational database world. Many triple and quad-store developers have implemented the SAIL interface.
+
+# "OpenRDF":http://www.openrdf.org
+  ** "MemoryStore":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html#d0e705
+  ** "NativeStore":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html#d0e746
+# "AllegroGraph":http://www.franz.com/agraph/allegrograph/
+# "OWLim":http://www.ontotext.com/owlim/
+# "Open Virtuoso":http://docs.openlinksw.com/virtuoso/
+# "Neo4j":http://neo4j.org
+
+Any of these stores can be manipulated with Gremlin through their SAIL interfaces. For the examples presented in this section, we will use the MemoryStore repository provided by OpenRDF. Moreover, its important to understand how triple and quad-based RDF is modeled as a property graph. Be sure to read the section [[Modeling RDF as a Property Graph]].
