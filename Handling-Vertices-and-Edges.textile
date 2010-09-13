@@ -31,7 +31,7 @@ Lets create a batch of such edges for the root vertex 'josh'.
 
 bc. gremlin> $g := tg:open()
 ==>tinkergraph[vertices:0]
-gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')
+gremlin> g:load($g, 'data/graph-example-1.xml')
 ==>true
 gremlin> $_ := g:key($g,'name','josh')[1]                                     
 ==>v[4]
@@ -54,7 +54,7 @@ When a vertex is removed, all of its incoming and outgoing edges are removed as 
 
 bc. gremlin> $g := tg:open()
 ==>tinkergraph[vertices:0]
-gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml')
+gremlin> g:load($g, 'data/graph-example-1.xml')
 ==>true
 gremlin> $g/E
 ==>e[7][1-knows->2]
@@ -144,7 +144,7 @@ Many times it is useful to update element properties from within a path expressi
 
 bc. gremlin> $g := tg:open()
 ==>tinkergraph[vertices:0]
-gremlin> g:load($g, "src/test/resources/com/tinkerpop/gremlin/model/parser/graph-example-1.xml")
+gremlin> g:load($g, 'data/graph-example-1.xml')
 ==>true
 gremlin> $_ := g:id($g,'1')
 ==>v[1]
@@ -170,4 +170,4 @@ gremlin> $m
 ==>josh=1.0
 ==>vadas=1.0
 
-As we see, vertex 1 (@marko@) and vertex 6 (@peter@) did not get any counters. This is because the path was defined for outgoing edges from vertex 1 (@marko@). Thus, once leave the @marko@ vertex, there is no ability to increment the @counter@ property. For the @peter@ vertex, @peter@ has as no incoming edges. Thus, there is no path (as defined in the path expression) from @marko@ to @peter@. Note that after 3 steps, the @lop@ vertex (see "Linked Process":http://linkedprocess.org) received two counters---one from each of the following paths.
+As we see, vertex 1 (@marko@) and vertex 6 (@peter@) did not get any counters. This is because the path was defined for outgoing edges from vertex 1 (@marko@). Thus, once leave the @marko@ vertex, there is no ability to increment the @counter@ property. For the @peter@ vertex, @peter@ has as no incoming edges. Thus, there is no path (as defined in the path expression) from @marko@ to @peter@. Note that after 3 steps, the @lop@ vertex (see "Linked Process":http://linkedprocess.org) received two counters -- one from each of the following paths.
