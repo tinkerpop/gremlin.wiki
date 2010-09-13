@@ -33,7 +33,7 @@ gremlin> g:prob($x)
 
 Thus, using this index, we can select a number from the list. Again, biased by the probability distribution over the list.
 
-gremlin> $x[g:prob($x)]
+bc. gremlin> $x[g:prob($x)]
 ==>87.0
 gremlin> $x[g:prob($x)]
 ==>54.0
