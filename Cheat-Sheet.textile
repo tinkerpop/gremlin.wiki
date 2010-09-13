@@ -26,6 +26,7 @@
 |_. variable |_. description |
 {background:#ddd}. | @$_@ | the root list |
 | @$_last@ | the result list of the last executed statement |
+{background:#ddd}. | @$_g@ | the current working graph |
 
 |_. action |_. example |
 {background:#ddd}. | set the root to element with ID 2 | @$_ := g:id($g,'2')@ |
