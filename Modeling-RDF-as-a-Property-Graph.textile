@@ -23,7 +23,7 @@ Only literal-based vertices can have properties. There are three properties, onl
 Finally, an edge is represents an RDF statement. The identifier of an edge is the string representation of the RDF statement. Two examples are provided below. One where the RDF statement is a triple and another where its a quad.
 
 # Statement
-  ** (http://tinkerpop.com#marko, http://someontology.com#age, "30"^^<http://www.w3.org/2001/XMLSchema#int>)
-  ** (_:1234, http://www.w3.org/2002/07/owl#sameAs, _:1234) http://tinkerpop.com#named_graph
+  ** @(http://tinkerpop.com#marko, http://someontology.com#age, "30"^^<http://www.w3.org/2001/XMLSchema#int>)@
+  ** @(_:1234, http://www.w3.org/2002/07/owl#sameAs, _:1234) [http://tinkerpop.com#named_graph]@
 
 Statements can only have a single property. Namely, the named graph property.
