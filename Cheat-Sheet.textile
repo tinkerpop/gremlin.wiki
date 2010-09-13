@@ -42,3 +42,5 @@
 | repeat | @repeat 25@ |
 {background:#ddd}. | while | @while ././.@ |
 | script | @script ././.@ |
+{background:#ddd}. | function | @function string:string(variable?, variable*)@ |
+| path | @path string@ |
