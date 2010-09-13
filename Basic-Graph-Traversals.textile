@@ -57,11 +57,16 @@ If the Gremlin graph data structure was only a directed graph, then outgoing/inc
 bc. gremlin> ./@name
 ==>marko
 
-The @@name@ construct denotes the property key @name@ and returns the value of that key. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 "knows" and that are older than 30 years of age, is expressed as such.
+The @@name@ construct denotes the property key @name@ and returns the value of that key. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
 
 bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 30]/@name
 ==>josh
 
 In this expression, the @[ ]@ notation serves to filter results of previous step in the path. Thus, @./outEdges@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagram, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30. Given the diagram, this only leaves vertex 4. In the final segment of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
 
- 
+For conclusion, lets do a more complicate graph traversal that uses backtracking and in-line regular expression.
+
+bc. gremlin> ./outEdges[@label='knows']/inVertex[@age > 21]/@name[matches(., '(jo.{2}|JO.{2})')]/../@age
+==>32
+
+With the root vertex being vertex 1, this path expression returns the age of the vertices that vertex 1 knows and that are older than 21 years of age whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates regular expression matching on string properties as well as backtracking @../@ to a vertex previously visited.
