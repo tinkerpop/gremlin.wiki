@@ -16,6 +16,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:remove-idx(graph, string)@
   ** @boolean g:load(graph, string)@
   ** @boolean g:save(graph, string)@
+  ** @boolean g:clear(graph)@
   ** @boolean g:shutdown(graph)@
 # "Element Functions":#element_functions
   ** @set g:keys(element)@
@@ -224,6 +225,16 @@ gremlin> g:load($g, 'src/test/resources/com/tinkerpop/gremlin/model/parser/graph
 gremlin> g:save($g, 'graph-example-1.xml')
 ==>true
 
+h3. Clear @boolean g:clear(graph)@
+
+This function clears the provided graph of all of its vertices and edges.
+
+bc. gremlin> $g
+==>tinkergraph[vertices:6]
+gremlin> g:clear($g)
+==>true
+gremlin> $g
+==>tinkergraph[vertices:0]
 
 h3. Shutdown @boolean g:shutdown(graph)@
 
