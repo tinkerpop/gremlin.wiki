@@ -2,4 +2,4 @@
 
 This section provides an overview of the groups using Gremlin.
 
-* "AT&Ti":http://attinteractive.com: Using Gremlin to manage their graph database backend and to prototype recommendation algorithms for the "Buzz.com":http://www.buzz.com service. Once algorithms are prototyped, they are implemented in "Pipes":http://pipes.tinkerpop.com.
+* "AT&Ti":http://attinteractive.com: Using Gremlin to manage their "Neo4j":http://neo4j.org graph database backend and to prototype recommendation algorithms for the "Buzz.com":http://www.buzz.com service. Once algorithms are prototyped, they are implemented in "Pipes":http://pipes.tinkerpop.com.
