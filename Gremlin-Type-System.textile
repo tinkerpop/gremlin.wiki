@@ -2,12 +2,12 @@ The Gremlin type system is simple. The following diagram represents each type in
 
 !http://tinkerpop.com/docs/gremlin-type-system.jpg!
 
-* graph: A graph is composed of a set of vertices and a set of edges.
-* vertex: A vertex is composed of a set of outgoing edges, incoming edges, and a map of properties.
-* edge: An edge is composed of an outgoing vertex, incoming vertex, and a map of properties.
-* boolean: A boolean can either be true or false.
-* number: A number is a natural (integer) or real (double) number.
-* string: A string is an array of characters.
-* list: A list is an ordered collection of potentially duplicate objects.
-* set: A set is an unordered collection of unique objects.
-* map: A map is a functional map from a set of object keys to a collection of object values.
+* *graph*: a graph is composed of a set of vertices and a set of edges.
+* *vertex*: a vertex is composed of a set of outgoing edges, incoming edges, and a map of properties.
+* *edge*: an edge is composed of an outgoing vertex, incoming vertex, and a map of properties.
+* *boolean*: a boolean can either be true or false.
+* *number*: a number is a natural (integer) or real (double) number.
+* *string*: a string is an array of characters.
+* *list*: a list is an ordered collection of potentially duplicate objects.
+* *set*: a set is an unordered collection of unique objects.
+* *map*: a map is a functional map from a set of object keys to a collection of object values.
