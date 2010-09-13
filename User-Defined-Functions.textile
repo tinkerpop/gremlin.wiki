@@ -49,6 +49,7 @@ Be sure to use @EvaluationException.createException()@ to throw common exception
 bc. public class ExampleFunctions extends FunctionLibrary {
    public ExampleFunctions() {
       this.addFunction("ex", new PowerFunction());
+      // add as many functions to this library as you want
    }
 }
 
