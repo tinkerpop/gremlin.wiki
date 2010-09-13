@@ -26,7 +26,7 @@ bc. gremlin> path hyperE
 
 Now we can use this path to get the hyperedges incident to a vertex.
 
-gremlin> $va/hyperE
+bc. gremlin> $va/hyperE
 ==>v[1]
 gremlin> $vb/hyperE
 ==>v[2]
