@@ -2,9 +2,9 @@
 {background:#ddd}. | graph | @V@ | the vertex iterator of the graph | @$g/V@ |
 | graph | @E@ | the edge iterator of the graph | @$g/E@ |
 {background:#ddd}. | vertex/edge | @@id@ | the identifier of the element | @$v/@@@id@ |
-| vertex | @outE@ | the outgoing edge set of the vertex | @$v/outE@ |
-{background:#ddd}. | vertex | @inE@ | the incoming edge set of the vertex | @$v/inE@ |
-| vertex | @bothE@ | both incoming and outgoing edge sets of the vertex | @$v/bothE@ |
+| vertex | @outE@ | the outgoing edges of the vertex | @$v/outE@ |
+{background:#ddd}. | vertex | @inE@ | the incoming edges of the vertex | @$v/inE@ |
+| vertex | @bothE@ | both incoming and outgoing edges of the vertex | @$v/bothE@ |
 {background:#ddd}. | edge | @outV@ | the outgoing tail vertex of the edge | @$e/outV@ |
 | edge | @inV@ | the incoming head vertex of the edge | @$e/outV@ |
 {background:#ddd}. | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
