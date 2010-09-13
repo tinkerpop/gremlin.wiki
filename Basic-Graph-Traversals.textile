@@ -1,4 +1,4 @@
-Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. Gremlin wraps XPath with language constructs that make it "Turing-complete":http://en.wikipedia.org/wiki/Turing_completeness as well as oriented towards graph traversals. XPath is generalized from its intended use for traversing a document object model (tree structure). Gremlin applies XPath to graphs with an arbitrary topology. This section will present basic graph traversals by way of examples on the simple property graph diagrammed below.
+This section will present basic graph traversals by way of examples on the simple property graph diagrammed below.
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1.jpg!
 
@@ -6,10 +6,12 @@ bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
 gremlin> g:load('data/graph-example-1.xml')       
 ==>true
-gremlin> $_ := g:id('1')
+gremlin> $_g                                 
+==>tinkergraph[vertices:6]
+gremlin> $_ := g:id-v(1)
 ==>v[1]
 
-In Gremlin, there exists a root list. This list can be a singleton. For example, assume a root list with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation. More specifically, XPath notation. For example, the current root is identified with the following expression.
+In Gremlin, there exists a root iterable. This iterable can be a singleton (e.g. vertex 1). For example, assume a root list with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation, called GPath. For example, the current root is identified with the following expression.
 
 bc. gremlin> .
 ==>v[1]
@@ -17,9 +19,9 @@ bc. gremlin> .
 The symbol @v@ denotes that the element is a vertex and @1@ denotes the elements unique identifier. To determine all of the outgoing edges from the root, the following statement suffices.
 
 bc. gremlin> ./outE
-==>e[7][1--knows-->2]
-==>e[8][1--knows-->4]
-==>e[9][1--created-->3]
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
 
 As a convenience, Gremlin prints the outgoing and incoming vertex identifiers along with the edge label. To acquire the vertices at the head of these edges (known as the incoming vertices), apply another segment in the path.
 
@@ -34,17 +36,17 @@ It is important to note that in Gremlin, vertices are adjacent to edges and edge
 
 The process of traversing a graph, in this manner, can continue indefinitely (granted, if there are loops in the graph).
 
-bc. gremlin> ./outE/inV/outE/inV
-==>v[3]
+bc. gremlin> .
+==>v[1]
+gremlin> ./outE/inV/outE/inV
 ==>v[5]
+==>v[3]
 
 Moreover, it is possible to make use of Gremlin's [[language statements]] to repeat patterns. For example, the previous example can be denoted as follows.
 
 bc. gremlin> repeat 2
            $_ := ./outE/inV
            end
-==>v[3]
-==>v[5]
 gremlin> .
 ==>v[3]
 ==>v[5]
@@ -53,10 +55,12 @@ The variable @$_@ is a reserved variable that denotes the root list. In this way
 
 If the Gremlin graph data structure was only a directed graph, then outgoing/incoming edges and outgoing/incoming vertices would be the limits of what could be expressed. However, given that vertices and edges can have properties, it is possible to use these properties within a path expression. For example, suppose you want to know the name of vertex 1.
 
-bc. gremlin> ./@name
+bc. gremlin> $_ := g:id-v(1)
+==>v[1]
+gremlin> ./@name
 ==>marko
 
-The @@name@ construct denotes the property key @name@ and returns the value of that key (see [[Known Bugs]]). The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
+The @@name@ construct denotes the property key @name@ and returns the value of that key. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
 
 bc. gremlin> ./outE[@label='knows']/inV[@age > 30]/@name
 ==>josh
@@ -65,12 +69,12 @@ In this expression, the @[ ]@ notation serves to filter results of previous step
 
 To conclude, let's do a more complicated graph traversal that uses backtracking and an in-line regular expression.
 
-bc. gremlin> ./outE[@label='knows']/inV[@age > 21]/@name[matches(.,'jo.{2}|JO.{2}')]/../@age
+bc. gremlin> ./outE[@label='knows']/inV[@age > 21]/@name[g:matches(.,'jo.{2}|JO.{2}')]/../@age
 ==>32
 
-With the root vertex being vertex 1, this path expression returns the age of those vertices that vertex 1 knows, are older than 21, and whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates regular expression matching using the function @boolean matches(string, string)@ on string properties as well as backtracking @/..@ to a vertex previously visited.
+With the root vertex being vertex 1, this path expression returns the age of those vertices that vertex 1 knows, are older than 21, and whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates regular expression matching using the function @boolean g:matches(string, string)@ on string properties as well as backtracking (known as a "future filter") @/..@ to a vertex previously visited.
 
 This expression does the same thing without backtracking. Both are provided in order to demonstrate the many ways in which to express the same thing.
 
-bc. gremlin> ./outE[@label='knows']/inV[@age > 21 and matches(@name, 'jo.{2}|JO.{2}')]/@age   
+bc. gremlin> ./outE[@label='knows']/inV[@age > 21 and g:matches(./@name, 'jo.{2}|JO.{2}')]/@age   
 ==>32
