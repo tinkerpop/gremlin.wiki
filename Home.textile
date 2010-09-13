@@ -25,7 +25,7 @@ Gremlin is a graph-based programming language. The documentation herein will pro
     **** Editing Vertex and Edge Properties
     **** Adding Vertices and Edges
 # Graph Framework Connectors
-  ** [[The General Graph API]]
+  ** [[The General Graph Model]]
   ** Neo4j Graph Database
   ** Sesame SAIL Quad Store
   **** [[Modeling RDF as a Property Graph]]
