@@ -132,8 +132,7 @@ bc. script xpath_string
 
 Here is an example script file called @example.grm@.
 
-bc. #this is a comment
-$i := 10
+bc. $i := 10
 repeat 10
   $i := $i + 1
   end
