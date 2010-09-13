@@ -34,8 +34,11 @@
 {background:#ddd}. | show all the properties and edges (for vertices) and vertices (for edges) | @$e/*@ |
 
 |_. statement |_. example |
+{background:#ddd}. | comment | @# this is a comment@ |
+| xpath | @././.@ |
 {background:#ddd}. | assign | @$i := ././.@ |
 | if/else | @if ././.@ |
 {background:#ddd}. | foreach | @foreach $i in ././.@ |
 | repeat | @repeat 25@ |
 {background:#ddd}. | while | @while ././.@ |
+| script | @script ././.@ |
