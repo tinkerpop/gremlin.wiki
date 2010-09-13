@@ -4,7 +4,7 @@ This section provides a list of the people that have contributed in some way to 
 # "Peter Neubauer":http://www.linkedin.com/in/neubauer -- aided in the design and the evangelizing of Gremlin.
 # "Pavel Yaskevich":http://github.com/xedin -- aided in the development of user defined functions in Gremlin.
 # "Joshua Shinavier":http://fortytwo.net -- provided initial conceptual support for Gremlin.
-# "Ketrina Yim":http://csillustrated.berkeley.edu -- designed the Gremlin logo
+# "Ketrina Yim":http://csillustrated.berkeley.edu -- designed the Gremlin logo.
 
 Please review Gremlin's "pom.xml":http://github.com/tinkerpop/gremlin/blob/master/pom.xml. Gremlin would not be possible without the work done by others to create these useful packages.
 
