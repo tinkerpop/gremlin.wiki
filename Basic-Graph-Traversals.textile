@@ -1,6 +1,6 @@
 Gremlin serves as a host language to "XPath 1.0":http://www.w3.org/TR/xpath. Gremlin wraps XPath with language constructs that make it "Turing-complete":http://en.wikipedia.org/wiki/Turing_completeness as well as oriented towards graph traversals. XPath is generalized from its intended use for traversing a document object model (tree structure). Gremlin applies XPath to graphs with an arbitrary topology. This section will present basic graph traversals by way of examples on the simple property graph diagrammed below.
 
-!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/graph-example-1.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1.jpg!
 
 In Gremlin, there exists a root list. This list can be a singleton. For example, assume a root list with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation. More specifically, XPath notation. For example, the current root is identified with the following expression.
 
@@ -23,7 +23,7 @@ bc. gremlin> ./outE/inV
 
 It is important to note that in Gremlin, vertices are adjacent to edges and edges are adjacent to vertices. The reason for this will become apparent later when making use of element properties in path expressions. The reserved terms for denoting adjacency selection are @outE@, @inE@, @bothE@, @outV@, @inV@, and @bothV@. The components of a property graph are diagrammed in the example sub-graph below.
 
-!http://github.com/tinkerpop/gremlin/raw/master/trunk/doc/images/graph-model.jpg!
+!http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-model.jpg!
 
 The process of traversing a graph, in this manner, can continue indefinitely (granted, if there are loops in the graph).
 
