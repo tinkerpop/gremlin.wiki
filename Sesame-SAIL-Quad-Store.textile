@@ -17,6 +17,8 @@ Any of these stores can be manipulated with Gremlin through their SAIL interface
   ** @boolean sail:add-ns(graph, string, string)@
   ** @boolean sail:remove-ns(graph, string)@
   ** @map sail:get-ns(graph)@
+  ** @string sail:ns(graph, string)@
+  ** @string sail:prefix(graph, string)@
   ** @boolean sail:load(graph, string, string, string?)@
 
 h2(#sail_functions). Sail Functions
@@ -70,6 +72,28 @@ bc. gremlin> sail:get-ns($g)
 ==>xsd=http://www.w3.org/2001/XMLSchema#
 ==>owl=http://www.w3.org/2002/07/owl#
 ==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+
+h3. Namespace @string sail:ns(graph, string)@
+
+This function will expand a prefixed URI to its full namespace form. This only works for those prefix/namespace pairs that are registered with the graph.
+
+bc. gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+==>true
+gremlin> sail:ns($g, 'tg:marko')
+==>http://tinkerpop.com#marko
+gremlin> sail:ns($g, 'xx:test')
+==>xx:test
+
+h3. Prefix @string sail:prefix(graph, string)@
+
+This function will prefix the provided URI. This only works for those prefix/namespace pairs that are registered with the graph.
+
+bc. gremlin> sail:add-ns($g, 'tg', 'http://tinkerpop.com#')
+==>true
+gremlin> sail:prefix($g, 'http://tinkerpop.com#marko')
+==>tg:marko
+gremlin> sail:prefix($g, 'http://unknown.com#marko')  
+==>http://unknown.com#marko
 
 h3. Load @boolean sail:load(graph, string, string, string?)@
 
