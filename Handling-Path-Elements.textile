@@ -12,9 +12,9 @@ Lets find all the vertices connected to the Dark Star vertex. However, for the s
 bc. gremlin> count(./outE/inV)
 ==>36.0
 
-The collection of vertices adjacent to the Dark Star vertex does not contain duplicates. This can be demonstrated by the following example. This example uses the @g:set()@ function to create a non-duplicate set of the results of the path expression.
+The collection of vertices adjacent to the Dark Star vertex does not contain duplicates. This can be demonstrated by the following example. This example uses the @g:dedup()@ function to create a non-duplicate list of the results of the path expression.
 
-bc. gremlin> count(g:set(./outE/inV))               
+bc. gremlin> count(g:dedup(./outE/inV))               
 ==>36.0
 
 Now, lets find all the vertices adjacent to those vertices adjacent to the Dark Star vertex.
@@ -24,7 +24,7 @@ bc. gremlin> count(./outE/inV/outE/inV)
 
 This result has duplicates. For one, there are only 809 vertices in the graph. Lets call the first collection of adjacent vertices to Dark Star collection @A@. Lets call the second collection of adjacent vertices to collection @A@ collection @B@. With respects to the 1629 vertices returned in the previous example (collection @B@), what happened is that the out-edges emanating from @A@ point to many of the same vertices. Thus, @B@ repeats vertices. How many unique vertices are there in @B@?
 
-bc. gremlin> count(g:set(./outE/inV/outE/inV))
+bc. gremlin> count(g:dedup(./outE/inV/outE/inV))
 ==>271.0
 
 Its possible to ensure no duplicates using @( )@ grouping.
@@ -41,11 +41,11 @@ gremlin> count((./outE/inV/outE/inV)/outE/inV)
 gremlin> count(((./outE/inV/outE/inV)/outE/inV)/.)
 ==>412.0
 
-Here is the same resulting behavior using @g:set()@.
+Here is the same resulting behavior using @g:dedup()@.
 
 bc. gremlin> count(./outE/inV/outE/inV/outE/inV)
 ==>70307.0
-gremlin> count(g:set(./outE/inV/outE/inV)/outE/inV)
+gremlin> count(g:dedup(./outE/inV/outE/inV)/outE/inV)
 ==>7203.0
-gremlin> count(g:set(./outE/inV/outE/inV/outE/inV))
+gremlin> count(g:dedup(./outE/inV/outE/inV/outE/inV))
 ==>412.0
