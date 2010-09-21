@@ -49,6 +49,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Modeling RDF as a Property Graph]]
     **** [[SPARQL vs. Gremlin]]
     **** [[Specific Sail Connectors]]
+      ****** [[LinkedData Sail]]
   ** FileSystem Graph
   ** [[Working with JUNG Algorithms]]
   ** [[Adding a Graph Framework to Gremlin]]
