@@ -2,18 +2,18 @@
 
 The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data":http://linkeddata.org/ Web.[2] Of particular interest to this section are those URIs on the Web of Data that are Linked Data URIs. A Linked Data URI is a URI that can be resolved in order to retrieve RDF data that pertains to that URI. In many cases, what is returned is the RDF statements (triples or quads) in which that URI is the subject or object. Thus, by resolving a Linked Data URI, more URIs are returned and in effect can be resolved as well. This process of resolving Linked Data URIs is the process of walking the Web of Data.
 
-The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData SAIL developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com. LinkedData SAIL was originally developed to work with the functional language "Ripple":http://ripple.googlecode.com, but is generally useful for creating a SAIL representation of the Web of Data.[3] To recap, SAIL is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/ (see [[Sesame SAIL Quad Store]]). LinkedData SAIL is a particular implementation of the SAIL interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through SAIL, it is possible to process the Web of Data.
+The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData Sail developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com. LinkedData Sail was originally developed to work with the functional language "Ripple":http://ripple.googlecode.com, but is generally useful for creating a Sail representation of the Web of Data.[3] To recap, Sail is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/ (see [[Sesame Sail Quad Store]]). LinkedData Sail is a particular implementation of the Sail interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through Sail, it is possible to process the Web of Data.
 
-# "LinkedData SAIL Functions":#lds_functions
+# "LinkedData Sail Functions":#lds_functions
   ** @graph lds:open(graph?)@
-# "The Mechanics of the LinkedData SAIL":#mechanics
+# "The Mechanics of the LinkedData Sail":#mechanics
 # "A Recommendation Algorithm over DBPedia":#recommendation
 
-h2(#lds_functions). LinkedData SAIL Functions
+h2(#lds_functions). LinkedData Sail Functions
 
 h3. Open @graph lds:open(graph?)@
 
-This function opens a LinkedData SAIL connection to the Web of Data. If no graph parameter is provided, then a new MemoryStore repository is created as the local cache. If a graph parameter is provided, then that graph must be a SailGraph and that is used as the local cache for the LinkedData SAIL.
+This function opens a LinkedData Sail connection to the Web of Data. If no graph parameter is provided, then a new MemoryStore repository is created as the local cache. If a graph parameter is provided, then that graph must be a SailGraph and that is used as the local cache for the LinkedData Sail.
 
 bc. gremlin> $_g := lds:open()
 ==>sailgraph[linkeddatasail]
@@ -23,9 +23,9 @@ bc. gremlin> $_g := sail:open('/tmp/native')
 gremlin> $_g := lds:open($_g)                                         
 ==>sailgraph[linkeddatasail]
 
-h2(#mechanics). The Mechanics of the LinkedData SAIL 
+h2(#mechanics). The Mechanics of the LinkedData Sail 
 
-In order to understand how Gremlin works over the Web of Data, it is important to understand the LinkedData SAIL. This explanation will come by way of examples. First lets open up a LinkedData SAIL connection.
+In order to understand how Gremlin works over the Web of Data, it is important to understand the LinkedData Sail. This explanation will come by way of examples. First lets open up a LinkedData Sail connection.
 
 bc. gremlin> $_g := lds:open()
 ==>sailgraph[linkeddatasail]
@@ -88,7 +88,7 @@ h2(#recommendation). A Recommendation Algorithm over DBPedia
 
 "DBPedia":http://dbpedia.org/ is an RDF representation of the popular "Wikipedia":http://www.wikipedia.org/ encyclopedia. For every Wikipedia entry, there is a corresponding DBPedia LinkedData URI. For example, here is the Wikipedia entry for the Grateful Dead "http://en.wikipedia.org/wiki/Grateful_Dead":http://en.wikipedia.org/wiki/Grateful_Dead. Next, here is the corresponding DBPedia entry "http://dbpedia.org/resource/Grateful_Dead":http://dbpedia.org/resource/Grateful_Dead. In general, by simply replacing @http://**.wikipedia.org/wiki/@ with @http://dbpedia.org/resource/@, you can find the RDF data associated with any particular Wikipedia entry.
 
-In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets create a LinkedData SAIL and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
+In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets create a LinkedData Sail and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
 
 bc. gremlin> $_g := lds:open()                                 
 ==>sailgraph[linkeddatasail]
