@@ -1,4 +1,4 @@
-The Neo4j Graph Database provides an implementation of the OpenRDF Sail interface. You can access this implementation through Gremlin with the following Neo4j Sail functions. Please see [[Sesame Sail Quad Store]] for other Sail-based functions that you can use with Neo4j Sail.
+"Blueprints":http://blueprints.tinkerpop.com provides implementations of various Sails. Below are a list and the respective Gremlin functions to interact with those Sail graphs.
 
 # "Linked Data Sail Functions":#linkeddatasail_functions
 # "MemoryStore and NativeStore Sail Functions":#memorynativestoresail_functions
