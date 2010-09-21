@@ -86,7 +86,7 @@ bc. gremlin> $m := g:map('key1',g:list(1,2), 'key2', g:list(3,4))
 gremlin> $m/@key1 
 ==>1
 ==>2
-gremlin> $m/@key1[0][1]
+gremlin> $m/@key1[1]
 ==>2
 
 Finally, it is possible to use maps within maps.
