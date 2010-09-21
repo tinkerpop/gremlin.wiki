@@ -719,9 +719,9 @@ gremlin> g:from-json($a)/@key1
 ==>1
 ==>{key0=123}
 ==>3
-gremlin> g:from-json($a)/@key1[0][2]
+gremlin> g:from-json($a)/@key1[2]
 ==>3
-gremlin> g:from-json($a)/@key1[0][1]/@key0 
+gremlin> g:from-json($a)/@key1[1]/@key0 
 ==>123
 gremlin> g:to-json(g:from-json($a))
 ==>{"key2":"marko","key1":[1,{"key0":123},3]}
