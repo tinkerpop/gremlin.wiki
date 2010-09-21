@@ -4,24 +4,8 @@ The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Oth
 
 The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData Sail developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com. LinkedData Sail was originally developed to work with the functional language "Ripple":http://ripple.googlecode.com, but is generally useful for creating a Sail representation of the Web of Data.[3] To recap, Sail is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/ (see [[Sesame Sail Quad Store]]). LinkedData Sail is a particular implementation of the Sail interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through Sail, it is possible to process the Web of Data.
 
-# "LinkedData Sail Functions":#lds_functions
-  ** @graph lds:open(graph?)@
 # "The Mechanics of the LinkedData Sail":#mechanics
 # "A Recommendation Algorithm over DBPedia":#recommendation
-
-h2(#lds_functions). LinkedData Sail Functions
-
-h3. Open @graph lds:open(graph?)@
-
-This function opens a LinkedData Sail connection to the Web of Data. If no graph parameter is provided, then a new MemoryStore repository is created as the local cache. If a graph parameter is provided, then that graph must be a SailGraph and that is used as the local cache for the LinkedData Sail.
-
-bc. gremlin> $_g := lds:open()
-==>sailgraph[linkeddatasail]
-
-bc. gremlin> $_g := sail:open('/tmp/native')                             
-==>sailgraph[nativestore]
-gremlin> $_g := lds:open($_g)                                         
-==>sailgraph[linkeddatasail]
 
 h2(#mechanics). The Mechanics of the LinkedData Sail 
 
