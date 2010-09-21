@@ -37,13 +37,13 @@ Statements can only have a single property. Namely, the named graph property (@n
 
 h2(#working_rdf). Working with Named Graph RDF
 
-This section will demonstrate some examples of how to work with a SAIL-based graph in Gremlin. Note that beyond the [[Gremlin function library]], SAIL graphs have a collection of SAIL-specific functions. These functions are presented in the section entitled [[Sesame SAIL Quad Store]]. All the examples in this section are run against a SAIL "MemoryStore":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html#d0e705. The sub-sections of this section of documentation are itemized below.
+This section will demonstrate some examples of how to work with a Sail-based graph in Gremlin. Note that beyond the [[Gremlin function library]], Sail graphs have a collection of Sail-specific functions. These functions are presented in the section entitled [[Sesame Sail Quad Store]]. All the examples in this section are run against a Sail "MemoryStore":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html#d0e705. The sub-sections of this section of documentation are itemized below.
 
-# "Opening a SAIL-Based Graph and Loading RDF Data":#open_graph
+# "Opening a Sail-Based Graph and Loading RDF Data":#open_graph
 # "Handling Literal-Based Vertices and their Properties":#literal_vertices
 # "Handling the Named Graph Component of an Edge":#named_graphs
 
-h3(#open_graph). Opening a SAIL-Based Graph and Loading RDF Data
+h3(#open_graph). Opening a Sail-Based Graph and Loading RDF Data
 
 Creating a MemoryStore-based property graph is easy.
 
@@ -64,7 +64,7 @@ By registering a namespace, its possible to use the abbreviate form.
 bc. gremlin> g:id-v('tg:1')
 ==>v[http://tinkerpop.com#1]
 
-There is something important to notice here. A new MemoryStore-based property graph was created and then it was possible to get a vertex from that graph. However, there is no data in the property graph as it was just created. This is possible because RDF does not have a notion of vertices as RDF is more edge/statement based. Thus, in theory, the number of vertices in a newly created SAIL property graph is infinite, while the number of edges is 0.
+There is something important to notice here. A new MemoryStore-based property graph was created and then it was possible to get a vertex from that graph. However, there is no data in the property graph as it was just created. This is possible because RDF does not have a notion of vertices as RDF is more edge/statement based. Thus, in theory, the number of vertices in a newly created Sail property graph is infinite, while the number of edges is 0.
 
 bc. gremlin> $_ := g:id-v('tg:1')
 ==>v[http://tinkerpop.com#1]
@@ -91,7 +91,7 @@ bc. <http://tinkerpop.com#1> <http://tinkerpop.com#knows> <http://tinkerpop.com#
 <http://tinkerpop.com#6> <http://tinkerpop.com#name> "peter"^^<http://www.w3.org/2001/XMLSchema#string> .
 <http://tinkerpop.com#6> <http://tinkerpop.com#age> "35"^^<http://www.w3.org/2001/XMLSchema#int> .
 
-First load the file into the graph and then notice how the vertex @tg:1@ now has a set of outgoing edges. Again, there is an infinite number of vertices in a SAIL-based RDF graph.
+First load the file into the graph and then notice how the vertex @tg:1@ now has a set of outgoing edges. Again, there is an infinite number of vertices in a Sail-based RDF graph.
 
 bc. gremlin> sail:load('data/graph-example-1.ntriple', 'n-triples')
 ==>true
