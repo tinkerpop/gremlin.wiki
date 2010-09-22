@@ -10,7 +10,7 @@ bc. <repository>
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlivich.png!
 
-h3. Version 0.5 (Gremlivich -- NOT OFFICIALLY RELEASED YET)
+h3. Version 0.5 (Gremlivich -- September 22, 2010)
 
 bc. <dependency>
   <groupId>com.tinkerpop</groupId>
@@ -18,8 +18,7 @@ bc. <dependency>
   <version>0.5-SNAPSHOT</version>
 </dependency>
 
-Gremlin 0.5 JavaDocs
-
+Gremlin 0.5 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.5/api/
 * A complete redesign and implementation of the Gremlin compiler
 ** Compiler written using "ANTLR 3.2":http://www.antlr.org/
 ** Virtual machine written using "Pipes 0.1":http://pipes.tinkerpop.com and "JSR 223":http://jcp.org/en/jsr/detail?id=223.
@@ -46,13 +45,16 @@ Gremlin 0.5 JavaDocs
 ** Supports integer (1), long (1l), float (1.0), double (1.0d) as different number types
 * Print streams can be dynamically set in @GremlinScriptContext@
 * @true()@, @false()@, and @null()@ are now keywords--@true@, @false@, @null@
-* String concatenation is supported with the + operation
+* String concatenation is supported with the @+@ operation
 * Range filter support through @[1..10]@ type syntax
 * Index of lists starts at 0 instead of 1 as in Gremlin 0.2.2
 * Test cases now provide performance statistics
 * Removed the 'show all aspects' * step (i.e. @./outE/inV/*@)
 * Allow for the use of assignment and other operations within a path (e.g. @./outE/inV[g:p($x := .)@]
 * Provided support for OrientDB graph database (main body of work in "Blueprints":http://blueprints.tinkerpop.com)
+* Update to dependency inclusions
+** Distribution includes all supported graph databases in Blueprints (@gremlin-*-standalone.jar@)
+** Dependency provide @<scope>provided</scope>@
 
 ==<hr/>==
 
