@@ -4,8 +4,6 @@ Gremlin is a graph-based programming language. The documentation herein will pro
 
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users. Finally, if you are a Gremlin user, please add to the [[Gremlin in the Wild]] wiki page with your specific Gremlin uses cases.
 
-*IMPORTANT NOTICE*: Gremlin 0.5 will be released soon. Gremlin 0.5 boasts a complete re-write of the compiler/virtual machine. The new version is orders of magnitude faster than Gremlin 0.2.2 on certain types of operations. Moreover, its completely lazy, and thus, memory efficient with respect to large graph computations. Please feel free to @git pull@ and use the current alpha compiler/vm.
-
 ==<hr/>==
 # [[The Benefits of Gremlin]]
   ** [[Related Material]]
