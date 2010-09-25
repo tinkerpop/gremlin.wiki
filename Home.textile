@@ -56,7 +56,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Acknowledgments]]
   ** [[Release Notes]]
 
-*ABOVE IS GUARANTEED GREMLIN 0.5 COMPLIANT*
+*BELOW IS CURRENTLY NOT GREMLIN 0.5 COMPLIANT*
 
  * [[User Defined Paths]]
     * [[Modeling Undirected and Unlabeled Graphs]]
