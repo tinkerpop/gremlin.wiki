@@ -158,7 +158,7 @@ bc. gremlin> step friend_name
   ./outE[@label='knows']/inV/@name
   end
 ==>true
-gremlin> gremlin> ./friend_name
+gremlin> ./friend_name
 ==>vadas
 ==>josh
 
