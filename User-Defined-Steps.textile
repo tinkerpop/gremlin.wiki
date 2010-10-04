@@ -30,7 +30,13 @@ Given the graph diagrammed in [[Defining a Property Graph]], we can determine th
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-example-1.jpg!
 
-bc. gremlin> .
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0]
+gremlin> g:load('data/graph-example-1.xml')
+==>true
+gremlin> $_ := g:id-v(1)
+==>v[1]
+gremlin> .
 ==>v[1]
 gremlin> ./co-developer
 ==>v[4]
