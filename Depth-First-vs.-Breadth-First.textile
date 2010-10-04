@@ -26,3 +26,21 @@ vertex @1@ is passed to step @outE@ which yields three outgoing edges (see [[Def
 
 h2(#breadth). Breadth-First Traversal
 
+In a breadth-first traversal, all results for each step of the process are gathered before the next step is evaluated. The equivalent breadth-first traversal for the previous co-created expression is as follows.
+
+bc. ./outE[@label='created']/gather[0]/inV/gather[0]/inE[@label='created']/gather[0]/outV/gather[0]
+
+The @gather@ step is used to aggregate all the results of a step into a list. Given that gather exhausts all the objects of the previous step and emits a list, @[0]@ is used to unroll that list and pass it to the next step.
+
+With @gather@, the generated list can be analyzed by a step and determined which part of the path to continue along. For example.
+
+bc. gremlin> step print
+	   g:print('processing: ' + .)
+	   .
+	   end
+==>true
+gremlin> ./outE/gather/print/inV
+processing: [e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
+==>v[2]
+==>v[3]
+==>v[4]
