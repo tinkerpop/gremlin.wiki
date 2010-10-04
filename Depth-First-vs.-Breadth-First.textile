@@ -19,7 +19,7 @@ gremlin> $_ := g:id-v(1)
 
 The following "co-created" expression is a depth-first expression.
 
-gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV
+bc. gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV
 ==>v[1]
 ==>v[4]
 ==>v[6]
