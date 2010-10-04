@@ -29,6 +29,7 @@ In the expression above, vertex @1@ is passed to step @outE@ which yields three 
 h2(#breadth). Breadth-First Traversal
 
 !http://upload.wikimedia.org/wikipedia/commons/4/46/Animated_BFS.gif!
+[ *Note*: Image linked to from "original webpage":http://en.wikipedia.org/wiki/Breadth-first_search ]
 
 In a breadth-first traversal, all results for each step of the process are gathered before the next step is evaluated. The equivalent breadth-first traversal for the previous "co-created" expression is as follows.
 
