@@ -44,3 +44,5 @@ processing: [e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
 ==>v[2]
 ==>v[3]
 ==>v[4]
+
+Note, with breadth-first search being controlled by the @gather@ step, its possible to intermix the use of depth- and breath-first traversing in a single path expression. In other words, its not necessary to gather all results from the previous step at every step.
