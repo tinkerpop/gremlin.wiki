@@ -3,8 +3,8 @@ Gremlin is a relatively simple language that makes use of an "XPath-like":http:/
 h3. Gremlin Grammar
 
 bc. statement ::= simple_statement | compound_statement
-simple_statement ::= comment | gpath | assignment | script
-compound_statement ::= if/else | repeat | while | foreach | func
+simple_statement ::= comment | gpath | assignment | include | script
+compound_statement ::= if/else | repeat | while | foreach | func | step
 variable ::= '$' ('_' | [a..z] | [A..Z]) ([a..z] | [A..Z] | [0..9] | '_' | '-' | '.' )*
 
 The remaining sections will define the the the various statements presented above as production rules and with examples. Note that a @gpath_?@ denotes that an @gpath@ statement must be provided that returns a value of type @?@.
@@ -17,7 +17,7 @@ The remaining sections will define the the the various statements presented abov
 # "While":#while
 # "Foreach":#foreach
 # "Function":#function
-# "Path":#path
+# "Path":#Step
 # "Include":#include
 # "Script":#script
 
@@ -146,15 +146,15 @@ bc. gremlin> func ex:hello($name)
 gremlin> ex:hello('pavel')
 ==>hello pavel
 
-h3(#path). Path
+h3(#step). Step
 
-The @path@ statement is used to define paths in Gremlin. The generic structure of the statement is below.
+The @step@ statement is used to define steps in Gremlin. The generic structure of the statement is below.
 
-bc. path string
+bc. step string
   statement*
   end
 
-bc. gremlin> path friend_name
+bc. gremlin> step friend_name
   ./outE[@label='knows']/inV/@name
   end
 ==>true
