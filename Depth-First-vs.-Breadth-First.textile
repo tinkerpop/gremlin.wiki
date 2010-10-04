@@ -1,7 +1,7 @@
 !http://www.cse.unsw.edu.au/~billw/Justsearch1.gif!
 [ *Note*: Image linked to from "original webpage":http://www.cse.unsw.edu.au/~billw/Justsearch.html ]
 
-"Depth-first traverse":http://en.wikipedia.org/wiki/Depth-first_search traverses down an entire path as specified by a path expression before turning to the next legal path. On the other hand "breadth-first traverse":http://en.wikipedia.org/wiki/Breadth-first_search traverses legal paths "in parallel," where at each step, all legal steps are computed before moving onto the next step of the path. Gremlin provides support for both types of traversals.
+"Depth-first traverse":http://en.wikipedia.org/wiki/Depth-first_search traverses down an entire path as specified by a path expression before turning to the next legal path. On the other hand "breadth-first traverse":http://en.wikipedia.org/wiki/Breadth-first_search traverses legal paths "in parallel," where at each step, all legal objects are computed before moving onto the next step of the path. Gremlin provides support for both types of traversals.
 
 * "Depth-First Traversal":#depth
 * "Breadth-First Traversal":#breadth
