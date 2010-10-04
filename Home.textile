@@ -21,6 +21,8 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Defining a More Complex Property Graph]]
   ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
+  ** Gremlin Step Library
+    **** [[User Defined Paths]]
   ** [[Path Object]]
   ** [[Path Functions]]
   ** [[Handling Lists, Sets, and Maps]]
@@ -58,7 +60,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 *BELOW IS CURRENTLY NOT GREMLIN 0.5 COMPLIANT*
 
- * [[User Defined Paths]]
     * [[Modeling Undirected and Unlabeled Graphs]]
     * [[PageRank]]
     * [[Handling Probability Distributions]]
