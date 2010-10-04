@@ -17,7 +17,7 @@ The remaining sections will define the the the various statements presented abov
 # "While":#while
 # "Foreach":#foreach
 # "Function":#function
-# "Path":#Step
+# "Step":#step
 # "Include":#include
 # "Script":#script
 
