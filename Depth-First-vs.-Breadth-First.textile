@@ -1,11 +1,14 @@
-"Depth-first traverse":http://en.wikipedia.org/wiki/Depth-first_search is concerned with traversing down an entire path as specified by a path expression before turning to the next legal path. On the other hand "breadth-first traverse":http://en.wikipedia.org/wiki/Breadth-first_search is concerned with traversing legal paths in parallel where at each step, all legal steps can are computed before moving onto the next step of the path. Gremlin provides support for both types of traversals.
+!http://www.cse.unsw.edu.au/~billw/Justsearch1.gif!
+[*Note*: Image linked to from "original webpage":http://www.cse.unsw.edu.au/~billw/Justsearch.html]
+
+"Depth-first traverse":http://en.wikipedia.org/wiki/Depth-first_search traverses down an entire path as specified by a path expression before turning to the next legal path. On the other hand "breadth-first traverse":http://en.wikipedia.org/wiki/Breadth-first_search traverses legal paths "in parallel," where at each step, all legal steps are computed before moving onto the next step of the path. Gremlin provides support for both types of traversals.
 
 * "Depth-First Traversal":#depth
 * "Breadth-First Traversal":#breadth
 
 h2(#depth). Depth-First Traversal
 
-Gremlin is naturally a depth-first traversal language. Any typical path expression that is evaluate with occur in a depth-first manner. For example:
+Gremlin is naturally a depth-first traversal language/engine. Typical path expression (as used in this documentation) evaluate in a depth-first manner. For example, given the "set up" code:
 
 bc.  gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
@@ -13,26 +16,27 @@ gremlin> g:load('data/graph-example-1.xml')
 ==>true
 gremlin> $_ := g:id-v(1)
 ==>v[1]
+
+The following "co-created" expression is a depth-first expression.
+
 gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV
 ==>v[1]
 ==>v[4]
 ==>v[6]
 
-In the expression
-
-bc. ./outE[@label='created']/inV/inE[@label='created']/outV
-
-vertex @1@ is passed to step @outE@ which yields three outgoing edges (see [[Defining a Property Graph]] for diagram of graph). The first of these outgoing edges is then passed into @inV@ which produces one vertex (vertex @3@). That one vertex is then passed to @inE@ which yields three edges. The first of those three edges it then passed two @outV@ which yields back vertex @1@. At which point, the path expression is complete for the full depth of the expression. The evaluate then goes onto the remaining two edges created from the first @outE@ and the process continues until all legal branches of the path expression have been evaluated.
+In the expression above, vertex @1@ is passed to step @outE@ which yields three outgoing edges (see [[Defining a Property Graph]] for diagram of graph). The first of these outgoing edges is then passed into the label filter. It is a "created" edge, so it then goes to the next step @inV@ which produces one vertex (vertex @3@). That one vertex is then passed to @inE@ which yields three edges. The first edge is passed to the label filter. It is a "created" edge so it is passed to @outV@ which yields vertex @1@. At which point, the path expression is complete for the full depth of the expression. Thus, @v[1]@ is returned first by the evaluator. The evaluator then goes onto the remaining two edges created from the first @outE@ and the process continues until all legal branches of the path expression have been evaluated.
 
 h2(#breadth). Breadth-First Traversal
 
-In a breadth-first traversal, all results for each step of the process are gathered before the next step is evaluated. The equivalent breadth-first traversal for the previous co-created expression is as follows.
+!http://upload.wikimedia.org/wikipedia/commons/4/46/Animated_BFS.gif!
+
+In a breadth-first traversal, all results for each step of the process are gathered before the next step is evaluated. The equivalent breadth-first traversal for the previous "co-created" expression is as follows.
 
 bc. ./outE[@label='created']/gather[0]/inV/gather[0]/inE[@label='created']/gather[0]/outV/gather[0]
 
-The @gather@ step is used to aggregate all the results of a step into a list. Given that gather exhausts all the objects of the previous step and emits a list, @[0]@ is used to unroll that list and pass it to the next step.
+The @gather@ step is used to aggregate all the results of the previous step into a list. Given that @gather@ exhausts all the objects of the previous step and emits a list, @[0]@ is used to unroll that list and pass it to the next step.
 
-With @gather@, the generated list can be analyzed by a step and determined which part of the path to continue along. For example.
+With @gather@, the generated list can be analyzed by a step to determine some desired property that is a function of all current objects in the breadth of the path. For example.
 
 bc. gremlin> step print
 	   g:print('processing: ' + .)
@@ -45,4 +49,4 @@ processing: [e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
 ==>v[3]
 ==>v[4]
 
-Note, with breadth-first search being controlled by the @gather@ step, its possible to intermix the use of depth- and breath-first traversing in a single path expression. In other words, its not necessary to gather all results from the previous step at every step.
+Note that with breadth-first traverse being controlled by the @gather@ step, its possible to intermix the use of depth- and breath-first traversing in a single path expression. In other words, its not necessary to gather all results from the previous step at every step. In fact, its only necessary when all objects of a particular part of the path expression are needed in a computation.
