@@ -1,11 +1,11 @@
-Gremlin provides the ability for a user to define their own path definitions natively in Gremlin or in Java. This is very useful when wishing to work with your low-level graph data at a higher level of abstract.  This section will discuss how to write your own path definitions and demonstrate how they are useful for making your Gremlin code more concise and more self-explanatory.
+Gremlin provides the ability for a user to define their own step definitions natively in Gremlin or in Java. This is very useful when wishing to work with your low-level graph data at a higher level of abstraction.  This section will discuss how to write your own step definitions and demonstrate how they are useful for making your Gremlin code more concise and more self-explanatory.
 
-# "Defining a Path in Gremlin":#definegremlin
-# "Defining a Path in Java":#definejava
+# "Defining a Step in Gremlin":#definegremlin
+# "Defining a Step in Java":#definejava
 
-h2(#definegremlin). Defining a Path in Gremlin
+h2(#definegremlin). Defining a Step in Gremlin
 
-Gremlin comes with a collection of built-in path definitions. These are itemized below.
+Gremlin comes with a collection of built-in step definitions. A few of these are itemized below.
 
 * @V@: the vertices in a graph.
 * @E@: the edges in a graph.
@@ -13,17 +13,16 @@ Gremlin comes with a collection of built-in path definitions. These are itemized
 * @outE@: the outgoing edges from a vertex.
 * @inV@: the incoming/head vertex of an edge.
 * @outV@: the outgoing/tail vertex of an edge.
-* @@...@: a selector for a property of a map or element.
 
-It is possible for developers to create their own path definitions. The grammar for defining a path is as follows.
+It is possible for developers to create their own step definitions. The grammar for defining a step is as follows.
 
-bc. path string
+bc. step string
   statement*
   end
 
-The @string@ component is the name of the path and the @statement*@ body the algorithm to execute when this path is used in an expression. In many ways, a path definition looks like a function. However, unlike a function, it has no arguments. In fact, it only takes one argument and that argument is the current path context object @.@ (see [[Path Context Objects]]). The variable @$_@ is automatically set  when the path definition is executed. Below is an example @path@.
+The @string@ component is the name of the step and the @statement*@ body the algorithm to execute when this step is used in an expression. In many ways, a step definition looks like a function. However, unlike a function, it has no arguments. In fact, it only takes one argument and that argument is the current step object @.@. Below is an example @step@.
 
-bc. path co-developer
+bc. step co-developer
   ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
   end
 
@@ -37,7 +36,7 @@ gremlin> ./co-developer
 ==>v[4]
 ==>v[6]
 
-Realize that this path definition can be used like any other path definition.
+Realize that this step definition can be used like any other step definition.
 
 bc. gremlin> ./co-developer/@name
 ==>josh
@@ -45,7 +44,7 @@ bc. gremlin> ./co-developer/@name
 
 From the above, we know that the co-developers of vertex @1@ (marko) are named josh and peter.
 
-What path definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
+What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
 bc. ./outE[@label='created']/inV/inE[@label='created']/outV[g:except($_)]
 
@@ -53,53 +52,33 @@ you can work at the more semantically natural level of
 
 bc. ./co-developer
 
-h2(#definejava). Defining a Path in Java
+h2(#definejava). Defining a Step in Java
 
-It is also possible to define paths in Java and then load the paths into the Gremlin evaluator using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating paths and path libraries: @Path@ and @Paths@ (both are in the package @com.tinkerpop.gremlin.paths@). Here is the previous @co-developer@ path written in Java. Note that the parameter to the @invoke@ method is the current path object being evaluated (see [[Path Context Objects]]).
+It is also possible to define steps in Java and then load the paths into the Gremlin engine using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating steps libraries: @Pipe@, @Step@, @Steps@ (both are in the package @com.tinkerpop.gremlin.compiler.steps@). Here is the previous @co-developer@ path written in Java.
 
-bc. public class CoDeveloperPath implements Path {
-   public List invoke(Object root) {
-      if(null != root && root instanceof Vertex) {
-         List<Vertex> projects = new ArrayList<Vertex>();
-         for(Edge edge : ((Vertex)root).getOutEdges()) {
-             if(edge.getLabel().equals("created")) {
-                projects.add(edge.getInVertex());    
-             }
-         }
-         List<Vertex> coDevelopers = new ArrayList<Vertex>();
-         for(Vertex project : projects) {
-             for(Edge edge : project.getInEdges()) {
-                if(edge.getLabel().equals("created") && edge.getOutVertex() != root) {
-                    coDevelopers.add(edge.getOutVertex());       
-                }
-             }            
-         }
-         return coDevelopers;
-      } else {
-         return null;
-      }   
-   }
-   public String getName() {
-      return "co-developer";
-   }
+bc. public class CoDeveloperPipe extends AbstractPipe<Vertex,Vertex> {
+    public Vertex processNextStarts() {
+      Vertex vertex = this.starts.next();
+      ...
+    }
 }
 
 If the @root@ parameter is not the type expected by the path definition, simply return @null@. Do not throw an exception like one would for a function definition (see [[User Defined Functions]]). If the path does not yield results, then @null@ is the result. Now create a path library for the previously defined path and for any other paths you wish to define.
 
-bc. public class ExamplePaths extends PathLibrary {
-   public ExamplePaths() {
-      this.addPath(new CoDeveloperPath());
-      // add as many paths to this library as you want
+bc. public class ExampleSteps extends AbstractStepLibrary {
+   public ExampleSteps() {
+      this.add(new Step("co-developer", CoDeveloperPath.class, null));
+      // add as many steps to this library as you want
    }
 }
 
 Make sure that these classes are in your Java classpath. If so, you can now include this newly created library in Gremlin.
 
-bc. gremlin> include 'com.example.ExamplePaths'
+bc. gremlin> include 'com.example.ExampleSteps'
 gremlin> .
 ==>v[1]
 gremlin> ./co-developer
 ==>v[4]
 ==>v[6]
 
-A useful file is @.gremlinrc@ (recommended by "Ian Holsman":http://twitter.com/IanHolsman). Feel free to add common @include@, function definitions, path definitions, and variable definitions to this file. It will allow you to bypass always executing these behaviors when the Gremlin evaluator loads -- an auto-import of sorts.
+A useful file is @.gremlinrc@ (recommended by "Ian Holsman":http://twitter.com/IanHolsman). Feel free to add common @include@, function definitions, step definitions, and variable definitions to this file. It will allow you to bypass always executing these behaviors when the Gremlin evaluator loads -- an auto-import of sorts.
