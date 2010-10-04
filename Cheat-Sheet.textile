@@ -1,4 +1,4 @@
-|_. object |_. property |_. description |_. example |
+|_. object |_. step |_. description |_. example |
 {background:#ddd}. | graph | @V@ | the vertex iterator of the graph | @$g/V@ |
 | graph | @E@ | the edge iterator of the graph | @$g/E@ |
 {background:#ddd}. | vertex/edge | @@id@ | the identifier of the element | @$v/@@@id@ |
@@ -44,6 +44,6 @@
 | repeat | @repeat 25@ |
 {background:#ddd}. | while | @while $i < 25@ |
 | function | @func ns:name($variable)@ |
-{background:#ddd}. | path | @path name@ |
+{background:#ddd}. | step | @step name@ |
 | include | @include 'com.ex.Functions'@ |
 {background:#ddd}. | script | @script 'script.grm'@ |
