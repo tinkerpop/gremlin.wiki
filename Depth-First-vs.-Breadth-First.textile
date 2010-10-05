@@ -24,7 +24,16 @@ bc. gremlin> ./outE[@label='created']/inV/inE[@label='created']/outV
 ==>v[4]
 ==>v[6]
 
-In the expression above, vertex @1@ is passed to step @outE@ which yields three outgoing edges (see [[Defining a Property Graph]] for diagram of graph). The first of these outgoing edges is then passed into the label filter. It is a "created" edge, so it then goes to the next step @inV@ which produces one vertex (vertex @3@). That one vertex is then passed to @inE@ which yields three edges. The first edge is passed to the label filter. It is a "created" edge so it is passed to @outV@ which yields vertex @1@. At which point, the path expression is complete for the full depth of the expression. Thus, @v[1]@ is returned first by the evaluator. The evaluator then goes onto the remaining two edges created from the first @outE@ and the process continues until all legal branches of the path expression have been evaluated.
+In the expression above, the following occurs in the Gremlin evaluator (see [[Defining a Property Graph]] for diagram of graph).
+
+# Vertex @1@ is passed to step @outE@ which yields three outgoing edges.
+# The first of these outgoing edges is then passed into the label filter and goes through since its a @created@ edge.
+# The edge then goes to the next step @inV@ which produces vertex @3@.
+# Vertex @3@ is then passed to @inE@ which yields three edges. 
+# The first edge is passed to the label filter and passes through because its a @created@ edge.
+# The edge is passed to @outV@ which yields vertex @1@.
+
+At this point, the path expression is complete for the full *depth* of the expression (thus, depth-first). The evaluator then goes onto the remaining two edges created from the first @outE@ and the process continues until all legal branches of the path expression have been evaluated.
 
 h2(#breadth). Breadth-First Traversal
 
@@ -50,4 +59,4 @@ processing: [e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
 ==>v[3]
 ==>v[4]
 
-Note that with breadth-first traverse being controlled by the @gather@ step, its possible to intermix the use of depth- and breath-first traversing in a single path expression. In other words, its not necessary to gather all results from the previous step at every step. In fact, its only necessary when all objects of a particular part of the path expression are needed in a computation.
+Note that with breadth-first traverse being controlled by the @gather@ step, its possible to intermix the use of depth- and breadth-first traversing in a single path expression. In other words, its not necessary to gather all results from the previous step at every step. In fact, its only necessary when all objects of a particular part of the path expression are needed in a computation.
