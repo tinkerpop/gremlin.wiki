@@ -37,30 +37,34 @@ bc. gremlin> $v/bothE
 ==>e[3][1-related->0]
 ==>e[2][0-related->1]
 
-In many cases this is not an issue, but for such computations as vertex "degree":http://en.wikipedia.org/wiki/Degree_%28graph_theory%29 or "random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs, these repeated directed edges should be ignored. Lets define a path that will create an undirected edge set of a vertex.
+In many cases this is not an issue, but for such computations as vertex "degree":http://en.wikipedia.org/wiki/Degree_%28graph_theory%29 or "random walks":http://en.wikipedia.org/wiki/Random_walk#Random_walk_on_graphs, these repeated directed edges should be ignored. Lets define a step that will create an undirected edge set of a vertex.
 
-bc. path unE
+bc. step unE
   $l := g:list()
-  foreach $e in ./outE
-    $add := true()
+  foreach $e in ./bothE
+    $add := true
     foreach $f in $l
       if ($e/@label = $f/@label) and ($e/inV = $f/outV) and ($e/outV = $f/inV)
-        $add := false()
+        $add := false
         end
       end
     if $add
-      $l := g:list($l, $e)
-      end
+      if g:count($l) = 0
+        $l := g:flatten(g:list($l, $e))
+      else
+        $l := g:list($e)
+        end
     end
+  end
   $l
   end
 
 In this path, only edges that do not share the same label and tail and head vertices are returned.
 
 bc. gremlin> $v/unE
-==>e[2][0-related->1]
-gremlin> count($v/unE)
-==>1.0
+==>e[3][1-related->0]
+gremlin> g:count($v/unE)
+==>1
 
 Thus, the degree of this vertex is 1 as @e[3][1-related->0]@ and @e[2][0-related->1]@ are considered the same edge. Again, they are considered the same because edge directionality should not be used as a determinant of uniqueness. There are many variations to this idea. In short, its important to define what one means when two edges of opposing directionality are "the same." For example, does edge label, edge properties, etc. matter? This is up to the developer.
 
@@ -81,19 +85,23 @@ gremlin> g:add-e($v,'related-1',$u)
 gremlin> g:add-e($v,'related-2',$u)
 ==>e[3][0-related-2->1]
 
-Lets define a path to view a graph from an unlabeled perspective. This path is called @srOutE@ for "single-relational outgoing edges."
+Lets define a step to view a graph from an unlabeled perspective. This path is called @srOutE@ for "single-relational outgoing edges."
 
-bc. path srOutE 
+bc. step srOutE 
   $l := g:list()
   foreach $e in ./outE
-    $add := true()
+    $add := true
     foreach $f in $l
       if ($e/inV = $f/inV) and ($e/outV = $f/outV)
-        $add := false()
+        $add := false
         end
       end
     if $add
-      $l := g:list($l, $e)
+      if g:count($l) = 0
+        $l := g:list($e)
+      else
+        $l := g:flatten(g:list($l, $e))
+        end
       end
     end
   $l
