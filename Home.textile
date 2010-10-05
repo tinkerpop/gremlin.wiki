@@ -35,7 +35,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
   ** Modeling Other Graph Structures
-    **** Modeling Conceptual Graphs
+    **** [[Modeling Undirected and Unlabeled Graphs]]
     **** [[Modeling HyperGraphs]]
     **** Modeling Nested Graphs
   ** [[Graph Grammars and Automata]]
@@ -61,7 +61,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 *BELOW IS CURRENTLY NOT GREMLIN 0.5 COMPLIANT*
 
-    * [[Modeling Undirected and Unlabeled Graphs]]
     * [[PageRank]]
     * [[Handling Probability Distributions]]
 
