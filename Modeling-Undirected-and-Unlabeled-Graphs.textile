@@ -1,4 +1,4 @@
-Gremlin was designed to work in concert with the property graph model provided by "Blueprints":http://blueprints.tinkerpop.com. In graph theoretic terms, a property graph can be seen as a *directed, labeled, attributed multi-graph*. This is a very powerful modeling construct as it can be used to model various other graph structures by simply constraining certain aspects from making themselves apparent. This section will discuss how to model common "undirected":http://en.wikipedia.org/wiki/Graph_%28mathematics%29#Undirected_graph and unlabeled graphs in Gremlin and thus, using property graphs.
+Gremlin was designed to work in concert with the property graph model provided by "Blueprints":http://blueprints.tinkerpop.com. In graph theoretic terms, a property graph can be seen as a *directed, labeled, attributed multi-graph*. This is a powerful modeling construct as it can be used to model various other graph structures by simply constraining certain aspects from making themselves apparent (see "Graph Morphisms":http://github.com/tinkerpop/blueprints/wiki/Graph-Morphisms). This section will discuss how to model common "undirected":http://en.wikipedia.org/wiki/Graph_%28mathematics%29#Undirected_graph and unlabeled graphs in Gremlin and thus, using property graphs.
 
 # "Undirected Graphs":#undirected
 # "Unlabeled Graphs":#unlabeled
@@ -49,12 +49,8 @@ bc. step unE
         end
       end
     if $add
-      if g:count($l) = 0
-        $l := g:flatten(g:list($l, $e))
-      else
-        $l := g:list($e)
-        end
-    end
+      $l := g:append($l, $e)
+      end
   end
   $l
   end
@@ -97,11 +93,7 @@ bc. step srOutE
         end
       end
     if $add
-      if g:count($l) = 0
-        $l := g:list($e)
-      else
-        $l := g:flatten(g:list($l, $e))
-        end
+      $l := g:append($l, $e)
       end
     end
   $l
