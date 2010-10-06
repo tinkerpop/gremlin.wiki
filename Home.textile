@@ -42,6 +42,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   **** [[Graph Rewriting]]
   **** [[Grammar-Based Random Walkers]]
       ****** [[Spreading Activation]]
+      ****** [[PageRank]]
 # Graph Framework Connectors
   ** [[TinkerGraph]]
   ** [[Neo4j Graph Database]]
@@ -61,7 +62,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 *BELOW IS CURRENTLY NOT GREMLIN 0.5 COMPLIANT*
 
-    * [[PageRank]]
     * [[Handling Probability Distributions]]
 
 ==<hr/>==
