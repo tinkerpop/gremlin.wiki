@@ -24,6 +24,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:start-tx()@
   ** @boolean g:stop-tx(string)@
 # "Iterable, Map, Edge Functions":#ime_functions
+  ** @iterable g:append(iterable, object+)@
   ** @set g:dedup(object+)@
   ** @set g:difference(object, object+)@
   ** @boolean g:except(object)@ [*path*]
@@ -285,6 +286,16 @@ h3. Stop Transaction @boolean g:stop-tx(string)@
 This function will stop a transaction. This function can not be executed if automatic transactions is set to @true@. The string argument states whether the transactions was successful/commit (@success@) or unsuccessful/rollback (@failure@).
 
 h2(#ime_functions). Iterable, Map, Element Functions
+
+h3. Append @iterable g:append(iterable, object+)@
+
+This function appends an object to a list or set.
+
+bc. gremlin> g:append(g:list(1,2),3,4)
+==>1
+==>2
+==>3
+==>4
 
 h3. Deduplicate @set g:dedup(object+)@
 
