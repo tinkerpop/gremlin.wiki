@@ -10,12 +10,13 @@
 {background:#ddd}. | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
 | edge | @@label@| the label of the edge | @$e/@@@label@ |
 {background:#ddd}. | object | @gather@ | collect all objects up to that step | @./outE/gather@ |
+ | object | @gather@ | unroll all objects in the iterable at that step | @./outE/scatter@ |
 |_. rdf graphs |
-| rdf literal vertex | @@lang@| the language of the literal | @$v/@@@lang@ |
-{background:#ddd}. | rdf literal vertex | @@type@| the data type of the literal | @$v/@@@type@ |
-| rdf literal vertex | @@value@| the typecasted value of the literal | @$v/@@@value@ |
-{background:#ddd}. | rdf vertex | @@kind@| whether the vertex is a uri, literal, or bnode | @$v/@@@ng@ |
-| rdf edge | @@ng@| the named graph of the edge | @$e/@@@ng@ |
+{background:#ddd}. | rdf literal vertex | @@lang@| the language of the literal | @$v/@@@lang@ |
+| rdf literal vertex | @@type@| the data type of the literal | @$v/@@@type@ |
+{background:#ddd}. | rdf literal vertex | @@value@| the typecasted value of the literal | @$v/@@@value@ |
+| rdf vertex | @@kind@| whether the vertex is a uri, literal, or bnode | @$v/@@@ng@ |
+{background:#ddd}. | rdf edge | @@ng@| the named graph of the edge | @$e/@@@ng@ |
 
 
 |_. operation |_. example ||_. operation |_. example |
