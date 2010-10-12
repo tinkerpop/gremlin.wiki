@@ -4,39 +4,55 @@ Many graph representations make use of "weighted edges":http://en.wikipedia.org/
 * If vertices represent neurons and edges represent synaptic connections, then a weight on the edges can denote connection strength.
 * If vertices represent documents and edges represent if a document was read after another document, then a weight on the edges can denote the number of times that this transition occurred.
 
-Weights can either be in the space of naturals or in the space of reals. Either way, its possible to transform a collection of weights into a "probability distribution":http://en.wikipedia.org/wiki/Probability_distribution and then randomly select one of the weights based on that probability distribution. For example, suppose the following list of numbers.
+Weights can either be in the space of naturals or in the space of reals. Either way, its possible to transform a collection of weights into a "probability distribution":http://en.wikipedia.org/wiki/Probability_distribution and then randomly select one of the weights based on that distribution. For example, suppose the following list of numbers.
 
 bc. 12, 54, 87, 13, 1, 0
 
 Given this list of numbers, you can form a probability distribution by dividing each number by the total sum of the numbers. Which, in this case, is @167@. Lets implement the algorithm to create a probability distribution in Gremlin.
 
 bc. gremlin> $x := g:list(12,54,87,13,1,0)
-==>12.0
-==>54.0
-==>87.0
-==>13.0
-==>1.0
-==>0.0
+==>12
+==>54
+==>87
+==>13
+==>1
+==>0
 gremlin> foreach $y in $x               
-           g:print($y,'--',$y div sum($x)) 
+           g:print($y,'--',$y div g:sum($x)) 
            end
-12.0--0.0718562874251497
-54.0--0.32335329341317365
-87.0--0.5209580838323353
-13.0--0.07784431137724551
-1.0--0.005988023952095809
-0.0--0.0
-==>true
+12--0.0718562874251497
+54--0.32335329341317365
+87--0.5209580838323353
+13--0.07784431137724551
+1--0.005988023952095809
+0--0.0
 
-As you can see, the probability distribution created is highest for @87@ (as this is the largest number in the list). 
+As you can see, the probability distribution created is highest for @87@ (as this is the largest number in the list).  Lets say we want to select the index of one of these numbers based on this distribution. Then a step can be constructed as such.
 
-The [[Gremlin function library]] comes with a useful function for dealing with probability distributions. This function is @number prob(list?)@. With it, we can select an index into a list of numbers that is biased by the probability distribution formed over the list of numbers.
+bc. step prob
+  $total := g:sum(.)
+  $sum := 0
+  $return := null
+  $counter := 0
+  foreach $x in .
+    $sum := $sum + ($x div $total) 
+    if $return = null and g:rand-real() <= $sum
+      $return := $counter
+    end
+    $counter := $counter + 1
+  end
+  $return
+end
 
-bc. gremlin> g:prob($x)
+bc. gremlin> $x/gather/prob
+==>2
+gremlin> $x/gather/prob
+==>1
+gremlin> $x/gather/prob
 ==>3
-gremlin> g:prob($x)
-==>3
-gremlin> g:prob($x)
+gremlin> $x/gather/prob
+==>2
+gremlin> $x/gather/prob
 ==>2
 
 Thus, using this returned index, we can select a number from the list. Again, biased by the probability distribution over the list.
