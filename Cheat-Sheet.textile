@@ -10,7 +10,7 @@
 {background:#ddd}. | edge | @bothV@ | both incoming and outgoing vertices of the edge | @$e/bothV@ |
 | edge | @@label@| the label of the edge | @$e/@@@label@ |
 {background:#ddd}. | object | @gather@ | collect all objects up to that step | @./outE/gather@ |
-| object | @gather@ | unroll all objects in the iterable at that step | @./outE/scatter@ |
+| object | @scatter@ | unroll all objects in the iterable at that step | @./outE/scatter@ |
 |_. rdf graphs |
 {background:#ddd}. | rdf literal vertex | @@lang@| the language of the literal | @$v/@@@lang@ |
 | rdf literal vertex | @@type@| the data type of the literal | @$v/@@@type@ |
