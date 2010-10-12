@@ -18,6 +18,15 @@ bc. <dependency>
   <version>0.6-SNAPSHOT</version>
 </dependency>
 
+Gremlin 0.6 JavaDocs
+
+* A rework of the user-defined step model
+** Renamed the concept of "path" to "step"
+** Users can now define computations in steps
+** Added @gather@ step to allow for the easy implementation breadth-first traversals
+* Added @gather@ and @scatter@ steps to allow for aggregation and unrolling of objects within a path
+* Added @g:append()@ function to concatenate objects to an iterable (e.g. list, set)
+
 ==<hr/>==
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlivich.png!
@@ -31,6 +40,7 @@ bc. <dependency>
 </dependency>
 
 Gremlin 0.5 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.5/api/
+
 * A complete redesign and implementation of the Gremlin compiler
 ** Compiler written using "ANTLR 3.2":http://www.antlr.org/
 ** Virtual machine written using "Pipes 0.1":http://pipes.tinkerpop.com and "JSR 223":http://jcp.org/en/jsr/detail?id=223.
