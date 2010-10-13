@@ -31,7 +31,8 @@ h2(#definejava). Defining a Function in Java
 
 It is also possible to define functions in Java and then load the functions into the Gremlin evaluator using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating functions and function libraries: @Function@ and @Functions@ (both are in the package @com.tinkerpop.gremlin.compiler.functions@). Here is the previous @pow@ function written in Java.
 
-bc. public class PowerFunction extends AbstractFunction<Number> {
+```java
+public class PowerFunction extends AbstractFunction<Number> {
     public Atom<Number> compute(final List<Operation> arguments, final GremlinScriptContext context) throws RuntimeException {
         if(arguments.size != 2)
           throw new RuntimeException(this.createUnsupportedArgumentMessage("Requires to numbers"));
@@ -43,10 +44,12 @@ bc. public class PowerFunction extends AbstractFunction<Number> {
         return "pow";
     }
 }
+```
 
 Be sure to use @AbstractFunction.createUnsupportedArgumentMessage()@ to throw unsupported argument exceptions. This will ensure that user defined functions have a similar look and feel to core Gremlin functions. Next create a  function library to hold your new functions (and any other functions you create).
 
-bc. public class ExampleFunctions extends AbstractFunctions {
+```java
+public class ExampleFunctions extends AbstractFunctions {
     public ExampleFunctions() {
         functions.add(new PowerFunction());
     }
@@ -54,6 +57,7 @@ bc. public class ExampleFunctions extends AbstractFunctions {
         return "ex";
     }
 }
+```
 
 Make sure your newly created classes are in your class path. Now you can use your newly defined Java functions in Gremlin.
 
