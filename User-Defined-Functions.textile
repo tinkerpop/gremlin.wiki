@@ -35,7 +35,7 @@ It is also possible to define functions in Java and then load the functions into
 public class PowerFunction extends AbstractFunction<Number> {
     public Atom<Number> compute(final List<Operation> arguments, final GremlinScriptContext context) throws RuntimeException {
         if(arguments.size != 2)
-          throw new RuntimeException(this.createUnsupportedArgumentMessage("Requires to numbers"));
+          throw new RuntimeException(this.createUnsupportedArgumentMessage("Requires two numbers"));
         Double a = ((Number)arguments.get(0).compute().getValue()).doubleValue();
         Double b = ((Number)arguments.get(1).compute().getValue()).doubleValue();
         return Atom<Double>(Math.pow(a,b))
