@@ -14,4 +14,5 @@ h3. Open @graph tg:open()@
 This function creates a new TinkerGraph instance in memory.
 
 bc. gremlin> tg:open()
-==>tinkergraph[vertices:0]
+==>tinkergraph[vertices:0 edges:0]
+
