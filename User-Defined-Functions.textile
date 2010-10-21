@@ -2,7 +2,6 @@ It is possible for users to define their own custom functions in Gremlin and in 
 
 # "Defining a Function in Gremlin":#definegremlin
 # "Defining a Function in Java":#definejava
-# "Function Scope":#scope
 
 h2(#definegremlin). Defining a Function in Gremlin
 
@@ -16,7 +15,7 @@ bc. gremlin> func ex:pow($value, $power)
     $result
   end
 
-What is returned by this function definition is @true@.[1] However, what is returned by the function when it is evaluated is the last result computed within the function body. Thus, for @ex:pow(number, number)@, the final call to @$result * $value@ is returned.
+What is returned by this function definition is @true@.[1] However, what is returned by the function when it is evaluated is the last result computed within the function body (or the value of a @return@ statement if used). Thus, for @ex:pow(number, number)@, the final call to @$result * $value@ is returned.
 
 Now that we have defined @ex:pow(number, number)@, we can use it like any other function in Gremlin.
 
@@ -69,24 +68,5 @@ gremlin> ex:pow(2,3)
 There are a few benefits to writing your functions in Java. For one, you get access to the @GremlinScriptContext@ which allows you access to other aspects of the Gremlin virtual machine which gives you access to functions, paths, and variables. In short, you get more flexibility when defining functions in Java. The downside is that it requires much more effort and time to create Java-based functions over native Gremlin-based functions. Be sure to review @FunctionHelper@ for useful methods.
 
 Finally, a useful file is @.gremlinrc@ (recommended by "Ian Holsman":http://twitter.com/IanHolsman). Feel free to add common @include@, function definitions, path definitions, and variable definitions to this file. It will allow you to bypass always executing these behaviors when the Gremlin evaluator loads -- an auto-import of sorts.
-
-h2(#scope). Function Scope
-
-In Gremlin, its possible to define a function within a function. For example:
-
-bc. gremlin> func ex:mult($x, $y)
-    func ex:sum($x, $y)
-      $x + $y
-    end
-    $result := 0
-    repeat $y
-      $result := ex:sum($result, $x)
-    end
-    $result
-  end
-gremlin> ex:mult(2,8)
-==>16.0
-
-To be continued...
 
 fn1. Future work in this area will provide direct support functions as first class citizens in Gremlin. In this model, @function@ will be added to the Gremlin type system.
