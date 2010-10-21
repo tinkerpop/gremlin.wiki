@@ -5,7 +5,7 @@ It is possible for users to define their own custom functions in Gremlin and in 
 
 h2(#definegremlin). Defining a Function in Gremlin
 
-Defining a function in Gremlin is relatively straightforward. Lets demonstrate with simple example function that raises a provided numeric value to a provided numeric power.
+Defining a function in Gremlin is relatively straightforward. Lets demonstrate with a simple example function that raises a provided numeric value to a provided numeric power.
 
 bc. gremlin> func ex:pow($value, $power)
     $result := 1
