@@ -18,14 +18,6 @@ bc. <dependency>
   <version>0.6-SNAPSHOT</version>
 </dependency>
 
-Gremlin 0.6 JavaDocs
-
-* A rework of the user-defined step model
-** Renamed the concept of "path" to "step"
-** Users can now define computations in steps
-* Added @gather@ and @scatter@ steps to allow for aggregation and unrolling of objects within a path
-* Added @g:append()@ function to concatenate objects to an iterable (e.g. list, set)
-
 ==<hr/>==
 
 !http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlivich.png!
