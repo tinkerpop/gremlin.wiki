@@ -1,14 +1,14 @@
-A graph automata can be used to recognize paths (i.e. words) in a graph. If from a particular root element there are many paths that satisfy the automata, then there can be a combinatorial explosion as all such legal paths through the graph are taken. To control such branching, a random walk can be used. Moreover, in the long-run behavior of the repeated or parallel application of automata that recognize the same language, the results of a non-random implementation emerges.
+A graph automata can be used to recognize paths (i.e. words) in a graph. If from a particular root element there are many paths that satisfy the automaton, then there can be a combinatorial explosion as all such legal paths through the graph are taken. To control such branching, a random walk can be used. Moreover, in the long-run behavior of the repeated or parallel application of automata that recognize the same language, the results of a non-random implementation emerges through convergence.
 
-h2. An Automata to Recognize Co-Developers
+h2. An Automaton to Recognize Co-Developers
 
-Lets define an automata that will recognize a "co-developer" relationship in a property graph. In plain English, a co-developer relationship exists between two people if both people worked on the same software project. An automata to recognize this type of relationship in the alphabet of the loosely described in [[Defining a Property Graph]] would use the following path expression.
+Lets define an automaton that will recognize a "co-developer" relationship in a property graph. In plain English, a co-developer relationship exists between two people if both people worked on the same software project. An automaton to recognize this type of relationship in the alphabet of the loosely described in [[Defining a Property Graph]] would use the following path expression.
 
 bc. path co-developer
   ./outE[@label='created']/inV/inE[@label='created']/outV
   end
 
-Given the simple graph diagrammed in [[Defining a Property Graph]], if the root vertex of the automata is vertex 1 (i.e. @marko@)  and @co-developer@ is defined as above, then the automata will start from vertex @1@ and arrive at the sink vertices @4@, @5@, and @1@ by way of the intermediate vertex @3@ ("Linked Process":http://linkedprocess.org). Thus, three legal paths exist. This path can be seen as an "abstract" (non-terminal) relational -- a new definition of adjacency.  In other words, @co-developer@ is generated from the concepts of @created@.
+Given the simple graph diagrammed in [[Defining a Property Graph]], if the root vertex of the automaton is vertex 1 (i.e. @marko@)  and @co-developer@ is defined as above, then the automaton will start from vertex @1@ and arrive at the sink vertices @4@, @5@, and @1@ by way of the intermediate vertex @3@ ("Linked Process":http://linkedprocess.org). Thus, three legal paths exist. This path can be seen as an "abstract" (non-terminal) relation -- a new definition of adjacency.  In other words, @co-developer@ is generated from the concepts of @created@.
 
 bc. gremlin> $_g := tg:open()
 ==>tinkergraph[vertices:0]
@@ -53,7 +53,7 @@ gremlin> $_last/@name
 
 If the set of source vertices were the entire set of vertices in the graph, then the result of the traversal would be a new set of edges in the graph denoted @co-developer@. In this way, its possible to generate a new graph from the information contained in the original graph (see [[Graph Rewriting]]). This is the principle of inferring more complicate relations from simpler relations.[1]
 
-By defining an automata to recognize "co-developer" relationships, you are defining the type of traversal that is legal for a graph automata to take in the graph. Gremlin is suited for expressing such automata. Moreover, in order to sample particular regions of a graph, this automata can randomly select solutions and as such, are known as a grammar-based random walker.[2]
+By defining an automaton to recognize "co-developer" relationships, you are defining the type of traversal that is legal for a graph automaton to take in the graph. Gremlin is suited for expressing such automaton. Moreover, in order to sample particular regions of a graph, this automaton can randomly select solutions and as such, are known as a grammar-based random walker.[2]
 
 h2. Random Walk Automata on Property Graphs
 
