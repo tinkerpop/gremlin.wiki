@@ -7,7 +7,7 @@ simple_statement ::= comment | gpath | assignment | include | script
 compound_statement ::= if/else | repeat | while | foreach | func | step
 variable ::= '$' ('_' | [a..z] | [A..Z]) ([a..z] | [A..Z] | [0..9] | '_' | '-' | '.' )*
 
-The remaining sections will define the the the various statements presented above as production rules and with examples. Note that a @gpath_?@ denotes that an @gpath@ statement must be provided that returns a value of type @?@.
+The remaining sections will define the various statements presented above as production rules and with examples. Note that a @gpath_?@ denotes that an @gpath@ statement must be provided that returns a value of type @?@.
 
 # "Comment":#comment
 # "GPath":#gpath
