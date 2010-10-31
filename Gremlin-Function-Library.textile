@@ -16,7 +16,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @edge g:id-e(graph?, object)@
   ** @vertex g:id-v(graph?, object)@
   ** @null g:idx-all(graph?, boolean)@
-  ** @list g:key-v(graph?, string, object)@
+  ** @iterable g:key-v(graph?, string, object)@
   ** @boolean g:load(graph?, string)@
   ** @null g:remove-idx(graph?, string)@
   ** @null g:remove-ve(graph?, element)@
@@ -214,9 +214,9 @@ gremlin> $v/@name := 'marko'
 gremlin> g:key-v('name','marko')
 ==>v[1]
 
-h3. Key Vertex @list g:key-v(graph?, string, object)@
+h3. Key Vertex @iterable g:key-v(graph?, string, object)@
 
-This function retrieves the list of vertices from a graph's index based on their properties as identified by the key/value arguments. 
+This function retrieves the iterable of vertices from a graph's index based on their properties as identified by the key/value arguments. 
 
 bc. gremlin> g:key-v('lang', 'java') 
 ==>v[3]
