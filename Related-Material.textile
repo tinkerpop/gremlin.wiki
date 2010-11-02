@@ -5,9 +5,11 @@ Gremlin was created after years of research into analyzing multi-relational grap
 
 h2(#articles). Articles
 
+Rodriguez, M.A., Neubauer, P., "A Path Algebra for Multi-Relational Graphs":http://arxiv.org/abs/1011.0390, in review, November 2010.
+
 Rodriguez M.A., Shinavier, J., "Exposing Multi-Relational Networks to Single-Relational Network Analysis Algorithms":http://arxiv.org/abs/0806.2274, Journal of Informetrics, volume 4, number 1, pages 29-41, ISSN:1751-1577, Elsevier, doi:10.1016/j.joi.2009.06.004, LA-UR-08-03931, December 2009.
 
-Rodriguez, M.A., Neubauer, P., "The Graph Traversal Pattern":http://arxiv.org/abs/1004.1001, AT&Ti and NeoTechnology Technical Report, April 2010.
+Rodriguez, M.A., Neubauer, P., "The Graph Traversal Pattern":http://arxiv.org/abs/1004.1001, in review, April 2010.
 
 Rodriguez, M.A., Neubauer, P., "Constructions from Dots and Lines":http://arxiv.org/abs/1006.2361, Bulletin of the American Society for Information Science and Technology, American Society for Information Science and Technology, volume 36, number 6, pages 35-41, ISSN:1550-8366, August 2010.
 
