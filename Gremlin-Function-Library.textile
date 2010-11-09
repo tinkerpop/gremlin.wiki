@@ -25,7 +25,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @null g:remove-ve(graph?, element)@
   ** @boolean g:save(graph?, string)@
   ** @set g:show-aidx-keys(graph?, string)@
-  ** @set g:show-idx(graph?)@
+  ** @list g:show-idx(graph?)@
   ** @boolean g:start-tx()@
   ** @boolean g:stop-tx(string)@
 # "Iterable, Map, Edge Functions":#ime_functions
@@ -115,9 +115,10 @@ h3. Add Automatic Index Key @null g:add-aidx-key(graph?, string, string)@
 This function adds a property key to an automatic index. Once this key is specified, all vertices (or edges) that are added to this index will be automatically index according to that property.
 
 bc. gremlin> g:show-idx()
-==>edges
-==>vertices
-gremlin> g:show-aidx-keys('vertices')
+==>[vertices, vertex, auto]
+==>[edges, edge, auto]
+gremlin> g:type(g:show-aidx-keys('vertices'))
+==>null
 gremlin> g:add-aidx-key('vertices','name')
 gremlin> g:add-aidx-key('vertices','location')
 gremlin> g:show-aidx-keys('vertices')         
@@ -144,13 +145,13 @@ h3. Add Index @null g:add-idx(graph?, string, string, string)@
 This function adds a new index to an indexable graph. The first string argument is the name of the index. The second  is the class type which is either "vertex" or "edge," and the final argument is the index type which is either "auto" or "manual."
 
 bc. gremlin> g:show-idx()                         
-==>edges
-==>vertices
+==>[vertices, vertex, auto]
+==>[edges, edge, auto]
 gremlin> g:add-idx('people','vertex','manual')
 gremlin> g:show-idx()                         
-==>edges
-==>vertices
-==>people
+==>[vertices, vertex, auto]
+==>[edges, edge, auto]
+==>[people, vertex, manual]
 
 h3. Add Vertex @vertex g:add-v(graph?, object?)@
 
@@ -189,13 +190,13 @@ h3. Drop Index @null g:drop-idx(graph?, string)@
 This function drops a named index.
 
 bc. gremlin> g:show-idx()                         
-==>edges
-==>vertices
-==>people
+==>[vertices, vertex, auto]
+==>[edges, edge, auto]
+==>[people, vertex, manual]
 gremlin> g:drop-idx('people')                 
 gremlin> g:show-idx()        
-==>edges
-==>vertices
+==>[vertices, vertex, auto]
+==>[edges, edge, auto]
 
 h3. Get Transaction Mode @string g:get-tx-mode(graph?)@
 
@@ -303,9 +304,15 @@ gremlin> g:add-aidx-key('edges',null)
 gremlin> g:type(g:show-aidx-keys('edges'))
 ==>null
 
-h3. Show Indices @set g:show-idx(graph?)@
+h3. Show Indices @list g:show-idx(graph?)@
 
-This function displays all the indices associated with the graph 
+This function displays all the indices associated with the graph. A list of lists is returned. The first object of the list is the index name, the second is the index class, and the final is the index type.
+
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0 edges:0]
+gremlin> g:show-idx()
+==>[vertices, vertex, auto]
+==>[edges, edge, auto]
 
 h3. Start Transaction @null g:start-tx()@
 
