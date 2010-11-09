@@ -838,7 +838,7 @@ gremlin> g:type(1+1.2)
 gremlin> g:type(./outE[0])
 ==>edge
 
-h3. Unassign @null g:unassign(variable | list | map | element, object?)@
+h3. Unassign @object g:unassign(variable | list | map | element, object?)@
 
 This function deallocates memory for a provided variable, list, map, or element. If the variable references a list, map, or element, then the second argument serves as a key or index.
 
