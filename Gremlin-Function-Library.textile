@@ -860,6 +860,3 @@ gremlin> $x
 h3. Version @string g:version()@
 
 This function returns version information pertaining to the running Gremlin instance.
-
-bc. gremlin> g:version()
-==>Gremlin 0.5
