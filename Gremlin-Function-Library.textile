@@ -110,6 +110,20 @@ h2(#graph_functions). Graph Functions
 
 All graph functions require a graph on which to operate. The argument graph for any graph function can be provided or not. If the graph argument is not provided, then the graph object is assumed to be stored at the reserved variable @$_g@. Please see [[Handling Graphs]] for more information on the reserved working graph variable @$_g@. The examples provided below will demonstrate the respective graph functions with a graph argument provided.
 
+h3. Add Automatic Index Key @null g:add-aidx-key(graph?, string, string)@
+
+This function adds a property key to an automatic index. Once this key is specified, all vertices (or edges) that are added to this index will be automatically index according to that property.
+
+bc. gremlin> g:show-idx()
+==>edges
+==>vertices
+gremlin> g:show-aidx-keys('vertices')
+gremlin> g:add-aidx-key('vertices','name')
+gremlin> g:add-aidx-key('vertices','location')
+gremlin> g:show-aidx-keys('vertices')         
+==>location
+==>name
+
 h3. Add Edge @edge g:add-e(graph?, object?, vertex, string, vertex)@
 
 This function adds an edge to the provided graph. If an object is provided, that object is attempted to be used as the id of the edge. If that object is a map, then the map is used to provide the properties to the edge, where the key @id@ is used as the identifier for the edge (if possible).
@@ -125,31 +139,18 @@ gremlin> $e := g:add-e(g:map('weight',0.123),$v1,'realized',$v2)
 gremlin> $e/@weight
 ==>0.123
 
-h3. Add Index @null g:add-idx(graph?, string)@
+h3. Add Index @null g:add-idx(graph?, string, string, string)@
 
-This function adds a key to be used for indexing elements in the graph.
+This function adds a new index to an indexable graph. The first string argument is the name of the index. The second  is the class type which is either "vertex" or "edge," and the final argument is the index type which is either "auto" or "manual."
 
-bc. gremlin> g:idx-all(false)
-gremlin> $v := g:add-v(1) 
-==>v[1]
-gremlin> $v/@name := 'marko'
-==>marko
-gremlin> $v/@age := 29      
-==>29
-gremlin> g:key-v('name', 'marko')
-gremlin> g:add-idx('name')
-gremlin> $v/@name := 'marko'       
-==>marko
-gremlin> g:key-v('name', 'marko')
-==>v[1]
-gremlin> g:key-v('age', '29')    
-gremlin> g:list('other','age')[g:add-idx(.)]
-==>other
-==>age
-gremlin> $v/@age := 29 
-==>29.0
-gremlin> g:key-v('age', 29)                 
-==>v[1]
+bc. gremlin> g:show-idx()                         
+==>edges
+==>vertices
+gremlin> g:add-idx('people','vertex','manual')
+gremlin> g:show-idx()                         
+==>edges
+==>vertices
+==>people
 
 h3. Add Vertex @vertex g:add-v(graph?, object?)@
 
@@ -183,6 +184,19 @@ This function shuts down a graph instance. For in-memory graphs like TinkerGraph
 bc. gremlin> g:close()                    
 ==>true
 
+h3. Drop Index @null g:drop-idx(graph?, string)@
+
+This function drops a named index.
+
+bc. gremlin> g:show-idx()                         
+==>edges
+==>vertices
+==>people
+gremlin> g:drop-idx('people')                 
+gremlin> g:show-idx()        
+==>edges
+==>vertices
+
 h3. Get Transaction Mode @string g:get-tx-mode(graph?)@
 
 This function returns "automatic" or "manual" depending on the transaction mode of the graph.
@@ -201,37 +215,30 @@ This function retrieves a vertex from a graph based on its provided object id.
 bc. gremlin> g:id-v(1)
 ==>v[1]
 
-h3. Index All @null g:idx-all(graph?, boolean)@
+h3. Key Edge @iterable g:key-e(graph?, string?, string, object)@
 
-This function will (or will not) index all properties for the those properties created after the evaluation of this function.
+This function retrieves edges from a graph's named index based on their properties as identified by the key/value arguments. The second argument is the name of the index and defaults to the generic "edges" automatic index.
 
 bc. gremlin> $_g := tg:open()
-==>tinkergraph[vertices:0]
-gremlin> g:idx-all(false)
-gremlin> $v := g:add-v(1)
-==>v[1]
-gremlin> $v/@name := 'marko'
-==>marko
-gremlin> g:key-v('name','marko')
-gremlin> g:idx-all(true)
-gremlin> $v/@name := 'marko'    
-==>marko
-gremlin> g:key-v('name','marko')
-==>v[1]
+==>tinkergraph[vertices:0 edges:0]
+gremlin> $e := g:add-e(g:add-v(),'knows',g:add-v())
+==>e[4][2-knows->3]
+gremlin> $e/@location := 'santa fe'
+==>santa fe
+gremlin> g:key-e('location','santa fe')
+==>e[4][2-knows->3]
 
-h3. Key Vertex @iterable g:key-v(graph?, string, object)@
+h3. Key Vertex @iterable g:key-v(graph?, string? string, object)@
 
-This function retrieves the iterable of vertices from a graph's index based on their properties as identified by the key/value arguments. 
+This function retrieves vertices from a graph's named index based on their properties as identified by the key/value arguments. The second argument is the name of the index and defaults to the generic "vertices" automatic index.
 
-bc. gremlin> g:key-v('lang', 'java') 
+bc. gremlin> $_g := tg:open()
+==>tinkergraph[vertices:0 edges:0]
+gremlin> g:load('data/graph-example-1.xml')
+==>true
+gremlin> g:key-v('lang', 'java') 
 ==>v[3]
 ==>v[5]
-gremlin> $e := g:add-e($_last[0], 'imports', $_last[1])
-==>e[0][3-imports->5]
-gremlin> $e/@import_type := 'package'
-==>package
-gremlin> g:key-v('import_type', 'package')
-==>e[0][3-imports->5]
 
 h3. Load @boolean g:load(graph?, string)@
 
@@ -244,9 +251,14 @@ gremlin> g:load('data/graph-example-1.xml')
 gremlin> $_g
 ==>tinkergraph[vertices:6]
 
-h3. Remove Index @null g:remove-idx(graph?, string)@
+h3. Remove Automatic Index Key @null g:remove-aidx-key(graph?, string, string)@
 
-This function removes an index from the graph's index.
+This function removes an automatic index key from a graph's named index. The first string argument is the automatic index name. The second is the key to remove.
+
+bc. gremlin> g:show-aidx-keys('edges')          
+==>location
+gremlin> g:remove-aidx-key('edges','location')
+gremlin> g:show-aidx-keys('edges')
 
 h3. Remove Vertex Edge @null g:remove-ve(graph?, element)@
 
@@ -276,11 +288,24 @@ gremlin> g:load('data/graph-example-1.xml')
 gremlin> g:save('data2/graph-example-1.xml')
 ==>true
 
-
 h3. Set Transaction Mode @null g:set-tx-mode(string)@
 
-States whether to use "automatic" or "manual" transaction mode. Automatic transactions will commit after every mutation to the graph. Manual transactions require the developer to make use of @g:start-tx()@ and @g:stop-tx()@ to handle transactions.
+This function sets "automatic" or "manual" transaction mode. Automatic transactions will commit after every mutation to the graph. Manual transactions require the developer to make use of @g:start-tx()@ and @g:stop-tx()@ to handle transactions.
 
+h3. Show Automatic Index Keys @set g:show-aidx-keys(graph?, string)@
+
+This function returns the set of automatic index keys associated with a graph's automatic index. Note that when the automatic index key set returned is @null@, then all keys are indexed. The value @null@ serves as a wildcard.
+
+bc. gremlin> g:add-aidx-key('edges','location') 
+gremlin> g:show-aidx-keys('edges')          
+==>location
+gremlin> g:add-aidx-key('edges',null)
+gremlin> g:type(g:show-aidx-keys('edges'))
+==>null
+
+h3. Show Indices @set g:show-idx(graph?)@
+
+This function displays all the indices associated with the graph 
 
 h3. Start Transaction @null g:start-tx()@
 
