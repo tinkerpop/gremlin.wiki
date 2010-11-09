@@ -11,7 +11,7 @@ gremlin> $_g
 gremlin> $_ := g:id-v(1)
 ==>v[1]
 
-In Gremlin, there exists a root iterable. This iterable can be a singleton (e.g. vertex 1). For example, assume a root list with vertex 1 from the above diagram as its only element. The root can be queried in Gremlin using a directory structure-like notation, called GPath. For example, the current root is identified with the following expression.
+In Gremlin, it is possible to specify the root of a traversal (@$_@). This iterable can be a singleton, e.g. only vertex 1 (@$_ := g:id-v(1)@). The root can be traversed from, in Gremlin, using a directory structure-like notation. For example, the current root is identified with the following expression.
 
 bc. gremlin> .
 ==>v[1]
@@ -23,7 +23,7 @@ bc. gremlin> ./outE
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 
-As a convenience, Gremlin prints the outgoing and incoming vertex identifiers along with the edge label. To acquire the vertices at the head of these edges (known as the incoming vertices), apply another segment in the path.
+As a convenience, Gremlin prints the outgoing and incoming vertex identifiers along with the edge label. To acquire the vertices at the head of these edges (known as the incoming vertices), apply another step in the path.
 
 bc. gremlin> ./outE/inV
 ==>v[2]
