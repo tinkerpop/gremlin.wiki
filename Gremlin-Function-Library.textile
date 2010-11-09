@@ -6,21 +6,26 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @boolean g:boolean(object)@
   ** @boolean g:not(boolean)@
 # "Graph Functions":#graph_functions
+ ** @null g:add-aidx-key(graph?, string, string)@
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
-  ** @null g:add-idx(graph?, string)@  
+  ** @null g:add-idx(graph?, string, string, string)@  
   ** @vertex g:add-v(graph?, object?, object?)@
   ** @null g:set-tx-mode(string)@
   ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
+  ** @null g:drop-idx(graph?, string)@
   ** @string g:get-tx-mode(graph?)@
   ** @edge g:id-e(graph?, object)@
   ** @vertex g:id-v(graph?, object)@
   ** @null g:idx-all(graph?, boolean)@
-  ** @iterable g:key-v(graph?, string, object)@
+  ** @iterable g:key-e(graph?, string?, string, object)@
+  ** @iterable g:key-v(graph?, string?, string, object)@
   ** @boolean g:load(graph?, string)@
-  ** @null g:remove-idx(graph?, string)@
+  ** @null g:remove-aidx-key(graph?, string, string)@
   ** @null g:remove-ve(graph?, element)@
   ** @boolean g:save(graph?, string)@
+  ** @set g:show-aidx-keys(graph?, string)@
+  ** @set g:show-idx(graph?)@
   ** @boolean g:start-tx()@
   ** @boolean g:stop-tx(string)@
 # "Iterable, Map, Edge Functions":#ime_functions
