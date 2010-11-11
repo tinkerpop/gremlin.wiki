@@ -60,10 +60,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Acknowledgments]]
   ** [[Release Notes]]
 
-*BELOW IS CURRENTLY NOT GREMLIN 0.5 COMPLIANT*
-
-    * [[Handling Probability Distributions]]
-
 ==<hr/>==
 
 fn1. Gremlin documentation is up to date with the current Gremlin "codebase":http://github.com/tinkerpop/gremlin/tree/master, not with the latest Gremlin "release":http://github.com/tinkerpop/gremlin/downloads.
