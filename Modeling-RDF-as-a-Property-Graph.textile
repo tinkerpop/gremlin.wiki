@@ -27,7 +27,7 @@ The identifier (@id@) of a vertex is the string representation of the RDF value 
 
 There are four properties that a literal has. Only two of which can be set. These properties are the *language* (@lang@), the *datatype* (@type@), the *typecasted value* (@value@) of the literal label, and the *kind* (@kind@) which is literal. Note that in RDF, a literal can have either a language, a datatype, or neither. Never can a literal have both a language and a datatype. The typecasted value is the object created by the casting of the label of the literal by its datatype. In other words the @value@ of @"6"^^<http://www.w3.org/2001/XMLSchema#int>@ is the integer 6. URIs and blank nodes have *kind* values of @"uri"@ and @"bnode"@, respectively.
 
-Finally, an edge in the [[property graph model]] represents an RDF statement. The identifier of an edge is the string representation of the RDF statement. Two examples are provided below. One where the RDF statement is a triple and the other where the statement is a quad.
+Finally, an edge in the property graph model represents an RDF statement. The identifier of an edge is the string representation of the RDF statement. Two examples are provided below. One where the RDF statement is a triple and the other where the statement is a quad.
 
 # Statement
   ** @(http://tinkerpop.com#marko, http://someontology.com#age, "30"^^<http://www.w3.org/2001/XMLSchema#int>)@
