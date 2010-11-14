@@ -74,7 +74,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @string g:substring(string, number, number?)@
   ** @string g:translate(string, string, string)@  
 # "Utility Functions":#utility_functions
-  ** @object g:assign(string, object)@ 
+  ** @object g:assign(variable, object?, object)@ 
   ** @object g:from-json(string)@
   ** @iterable g:g(iterable)@
   ** @boolean g:p(object*)@
