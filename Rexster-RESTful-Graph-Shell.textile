@@ -2,7 +2,7 @@
 
 "Rexster":http://rexster.tinkerpop.com is a RESTful graph shell that exposes any Blueprints graph through a standalone HTTP server. Gremlin talks to a Rexster-exposed graph via the "Rexster RESTful API":https://github.com/tinkerpop/rexster/wiki/Cheat-Sheet.
 
-The following is the list of @tg@ namespaces functions that are provided with the Gremlin distribution.
+The following is the list of @rexster@ namespaces functions that are provided with the Gremlin distribution.
 
 # "Rexster RESTful Graph Shell Functions":#rexster_functions
   ** @graph rexster:open(string)@
