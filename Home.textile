@@ -52,6 +52,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[SPARQL vs. Gremlin]]
     **** [[Specific Sail Connectors]]
       ****** [[LinkedData Sail]]
+  ** [[Rexster RESTful Graph Shell]]
   ** FileSystem Graph
   ** [[Working with JUNG Algorithms]]
   ** [[Adding a Graph Framework to Gremlin]]
