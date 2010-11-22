@@ -18,9 +18,9 @@ g:list($va,$vb,$vc)[g:add-e($e1,'contains',.)]
 g:list($vb,$vd,$ve)[g:add-e($e2,'contains',.)]
 g:list($vc,$vf)[g:add-e($e3,'contains',.)]
 
-Given this pseudo-hypergraph, lets define a path to help us navigate. To determine the hyperedges adjacent to a vertex, lets define the path @hyperE@.
+Given this pseudo-hypergraph, lets define a path to help us navigate. To determine the hyperedges adjacent to a vertex, lets define the step @hyperE@.
 
-bc. gremlin> path hyperE
+bc. gremlin> step hyperE
   ./inE/outV
   end
 
@@ -32,9 +32,9 @@ gremlin> $vb/hyperE
 ==>v[2]
 ==>v[1]
 
-Next, we need to find the vertex incident to an edge. Lets define the path @hyperV@.
+Next, we need to find the vertex incident to an edge. Lets define the step @hyperV@.
 
-bc. gremlin> path hyperV
+bc. gremlin> step hyperV
   ./outE/inV
   end
 gremlin> $vb/hyperE/hyperV
