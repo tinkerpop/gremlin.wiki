@@ -17,7 +17,6 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @string g:get-tx-mode(graph?)@
   ** @edge g:id-e(graph?, object)@
   ** @vertex g:id-v(graph?, object)@
-  ** @null g:idx-all(graph?, boolean)@
   ** @iterable g:key-e(graph?, string?, string, object)@
   ** @iterable g:key-v(graph?, string?, string, object)@
   ** @boolean g:load(graph?, string)@
