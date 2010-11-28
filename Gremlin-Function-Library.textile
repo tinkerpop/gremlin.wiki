@@ -9,7 +9,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
  ** @null g:add-aidx-key(graph?, string, string)@
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
   ** @null g:add-idx(graph?, string, string, string)@  
-  ** @vertex g:add-v(graph?, object?, object?)@
+  ** @vertex g:add-v(graph?, object?)@
   ** @null g:set-tx-mode(string)@
   ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
