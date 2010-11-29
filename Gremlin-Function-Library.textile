@@ -112,7 +112,7 @@ All graph functions require a graph on which to operate. The argument graph for 
 
 h3. Add Automatic Index Key @null g:add-aidx-key(graph?, string, string)@
 
-This function adds a property key to an automatic index. Once this key is specified, all vertices (or edges) that are added to this index will be automatically index according to that property.
+This function adds a property key to an automatic index. Once this key is specified, all vertices (or edges) that are added to this index will be automatically index according to that property. The first string is the automatic index name. The second string is the key to add to that index (use null to index all keys).
 
 bc. gremlin> g:show-idx()
 ==>[vertices, vertex, auto]
