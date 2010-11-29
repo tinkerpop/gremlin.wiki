@@ -11,6 +11,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @null g:add-idx(graph?, string, string, string)@  
   ** @vertex g:add-v(graph?, object?)@
   ** @null g:set-tx-mode(string)@
+  ** @null g:copy-ve(graph?, vertex | edge, string?)@
   ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
   ** @null g:drop-idx(graph?, string)@
