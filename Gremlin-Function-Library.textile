@@ -168,6 +168,27 @@ gremlin> $v := g:add-v(g:map('_id',123,'name','marko'))
 gremlin> $v/@name
 ==>marko
 
+
+h3. Copy Vertex Edge @null g:clear(graph?, vertex | edge, string?)@
+
+This function copies a vertex or edges from one graph into another graph. The first graph parameter is the graph to copy the vertex or edge into. The second vertex or edges parameter is an element from another graph. The final string parameter is the unique property value to use for vertices. If the id of a vertex is its uniqueness criteria, then do not provide a string.
+
+bc. gremlin> $_g
+==>tinkergraph[vertices:6 edges:6]
+gremlin> $h := tg:open()
+==>tinkergraph[vertices:0 edges:0]
+gremlin> g:copy-ve($h,g:id-v(1))  
+gremlin> $h
+==>tinkergraph[vertices:1 edges:0]
+gremlin> $h/V
+==>v[1]
+gremlin> g:map($h/V[0])
+==>name=marko
+==>age=29
+gremlin> g:copy-ve($h,g:id-e(8))
+gremlin> $h                     
+==>tinkergraph[vertices:2 edges:1]
+
 h3. Clear @null g:clear(graph?)@
 
 This function clears the graph of all of its vertices and edges.
