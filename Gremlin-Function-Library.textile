@@ -11,7 +11,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @null g:add-idx(graph?, string, string, string)@  
   ** @vertex g:add-v(graph?, object?)@
   ** @null g:set-tx-mode(string)@
-  ** @null g:copy-ve(graph?, vertex | edge, string?)@
+  ** @null g:copy-ve(graph?, element, string?)@
   ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
   ** @null g:drop-idx(graph?, string)@
@@ -169,9 +169,9 @@ gremlin> $v/@name
 ==>marko
 
 
-h3. Copy Vertex Edge @null g:clear(graph?, vertex | edge, string?)@
+h3. Copy Vertex Edge @null g:clear(graph?, element, string?)@
 
-This function copies a vertex or edges from one graph into another graph. The first graph parameter is the graph to copy the vertex or edge into. The second vertex or edges parameter is an element from another graph. The final string parameter is the unique property value to use for vertices. If the id of a vertex is its uniqueness criteria, then do not provide a string.
+This function copies a vertex or edges from one graph into another graph. The first graph parameter is the graph to copy the element into. The second element parameter is an element from another graph. The final string parameter is the unique property value to use for vertices. If the id of a vertex is its uniqueness criteria, then do not provide a string. If a property key is used then the index "vertices" is used to locate the vertex. The reason to use a property key instead of an id is to handle those situations where a graph ignores vertex and edges ids.
 
 bc. gremlin> $_g
 ==>tinkergraph[vertices:6 edges:6]
