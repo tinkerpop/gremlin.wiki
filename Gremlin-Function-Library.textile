@@ -55,7 +55,8 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @float g:float(object)@
   ** @long g:floor(number)@
   ** @integer g:integer(object)@
-  ** @long g:long(object)@  
+  ** @long g:long(object)@ 
+  ** @double g:power(number, number)@
   ** @integer g:rand-nat(number?)@
   ** @real g:rand-real()@
   ** @long g:round(number)@
