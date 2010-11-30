@@ -78,6 +78,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
 # "Utility Functions":#utility_functions
   ** @object g:assign(variable, object?, object)@ 
   ** @object g:from-json(string)@
+  ** @list g:path(gpath)@
   ** @boolean g:p(object*)@
   ** @double g:time(number?)@
   ** @string g:to-json(object)@
@@ -806,6 +807,21 @@ gremlin> g:from-json($a)/@key1[1]/@key0
 ==>123
 gremlin> g:to-json(g:from-json($a))
 ==>{"key2":"marko","key1":[1,{"key0":123},3]}
+
+h2. Path @list g:path(gpath)@
+
+This function returns the path that the traverser took through the graph.
+
+bc. gremlin> .  
+==>v[1]
+gremlin> ./outE/inV
+==>v[2]
+==>v[3]
+==>v[4]
+gremlin> g:path(./outE/inV)
+==>[v[1], e[7][1-knows->2], v[2]]
+==>[v[1], e[9][1-created->3], v[3]]
+==>[v[1], e[8][1-knows->4], v[4]]
 
 h3. P @boolean g:p(object*)@
 
