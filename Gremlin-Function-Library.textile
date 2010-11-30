@@ -10,10 +10,9 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @edge g:add-e(graph?, object?, vertex, string, vertex)@
   ** @null g:add-idx(graph?, string, string, string)@  
   ** @vertex g:add-v(graph?, object?)@
-  ** @null g:set-tx-mode(string)@
-  ** @null g:copy-ve(graph?, element, string?, string?)@
   ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
+  ** @null g:copy-ve(graph?, element, string?, string?)@
   ** @null g:drop-idx(graph?, string)@
   ** @string g:get-tx-mode(graph?)@
   ** @edge g:id-e(graph?, object)@
@@ -24,10 +23,11 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @null g:remove-aidx-key(graph?, string, string)@
   ** @null g:remove-ve(graph?, element)@
   ** @boolean g:save(graph?, string)@
+  ** @null g:set-tx-mode(string)@
   ** @set g:show-aidx-keys(graph?, string)@
   ** @list g:show-idx(graph?)@
-  ** @boolean g:start-tx()@
-  ** @boolean g:stop-tx(string)@
+  ** @null g:start-tx()@
+  ** @null g:stop-tx(string)@
 # "Iterable, Map, Edge Functions":#ime_functions
   ** @iterable g:append(iterable, object+)@
   ** @set g:dedup(object+)@
@@ -170,6 +170,22 @@ gremlin> $v := g:add-v(g:map('_id',123,'name','marko'))
 gremlin> $v/@name
 ==>marko
 
+h3. Clear @null g:clear(graph?)@
+
+This function clears the graph of all of its vertices and edges.
+
+bc. gremlin> $_g
+==>tinkergraph[vertices:6]
+gremlin> g:clear()
+gremlin> $_g
+==>tinkergraph[vertices:0]
+
+h3. Close @boolean g:close(graph?)@
+
+This function shuts down a graph instance. For in-memory graphs like TinkerGraph, this is not required. For disk-based graphs, this may be necessary to ensure a proper shutdown.
+
+bc. gremlin> g:close()                    
+==>true
 
 h3. Copy Vertex Edge @null g:clear(graph?, element, string?, string?)@
 
@@ -190,23 +206,6 @@ gremlin> g:map($h/V[0])
 gremlin> g:copy-ve($h,g:id-e(8))
 gremlin> $h                     
 ==>tinkergraph[vertices:2 edges:1]
-
-h3. Clear @null g:clear(graph?)@
-
-This function clears the graph of all of its vertices and edges.
-
-bc. gremlin> $_g
-==>tinkergraph[vertices:6]
-gremlin> g:clear()
-gremlin> $_g
-==>tinkergraph[vertices:0]
-
-h3. Close @boolean g:close(graph?)@
-
-This function shuts down a graph instance. For in-memory graphs like TinkerGraph, this is not required. For disk-based graphs, this may be necessary to ensure a proper shutdown.
-
-bc. gremlin> g:close()                    
-==>true
 
 h3. Drop Index @null g:drop-idx(graph?, string)@
 
@@ -341,7 +340,7 @@ h3. Start Transaction @null g:start-tx()@
 
 This function will start a transaction. This function can not be executed if automatic transactions is set to @true@.
 
-h3. Stop Transaction @boolean g:stop-tx(string)@
+h3. Stop Transaction @null g:stop-tx(string)@
 
 This function will stop a transaction. This function can not be executed if automatic transactions is set to @true@. The string argument states whether the transactions was successful/commit (@success@) or unsuccessful/rollback (@failure@).
 
