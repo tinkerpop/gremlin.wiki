@@ -78,7 +78,6 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
 # "Utility Functions":#utility_functions
   ** @object g:assign(variable, object?, object)@ 
   ** @object g:from-json(string)@
-  ** @iterable g:g(iterable)@
   ** @boolean g:p(object*)@
   ** @double g:time(number?)@
   ** @string g:to-json(object)@
@@ -808,14 +807,7 @@ gremlin> g:from-json($a)/@key1[1]/@key0
 gremlin> g:to-json(g:from-json($a))
 ==>{"key2":"marko","key1":[1,{"key0":123},3]}
 
-h3. Group @list g:g(object*)@
-
-This function groups all the objects in a path segment together. This is important for doing breadth-first traversals, where it is important to gather all objects in a set together and perform some logic.
-
-bc. gremlin> g:g(./outE/inV)   
-==><v[2], v[3], v[4]>
-
-h3. Path @boolean g:p(object*)@
+h3. P @boolean g:p(object*)@
 
 This function will take zero or more arguments and will always return @true@. This function is useful for forcing any function into a path function (see [[Path Functions]]) and thus, being able to utilize any function within a graph traversal.
 
