@@ -59,6 +59,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @double g:power(number, number)@
   ** @integer g:rand-nat(number?)@
   ** @real g:rand-real()@
+  ** @list g:range(number, number)@
   ** @long g:round(number)@
   ** @double g:sum(object+)@
 # "String Functions":#string_functions
@@ -644,6 +645,17 @@ bc. gremlin> g:rand-real()
 ==>0.38383379089246306
 gremlin> g:rand-real()
 ==>0.09625979405897689
+
+h3. Range @list g:range(number, number)@
+
+Generates an ordered list of integer numbers between the provided two start and finish numbers.
+
+bc. gremlin> g:range(4,9)
+==>4
+==>5
+==>6
+==>7
+==>8
 
 h3. Round @long g:round(number)@
 
