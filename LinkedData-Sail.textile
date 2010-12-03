@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/lod-cloud.png!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/lod-cloud.png!
 
 The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data":http://linkeddata.org/ Web.[2] Of particular interest to this section are those URIs on the Web of Data that are Linked Data URIs. A Linked Data URI is a URI that can be resolved in order to retrieve RDF data that pertains to that URI. In many cases, what is returned is the RDF statements (triples or quads) in which that URI is the subject or object. Thus, by resolving a Linked Data URI, more URIs are returned and in effect can be resolved as well. This process of resolving Linked Data URIs is the process of walking the Web of Data.
 
@@ -54,7 +54,7 @@ bc. <rdf:RDF>
 
 All the statements in the retrieved RDF document are stored in an RDF graph on your local machine. This RDF graphs grows as more URIs are resolved (as more RDF documents are processed) and serves as a cache to the Web of Data. Thus, starting from a root vertex, you can walk the Web of Data using Gremlin -- pulling RDF data over the wire and building up a local view of the Web of Data. This architecture is diagrammed below where each RDF document is identified by a Linked Data URI and the overlap of two documents signifies shared URI references.
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/ldsail-arch.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/ldsail-arch.jpg!
 
 Lets determine the titles of these articles written by Chris Bizer.
 
@@ -68,7 +68,7 @@ bc. gremlin> ./outE[@label=sail:ns('foaf:made')]/inV/outE[@label=sail:ns('dcterm
 
 h2(#recommendation). A Recommendation Algorithm over DBPedia
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/dbpedia-logo.png!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/dbpedia-logo.png!
 
 "DBPedia":http://dbpedia.org/ is an RDF representation of the popular "Wikipedia":http://www.wikipedia.org/ encyclopedia. For every Wikipedia entry, there is a corresponding DBPedia LinkedData URI. For example, here is the Wikipedia entry for the Grateful Dead "http://en.wikipedia.org/wiki/Grateful_Dead":http://en.wikipedia.org/wiki/Grateful_Dead. Next, here is the corresponding DBPedia entry "http://dbpedia.org/resource/Grateful_Dead":http://dbpedia.org/resource/Grateful_Dead. In general, by simply replacing @http://**.wikipedia.org/wiki/@ with @http://dbpedia.org/resource/@, you can find the RDF data associated with any particular Wikipedia entry.
 
@@ -175,7 +175,7 @@ gremlin> g:sort($m,'value',true)
 
 For those familiar with the Grateful Dead, this is a good representation of related bands. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm where in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/structures-processes.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/structures-processes.jpg!
 
 Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set @$_@ to another band. For example, try:
 
