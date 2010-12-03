@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-logo.png!
+!https://github.com/tinkerpop/rexster/raw/master/doc/images/rexster-logo.png!
 
 "Rexster":http://rexster.tinkerpop.com is a RESTful graph shell that exposes any Blueprints graph through a standalone HTTP server. Gremlin talks to a Rexster-exposed graph via the "Rexster RESTful API":https://github.com/tinkerpop/rexster/wiki/Cheat-Sheet.
 
