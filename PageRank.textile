@@ -75,7 +75,7 @@ A classic (i.e. centrally located) set of Grateful Dead songs. As more and more 
 
 h2(#jerry_garcia_pagerank). Defining a Jerry Garcia Followed-By Grammar over the Grateful Dead Graph
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/jerry-garcia.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/jerry-garcia.jpg!
 
 PageRank was defined for single-relational graphs. However, using Gremlin, its possible to create a single-relational graph from the composition of path expressions. In other words, using the explicit information in the graph, its possible create an implicit graph on which to compute a PageRank ranking. In this sub-section, lets find the PageRank of the @followed_by@ edges of the Grateful Dead graph for those songs that are primarily @sung_by@ Jerry Garcia. For those not familiar with the Grateful Dead, "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia was one of the lead singers of the Grateful Dead. The code to calculate PageRank over this grammar is identical to the previous sub-sections, but there is a new grammar that is being used. Instead of
 
@@ -93,7 +93,7 @@ bc. (./outE[@label='followed_by']/inV/outE[@label='sung_by']/inV[@name='Garcia']
 
 This is what this path expression does. Given some root vertex (@.@), it will get all the outgoing @followed_by@ edges (denote this set @A@). It will then get the head vertices of those edges in set @A@ (denote this set @B@). Next, it will get the outgoing @sung_by@ edges of those vertices in @B@ (denote this set @C@). For all the vertices at the head of set @C@ (denote this set @D@), it will filter out those whose @name@ property does not match 'Garcia'. It then goes back to those paths that have matched so far two steps ago -- @/../..@. Two steps ago means that given that it is currently at set @D@, it will get the valid results in set @B@. Finally, of the vertices in set @B@, it will randomly select one vertex using @g:rand-nat(number?)@. A diagram is provided below to help explain what the path expression is doing.
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/jerry-followed_by-example.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/jerry-followed_by-example.jpg!
 
 Now using the same body of code from previous, but with the new grammar, the resultant ranked map is as follows.
 
