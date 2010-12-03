@@ -16,7 +16,7 @@ A grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathc
 
 bc. .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@type='song' and @song_type='cover']
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert2.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert2.jpg!
 
 Given the vertex named "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29 in the Grateful Dead graph as the root vertex, we can traverse the set of grammatically correct paths emanating from this vertex to a set of sink vertices at the tail end of these paths.
 
