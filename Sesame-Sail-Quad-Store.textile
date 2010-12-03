@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/openrdf-logo.png!:http://www.openrdf.org
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/openrdf-logo.png!:http://www.openrdf.org
 
 "OpenRDF":http://www.openrdf.org is the creator of the "Sail":http://www.openrdf.org/doc/sesame2/2.3.0/users/ch08.html interface (Storage and Inference Layer). Any triple or quad-store developer can implement the Sail interfaces in order to allow third-party developer to work with different stores without having to change their code. This is very handy as different RDF-store implementations are optimized for different types of use cases. In analogy, Sail is like the "JDBC":http://java.sun.com/javase/technologies/database/ of the relational database world. 
 
