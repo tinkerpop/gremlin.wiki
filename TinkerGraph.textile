@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/tinkerpop-logo-small.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/tinkerpop-logo-small.jpg!
 
 TinkerGraph is a lightweight in-memory property graph that serves as the reference implementation of the property graph model provided by "Blueprints":http://blueprints.tinkerpop.com. If you have a small graph (bound by the limits of main memory), then TinkerGraph can be a handy graph to use with Gremlin.
 
