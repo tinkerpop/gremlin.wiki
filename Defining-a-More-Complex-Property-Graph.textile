@@ -1,6 +1,6 @@
 The documentation up to this point has been using examples from a simple toy graph of 6 vertices and 6 edges. For this section, a more complicated graph structure is used in the examples. A clipped representation (i.e. low weighted edges removed) of this graph is diagrammed below. This graph is a representation of the American band, the "Grateful Dead":http://en.wikipedia.org/wiki/Grateful_Dead.
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-2.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-2.jpg!
 
 More information about this data set can be found in the following article.
 
