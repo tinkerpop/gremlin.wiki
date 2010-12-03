@@ -1,4 +1,4 @@
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/rdf-logo.gif!:http://www.w3.org/RDF/
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/rdf-logo.gif!:http://www.w3.org/RDF/
 
 The "Resource Description Framework":http://www.w3.org/RDF/ can be modeled as a property graph. Moreover, it is possible to model "RDF quads":http://www.w3.org/2004/03/trix/ (triples within a named graph) as a property graph. This page articulates the mapping between RDF quads and the property graph model used by Gremlin (see [[Defining a Property Graph]]). This section also demonstrates how to work with named graph RDF in Gremlin.
 
@@ -9,7 +9,7 @@ h2(#mapping_rdf). Mapping RDF to a Property Graph
 
 An RDF quad statement is denoted by a subject, a predicate, an object, and a graph (the "spog" model for short). The set of subjects is the set of all Uniform Resource Identifiers (URIs) and blank nodes. The set of predicates is the set of all URIs. The set of objects is the set of all URIs, blank nodes, and literals. Finally, the set of graphs is the set of all URIs and blank nodes. The following diagram demonstrates how RDF is modeled using a property graph.
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/rdf-graph-model.jpg!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/rdf-graph-model.jpg!
 
 The identifier (@id@) of a vertex is the string representation of the RDF value that it is modeling/representing. A few examples are provided below:
 
