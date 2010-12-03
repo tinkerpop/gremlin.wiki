@@ -8,7 +8,7 @@ bc. <repository>
 
 ==<hr/>==
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremalicious.png!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremalicious.png!
 
 h3. Version 0.6 (Gremalicious -- NOT OFFICIALLY RELEASED YET)
 
@@ -20,7 +20,7 @@ bc. <dependency>
 
 ==<hr/>==
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlivich.png!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlivich.png!
 
 h3. Version 0.5.5 (Gremlivich -- October 28, 2010)
 
@@ -85,7 +85,7 @@ Gremlin 0.5 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.5/api
 
 ==<hr/>==
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremicide.png!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremicide.png!
 
 h3. Version 0.2.2 (Gremicide -- March 7, 2010)
 
@@ -154,7 +154,7 @@ Gremlin 0.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2/api
 
 ==<hr/>==
 
-!http://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-xmas-alpha.png!
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-xmas-alpha.png!
 
 h3. Version 0.1 (XMas Alpha -- December 25, 2009)
 
