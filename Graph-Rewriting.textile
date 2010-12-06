@@ -97,7 +97,7 @@ gremlin> $h/E/@weight
 ==>0.4
 ==>0.2
 
-In many situations, the graph that is having code inserted into already contains vertices and edges. Or, may not support user generated @id@s. In such situations, its important to specify which properties of a vertex are unique. The following example will use the graph database "Neo4j":http://neo4j.org to demonstrate copying elements over. Given the TinkerPop graph diagrammed in [[Defining a Property Graph]], note that a vertex is unique according to its @name@ property. Thus, the @g:copy-ve()@ function looks as follows.
+In many situations, the graph that is having elements inserted into it already contains vertices and edges. Or, in other cases, may not support user generated @id@ values. In such situations, its important to specify which properties of a vertex are unique. The following example will use the graph database "Neo4j":http://neo4j.org to demonstrate copying elements over as Neo4j does not support user generated @id@ values. Given the TinkerPop toy graph diagrammed in [[Defining a Property Graph]] (i.e. @data/graph-example-1.xml@), note that a vertex is unique according to its @name@ property. Thus, the @g:copy-ve()@ function looks as follows.
 
 bc. $g := neo4j:open('/tmp/neo4j1')
 $h := neo4j:open('/tmp/neo4j2')
@@ -109,7 +109,9 @@ The function is using the "vertices" index to locate vertices in @$h@ that have 
 bc. gremlin> g:key-v($h,'vertices','name',$g/V[@name='marko']/@name)[0]
 ==>v[1]
 
-Lets use a non-standard index (as "vertices"/"edges" are standard indices). First, lets start from "scratch" with new "Neo4j":http://neo4j.org graph databases.
+@NOTE@: It is important to realize that @g:copy-ve()@ only considers edges unique if they have the same tail/head vertices and the same label. In this way, @g:copy-ve()@ is not generally applicable to all copy situations, but hopefully, for most practical scenarios, what is provided is sufficient.
+
+Next, lets use a non-standard index (as "vertices"/"edges" are standard indices). First, lets start from "scratch" with new "Neo4j":http://neo4j.org graph databases.
 
 bc. marko:/tmp$ rm -rf neo4j1/
 marko:/tmp$ rm -rf neo4j2/
@@ -129,7 +131,7 @@ gremlin> g:show-idx($h)
 ==>[vertices, vertex, auto]
 ==>[anindex, vertex, auto]
 
-Now lets copy over the elements for @$g@ to @$h@ where @anindex:name@ is the index maintaining the unique key/values for newly inserted vertices into @$h@.
+Now lets copy over the elements from @$g@ to @$h@ where @anindex:name@ is the index/key maintaining the unique name values for newly inserted vertices into @$h@.
 
 bc. $g/E[g:copy-ve($h,.,'anindex','name')]
 ==>[]
