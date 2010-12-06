@@ -109,7 +109,7 @@ The function is using the "vertices" index to locate vertices in @$h@ that have 
 bc. gremlin> g:key-v($h,'vertices','name',$g/V[@name='marko']/@name)[0]
 ==>v[1]
 
-@NOTE@: It is important to realize that @g:copy-ve()@ only considers edges unique if they have the same tail/head vertices and the same label. In this way, @g:copy-ve()@ is not generally applicable to all copy situations, but hopefully, for most practical scenarios, what is provided is sufficient.
+*NOTE*: It is important to realize that @g:copy-ve()@ only considers edges unique if they have the same tail/head vertices and the same label. In this way, @g:copy-ve()@ is not generally applicable to all copy situations, but hopefully, for most practical scenarios, what is provided is sufficient.
 
 Next, lets use a non-standard index (as "vertices"/"edges" are standard indices). First, lets start from "scratch" with new "Neo4j":http://neo4j.org graph databases.
 
