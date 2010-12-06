@@ -12,7 +12,7 @@ The namespace for the Gremlin functions is @http://gremlin.tinkerpop.com#@ with 
   ** @vertex g:add-v(graph?, object?)@
   ** @null g:clear(graph?)@
   ** @boolean g:close(graph?)@
-  ** @null g:copy-ve(graph?, element, string?, string?)@
+  ** @element g:copy-ve(graph?, element, string?, string?)@
   ** @null g:drop-idx(graph?, string)@
   ** @string g:get-tx-mode(graph?)@
   ** @edge g:id-e(graph?, object)@
@@ -187,15 +187,16 @@ This function shuts down a graph instance. For in-memory graphs like TinkerGraph
 bc. gremlin> g:close()                    
 ==>true
 
-h3. Copy Vertex Edge @null g:copy-ve(graph?, element, string?, string?)@
+h3. Copy Vertex Edge @element g:copy-ve(graph?, element, string?, string?)@
 
-This function copies a vertex or edges from one graph into another graph. The first graph parameter is the graph to copy the element into. The second element parameter is an element from another graph. If a property key is used then the index name of the thrid string parameter is used to locate the vertex. The forth string parameter is the unique property value to use for vertices. If the id of a vertex is its uniqueness criteria, then do not provide a string for either the third or forth index. The reason to use a property key instead of an id is to handle those situations where a graph ignores vertex and edges ids.
+This function copies a vertex or edges from one graph into another graph. The first graph parameter is the graph to copy the element into (i.e. target graph). The second element parameter is an element from another graph (i.e. an element from a source graph). If a property key is used to denote vertex uniqueness, then the index name is the third string parameter. The forth string parameter is the unique property name to use for vertices. If the id of a vertex is its uniqueness criteria, then do not provide a string for either the third or forth index. The reason to use a property key instead of an id is to handle those situations where a graph ignores vertex and edges ids or when copying is to a graph that is already populated with elements. Finally, what is returned is the newly created element in the target graph.
 
 bc. gremlin> $_g
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> $h := tg:open()
 ==>tinkergraph[vertices:0 edges:0]
-gremlin> g:copy-ve($h,g:id-v(1))  
+gremlin> g:copy-ve($h,g:id-v(1))
+==>v[1]  
 gremlin> $h
 ==>tinkergraph[vertices:1 edges:0]
 gremlin> $h/V
@@ -204,6 +205,7 @@ gremlin> g:map($h/V[0])
 ==>name=marko
 ==>age=29
 gremlin> g:copy-ve($h,g:id-e(8))
+==>e[8][1-knows->4]
 gremlin> $h                     
 ==>tinkergraph[vertices:2 edges:1]
 
