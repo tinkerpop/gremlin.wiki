@@ -109,11 +109,41 @@ The function is using the "vertices" index to locate vertices in @$h@ that have 
 bc. gremlin> g:key-v($h,'vertices','name',$g/V[@name='marko']/@name)[0]
 ==>v[1]
 
-Lets use a non-standard index (as "vertices"/"edges" are standard indices). First, lets clear our "Neo4j":http://neo4j.org graph databases so the demonstration starts from scratch.
+Lets use a non-standard index (as "vertices"/"edges" are standard indices). First, lets start from "scratch" with new "Neo4j":http://neo4j.org graph databases.
 
-bc. g:clear($g)
-g:clear($h)
+bc. marko:/tmp$ rm -rf neo4j1/
+marko:/tmp$ rm -rf neo4j2/
 
+bc. $g := neo4j:open('/tmp/neo4j1')
+$h := neo4j:open('/tmp/neo4j2')
+g:load($g, 'data/graph-example-1.xml')
 
+Create an automatic index in graph @$h@.
+
+bc. gremlin> g:add-idx($h, 'anindex', 'vertex', 'auto')
+==>null
+gremlin> g:show-idx($h)                            
+==>[edges, edge, auto]
+==>[vertices, vertex, auto]
+==>[anindex, vertex, auto]
+
+Now lets copy over the elements for @$g@ to @$h@ where @anindex:name@ is the index maintaining the unique key/values for newly inserted vertices into @$h@.
+
+bc. $g/E[g:copy-ve($h,.,'anindex','name')]
+==>[ ]
+gremlin> $h/V
+==>v[1]
+==>v[2]
+==>v[3]
+==>v[4]
+==>v[5]
+==>v[6]
+gremlin> $h/E
+==>e[0][1-knows->2]
+==>e[1][1-knows->3]
+==>e[2][1-created->4]
+==>e[3][3-created->5]
+==>e[4][3-created->4]
+==>e[5][6-created->4]
 
 
