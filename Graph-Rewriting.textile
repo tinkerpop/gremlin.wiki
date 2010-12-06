@@ -1,5 +1,11 @@
 "Graph rewriting":http://en.wikipedia.org/wiki/Graph_rewriting is the process of taking one graph !http://chart.apis.google.com/chart?cht=tx&chl=G! and transforming it into a new graph !http://chart.apis.google.com/chart?cht=tx&chl=H!. To perform this process automatically, you need to create a machine that executes a set of *rewrite rules*. A rewrite rule, is defined as a map !http://chart.apis.google.com/chart?cht=tx&chl=r%20:%20L\rightarrow%20R!, where !http://chart.apis.google.com/chart?cht=tx&chl=L! is a sub-graph to look for in !http://chart.apis.google.com/chart?cht=tx&chl=G! and !http://chart.apis.google.com/chart?cht=tx&chl=R! is the sub-graph to write to in !http://chart.apis.google.com/chart?cht=tx&chl=H!. This section will discuss the use of such rules for the transformation of graphs using Gremlin.
 
+* "Hardcoded Rewriting":#hard
+* "The Copy Vertex/Edge Function":#copyve
+
+
+h2(#hard). Hardcoded Rewriting
+
 Given the simply 6 vertex/6 edge graph defined in [[Defining a Property Graph]] section of this documentation, one will notice that implicit in the explicit edges, exists other ways in which the vertices can be related. For example, software is related to other software if they share the same developers. Likewise, developers are related to other developers if they have created/developed the same software. For the latter example, lets denote this type of edge a @co-developer@ relationship. Moreover, lets find all examples of co-developing in the graph and create a new graph that denotes this type of relationship. This transformation is diagrammed below. 
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-map-example-1.jpg!
@@ -34,7 +40,7 @@ foreach $v_g in $g/V
 end
 
 bc. gremlin> $h 
-==>tinkergraph[vertices:6]
+==>tinkergraph[vertices:6 edges:6]
 gremlin> $h/E
 ==>e[3][6-co-developer->4]
 ==>e[2][6-co-developer->1]
@@ -48,3 +54,5 @@ Some things to note about the above code is that it will create all vertices in 
 bc. gremlin> g:map(g:id-v($h,1))
 ==>age=29
 ==>name=marko
+
+h2(#copyve). The Copy Vertex/Edge Function
