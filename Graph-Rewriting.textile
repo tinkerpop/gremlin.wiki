@@ -56,3 +56,32 @@ bc. gremlin> g:map(g:id-v($h,1))
 ==>name=marko
 
 h2(#copyve). The Copy Vertex/Edge Function
+
+Graph rewriting, in many cases, is easier using the @g:copy-ve()@ function of the [[Gremlin Function Library]]. This is a relatively high-level function, but for most rewrite use cases, it suffices. This function copies the elements of one graph to another graph. To copy over a graph completely, the following code suffices.
+
+bc. $g := tg:open()
+$h := tg:open()
+g:load($g, 'data/graph-example-1.xml')
+$g/E[g:copy-ve($h,.)]
+
+The most important line is the last. All the edges in the graph @$g@ are iterated through and each edge is copied into @$h@. After executing this code:
+
+bc. gremlin> $h/V
+==>v[3]
+==>v[2]
+==>v[1]
+==>v[6]
+==>v[5]
+==>v[4]
+gremlin> $h/E
+==>e[10][4-created->5]
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+==>e[11][4-created->3]
+==>e[12][6-created->3]
+
+In many situations, the graph that is having code inserted into already contains vertices and edges. Or, may not support user generated @id@s. In such situations, its important to specify which properties of a vertex are unique. The following example will use the graph database "Neo4j":http://neo4j.org to demonstrate copying elements over.
+
+
+
