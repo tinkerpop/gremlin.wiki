@@ -114,11 +114,13 @@ Lets use a non-standard index (as "vertices"/"edges" are standard indices). Firs
 bc. marko:/tmp$ rm -rf neo4j1/
 marko:/tmp$ rm -rf neo4j2/
 
+Back in Gremlin, evaluate the following.
+
 bc. $g := neo4j:open('/tmp/neo4j1')
 $h := neo4j:open('/tmp/neo4j2')
 g:load($g, 'data/graph-example-1.xml')
 
-Create an automatic index in graph @$h@.
+Next, create an automatic index in graph @$h@.
 
 bc. gremlin> g:add-idx($h, 'anindex', 'vertex', 'auto')
 ==>null
@@ -130,7 +132,7 @@ gremlin> g:show-idx($h)
 Now lets copy over the elements for @$g@ to @$h@ where @anindex:name@ is the index maintaining the unique key/values for newly inserted vertices into @$h@.
 
 bc. $g/E[g:copy-ve($h,.,'anindex','name')]
-==>[ ]
+==>[]
 gremlin> $h/V
 ==>v[1]
 ==>v[2]
