@@ -3,7 +3,6 @@
 * "Hardcoded Rewriting":#hard
 * "The Copy Vertex/Edge Function":#copyve
 
-
 h2(#hard). Hardcoded Rewriting
 
 Given the simply 6 vertex/6 edge graph defined in [[Defining a Property Graph]] section of this documentation, one will notice that implicit in the explicit edges, exists other ways in which the vertices can be related. For example, software is related to other software if they share the same developers. Likewise, developers are related to other developers if they have created/developed the same software. For the latter example, lets denote this type of edge a @co-developer@ relationship. Moreover, lets find all examples of co-developing in the graph and create a new graph that denotes this type of relationship. This transformation is diagrammed below. 
@@ -98,7 +97,23 @@ gremlin> $h/E/@weight
 ==>0.4
 ==>0.2
 
-In many situations, the graph that is having code inserted into already contains vertices and edges. Or, may not support user generated @id@s. In such situations, its important to specify which properties of a vertex are unique. The following example will use the graph database "Neo4j":http://neo4j.org to demonstrate copying elements over.
+In many situations, the graph that is having code inserted into already contains vertices and edges. Or, may not support user generated @id@s. In such situations, its important to specify which properties of a vertex are unique. The following example will use the graph database "Neo4j":http://neo4j.org to demonstrate copying elements over. Given the TinkerPop graph diagrammed in [[Defining a Property Graph]], note that a vertex is unique according to its @name@ property. Thus, the @g:copy-ve()@ function looks as follows.
+
+bc. $g := neo4j:open('/tmp/neo4j1')
+$h := neo4j:open('/tmp/neo4j2')
+g:load($g, 'data/graph-example-1.xml')
+$g/E[g:copy-ve($h,.,'vertices','name')]
+
+The function is using the "vertices" index to locate vertices in @$h@ that have the same @name@ property as those in @$g@. In this way, @name@ is serving as a "foreign key":http://en.wikipedia.org/wiki/Foreign_key allowing the two graphs to be unified. Like previous, the properties of the elements are copied over as well.
+
+bc. gremlin> g:key-v($h,'vertices','name',$g/V[@name='marko']/@name)[0]
+==>v[1]
+
+Lets use a non-standard index (as "vertices"/"edges" are standard indices). First, lets clear our "Neo4j":http://neo4j.org graph databases so the demonstration starts from scratch.
+
+bc. g:clear($g)
+g:clear($h)
+
 
 
 
