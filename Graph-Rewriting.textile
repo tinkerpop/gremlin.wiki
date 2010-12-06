@@ -81,6 +81,23 @@ gremlin> $h/E
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
 
+Whats nice about @g:copy-ve()@ is that properties are copied over as well.
+
+bc. gremlin> $h/V/@name
+==>lop
+==>vadas
+==>marko
+==>peter
+==>ripple
+==>josh
+gremlin> $h/E/@weight
+==>1.0
+==>0.5
+==>0.4
+==>1.0
+==>0.4
+==>0.2
+
 In many situations, the graph that is having code inserted into already contains vertices and edges. Or, may not support user generated @id@s. In such situations, its important to specify which properties of a vertex are unique. The following example will use the graph database "Neo4j":http://neo4j.org to demonstrate copying elements over.
 
 
