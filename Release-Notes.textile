@@ -1,10 +1,12 @@
 All releases can be accessed through the TinkerPop Maven2 repository identified below.
 
-bc. <repository>
+```xml
+<repository>
   <id>tinkerpop-repository</id>
   <name>TinkerPop Maven2 Repository</name>
   <url>http://tinkerpop.com/maven2</url>
 </repository>
+```
 
 ==<hr/>==
 
@@ -12,11 +14,13 @@ bc. <repository>
 
 h3. Version 0.6 (Gremalicious -- NOT OFFICIALLY RELEASED YET)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
   <version>0.6-SNAPSHOT</version>
 </dependency>
+```
 
 ==<hr/>==
 
@@ -24,11 +28,13 @@ bc. <dependency>
 
 h3. Version 0.5.5 (Gremlivich -- October 28, 2010)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
   <version>0.5.5</version>
 </dependency>
+```
 
 * A rework of the user-defined step model
 ** Renamed the concept of "path" to "step"
@@ -38,11 +44,13 @@ bc. <dependency>
 
 h3. Version 0.5 (Gremlivich -- September 22, 2010)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
   <version>0.5</version>
 </dependency>
+```
 
 Gremlin 0.5 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.5/api/
 
@@ -89,11 +97,13 @@ Gremlin 0.5 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.5/api
 
 h3. Version 0.2.2 (Gremicide -- March 7, 2010)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
   <version>0.2.2</version>
 </dependency>
+```
 
 Gremlin 0.2.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2.2/api/
 
@@ -103,11 +113,13 @@ Gremlin 0.2.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2.2
 
 h3. Version 0.2.1 (Gremicide -- February 25, 2010)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
   <version>0.2.1</version>
 </dependency>
+```
 
 Gremlin 0.2.1 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2.1/api/
 
@@ -119,11 +131,13 @@ Gremlin 0.2.1 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2.1
 
 h3. Version 0.2 (Gremicide -- February 14, 2010)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
   <version>0.2</version>
 </dependency>
+```
 
 Gremlin 0.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2/api/
 
@@ -158,11 +172,13 @@ Gremlin 0.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2/api
 
 h3. Version 0.1 (XMas Alpha -- December 25, 2009)
 
-bc. <dependency>
+```xml
+<dependency>
   <groupId>com.tinkerpop</groupId>
   <artifactId>gremlin</artifactId>
   <version>0.1</version>
 </dependency>
+```
 
 Gremlin 0.1 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.1/api/
 
