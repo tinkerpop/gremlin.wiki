@@ -32,7 +32,7 @@ h3. Version 0.6 (Gremalicious -- December 14, 2010)
 * Comparing numbers is now possible without casting
 * Fixed a major bug in error message handling (many exceptions w/o message being provided in console)
 * Improved Gremlin evaluator load time with static function and step loading
-* Added support for Blueprints 0.3 multi-indexes
+* Added support for "Blueprints":http://blueprints.tinkerpop.com 0.3 multi-indexes
 ** @g:add-aidx-key()@, @g:add-idx()@, @g:drop-idx()@, @g:show-aidx-keys()@, @g:show-idx()@, @g:remove-aidx-keys()@
 * Added @return ?object@ to return from a user defined function or step
 * Added support for path generation through @g:path()@ (main body of work in "Pipes":http://pipes.tinkerpop.com)
