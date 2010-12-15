@@ -24,7 +24,6 @@ h3. Version 0.6 (Gremalicious -- December 14, 2010)
 
 * Fixed @foreach@ bug that occurred on single object looping
 * Fixed @if/else@ bug that occurred on function call
-* Added anonymous step definitions using @/{ }/@ notation
 * @null@ and empty iterator/iterable result now printed in console
 * Empty path expression returns an empty iterable, not @null@
 * Added @g:copy-e()@ function that conveniently copies an element from one graph into another
