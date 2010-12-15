@@ -67,8 +67,6 @@ h3. Version 0.5 (Gremlivich -- September 22, 2010)
 </dependency>
 ```
 
-Gremlin 0.5 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.5/api/
-
 * A complete redesign and implementation of the Gremlin compiler
 ** Compiler written using "ANTLR 3.2":http://www.antlr.org/
 ** Virtual machine written using "Pipes 0.1":http://pipes.tinkerpop.com and "JSR 223":http://jcp.org/en/jsr/detail?id=223.
@@ -120,8 +118,6 @@ h3. Version 0.2.2 (Gremicide -- March 7, 2010)
 </dependency>
 ```
 
-Gremlin 0.2.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2.2/api/
-
 * Fixed a bug introduced in 0.2.1 having to do with variables copied from a parent path context
 * Added dependency on Neo4j RDF and SAIL SNAPSHOTS
 * Added Neo4jSailGraph BETA to the core distribution
@@ -135,8 +131,6 @@ h3. Version 0.2.1 (Gremicide -- February 25, 2010)
   <version>0.2.1</version>
 </dependency>
 ```
-
-Gremlin 0.2.1 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2.1/api/
 
 * Instance naming convention for @Functions@ changed to @FunctionLibrary@
 * @list g:list(object+)@ is now @list g:list(object*)@
@@ -153,8 +147,6 @@ h3. Version 0.2 (Gremicide -- February 14, 2010)
   <version>0.2</version>
 </dependency>
 ```
-
-Gremlin 0.2 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.2/api/
 
 * Added user defined functions
 ** Gremlin and Java defined functions supported
@@ -194,7 +186,5 @@ h3. Version 0.1 (XMas Alpha -- December 25, 2009)
   <version>0.1</version>
 </dependency>
 ```
-
-Gremlin 0.1 "JavaDocs":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/0.1/api/
 
 * Initial release of the language and virtual machine
