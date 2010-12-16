@@ -42,7 +42,7 @@ engine.eval(script);
 engine.eval(new FileReader("script.grm"));
 
 * *ENGINE_SCOPE*:  Engine scope variables/bindings are visible during the lifetime of a single @ScriptEngine@ and a set of variables is maintained for each engine.
-* *GLOBAL_SCOPE*: Global scope variables/bindings are visible to all engines created by same @ScriptEngineManager@. This is a @SimpleBindings@ that allow various @ScriptEngine@ 's created from the same manager to communicate with one another through a "blackboard". For example, global scope bindings in a Jython engine can be used by a Gremlin engine and vice versa.
+* *GLOBAL_SCOPE*: Global scope variables/bindings are visible to all engines created by same @ScriptEngineManager@. This is a @SimpleBindings@ that allow various @ScriptEngine@ 's created from the same manager to communicate with one another through a "blackboard". For example, global scope bindings in a Groovy engine can be used by a Gremlin engine and vice versa.
 
 !http://www.javaworld.com/javaworld/jw-04-2006/images/jw-0424-scripting3.gif!
 
