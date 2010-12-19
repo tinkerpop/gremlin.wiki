@@ -23,7 +23,8 @@ Gremlin provides two classes that should be communicated with directly when usin
 
 The common way in which to use Gremlin through these interfaces is as follows. First add a text file named @javax.script.ScriptEngineFactory@ to your @META-INF/services@ directory (@ScriptEngineFactory@ is a "service provider":http://java.sun.com/javase/6/docs/technotes/guides/jar/jar.html#Service%20Provider). In that file, add the line @com.tinkerpop.gremlin.GremlinScriptEngineFactory@. Now, the @GremlinScriptEngineFactory@ is available to the @ScriptEngineManager@.
 
-bc. ScriptEngineManager manager = new ScriptEngineManager();
+```java
+ScriptEngineManager manager = new ScriptEngineManager();
 ScriptEngine engine = manager.getEngineByName("gremlin");
 // or, instead of above, simply do:
 //       ScriptEngine engine = new GremlinScriptEngineFactory().getScriptEngine();
@@ -40,9 +41,15 @@ String script = "$i := 0\n" +
                 "end";
 engine.eval(script);
 engine.eval(new FileReader("script.grm"));
+```
 
 * *ENGINE_SCOPE*:  Engine scope variables/bindings are visible during the lifetime of a single @ScriptEngine@ and a set of variables is maintained for each engine.
 * *GLOBAL_SCOPE*: Global scope variables/bindings are visible to all engines created by same @ScriptEngineManager@. This is a @SimpleBindings@ that allow various @ScriptEngine@ 's created from the same manager to communicate with one another through a "blackboard". For example, global scope bindings in a Groovy engine can be used by a Gremlin engine and vice versa.
+
+To avoid scoping and thus, variable sharing, use
+```java
+ScriptEngine engine = new GremlinScriptEngine();
+```
 
 !http://www.javaworld.com/javaworld/jw-04-2006/images/jw-0424-scripting3.gif!
 
