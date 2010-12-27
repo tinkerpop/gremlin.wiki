@@ -1,3 +1,3 @@
-Graphs in the property graph model provided by "Blueprints":http://blueprints.tinkerpop.com support the indexing of vertices and edges by their properties. The index model is very simple and will form the point of discussion for this section of documentation. When working with indices within Gremlin, there are a set of index-based functions to be aware of.
+Graphs in the property graph model provided by "Blueprints":http://blueprints.tinkerpop.com support the indexing of vertices and edges by their properties (see "Graph Indices":https://github.com/tinkerpop/blueprints/wiki/Graph-Indices). The index model is very simple and will form the point of discussion for this section of documentation. When working with indices within Gremlin, there are a set of index-based functions to be aware of (see [[Gremlin Function Library]]).
 
 TODO.
