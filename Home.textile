@@ -1,8 +1,10 @@
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-logo.png!
 
-Gremlin is a graph-based programming language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation. Gremlin works over those graph databases/frameworks that implement the "Blueprints":http://blueprints.tinkerpop.com property graph data model.[1]
+Gremlin is a graph traversal language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation. Gremlin works over those graph databases/frameworks that implement the "Blueprints":http://blueprints.tinkerpop.com property graph data model.[1]
 
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users. Finally, if you are a Gremlin user, please add to the [[Gremlin in the Wild]] wiki page with your specific Gremlin uses cases.
+
+*NOTE*: Gremlin is going through a major re-factoring to use Groovy as the host language. Gremlin 0.6 stable release is the last release that uses the documentation below. Soon all the documentation below will reference the new constructs in Gremlin 0.7-SNAPSHOT.
 
 ==<hr/>==
 # [[The Benefits of Gremlin]]
