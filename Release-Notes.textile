@@ -10,6 +10,20 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 ==<hr/>==
 
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremopoly.png!
+
+h3. Version 0.7 (Gremopoly -- NOT OFFICIALLY RELEASED)
+
+bc. <dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>0.7-SNAPHOT</version>
+</dependency>
+
+* Changed to "Groovy":http://groovy.codehaus.org/ as the host language
+
+==<hr/>==
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremalicious.png!
 
 h3. Version 0.6 (Gremalicious -- December 14, 2010)
