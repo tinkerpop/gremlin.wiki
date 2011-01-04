@@ -28,28 +28,25 @@ bc. marko$ ./gremlin.sh
 -----oOOo-(_)-oOOo-----
 gremlin> 
 
-Thats it. The Gremlin interpreter is loaded and ready for commands.
+Thats it. The Gremlin interpreter is loaded and ready for commands. All commands are in the "Groovy":http://groovy.codehaus.org/ host language. When constructing path expressions, Gremlin is used. Please review Groovy for help on Groovy-related constructs.
 
-bc. gremlin> $i := 'goodbye'
+bc. gremlin> i = 'goodbye'
 ==>goodbye
-gremlin> $j := 'self'
+gremlin> j = 'self'
 ==>self
-gremlin> g:concat($i, ' ', $j)
+gremlin> i + " " + j
+==>goodbye self
+gremlin> "${i} ${j}"
 ==>goodbye self
 
 We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and is fully diagrammed in [[Defining a Property Graph]].
 
-bc. gremlin> # $_g is a reserved variable pointing to the current working graph
-gremlin> $_g := tg:open()     
-==>tinkergraph[vertices:0 edges:0]
-gremlin> g:load('data/graph-example-1.xml')
-==>true
-gremlin> $_g
+bc. gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
-gremlin> g:type($_g)
-==>graph
+gremlin> g.class
+==>class com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph
 gremlin> # lets look at all the vertices
-gremlin> $_g/V
+gremlin> g.V
 ==>v[3]
 ==>v[2]
 ==>v[1]
@@ -57,62 +54,56 @@ gremlin> $_g/V
 ==>v[5]
 ==>v[4]
 gremlin> # lets look at all the edges
-gremlin> $_g/E
+gremlin> g.E
 ==>e[10][4-created->5]
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
-gremlin> # the reserved variable $_ is the root list
-gremlin> $_ := g:id-v(1)
+gremlin> v = g.v(1)
 ==>v[1]
-gremlin> .
-==>v[1]
-gremlin> g:keys(.[0])
+gremlin> v.propertyKeys
 ==>age
 ==>name
-gremlin> # use the at symbol to refer to properties of a particular vertex or edge
-gremlin> ./@name
-==>marko
-gremlin> ./@age
-==>29
+gremlin> v.name + " is " + v.age + " years old."
+==>marko is 29 years old.
 gremlin> # lets do a walk from the '1' marko vertex to its outgoing edges.
-gremlin> ./outE
+gremlin> v.outE
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
 gremlin> # what are the weight values on those edges
-gremlin> ./outE/@weight
+gremlin> v.outE.weight
 ==>0.5
 ==>0.4
 ==>1.0
 gremlin> # lets only traverse to the head vertices of those edges
 gremlin> # that have a weight that is less than 1.0
-gremlin> ./outE[@weight < 1.0]/inV
+gremlin> v.outE[[weight:[T.lt,1.0f]]].inV
 ==>v[2]
 ==>v[3]
 gremlin> # lets make these vertices the new root set.
-gremlin> # $_last is a reserved variable that is the last result computed.
-gremlin> $_ := $_last
+gremlin> list = []                             
+gremlin> v.outE[[weight:[T.lt,1.0f]]].inV >> list
 ==>v[2]
 ==>v[3]
-gremlin> # lets check the property values on these vertices.
-gremlin> g:values($_[0])
-==>27
-==>vadas
-gremlin> g:values($_[1])
-==>lop
-==>java
+gremlin> list
+==>v[2]
+==>v[3]
+gremlin> # lets check the properties on these vertices.
+gremlin> list.propertyKeys
+==>[age, name]
+==>[name, lang]
 gremlin> # lets get their incoming edge sets.
-gremlin> ./inE
+gremlin> list.inE()       
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
-gremlin> ./inE[@label='knows']
+gremlin> list.inE()[[label:'knows']]
 ==>e[7][1-knows->2]
-gremlin> ./inE[@label='knows']/outV/@name
+gremlin> list.inE()[[label:'knows']].outV.name
 ==>marko
 
-What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss language statements, functions, and their use in performing graph algorithms on graph structures.
+What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss path construction and their use in performing graph algorithms on property graph structures.
