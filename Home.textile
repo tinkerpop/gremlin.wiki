@@ -46,14 +46,8 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** [[Spreading Activation]]
       ****** [[PageRank]]
 # Graph Framework Connectors
-  ** [[TinkerGraph]]
-  ** [[Neo4j Graph Database]]
-  ** [[OrientDB Graph Database]]
-  ** [[Sesame Sail Quad Store]]
-    **** [[Modeling RDF as a Property Graph]]
-    **** [[SPARQL vs. Gremlin]]
-    **** [[Specific Sail Connectors]]
-      ****** [[LinkedData Sail]]
+    ** [[SPARQL vs. Gremlin]]
+    ** [[LinkedData Sail]]
   ** [[Rexster RESTful Graph Shell]]
   ** FileSystem Graph
   ** [[Working with JUNG Algorithms]]
