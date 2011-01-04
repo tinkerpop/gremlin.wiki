@@ -22,10 +22,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[User Defined Functions]]
   ** Gremlin Step Library
     **** [[User Defined Steps]]
-  ** [[Handling Graphs]]
-    **** [[Handling Vertices and Edges]]
-    **** [[Handling Graph Indices]]
-    **** [[Handling Path Elements]]
   ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
   ** JSON Input and Output
 * Advanced Concepts
