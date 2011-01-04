@@ -15,9 +15,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Using Gremlin from the Command Line]]
 # Basic Concepts
   ** [[Defining a Property Graph]]
-  ** [[Gremlin Type System]]
-  ** [[Language Statements]]
-    **** [[Math Operations]]
   ** [[Basic Graph Traversals]]
 # Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
