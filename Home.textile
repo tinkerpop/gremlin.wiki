@@ -14,14 +14,14 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Using Gremlin through Groovy]]
   ** [[Using Gremlin through Java]]
   ** [[Using Gremlin from the Command Line]]
-
-*ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
-
 # Basic Concepts
   ** [[Defining a Property Graph]]
   ** [[Basic Graph Traversals]]
 # Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
+
+*ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
+
   ** [[Gremlin Function Library]]
     **** [[User Defined Functions]]
   ** Gremlin Step Library
