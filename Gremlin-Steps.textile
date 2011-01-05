@@ -27,6 +27,8 @@ h2(#defined). Predefined Steps
 | @step{closure}@ | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @pipe{closure}@ | @<Object,Object>@ | a closure after most pipes can be used to filter | @ClosureFilterPipe(closure)@ |
 
+*Note*: @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ will map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
+
 h2(#how). Groovy and Steps
 
 In many situations, a step looks like an object property from a Java/Groovy perspective. In fact, each step is a method. However, by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities offered by Groovy, its possible to "trick" Groovy into thinking that a property is a method. For example, assume the following pipeline:
