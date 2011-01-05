@@ -23,7 +23,7 @@ h3(#ziptar). Downloading using ZIP or TAR
 
 On the "master source page":http://github.com/tinkerpop/gremlin/tree/master, you can download the source code as a "ZIP":http://en.wikipedia.org/wiki/ZIP_%28file_format%29 archive or as a "TAR":http://en.wikipedia.org/wiki/Tar_%28file_format%29 archive. Once you have downloaded an archive, unpack it. Below is an example of unpacking the ZIP archive version of the Gremlin code base.
 
-```
+```text
 marko$ unzip tinkerpop-gremlin-238e90b.zip 
 Archive:  tinkerpop-gremlin-238e90b.zip
 238e90bfb52be23dc4abf53344a9f8fa260d9299
@@ -91,4 +91,4 @@ marko$ ./gremlin.sh
          (o o)
 -----oOOo-(_)-oOOo-----
 gremlin>
-``` 
+```
