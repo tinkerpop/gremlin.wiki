@@ -10,6 +10,9 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 # [[The Benefits of Gremlin]]
   ** [[Related Material]]
 # [[Getting Started]]
+
+*ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
+
   ** [[Building Gremlin from Source]]
   ** [[Using Gremlin through Java]]
   ** [[Using Gremlin from the Command Line]]
