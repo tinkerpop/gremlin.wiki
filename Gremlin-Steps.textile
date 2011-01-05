@@ -23,6 +23,7 @@ h2(#defined). Predefined Steps
 | @key@ | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @gather@ | @<Object,List>@ | collect all objects up to that step | @GatherPipe()@ |
 | @scatter@ | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
+| @futuref@ | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
 | @paths@ | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @pipe{closure}@ | @<Object,Object>@ | a closure after most pipes can be used to filter | @ClosureFilterPipe(closure)@ |
