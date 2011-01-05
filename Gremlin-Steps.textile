@@ -1,4 +1,6 @@
-Gremlin comes with a collection of predefined steps. Each step maps to a particular @Pipe@ in "Pipes":http://pipes.tinkerpop.com. A @Pipe<S,E>@ extends @Iterator<E>@ and Iterable<E>@. It takes an object of type @S@ and emits and object of type @E@. Chaining pipes together creates a @Pipeline@. In essence, Gremlin is a "DSL":http://en.wikipedia.org/wiki/Domain-specific_language for constructing @Pipeline@ objects.
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-pipe.png!
+
+Gremlin comes with a collection of predefined steps. Each step maps to a particular @Pipe@ in "Pipes":http://pipes.tinkerpop.com. A @Pipe<S,E>@ extends @Iterator<E>@ and @Iterable<E>@. It takes an object of type @S@ and emits and object of type @E@. Chaining pipes together creates a @Pipeline@. In essence, Gremlin is a "DSL":http://en.wikipedia.org/wiki/Domain-specific_language for constructing @Pipeline@ objects.
 
 h2(#defined). Predefined Steps
 
@@ -14,13 +16,33 @@ h2(#defined). Predefined Steps
 | @outV@ | @<Edge,Vertex>@ | the outgoing tail vertex of the edge | @EdgeVertexPipe(Step.OUT_VERTEX)@ |
 | @inV@ | @<Edge,Vertex>@ | the incoming head vertex of the edge | @EdgeVertexPipe(Step.IN_VERTEX)@ |
 | @bothV@ | @<Edge,Vertex>@ | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(Step.BOTH_VERTICES)@ |
-| @[ [key:value]]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key, value, Filter.EQUALS)@ |
-| @[ [key:[T,value]]]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key, value, T)@ |
+| @[key:value]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key, value, Filter.EQUALS)@ |
+| @[key:[T,value]]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key, value, T)@ |
 | @propf(key,T,value)@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @['key']@ | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
-| @${key}@ | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
+| @key@ | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @gather@ | @<Object,List>@ | collect all objects up to that step | @GatherPipe()@ |
 | @scatter@ | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @paths@ | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @pipe{closure}@ | @<Object,Object>@ | a closure after most pipes can be used to filter | @ClosureFilterPipe(closure)@ |
+
+h2(#how). Groovy and Steps
+
+In many situations, a step looks like an object property from a Java/Groovy perspective. In fact, each step is a method. However, by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities offered by Groovy, its possible to "trick" Groovy into thinking that a property is a method. For example, assume the following pipeline:
+
+```java
+v.outE.inV.name
+```
+
+This can be re-written in more Java/Groovy friendly syntax as:
+
+```java
+v.outE().inV().name
+```
+
+In the first example, when Groovy realizes that @outE@ is not a property of @v@, it calls the @propertyMissing@ method of the @MetaClass@ of @Vertex@. Gremlin uses this method to say "oh, @outE@ is not a property, its a method. Let me resolve that method and return its value." At which point, Gremlin returns the running @Pipeline@ with the new @VertexEdgePipe(Step.OUT_EDGES)@ appended to it.
+
+There are many situations in which calling the method instead of the property representation of a @Pipe@ is necessary. 
+
+
