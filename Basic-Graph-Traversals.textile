@@ -62,7 +62,7 @@ gremlin> v.name
 The @name@ construct denotes the property key @name@ and returns the value of that key. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
 
 ```text
-gremlin> v.outE[[label:'knows']].inV[[age:[T.gt, 30]]].name
+gremlin> v.outE{it.label=='knows'}.inV{it.age > 30}.name
 ==>josh
 ```
 
@@ -71,7 +71,7 @@ In this expression, the @[ ]@ notation serves to filter results of previous step
 To conclude, let's do a more complicated graph traversal that uses backtracking and an in-line regular expression.
 
 ```text
-gremlin> v.outE[[label:'knows']].inV[[age:[T.gt, 21]]]._(~i().name.i{it.matches('jo.{2}|JO.{2}')}).age
+gremlin> v.outE{it.label=='knows'}.inV{it.age > 21}._(~i().name.i{it.matches('jo.{2}|JO.{2}')}).age
 ==>32
 ```
 
@@ -80,6 +80,6 @@ With the root vertex being vertex 1, this path expression returns the age of tho
 This expression does the same thing without backtracking. Moreover, a closure is used to filter ages less than 21. While using closures is less efficient than map based property filters, they are useful for simplifying constructs. Both are provided in order to demonstrate the many ways in which to express the same thing.
 
 ```text
-gremlin> v.outE[[label:'knows']].inV{it.age > 21 & it.name.matches('jo.{2}|JO.{2}')}.age  
+gremlin> v.outE{it.label=='knows'}.inV{it.age > 21 & it.name.matches('jo.{2}|JO.{2}')}.age  
 ==>32
 ```
