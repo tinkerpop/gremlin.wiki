@@ -22,15 +22,18 @@ Here are the steps to getting Gremlin running on your computer. You can either @
 
 h2(#console). Using the Gremlin Console
 
-bc. marko$ ./gremlin.sh 
+```
+marko$ ./gremlin.sh 
          \,,,/
          (o o)
 -----oOOo-(_)-oOOo-----
-gremlin> 
+gremlin>
+```
 
 Thats it. The Gremlin interpreter is loaded and ready for commands. All commands are in the "Groovy":http://groovy.codehaus.org/ host language. When constructing path expressions, Gremlin is used. Please review Groovy for help on Groovy-related constructs.
 
-bc. gremlin> i = 'goodbye'
+```
+gremlin> i = 'goodbye'
 ==>goodbye
 gremlin> j = 'self'
 ==>self
@@ -38,10 +41,12 @@ gremlin> i + " " + j
 ==>goodbye self
 gremlin> "${i} ${j}"
 ==>goodbye self
+```
 
 We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and is fully diagrammed in [[Defining a Property Graph]].
 
-bc. gremlin> g = TinkerGraphFactory.createTinkerGraph()
+```
+gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> g.class
 ==>class com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph
@@ -105,5 +110,6 @@ gremlin> list.inE()[[label:'knows']]
 ==>e[7][1-knows->2]
 gremlin> list.inE()[[label:'knows']].outV.name
 ==>marko
+```
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss path construction and their use in performing graph algorithms on property graph structures.
