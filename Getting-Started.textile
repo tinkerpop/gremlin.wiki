@@ -22,7 +22,7 @@ Here are the steps to getting Gremlin running on your computer. You can either @
 
 h2(#console). Using the Gremlin Console
 
-```
+```text
 marko$ ./gremlin.sh 
          \,,,/
          (o o)
@@ -32,7 +32,7 @@ gremlin>
 
 Thats it. The Gremlin interpreter is loaded and ready for commands. All commands are in the "Groovy":http://groovy.codehaus.org/ host language. When constructing path expressions, Gremlin is used. Please review Groovy for help on Groovy-related constructs.
 
-```
+```text
 gremlin> i = 'goodbye'
 ==>goodbye
 gremlin> j = 'self'
@@ -45,7 +45,7 @@ gremlin> "${i} ${j}"
 
 We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and is fully diagrammed in [[Defining a Property Graph]].
 
-```
+```text
 gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> g.class
