@@ -21,12 +21,12 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 # Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** [[Optimizing Path Expressions]]
-  ** [[User Defined Steps]]
-  ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
-  ** JSON Input and Output
 
 *ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
 
+  ** [[User Defined Steps]]
+  ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
+  ** JSON Input and Output
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
   ** Modeling Other Graph Structures
@@ -49,6 +49,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 ==<hr/>==
 [[Gremlin Function Library]]
 [[User Defined Functions]]
-==<hr/>
+==<hr/>==
 
 fn1. Gremlin documentation is up to date with the current Gremlin "codebase":http://github.com/tinkerpop/gremlin/tree/master, not with the latest Gremlin "release":http://github.com/tinkerpop/gremlin/downloads.
