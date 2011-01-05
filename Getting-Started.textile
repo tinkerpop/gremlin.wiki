@@ -88,12 +88,12 @@ gremlin> v.outE.weight
 ==>1.0
 gremlin> // lets only traverse to the head vertices of those edges
 gremlin> // that have a weight that is less than 1.0
-gremlin> v.outE[[weight:[T.lt,1.0f]]].inV
+gremlin> v.outE{it.weight < 1.0}.inV
 ==>v[2]
 ==>v[3]
 gremlin> // lets make these vertices a list
 gremlin> list = []                             
-gremlin> v.outE[[weight:[T.lt,1.0f]]].inV >> list
+gremlin> v.outE{it.weight < 1.0}.inV >> list
 ==>v[2]
 ==>v[3]
 gremlin> list
@@ -113,6 +113,8 @@ gremlin> list.inE()
 ==>e[9][1-created->3]
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
+gremlin> list.inE{it.label=='knows'}     
+==>e[7][1-knows->2]
 gremlin> list.inE()[[label:'knows']]
 ==>e[7][1-knows->2]
 gremlin> list.inE()[[label:'knows']].outV.name
