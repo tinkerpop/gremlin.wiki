@@ -68,12 +68,15 @@ gremlin> g.E
 ==>e[12][6-created->3]
 gremlin> v = g.v(1)
 ==>v[1]
-gremlin> v.propertyKeys
+gremlin> v.keys()
 ==>age
 ==>name
-gremlin> v.name + " is " + v.age + " years old."
+gremlin> v.values()
+==>29
+==>marko
+gremlin> v.name + ' is ' + v.age + ' years old.'
 ==>marko is 29 years old.
-gremlin> # lets do a walk from the '1' marko vertex to its outgoing edges.
+gremlin> # lets do a traversal from the '1' marko vertex to its outgoing edges.
 gremlin> v.outE
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
@@ -88,7 +91,7 @@ gremlin> # that have a weight that is less than 1.0
 gremlin> v.outE[[weight:[T.lt,1.0f]]].inV
 ==>v[2]
 ==>v[3]
-gremlin> # lets make these vertices the new root set.
+gremlin> # lets make these vertices a list
 gremlin> list = []                             
 gremlin> v.outE[[weight:[T.lt,1.0f]]].inV >> list
 ==>v[2]
@@ -96,10 +99,10 @@ gremlin> v.outE[[weight:[T.lt,1.0f]]].inV >> list
 gremlin> list
 ==>v[2]
 ==>v[3]
-gremlin> # lets check the properties on these vertices.
-gremlin> list.propertyKeys
-==>[age, name]
-==>[name, lang]
+gremlin> # lets get the property maps of these vertices.
+gremlin> list.collect{ it.map() }
+==>{name=vadas, age=27}
+==>{name=lop, lang=java}
 gremlin> # lets get their incoming edge sets.
 gremlin> list.inE()       
 ==>e[7][1-knows->2]
