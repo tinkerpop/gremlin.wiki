@@ -1,6 +1,7 @@
 This section provides a list of the people that have contributed in some way to the creation of Gremlin.
 
 # "Marko A. Rodriguez":http://markorodriguez.com -- designed, developed, tested, and documented Gremlin.
+# "Darrick Wiebe":http://ofallpossibleworlds.wordpress.com/ -- inspired many Gremlin 0.7+ developments.
 # "Pavel Yaskevich":http://github.com/xedin -- designed and developed Gremlin 0.5 compiler and virtual machine.
 # "Peter Neubauer":http://www.linkedin.com/in/neubauer -- aided in the design and the evangelizing of Gremlin.
 # "Joshua Shinavier":http://fortytwo.net -- provided initial conceptual support for Gremlin.
