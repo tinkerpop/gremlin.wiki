@@ -33,7 +33,7 @@ h2(#defined). Predefined Steps
 
 *Note*: @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ will map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
 
-h3. @SailGraph@ Steps
+h3. SailGraph Steps
 
 |_. step |_. <S,E> |_. description |_. pipe |
 | @lang@ | @<SailVertex,String>@| the language of the literal | @PropertyPipe("lang")@ |
