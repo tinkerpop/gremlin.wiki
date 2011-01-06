@@ -47,7 +47,7 @@ co_developer
 
 h2(#definejava). Defining a Step in Java
 
-It is also possible to define steps in Java and then load the paths into the Gremlin engine using the @include@ language statement (see [[Language Statements]]). Gremlin comes with two interfaces for creating steps libraries: @Pipe@, @Step@, @Steps@ (both are in the package @com.tinkerpop.gremlin.compiler.steps@). Here is the previous @co-developer@ path written in Java.
+To ensure speed, it is possible to define steps in Java and then load the paths using @import@. Here is the previous @co-developer@ path written in Java as a pipe (see "Pipes":http://pipes.tinkerpop.com).
 
 ```java
 public class CoDeveloperPipe extends AbstractPipe<Vertex,Vertex> {
@@ -58,24 +58,9 @@ public class CoDeveloperPipe extends AbstractPipe<Vertex,Vertex> {
 }
 ```
 
-If the @root@ parameter is not the type expected by the path definition, simply return @null@. Do not throw an exception like one would for a function definition (see [[User Defined Functions]]). If the path does not yield results, then @null@ is the result. Now create a path library for the previously defined path and for any other paths you wish to define.
+Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
 
-```java
-public class ExampleSteps extends AbstractStepLibrary {
-   public ExampleSteps() {
-      this.add(new Step("co-developer", CoDeveloperPath.class, null));
-      // add as many steps to this library as you want
-   }
-}
+```text
+Pipe.metaClass.co_developer = { Gremlin.compose(delegate, new CoDeveloperPipe()) } 
+Vertex.metaClass.co_developer = { Gremlin.compose(delegate, new CoDeveloperPipe()) }
 ```
-
-Make sure that these classes are in your Java classpath. If so, you can now include this newly created library in Gremlin.
-
-bc. gremlin> include 'com.example.ExampleSteps'
-gremlin> .
-==>v[1]
-gremlin> ./co-developer
-==>v[4]
-==>v[6]
-
-A useful file is @.gremlinrc@ (recommended by "Ian Holsman":http://twitter.com/IanHolsman). Feel free to add common @include@, function definitions, step definitions, and variable definitions to this file. It will allow you to bypass always executing these behaviors when the Gremlin evaluator loads -- an auto-import of sorts.
