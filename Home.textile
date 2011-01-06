@@ -40,7 +40,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     ** [[SPARQL vs. Gremlin]]
     ** [[LinkedData Sail]]
 # Conclusion
-  ** [[Cheat Sheet]]
   ** [[Acknowledgments]]
   ** [[Release Notes]]
 
