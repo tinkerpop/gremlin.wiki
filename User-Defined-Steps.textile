@@ -61,6 +61,7 @@ public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
      this.setPipes(pipe1, pipe2, pipe3, pipe4, pipe5, pipe6);
    }
 }
+```
 
 Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
 
