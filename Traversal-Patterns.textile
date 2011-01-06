@@ -2,7 +2,12 @@ There are various patterns that are consistently reused when traversing a proper
 
 h2. Except/Retain Pattern
 
-In many instances its desirable to traverse to only those elements that have not been seen in a previous step. This is called the except pattern. Its opposite is the retain pattern--only traverse to those vertices that have been seen in a previous step. Below is an example of except.
+In many instances its desirable to traverse to only those elements that have not been seen in a previous step. Specific use cases are: 
+
+* "Who are my friends friends that are not already my friends?" 
+* "What is liked by the people that like the same thing as me that I don't already like?"
+
+The solution to these types of problems is called the except pattern. Its opposite is the retain pattern--only traverse to those vertices that have been seen in a previous step.
 
 ```text
 gremlin> g.v(1).outE.inV
@@ -23,10 +28,19 @@ gremlin> g.v(1).outE.inV.gather{x.addAll(it)}.scatter.outE.inV{!x.contains(it)}
 ```
 The @gather@ step aggregates all the results up to that stage in the pipeline. Those results are stored in @x@. The @scatter@ step emits the gathered individual objects. The closure at the end checks to make sure the vertex is not contained in @x@.
 
-Expressed another way.
+Expressed in other ways.
 
 ```text
 gremlin> x = [] as Set
 gremlin> g.v(1).outE.inV >> x; x._().outE.inV{!x.contains(it)}
 ==>v[5]
+gremlin> x = [] as Set                                        
+gremlin> (g.v(1).outE.inV >> x)._().outE.inV{!x.contains(it)} 
+==>v[5]
 ```
+
+h2. The Flow Rank Pattern
+
+h2. The Walker Pattern
+
+h2. The Paths Pattern
