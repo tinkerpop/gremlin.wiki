@@ -1,0 +1,10 @@
+There are various patterns that are reused over and over when traversing a property graph. For all the examples to follow, assume that @g@ is the graph diagrammed in [[Defining a Property Graph]].
+
+h3. Except/Retain Pattern
+
+The classic use of except is the "collaborator problem." Given some person, determine those others that have collaborated on a project together. For example, given @g@, Marko, Josh, and Peter all created @lop@---``Who are Marko's collaborators?"
+
+```text
+x = []
+g.v(1).outE[[label:'created]].inV.gather{x.addAll(it)}.scatter.inE[[label:'created']].inV{!x.contains(it)}
+```
