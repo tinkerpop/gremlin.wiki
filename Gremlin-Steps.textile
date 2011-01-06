@@ -5,7 +5,7 @@ Gremlin comes with a collection of predefined steps. Each step maps to a particu
 h2(#defined). Predefined Steps
 
 |_. step |_. <S,E> |_. description |_. pipe |
-| @i@ | @<Object,Object>@ | emit the incoming object unchanged | @IdentityPipe()@ |
+| @_@ | @<Object,Object>@ | emit the incoming object unchanged | @IdentityPipe()@ |
 | @V@ | @<Graph,Vertex>@| the vertex iterator of the graph | @GraphElementPipe(ElementType.VERTEX)@ |
 | @E@ | @<Graph,Edge>@| the edge iterator of the graph | @GraphElementPipe(ElementType.EDGE)@ |
 | @id@ | @<Element,Object>@ | the identifier of the element | @IdPipe()@ |
@@ -24,6 +24,8 @@ h2(#defined). Predefined Steps
 | @gather@ | @<Object,List>@ | collect all objects up to that step | @GatherPipe()@ |
 | @scatter@ | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @futuref@ | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
+| @p1 & p2@ | @<Object,Object>@ | emit the incoming object is both pipes emit results | @AndFutureFilterPipe(p1, p2)@ |
+| @p1 or p2@ | @<Object,Object>@ | emit the incoming object is both pipes emit results | @OrFutureFilterPipe(p1, p2)@ |
 | @paths@ | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @pipe{closure}@ | @<Object,Object>@ | a closure after most pipes can be used to filter | @ClosureFilterPipe(closure)@ |
