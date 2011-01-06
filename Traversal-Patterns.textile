@@ -1,3 +1,5 @@
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png!
+
 There are various patterns that are consistently reused when traversing a property graph. For all the examples to follow, assume that @g@ is the graph diagrammed in [[Defining a Property Graph]].
 
 h2. Except/Retain Pattern
