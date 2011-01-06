@@ -24,14 +24,13 @@ h2(#defined). Predefined Steps
 | @gather@ | @<Object,List>@ | collect all objects up to that step | @GatherPipe()@ |
 | @scatter@ | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @futuref@ | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
-| @p1 & p2@ | @<Object,Object>@ | emit the incoming object is both pipes emit results | @AndFutureFilterPipe(p1, p2)@ |
-| @p1 or p2@ | @<Object,Object>@ | emit the incoming object is both pipes emit results | @OrFutureFilterPipe(p1, p2)@ |
+| @andf(p1,p2)@ | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(p1, p2)@ |
+| @orf(p1,p2)@ | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(p1, p2)@ |
 | @paths@ | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @pipe{closure}@ | @<Object,Object>@ | a closure after most pipes can be used to filter | @ClosureFilterPipe(closure)@ |
 
 *Note*: @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ will map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
-*Note*: the "or" above should be a |. However, because of table editing in Textile, | is a reserved character.
 
 h2(#how). Groovy and Steps
 
