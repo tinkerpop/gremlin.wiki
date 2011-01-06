@@ -2,12 +2,16 @@
 
 There are various patterns that are consistently reused when traversing a property graph. For all the examples to follow, assume that @g@ is the graph diagrammed in [[Defining a Property Graph]].
 
+For an indepth review of many of these patterns, please see:
+
+Rodriguez, M.A., "Problem-Solving using Graph Traversals: Searching, Scoring, Ranking, and Recommendation":http://www.slideshare.net/slidarko/problemsolving-using-graph-traversals-searching-scoring-ranking-and-recommendation, AT&Ti Technical Talk, Glendale, California, July 2010.
+
 h2. Except/Retain Pattern
 
 In many instances its desirable to traverse to only those elements that have not been seen in a previous step. Specific use cases are: 
 
 * "Who are my friends friends that are not already my friends?" 
-* "What is liked by the people that like the same thing as me that I don't already like?"
+* "What is liked by the people that like the same things as me that I don't already like?"
 
 The solution to these types of problems is called the except pattern. Its opposite is the retain pattern--only traverse to those vertices that have been seen in a previous step.
 
@@ -42,6 +46,32 @@ gremlin> (g.v(1).outE.inV >> x)._().outE.inV{!x.contains(it)}
 ```
 
 h2. The Flow Rank Pattern
+
+Many times its important to determine how many times a particular element is traversed over. That is, determine the flow through an element. Particular examples include:
+
+* "How many of my friends friends share a a friend of mine in common?"
+* "Of the things I like, who likes those things and what do they like -- rank them by how many likes they have."
+
+```text
+gremlin> software = []
+gremlin> software.addAll(g.idx(T.v)[[lang:'java']])
+==>true
+gremlin> software                                  
+==>v[3]
+==>v[5]
+```
+
+Vertices @v[3]@ and @v[5]@ are software projects. Lets determine who is the more active developer of these projects as a whole. In other words, lets traverse out of these vertices and see which developer vertices get the most flow.
+
+```text
+gremlin> software._().inE[[label:'created']].outV.name.group_count>>1
+==>marko=1
+==>peter=1
+==>josh=2
+```
+
+Josh received the most traversals through him. The @group_count@ step maintains an internal @Map<Object,Long>@ emits that map once its exhausted all incoming objects.
+
 
 h2. The Walker Pattern
 
