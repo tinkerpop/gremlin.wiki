@@ -8,26 +8,26 @@ h2(#defined). Predefined Steps
 | @_@ | @<Object,Object>@ | emit the incoming object unchanged | @IdentityPipe()@ |
 | @[i]@| @<Object,Object>@ | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
 | @[i..j]@ | @<Object,Object>@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
-| @V@ | @<Graph,Vertex>@| the vertex iterator of the graph | @GraphElementPipe(ElementType.VERTEX)@ |
-| @E@ | @<Graph,Edge>@| the edge iterator of the graph | @GraphElementPipe(ElementType.EDGE)@ |
+| @V@ | @<Graph,Vertex>@| the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
+| @E@ | @<Graph,Edge>@| the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
 | @id@ | @<Element,Object>@ | the identifier of the element | @IdPipe()@ |
 | @label@ | @<Edge,String>@| the label of the edge | @LabelPipe()@ |
-| @outE@ | @<Vertex,Edge>@ | the outgoing edges of the vertex | @VertexEdgePipe(Step.OUT_EDGES)@ |
-| @inE@ | @<Vertex,Edge>@ | the incoming edges of the vertex | @VertexEdgePipe(Step.IN_EDGES)@ |
-| @bothE@ | @<Vertex,Edge>@ | both incoming and outgoing edges of the vertex | @VertexEdgePipe(Step.BOTH_EDGES)@ |
-| @outV@ | @<Edge,Vertex>@ | the outgoing tail vertex of the edge | @EdgeVertexPipe(Step.OUT_VERTEX)@ |
-| @inV@ | @<Edge,Vertex>@ | the incoming head vertex of the edge | @EdgeVertexPipe(Step.IN_VERTEX)@ |
-| @bothV@ | @<Edge,Vertex>@ | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(Step.BOTH_VERTICES)@ |
-| @[key:value]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key, value, Filter.EQUALS)@ |
-| @[key:[T,value]]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key, value, T)@ |
+| @outE@ | @<Vertex,Edge>@ | the outgoing edges of the vertex | @VertexEdgePipe(OUT_EDGES)@ |
+| @inE@ | @<Vertex,Edge>@ | the incoming edges of the vertex | @VertexEdgePipe(IN_EDGES)@ |
+| @bothE@ | @<Vertex,Edge>@ | both incoming and outgoing edges of the vertex | @VertexEdgePipe(BOTH_EDGES)@ |
+| @outV@ | @<Edge,Vertex>@ | the outgoing tail vertex of the edge | @EdgeVertexPipe(OUT_VERTEX)@ |
+| @inV@ | @<Edge,Vertex>@ | the incoming head vertex of the edge | @EdgeVertexPipe(IN_VERTEX)@ |
+| @bothV@ | @<Edge,Vertex>@ | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(BOTH_VERTICES)@ |
+| @[key:value]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
+| @[key:[T,value]]@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @propf(key,T,value)@ | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @['key']@ | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @key@ | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @gather@ | @<Object,List>@ | collect all objects up to that step | @GatherPipe()@ |
 | @scatter@ | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @futuref@ | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
-| @andf(p1,p2)@ | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(p1, p2)@ |
-| @orf(p1,p2)@ | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(p1, p2)@ |
+| @andf(p1,p2)@ | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(p1,p2)@ |
+| @orf(p1,p2)@ | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(p1,p2)@ |
 | @paths@ | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @pipe{closure}@ | @<Object,Object>@ | a closure after most pipes can be used to filter | @ClosureFilterPipe(closure)@ |
