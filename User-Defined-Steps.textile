@@ -9,8 +9,8 @@ Gremlin comes with a collection of built-in step definitions (see [[Gremlin Step
 
 ```text
 c = { _{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{ x != it} }
-Pipe.metaClass.co_developer = { compose(delegate, c) } 
-Vertex.metaClass.co_developer = { compose(delegate,c) }
+Pipe.metaClass.co_developer = { Gremlin.compose(delegate, c()) } 
+Vertex.metaClass.co_developer = { Gremlin.compose(delegate,c()) }
 ```
 
 Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
@@ -26,29 +26,21 @@ gremlin> g.v(1).co_developer
 
 Realize that this step definition can be used like any other step definition.
 
-bc. gremlin> g.v(1).step(co_developer()).name
+bc. gremlin> g.v(1).co_developer.name
 ==>josh
 ==>peter
 
-From the above, we know that the co-developers of vertex @1@ (marko) are named josh and peter. If desires, it possible to add the @co_developer@ closure to the @MetaClass@ of @Vertex@ and @Pipe@ with the following:
-
-```java
-Vertex.metaClass.co_developer = co_developer
-Pipe.metaClass.co_developer = co_developer
-```
-No, instead of using the @step()@ wrapper, its possible to do:
-
-```text
-g.v(1).co_developer.name
-```
-
 What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
-bc. _{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{ x != it}
+```text
+_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{ x != it}
+```
 
 you can work at the more semantically natural level of
 
-bc. co-developer
+```text
+co_developer
+```
 
 h2(#definejava). Defining a Step in Java
 
