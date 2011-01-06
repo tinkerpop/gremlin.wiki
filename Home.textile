@@ -25,11 +25,11 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[User Defined Steps]]
   ** "GraphML Input and Output":http://wiki.github.com/tinkerpop/blueprints/graphml-reader-and-writer-library
   ** JSON Input and Output
+* Advanced Concepts
+  ** [[Depth-First vs. Breadth-First]]
 
 *ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
 
-* Advanced Concepts
-  ** [[Depth-First vs. Breadth-First]]
   ** Modeling Other Graph Structures
     **** [[Modeling Undirected and Unlabeled Graphs]]
     **** [[Modeling HyperGraphs]]
