@@ -18,4 +18,4 @@ Given that Gremlin is based on Groovy, its possible to make use of the Blueprint
 
 h2. Pipes
 
-"Pipes":http://pipes.tinkerpop.com
+"Pipes":http://pipes.tinkerpop.com is a "data flow framework":http://en.wikipedia.org/wiki/Dataflow_programming written in Java with extensions to support data flow processing of Blueprints-enabled graph databases. Pipes boasts a lazy evaluation model that yields memory efficient graph traversal algorithms. When coding in Pipes, in Java, code can be very verbose. Gremlin simplifies this process by compiling its shorthand notation down to Pipes. In essence, Gremlin is a Pipes compiler with Groovy as a handy host language for adding extra computational components.
