@@ -1,4 +1,4 @@
-Welcome to Gremlin. Gremlin is a domain specific programming language for "graphs":http://en.wikipedia.org/wiki/Graph_%28mathematics%29. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with a type of graph called a property graph. Property graphs are defined, in detail, in the [[Defining a Property Graph]] section of this documentation. Gremlin makes  use of path-based syntax to define abstract path descriptions/expressions through a graph.
+Welcome to Gremlin. Gremlin is a domain specific programming language for "graphs":http://en.wikipedia.org/wiki/Graph_%28mathematics%29. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with a type of graph called a property graph. Property graphs are defined, in detail, in the [[Defining a Property Graph]] section of this documentation. Gremlin's syntax allows for the representation of complex paths.
 
 This section will discuss the basic architecture of Gremlin, how to install Gremlin, and how to issue some simple statements into the Gremlin console.
 
@@ -8,7 +8,7 @@ This section will discuss the basic architecture of Gremlin, how to install Grem
 
 h2(#architecture). Basic Gremlin Architecture
 
-There are many graph databases, frameworks, and packages out there. To make it easy to connect these to Gremlin, Gremlin relies on "Blueprints":http://blueprints.tinkerpop.com and "Pipes":http://pipes.tinkerpop.com. Blueprints provides a set of interfaces for a fairly generic graph data model (see [[Defining a Property Graph]]) and has implementations of these interfaces for different graph management systems. With Blueprints, its possible to add new implementations and thus, use Gremlin over these new implementations. Pipes is a data flow framework that has support for graph processing. Finally, there are two ways for someone to use Gremlin -- through the Gremlin console or through its Java "JSR 223":http://jcp.org/en/jsr/detail?id=223 interface (see [[Using Gremlin through Java]]).
+There are many graph databases, frameworks, and packages out there. To make it easy to connect these to Gremlin, Gremlin relies on "Blueprints":http://blueprints.tinkerpop.com and "Pipes":http://pipes.tinkerpop.com. Blueprints provides a set of interfaces for a fairly generic graph data model (see [[Defining a Property Graph]]) and has implementations of these interfaces for different graph management systems. With Blueprints, its possible to add new implementations and thus, use Gremlin over these new implementations. Pipes is a data flow framework that has support for graph processing. Finally, there are three ways for someone to use Gremlin -- through the Gremlin console, through its Java "JSR 223":http://jcp.org/en/jsr/detail?id=223 interface (see [[Using Gremlin through Java]]), or through some other language that has bindings to the JVM.
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-system-arch.png!
 
@@ -30,7 +30,7 @@ marko$ ./gremlin.sh
 gremlin>
 ```
 
-Thats it. The Gremlin interpreter is loaded and ready for commands. All commands are in the "Groovy":http://groovy.codehaus.org/ host language. When constructing path expressions, Gremlin is used. Please review Groovy for help on Groovy-related constructs.
+Thats it. The Gremlin interpreter is loaded and ready for commands. Gremlin uses "Groovy":http://groovy.codehaus.org/ as its host language. Please review Groovy for help on Groovy-related constructs. In short, Groovy is a superset of Java. What works in Java, works in Groovy. However,  Groovy provides many neat shorthands to make it easier to interact with the Java API. Finally, Gremlin provides many neat shorthands to make it easier to express paths through a property graph.
 
 ```text
 gremlin> i = 'goodbye'
