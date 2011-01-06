@@ -6,6 +6,8 @@ h2(#defined). Predefined Steps
 
 |_. step |_. <S,E> |_. description |_. pipe |
 | @_@ | @<Object,Object>@ | emit the incoming object unchanged | @IdentityPipe()@ |
+| @[i]@| @<Object,Object>@ | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
+| @[i..j]@ | @<Object,Object>@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @V@ | @<Graph,Vertex>@| the vertex iterator of the graph | @GraphElementPipe(ElementType.VERTEX)@ |
 | @E@ | @<Graph,Edge>@| the edge iterator of the graph | @GraphElementPipe(ElementType.EDGE)@ |
 | @id@ | @<Element,Object>@ | the identifier of the element | @IdPipe()@ |
