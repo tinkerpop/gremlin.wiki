@@ -51,12 +51,21 @@ To ensure speed, it is possible to define steps in Java and then load the paths 
 
 ```java
 public class CoDeveloperPipe extends AbstractPipe<Vertex,Vertex> {
-    public Vertex processNextStarts() {
-      Vertex vertex = this.starts.next();
+    private Iterator<Vertex> tempIterator = null;
+
+   public Vertex processNextStarts() {
+      if(null != tempIterator  && tempIterator.hasNext())
+        return tempIterator.next();   
+      else {
+        Vertex root = this.starts.next();
+        for(Edge edge : root.getOutEdges()) {
+           if(edge.getLabel().equal...  
+        }
       ...
-    }
-}
+      }
+  }
 ```
+}
 
 Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
 
