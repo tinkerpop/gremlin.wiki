@@ -2,9 +2,23 @@ There are various patterns that are reused over and over when traversing a prope
 
 h3. Except/Retain Pattern
 
-The classic use of except is the "collaborator problem." Given some person, determine those others that have collaborated on a project together. For example, given @g@, Marko, Josh, and Peter all created @lop@---``Who are Marko's collaborators?"
+In many instances its desirable to traverse to only those elements that have not been seen in a previous step. This is called the except pattern. Its opposite is the retain pattern--only traverse to those vertices that have been seen in a previous step. Below is an example of except.
 
 ```text
-x = []
-g.v(1).outE[[label:'created]].inV.gather{x.addAll(it)}.scatter.inE[[label:'created']].inV{!x.contains(it)}
+gremlin> g.v(1).outE.inV
+==>v[2]
+==>v[3]
+==>v[4]
+gremlin> g.v(1).outE.inV.outE.inV
+==>v[5]
+==>v[3]
 ```
+
+Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @outE.inV@.
+
+```text
+gremlin> x = [] as Set
+gremlin> g.v(1).outE.inV.gather{x.addAll(it)}.scatter.outE.inV{!x.contains(it)} 
+==>v[5]
+```
+The @gather@ step aggregates all the results up to that stage in the pipeline. Those results are stored in @x@. The @scatter@ step emits the gathered individual objects. The closure at the end checks to make sure the vertex is not contained in @x@.
