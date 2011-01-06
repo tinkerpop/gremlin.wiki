@@ -14,3 +14,4 @@ g.V.outE{it.label == 'followed_by'}.inV.outE{it.label == 'followed_by'}.inV['nam
 
 The segment @outE[label:'followed_by']@ is two pipes: @VertexEdgePipe@ and @LabelFilterPipe@. The segment, @outE{it.label == 'followed_by'}@ is two pipes: @VertexEdgePipe@ and @ClosureFilterPipe@. Every time an object enters a @ClosureFilterPipe@, the closure is evaluated (which is not represented in native Java, but instead, Groovy). The truth-value returned by the closure @{it.label == 'followed_by'}@ determines whether @it@ is passed to the next step or not.
 
+
