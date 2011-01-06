@@ -23,12 +23,15 @@ gremlin> g = TinkerGraphFactory.createTinkerGraph()
 gremlin> g.v(1).co_developer
 ==>v[4]
 ==>v[6]
+```
 
 Realize that this step definition can be used like any other step definition.
 
-bc. gremlin> g.v(1).co_developer.name
+```text
+gremlin> g.v(1).co_developer.name
 ==>josh
 ==>peter
+```
 
 What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
