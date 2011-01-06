@@ -21,6 +21,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 # Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** [[Optimizing Path Expressions]]
+  ** [[Traversal Patterns]]
 
 *ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
 
