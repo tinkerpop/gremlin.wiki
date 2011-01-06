@@ -1,6 +1,6 @@
-There are various patterns that are reused over and over when traversing a property graph. For all the examples to follow, assume that @g@ is the graph diagrammed in [[Defining a Property Graph]].
+There are various patterns that are consistently reused when traversing a property graph. For all the examples to follow, assume that @g@ is the graph diagrammed in [[Defining a Property Graph]].
 
-h3. Except/Retain Pattern
+h2. Except/Retain Pattern
 
 In many instances its desirable to traverse to only those elements that have not been seen in a previous step. This is called the except pattern. Its opposite is the retain pattern--only traverse to those vertices that have been seen in a previous step. Below is an example of except.
 
