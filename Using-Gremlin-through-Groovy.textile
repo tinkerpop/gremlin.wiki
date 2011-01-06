@@ -5,10 +5,5 @@ marko:~$ groovysh
 Groovy Shell (1.7.2, JVM: 1.6.0_22)
 Type 'help' or '\h' for help.
 -------------------------------------------------------------------------------
-groovy:000> quit
-marko:~$ groovysh 
-Groovy Shell (1.7.2, JVM: 1.6.0_22)
-Type 'help' or '\h' for help.
--------------------------------------------------------------------------------
 groovy:000> new Gremlin()
 ```
