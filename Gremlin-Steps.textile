@@ -31,6 +31,7 @@ h2(#defined). Predefined Steps
 | @pipe{closure}@ | @<Object,Object>@ | a closure after most pipes can be used to filter | @ClosureFilterPipe(closure)@ |
 
 *Note*: @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ will map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
+*Note*: the "or" above should be a |. However, because of table editing in Textile, | is a reserved character.
 
 h2(#how). Groovy and Steps
 
