@@ -33,6 +33,15 @@ h2(#defined). Predefined Steps
 
 *Note*: @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ will map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
 
+h3. @SailGraph@ Steps
+
+|_. step |_. <S,E> |_. description |_. pipe |
+| @lang@ | @<SailVertex,String>@| the language of the literal | @PropertyPipe("lang")@ |
+|  @type@ | @<SailVertex,String>@| the data type of the literal | @PropertyPipe("type")@ |
+| @value@ | @<SailVertex,String>@| the typecasted value of the literal | @PropertyPipe("value")@ |
+| @kind@ | @<SailVertex,String>@| whether the vertex is a uri, literal, or bnode | @PropertyPipe("kind")@ |
+| @ng@ | @<SailEdge,String>@| the named graph of the edge | @PropertyPipe("ng")@ |
+
 h2(#how). Groovy and Steps
 
 In many situations, a step looks like an object property from a Java/Groovy perspective. In fact, each step is a method. However, by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities offered by Groovy, its possible to "trick" Groovy into thinking that a property is a method. For example, assume the following pipeline:
