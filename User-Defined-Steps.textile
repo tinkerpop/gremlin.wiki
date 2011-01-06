@@ -50,21 +50,16 @@ h2(#definejava). Defining a Step in Java
 To ensure speed, it is possible to define steps in Java and then load the paths using @import@. Here is the previous @co-developer@ path written in Java as a pipe (see "Pipes":http://pipes.tinkerpop.com).
 
 ```java
-public class CoDeveloperPipe extends AbstractPipe<Vertex,Vertex> {
-    private Iterator<Vertex> tempIterator = null;
-
-   public Vertex processNextStarts() {
-      if(null != tempIterator  && tempIterator.hasNext())
-        return tempIterator.next();   
-      else {
-        Vertex root = this.starts.next();
-        for(Edge edge : root.getOutEdges()) {
-           if(edge.getLabel().equal...  
-        }
-      ...
-      }
-  }
-```
+public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
+  public CoDeveloperPipe() {
+     Pipe pipe1 = new VertexEdgePipe(Step.OUT_EDGES);
+     Pipe pipe2 = new LabelFilterPipe("created", Filter.NOT_EQUALS);
+     Pipe pipe3 = new EdgeVertexPipe(Step.IN_VERTEX);
+     Pipe pipe4 = new VertexEdgePipe(Step.IN_EDGES);
+     Pipe pipe5 = new LabelFilterPipe("created", Filter.NOT_EQUALS);
+     Pipe pipe6 = new EdgeVertexPipe(Step.OUT_VERTEX);
+     this.setPipes(pipe1, pipe2, pipe3, pipe4, pipe5, pipe6);
+   }
 }
 
 Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
