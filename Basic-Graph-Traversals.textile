@@ -71,7 +71,7 @@ In this expression, the @[ ]@ notation serves to filter results of previous step
 To conclude, let's do a more complicated graph traversal that uses backtracking and an in-line regular expression.
 
 ```text
-gremlin> v.outE{it.label=='knows'}.inV{it.age > 21}._(~i().name.i{it.matches('jo.{2}|JO.{2}')}).age
+gremlin> v.outE{it.label=='knows'}.inV{it.age > 21}.futuref(_().name._(){it.matches('jo.{2}|JO.{2}')}).age
 ==>32
 ```
 
