@@ -1,19 +1,19 @@
 Gremlin provides the ability for a user to define their own step definitions natively in Groovy or in Java. This is very useful when wishing to work with your low-level graph data at a higher level of abstraction.  This section will discuss how to write your own step definitions and demonstrate how they are useful for making your Gremlin code more concise and more self-explanatory.
 
 # "Defining a Step in Gremlin":#definegremlin
+# "Defining an Anonymous Step in Gremlin":#defineanony
 # "Defining a Step in Java":#definejava
 
 h2(#definegremlin). Defining a Step in Gremlin
 
-Gremlin comes with a collection of built-in step definitions (see [[Gremlin Steps]]). It is possible for developers to create their own step definitions. Simply add a closure that represents the step to the respective classes.
+Gremlin comes with a collection of built-in step definitions (see [[Gremlin Steps]]). It is possible for developers to create their own step definitions. Simply add a closure that represents the step to the respective classes. 
 
 ```text
 c = { _{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{ x != it} }
-Pipe.metaClass.co_developer = { Gremlin.compose(delegate, c()) } 
-Vertex.metaClass.co_developer = { Gremlin.compose(delegate,c()) }
+[Iterable,Iterator,Vertex].each{it.metaClass.co_developer = { Gremlin.compose(delegate, c()) }} 
 ```
 
-Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
+In the code above, @c@ is a closure to create the desired composite step and the second line is required to add @c@ as the @co_developer@ step. Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/grammar-example-1.jpg!
 
@@ -44,6 +44,21 @@ you can work at the more semantically natural level of
 ```text
 co_developer
 ```
+
+h2(#defineanony). Defining an Anonymous Step in Gremlin
+
+You can also create an anonymous step (or "lambda step") using the @step@ step. For example:
+
+```text
+gremlin> g = TinkerGraphFactory.createTinkerGraph()    
+==>tinkergraph[vertices:6 edges:6]
+gremlin> g.v(1).outE.inV.step{ return starts.next().map }
+==>{name=vadas, age=27}
+==>{name=lop, lang=java}
+==>{name=josh, age=32}
+```
+
+The property @starts@ is defined in "Pipes":http://pipes.tinkerpop.com and represents the previous pipe in the pipeline. For those familiar with Pipes, the provided @step@ closure becomes the method @AbstractPipe.processNextStart()@. 
 
 h2(#definejava). Defining a Step in Java
 
