@@ -1,13 +1,17 @@
-Given that Gremlin uses Groovy as its host language, the full Java API can be accessed by Gremlin. Moreover, all "Blueprints":http://blueprints.tinkerpop.com and "Pipes":http://pipes.tinkerpop.com can be accessed. For those that don't know Groovy, the standard Java ways of creating, constructing objects, calling methods, setting properties, etc. works. However, note that its worth learning a bit of Groovy so that the Groovy way of interacting with objects is known.
+The full Java API can be seamlessly accessed by Gremlin. Moreover, the "Blueprints":http://blueprints.tinkerpop.com and "Pipes":http://pipes.tinkerpop.com APIs can be accessed as well. For those that don't know Groovy, the standard Java ways of creating, constructing objects, calling methods, setting properties, etc. works. However, note that its worth learning a bit of Groovy as there are many shorthands that fit well with the scripting nature of Gremlin.
 
-Gremlin comes with a collection of methods to make it easier (faster) to work with the Blueprints and Pipes APIs. These are provided below.
+For those method are are commonly used in Gremlin, Gremlin provides some @MetaClass@ methods to make it easier and faster to work with the Blueprints and Pipes APIs. These @MetaClass@ methods are provided below.
 
 |_. method |_. equivalence |_. description |
 | @Graph.v(Object)@ | @Graph.getVertex(Object)@ | get a vertex by its id |
 | @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
-| @Graph.idx(String)@ | Graph.getIndex(String, Class, Type) | get an index by its name |
-| @Index[Map.Entry]@ | Index.get(String, Object) | get an element by its key/value |
+| @Graph.idx(String)@ | @Graph.getIndex(String, Class, Type)@ | get an index by its name |
+| @Index[Map.Entry]@ | @Index.get(String, Object)@ | get an element by its key/value |
 | @Element.XXX@ | @Element.getProperty(XXX)@ | get the value of property XXX |
 | @Element.keys()@ | @Element.getPropertyKeys()@ | get the property keys of the element |
 | @Element.values()@ | no simple representation | get the property values of the element |
 | @Element.map()@ | no simple representation | get the property map of the element |
+| @Iterator >>1@ | @Iterator.next()@ | get the next object in the iterator (e.g. pipe) |
+| @Iterator >> Integer@ | no simple representation | get the next @n@ objects in the iterator and return as a list |
+| @Iterator >>-1@ | no simple representation | @next()@ all the objects out of the iterator (e.g. pipe) |
+| @Iterator >> Collection@ | no simple representation | add all the iterators objects to the collection |
