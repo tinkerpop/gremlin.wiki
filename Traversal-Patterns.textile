@@ -6,7 +6,12 @@ For an indepth review of many of these patterns, please see:
 
 Rodriguez, M.A., "Problem-Solving using Graph Traversals: Searching, Scoring, Ranking, and Recommendation":http://www.slideshare.net/slidarko/problemsolving-using-graph-traversals-searching-scoring-ranking-and-recommendation, AT&Ti Technical Talk, Glendale, California, July 2010.
 
-h2. Except/Retain Pattern
+* The Except/Retain Pattern
+* The Flow Rank Pattern
+* The Random Walker Pattern
+* The Paths Pattern
+
+h2. The Except/Retain Pattern
 
 In many instances its desirable to traverse to only those elements that have not been seen in a previous step. Specific use cases are: 
 
