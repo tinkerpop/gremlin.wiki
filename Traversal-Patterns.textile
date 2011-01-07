@@ -49,8 +49,8 @@ h2. The Flow Rank Pattern
 
 Many times its important to determine how many times a particular element is traversed over. That is, determine the flow through an element. Particular examples include:
 
-* "How many of my friends friends share a a friend of mine in common?"
-* "Of the things I like, who likes those things and what do they like -- rank them by how many likes they have."
+* "Rank my friends friends by how many friends we share in common."
+* "Rank items by how many people, who like the same things I like, like them."
 
 ```text
 gremlin> software = []
@@ -73,6 +73,23 @@ gremlin> software._().inE[[label:'created']].outV.name.group_count>>1
 Josh received the most traversals through him. The @group_count@ step maintains an internal @Map<Object,Long>@ emits that map once its exhausted all incoming objects.
 
 
-h2. The Walker Pattern
+h2. The Random Walker Pattern
+
+A random walk is useful for calculating eigenvector-based metrics or to do an energy diffusion without having to explore every path.
+
+```text
+gremlin> rand = new Random()
+==>java.util.Random@5c76458f
+gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+==>v[4]
+gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+==>v[2]
+gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+==>v[2]
+gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+==>v[3]
+```
+
+Of course, for the sake of readability, this can be a [[User Defined Steps]].
 
 h2. The Paths Pattern
