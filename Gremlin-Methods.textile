@@ -1,0 +1,11 @@
+Given that Gremlin uses Groovy as its host language, the full Java API can be accessed by Gremlin. Moreover, all "Blueprints":http://blueprints.tinkerpop.com and "Pipes":http://pipes.tinkerpop.com can be accessed. For those that don't know Groovy, the standard Java ways of creating, constructing objects, calling methods, setting properties, etc. works. However, note that its worth learning a bit of Groovy so that the Groovy way of interacting with objects is known.
+
+Gremlin comes with a collection of methods to make it easier (faster) to work with the Blueprints and Pipes APIs. These are provided below.
+
+|_. method |_. equivalence |_. description |
+| @Graph.v(Object)@ | @Graph.getVertex(Object)@ | get a vertex by its id |
+| @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
+| @Element.XXX@ | @Element.getProperty(XXX)@ | get the value of property XXX |
+| @Element.keys()@ | @Element.getPropertyKeys()@ | get the property keys of the element |
+| @Element.values()@ | no simple representation | get the property values of the element |
+| @Element.map()@ | no simple representation | get the property map of the element |
