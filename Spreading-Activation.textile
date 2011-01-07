@@ -29,14 +29,18 @@ h2(#define_co_followed_by). Defining a Co-Followed By Grammar for the Grateful D
 
 This sub-section will present a grammar-based spreading activation algorithm of the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]]. First, lets load the Grateful Dead graph and find the vertex with the name "Terrapin Station":http://en.wikipedia.org/wiki/Terrapin_Station. For fun, lets make sure that this is the correct vertex by ensuring that the song is sung by "Jerry Garcia":http://en.wikipedia.org/wiki/Jerry_Garcia. Note that we set the Terrapin Station vertex as the only vertex in our root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! by assigning it to the reserved variable @$_@.
 
-bc. gremlin> $_g := tg:open()
-==>tinkergraph[vertices:0]
-gremlin> g:load('data/graph-example-2.xml')
-==>true
-gremlin> $_ := g:key-v('name', 'TERRAPIN STATION')  
+```text
+gremlin> g = new TinkerGraph()
+==>tinkergraph[vertices:0 edges:0]
+gremlin> GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+==>null
+gremlin> g
+==>tinkergraph[vertices:809 edges:8049]
+gremlin> v = g.idx(T.v)[[name:'TERRAPIN STATION']] >> 1 
 ==>v[91]
-gremlin> ./outE[@label='sung_by']/inV/@name 
+gremlin> v.outE[[label:'sung_by']].inV.name 
 ==>Garcia
+```
 
 Lets define "similarity" as those songs that are @co-followed_by@ each other. That is, a song is similar to another song if they both tend to be followed by the same song. This @co-followed_by@ relationship is diagrammed below.
 
@@ -44,12 +48,15 @@ Lets define "similarity" as those songs that are @co-followed_by@ each other. Th
 
 Now, over the course of the 30 years in which the Grateful Dead played concerts, there are many songs that followed after Terrapin Station in concert -- 31 to be exact.
 
-bc. gremlin> g:count(./outE[@label='followed_by'])
+```text
+gremlin> PipeHelper.counter(v.outE[[label:'followed_by']])
 ==>31
+```
 
 However, some songs more frequently followed Terrapin Station than others.
 
-bc. gremlin> ./outE[@label='followed_by']/@weight
+```text
+v.outE[[label:'followed_by']]/weight
 ==>1
 ==>2
 ==>3
@@ -59,41 +66,36 @@ bc. gremlin> ./outE[@label='followed_by']/@weight
 ==>2
 ==>3
 ...
+```
 
 To reduce our computational load, lets only consider those songs that were followed by another song more than 40 times. For Terrapin Station, the only songs (in our dataset) that follow it more than 40 times are Drums and Playing in the Band.
 
-bc. gremlin> ./outE[@label='followed_by' and @weight > 40]/inV/@name
+```text
+gremlin> v.outE[[label:'followed_by',weight:[T.gt,40]]].inV.name
 ==>DRUMS
 ==>PLAYING IN THE BAND
+```
 
 Finally, to complete our @co-followed_by-40@ path, we need the inverse relationship to find those songs that are @co-followed_by-40@ a song.
 
-bc. gremlin> g:dedup(./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)/@name     
-==>HES GONE
+```text
+gremlin> v.outE[[label:'followed_by',weight:[T.gt,40]]].inV.inE[[label:'followed_by',weight:[T.gt,40]]].outV.name.unique   
+==>EYES OF THE WORLD
 ==>TRUCKING
+==>SAINT OF CIRCUMSTANCE
+==>PLAYING IN THE BAND
+==>UNCLE JOHNS BAND
 ==>TERRAPIN STATION
-==>I KNOW YOU RIDER
-==>SAINT OF CIRCUMSTANCE
-==>EYES OF THE WORLD
-==>PLAYING IN THE BAND
-==>UNCLE JOHNS BAND
-
-For those of your familiar with the Grateful Dead and their concert behavior (see "A Grateful Dead Analysis: The Relationship Between Concert and Listening Behavior":http://arxiv.org/abs/0807.2466), this set of songs is a classic sample of their second set behavior. However, note that Terrapin Station is @co-followed_by@ itself. To remove this concept, you can simply exclude it from the definition of @co-followed_by-40@.
-
-bc. gremlin> g:dedup(./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV)[g:except($_)]/@name  
 ==>HES GONE
-==>TRUCKING
 ==>I KNOW YOU RIDER
-==>SAINT OF CIRCUMSTANCE
-==>EYES OF THE WORLD
-==>PLAYING IN THE BAND
-==>UNCLE JOHNS BAND
+```
 
-The abstract/implicit @co-followed_by-40@ edge is now defined and can be applied within the larger context of diffusing energy over it.
+For those of your familiar with the Grateful Dead and their concert behavior (see "A Grateful Dead Analysis: The Relationship Between Concert and Listening Behavior":http://arxiv.org/abs/0807.2466), this set of songs is a classic sample of their second set behavior. The abstract/implicit @co-followed_by-40@ edge is now defined and can be applied within the larger context of diffusing energy over it.
 
-bc. path co-followed_by-40
-  ./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV[g:except($_)]
-  end
+```text
+c = { _().outE[[label:'followed_by',weight:[T.gt,40]]].inV.inE[[label:'followed_by',weight:[T.gt,40]]].outV }
+[Iterable,Iterator,Vertex].each{it.metaClass.co_followed_by_40 = { Gremlin.compose(delegate, c()) }} 
+```
 
 h2(#executing_spreading_activation). Executing Spreading Activation over the Grateful Dead Graph
 
