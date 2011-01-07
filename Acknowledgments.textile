@@ -1,3 +1,5 @@
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-standing-small.png]]
+
 This section provides a list of the people that have contributed in some way to the creation of Gremlin.
 
 # "Marko A. Rodriguez":http://markorodriguez.com -- designed, developed, tested, and documented Gremlin.
