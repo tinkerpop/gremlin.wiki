@@ -90,6 +90,8 @@ gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt
 ==>v[3]
 ```
 
-Of course, for the sake of readability, this can be a [[User Defined Steps]].
+Of course, for the sake of readability, this can be a [[User Defined Steps]]. For more information on random walkers in property graphs, see:
+
+Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, 21(7), pp. 727-739, 2008.
 
 h2. The Paths Pattern
