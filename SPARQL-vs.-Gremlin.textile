@@ -1,4 +1,4 @@
-"SPARQL":http://www.w3.org/TR/rdf-sparql-query/ is a popular query language for RDF graphs. SPARQL is simple and intuitive, though it lacks various constructs for expressing any arbitrary graph query (e.g. looping and branching constructs). On the other hand, while Gremlin can be used to perform any arbitrary graph query, it lacks much of the intuitive and clean syntax made available by SPARQL. This section will discuss how to perform common SPARQL queries in Gremlin to help the user get a sense of how to query an RDF graph with Gremlin. Finally, note that it is possible to directly execute SPARQL queries in Gremlin over Sail-based graphs using the function @sail:sparql(graph?,string)@. For more information on using SPARQL in Gremlin, please see [[Sesame Sail Quad Store]].
+"SPARQL":http://www.w3.org/TR/rdf-sparql-query/ is a popular query language for RDF graphs. SPARQL is simple and intuitive, though it lacks various constructs for expressing any arbitrary graph query (e.g. looping and branching constructs). On the other hand, while Gremlin can be used to perform any arbitrary graph query, it lacks much of the intuitive and clean syntax made available by SPARQL. This section will discuss how to perform common SPARQL queries in Gremlin to help the user get a sense of how to query an RDF graph with Gremlin. Finally, note that it is possible to directly execute SPARQL queries in Gremlin over Sail-based graphs using the method @SailGraph.executeSparql()@.
 
 Here is a simple SPARQL query that will return all the vertices (i.e. resources) that  @tg:1@ @tg:knows@.
 
@@ -8,17 +8,42 @@ bc. SELECT ?x WHERE {
 
 An RDF store can be seen as a three column database table (with appropriate indices). Thus, each line of a SPARQL query is a pattern match on variables and/or constants, where each variable name (e.g. @?x@) must hold for all lines of the query (see "Prolog":http://en.wikipedia.org/wiki/Prolog). In Gremlin, this is accomplished by a filtered path traversal out of vertex @tg:1@. First, some setup code to load the graph diagrammed "at this location":http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1-rdf.jpg.
 
-bc. gremlin> $_g := sail:open()                                   
+```text
+gremlin> g = new MemoryStoreSailGraph()      
 ==>sailgraph[memorystore]
-gremlin> sail:add-ns('tg','http://tinkerpop.com#')
-gremlin> sail:load('data/graph-example-1.ntriple','n-triples')
-==>true
+gremlin> g.addNamespace('tg','http://tinkerpop.com#')
+==>null
+gremlin> g.loadRDF(new FileInputStream('data/graph-example-1.ntriple'), 'http://tinkerpop.com#', 'n-triples', null)
+==>null
+gremlin> g.E
+==>e[tg:1 - tg:knows -> tg:2]
+==>e[tg:1 - tg:knows -> tg:4]
+==>e[tg:1 - tg:created -> tg:3]
+==>e[tg:4 - tg:created -> tg:3]
+==>e[tg:4 - tg:created -> tg:5]
+==>e[tg:6 - tg:created -> tg:3]
+==>e[tg:1 - tg:name -> "marko"^^<xsd:string>]
+==>e[tg:1 - tg:age -> "29"^^<xsd:int>]
+==>e[tg:2 - tg:name -> "vadas"^^<xsd:string>]
+==>e[tg:2 - tg:age -> "27"^^<xsd:int>]
+==>e[tg:3 - tg:name -> "lop"^^<xsd:string>]
+==>e[tg:3 - tg:lang -> "java"^^<xsd:string>]
+==>e[tg:4 - tg:name -> "josh"^^<xsd:string>]
+==>e[tg:4 - tg:age -> "32"^^<xsd:int>]
+==>e[tg:5 - tg:name -> "ripple"^^<xsd:string>]
+==>e[tg:5 - tg:lang -> "java"^^<xsd:string>]
+==>e[tg:6 - tg:name -> "peter"^^<xsd:string>]
+==>e[tg:6 - tg:age -> "35"^^<xsd:int>]
+```
 
 And now the traversal.
 
-bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV  
+```text
+gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV  
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
+``` 
+
 
 A more complicated example is provided below where the names of the "known" resources are desired.
 
@@ -29,13 +54,15 @@ bc. SELECT ?y WHERE {
 
 The corresponding Gremlin traversal is as follows.
 
-bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV/outE[@label=sail:ns('tg:name')]/inV       
+```text
+gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV.outE[[label:'http://tinkerpop.com#name']].inV  
 ==>v["vadas"^^<http://www.w3.org/2001/XMLSchema#string>]
 ==>v["josh"^^<http://www.w3.org/2001/XMLSchema#string>]
+```
 
 Or, for only returning the string values:
 
-bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV/outE[@label=sail:ns('tg:name')]/inV/@value
+bc. gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV.outE[[label:'http://tinkerpop.com#name']].inV.value
 ==>vadas
 ==>josh
 
@@ -46,7 +73,7 @@ bc. SELECT ?y WHERE {
   ?x tg:name ?y
 }
 
-bc. gremlin> g:id-v('tg:1')/outE[@label=sail:ns('tg:knows')]/inV[@id=sail:ns('tg:2')]/outE[@label=sail:ns('tg:name')]/inV/@value
+bc. gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV[[id:'http://tinkerpop.com#2']].outE[[label:'http://tinkerpop.com#name']].inV.value
 ==>vadas
 
 In this traversal, @tg:2@ serves as a ground (a mid-path constant).
@@ -59,7 +86,7 @@ bc. SELECT ?z WHERE {
 
 has the corresponding Gremlin representation:
 
-bc. gremlin> $_g/E/inV
+bc. gremlin> g.E.inV
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
 ==>v[http://tinkerpop.com#3]
@@ -87,6 +114,6 @@ bc. SELECT ?z WHERE {
 
 then in Gremlin do the following.
 
-bc. gremlin> $_g/E[@label=sail:ns('tg:knows')]/inV
+bc. gremlin> g.E[[label:'http://tinkerpop.com#knows']].inV
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
