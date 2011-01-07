@@ -1,0 +1,19 @@
+!https://github.com/tinkerpop/blueprints/raw/master/doc/images/blueprints-logo.png!
+
+Gremlin connects to "Blueprints":http://blueprints.tinkerpop.com enabled graph databases. To understand how to create connections to these database, review the Blueprints JavaDoc. Below is a short summary for ease of reference.
+
+```java
+g = new TinkerGraph();
+g = new Neo4jGraph("/tmp/neo4j")
+g = new OrientGraph("/tmp/orient")
+g = new SailGraph() // there are particulars for which Sail to load
+g = new RexsterGraph("http://localhost:8182/graph")
+```
+
+To conclude, the GraphML reader/writer provided by Blueprints can be used to load and save graph data.
+
+```java
+GraphMLReader.inputGraph(g, new FileInputStream("data/graph-example-2.xml");
+// manipulate the graph
+GraphMLWriter.outputGraph(g, new FileOutputStream("data/graph-example-2.xml");
+```
