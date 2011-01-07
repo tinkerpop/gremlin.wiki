@@ -124,6 +124,7 @@ for(i in 1..25) {
 
 The sorted resultant !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}! map is shown below.
 
+```text
 gremlin> m.sort{ a,b -> a.value <=> b.value }                                          
 ==>THE OTHER ONE=4.702015538160626
 ==>THROWING STONES=4.702015538160626
@@ -137,7 +138,7 @@ gremlin> m.sort{ a,b -> a.value <=> b.value }
 ==>TERRAPIN STATION=6.552015562002484
 ==>HES GONE=6.552015562002484
 ==>I KNOW YOU RIDER=6.552015562002484
-
+```
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert.jpg!
 
