@@ -9,7 +9,7 @@ h2(#definegremlin). Defining a Step in Gremlin
 Gremlin comes with a collection of built-in step definitions (see [[Gremlin Steps]]). It is possible for developers to create their own step definitions. Simply add a closure that represents the step to the respective classes. 
 
 ```text
-c = { _{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{ x != it} }
+c = {_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{x != it}}
 [Iterable,Iterator,Vertex].each{it.metaClass.co_developer = { Gremlin.compose(delegate, c()) }} 
 ```
 
@@ -36,7 +36,7 @@ gremlin> g.v(1).co_developer.name
 What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
 ```text
-_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{ x != it}
+_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{x != it}
 ```
 
 you can work at the more semantically natural level of
@@ -81,6 +81,5 @@ public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
 Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
 
 ```text
-Pipe.metaClass.co_developer = { Gremlin.compose(delegate, new CoDeveloperPipe()) } 
-Vertex.metaClass.co_developer = { Gremlin.compose(delegate, new CoDeveloperPipe()) }
+[Iterable,Iterator,Vertex].each{ it.metaClass.co_developer = {Gremlin.compose(delegate, new CoDeveloperPipe())}}
 ```
