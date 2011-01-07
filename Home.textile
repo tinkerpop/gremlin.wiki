@@ -31,6 +31,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Depth-First vs. Breadth-First]]
   ** [[Graph Grammars and Automata]]
 # [[Graph Framework Connectors]]
+  ** [[SPARQL vs. Gremlin]]
 # Conclusion
   ** [[Acknowledgments]]
   ** [[Release Notes]]
@@ -42,7 +43,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
       ****** [[Spreading Activation]]
       ****** [[PageRank]]
 
-    ** [[SPARQL vs. Gremlin]]
+
     ** [[LinkedData Sail]]
 [[Gremlin Function Library]]
 [[User Defined Functions]]
