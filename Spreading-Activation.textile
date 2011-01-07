@@ -21,7 +21,7 @@ Initially, at timestep !http://chart.apis.google.com/chart?cht=tx&chl=t=0!, ener
 
 h2(#define_spreading_activation_multi). Defining Spreading Activation for Multi-Relational Graphs
 
-What was described previously was a spreading activation algorithm where vertex adjacency was determined simply by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to one another. Thus, for multi-relational graphs, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Moreover, if a graph has a high branch rate, then its possible to run into a combinatorial explosion as energy takes many branches repeatedly over each iteration. Thus, using a random walk version of the spreading activation algorithm is a fine way to get convergence without running into memory (space) and running time (time) issues (see [[Grammar-Based Random Walkers]]). The section [[PageRank]] discusses grammar-based random walkers. Note that the algorithm presented in this section can be augmented to be similar to the [[PageRank]] section algorithm. In this section, to reduce the potential for a combinatorial explosion, we will simply only follow heavily weighted edges.
+What was described previously was a spreading activation algorithm where vertex adjacency was determined simply by the existence of an edge connecting two vertices. This is usually sufficient for single-relational (i.e. unlabeled edge) graphs. However, in Gremlin, graphs are multi-relational and thus, there are many ways in which two vertices can be adjacent to one another. Thus, for multi-relational graphs, its important to define a grammar to use when diffusing energy. The grammar chosen determines the semantics of the "similarity" of the root set vertex to the vertices with energy in !http://chart.apis.google.com/chart?cht=tx&chl=\lambda!. Moreover, if a graph has a high branch rate, then its possible to run into a combinatorial explosion as energy takes many branches repeatedly over each iteration. Thus, using a random walk version of the spreading activation algorithm is a fine way to get convergence without running into memory (space) and running time (time) issues. The section [[PageRank]] discusses grammar-based random walkers. Note that the algorithm presented in this section can be augmented to be similar to the [[PageRank]] section algorithm. In this section, to reduce the potential for a combinatorial explosion, we will simply only follow heavily weighted edges.
 
 h2(#define_co_followed_by). Defining a Co-Followed By Grammar for the Grateful Dead Graph
 
@@ -101,56 +101,43 @@ h2(#executing_spreading_activation). Executing Spreading Activation over the Gra
 
 Now that we have defined the @co-followed_by-40@ grammar, lets diffuse energy over the Grateful Dead graph according to this grammar. The first set of Gremlin statements is "set up code" that creates a graph !http://chart.apis.google.com/chart?cht=tx&chl=G!, loads the Grateful Dead dataset into that graph, initializes the energy !http://chart.apis.google.com/chart?cht=tx&chl=\epsilon!, creates the !http://chart.apis.google.com/chart?cht=tx&chl=\lambda! map, and sets the root vertex set !http://chart.apis.google.com/chart?cht=tx&chl=R! to Terrapin Station.
 
-bc. $_g := tg:open()
-g:load('data/graph-example-2.xml')
-$e := 1.0
-$m := g:map()
-$_ := g:key-v('name', 'TERRAPIN STATION')  
-path co-followed_by-40
-  ./outE[@label='followed_by' and @weight > 40]/inV/inE[@label='followed_by' and @weight > 40]/outV[g:except($_)]
-  end
+```text
+ g = new TinkerGraph()
+GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+v = g.idx(T.v)[[name:'TERRAPIN STATION']] >> 1 
+m = [:]
+e = 1.0f
+c = { _().outE[[label:'followed_by',weight:[T.gt,40]]].inV.inE[[label:'followed_by',weight:[T.gt,40]]].outV }
+[Iterable,Iterator,Vertex].each{it.metaClass.co_followed_by_40 = { Gremlin.compose(delegate, c()) }}
+```
 
 The second set of Gremlin statements executes the spreading activation algorithm. The algorithm returns a ranked set of those songs most "similar" to Terrapin Station as defined by the abstract @co-followed_by-40@ edge over 25 iterations of energy diffusion with a 15% decay in energy each timestep.
 
-bc. repeat 25
-  $_ := g:dedup(./co-followed_by-40)
-  foreach $v in $_
-    g:op-value('+',$m,$v/@name,$e div g:count($_))
-  end
-  $e := $e * 0.85
-end
+```text
+list = [v]
+for(i in 1..25) {
+  temp = []; list.co_followed_by_40().unique >> temp; list = temp
+  list.each{ if(m[it.name]) m[it.name] = m[it.name] + e; else m[it.name] = e }
+  e = e * 0.85f
+}
+```
 
-The resultant !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}! map is shown below.
+The sorted resultant !http://chart.apis.google.com/chart?cht=tx&chl=\lambda%20:%20V%20\rightarrow%20\mathbb{R}! map is shown below.
 
-bc. gremlin> $m
-==>SAINT OF CIRCUMSTANCE=0.4262933605128811
-==>I KNOW YOU RIDER=0.4262933605128811
-==>UNCLE JOHNS BAND=0.4262933605128811
-==>HES GONE=0.4262933605128811
-==>THE OTHER ONE=0.2834362176557382
-==>TERRAPIN STATION=1.0003630996992192
-==>DRUMS=1.0003630996992192
-==>SPACE=1.0003630996992192
-==>THROWING STONES=0.2834362176557382
-==>EYES OF THE WORLD=0.4262933605128811
-==>PLAYING IN THE BAND=0.4262933605128811
-==>TRUCKING=0.4262933605128811
+gremlin> m.sort{ a,b -> a.value <=> b.value }                                          
+==>THE OTHER ONE=4.702015538160626
+==>THROWING STONES=4.702015538160626
+==>DRUMS=5.552015562002484
+==>SPACE=5.552015562002484
+==>EYES OF THE WORLD=6.552015562002484
+==>TRUCKING=6.552015562002484
+==>SAINT OF CIRCUMSTANCE=6.552015562002484
+==>PLAYING IN THE BAND=6.552015562002484
+==>UNCLE JOHNS BAND=6.552015562002484
+==>TERRAPIN STATION=6.552015562002484
+==>HES GONE=6.552015562002484
+==>I KNOW YOU RIDER=6.552015562002484
 
-Now lets sort the result map by its values.
-
-bc. gremlin> g:sort($m,'value',true)  
-==>TERRAPIN STATION=1.0003630996992192
-==>DRUMS=1.0003630996992192
-==>SPACE=1.0003630996992192
-==>SAINT OF CIRCUMSTANCE=0.4262933605128811
-==>I KNOW YOU RIDER=0.4262933605128811
-==>UNCLE JOHNS BAND=0.4262933605128811
-==>HES GONE=0.4262933605128811
-==>EYES OF THE WORLD=0.4262933605128811
-==>PLAYING IN THE BAND=0.4262933605128811
-==>TRUCKING=0.4262933605128811
-==>THE OTHER ONE=0.2834362176557382
-==>THROWING STONES=0.2834362176557382
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert.jpg!
 
