@@ -28,24 +28,22 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** JSON Input and Output
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
-
-*ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
-
   ** [[Graph Grammars and Automata]]
-  **** [[Graph Rewriting]]
-  **** [[Grammar-Based Random Walkers]]
-      ****** [[Spreading Activation]]
-      ****** [[PageRank]]
-# Graph Framework Connectors
-    ** [[SPARQL vs. Gremlin]]
-    ** [[LinkedData Sail]]
+# [[Graph Framework Connectors]]
 # Conclusion
   ** [[Acknowledgments]]
   ** [[Release Notes]]
 
-==<hr/>==
+*ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
+
+  **** [[Graph Rewriting]]
+  **** [[Grammar-Based Random Walkers]]
+      ****** [[Spreading Activation]]
+      ****** [[PageRank]]
+
+    ** [[SPARQL vs. Gremlin]]
+    ** [[LinkedData Sail]]
 [[Gremlin Function Library]]
 [[User Defined Functions]]
-==<hr/>==
 
 fn1. Gremlin documentation is up to date with the current Gremlin "codebase":http://github.com/tinkerpop/gremlin/tree/master, not with the latest Gremlin "release":http://github.com/tinkerpop/gremlin/downloads.
