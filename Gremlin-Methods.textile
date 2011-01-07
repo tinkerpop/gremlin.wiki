@@ -5,6 +5,8 @@ Gremlin comes with a collection of methods to make it easier (faster) to work wi
 |_. method |_. equivalence |_. description |
 | @Graph.v(Object)@ | @Graph.getVertex(Object)@ | get a vertex by its id |
 | @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
+| @Graph.idx(String)@ | Graph.getIndex(String, Class, Type) | get an index by its name |
+| @Index[Map.Entry]@ | Index.get(String, Object) | get an element by its key/value |
 | @Element.XXX@ | @Element.getProperty(XXX)@ | get the value of property XXX |
 | @Element.keys()@ | @Element.getPropertyKeys()@ | get the property keys of the element |
 | @Element.values()@ | no simple representation | get the property values of the element |
