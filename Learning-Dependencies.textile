@@ -1,4 +1,4 @@
-Gremlin is part of a larger eco-system of technologies. The primary technologies to understand when using Gremlin are itemized below in order of importance.
+Gremlin is part of a larger eco-system of technologies. The primary technologies to understand when using Gremlin are itemized below.
 
 * "Groovy":http://groovy.codehaus.org: The host language for Gremlin.
 * "Blueprints":http://blueprints.tinkerpop.com: The library to interact with the underlying graph databases.
