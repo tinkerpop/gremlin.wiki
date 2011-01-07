@@ -19,10 +19,17 @@ gremlin> g.loadRDF(new FileInputStream('data/graph-example-1.ntriple'), 'http://
 ==>null
 ```
 
+Its handy to load the @SailSupport@ utility to get access to shorter, easier to use methods.
+
+```text
+gremlin> com.tinkerpop.gremlin.util.SailSupport.load();
+==>null
+```
+
 And now the traversal.
 
 ```text
-gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV  
+gremlin> g.v('tg:1').outE[[label:g.ns('tg:knows')]].inV  
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
 ```
@@ -40,7 +47,7 @@ SELECT ?y WHERE {
 The corresponding Gremlin traversal is as follows.
 
 ```text
-gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV.outE[[label:'http://tinkerpop.com#name']].inV  
+gremlin> g.v('tg:1').outE[[label:g.ns('tg:knows')]].inV.outE[[label:g.ns('tg:name')]].inV  
 ==>v["vadas"^^<http://www.w3.org/2001/XMLSchema#string>]
 ==>v["josh"^^<http://www.w3.org/2001/XMLSchema#string>]
 ```
@@ -48,7 +55,7 @@ gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV.outE[[label:
 Or, for only returning the string values:
 
 ```text
-gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV.outE[[label:'http://tinkerpop.com#name']].inV.value
+gremlin> g.v('tg:1').outE[[label:g.ns('tg:knows')]].inV.outE[[label:g.ns('tg:name')]].inV.value
 ==>vadas
 ==>josh
 ```
@@ -63,7 +70,7 @@ SELECT ?y WHERE {
 ```
 
 ```text
-gremlin> g.v('tg:1').outE[[label:'http://tinkerpop.com#knows']].inV[[id:'http://tinkerpop.com#2']].outE[[label:'http://tinkerpop.com#name']].inV.value
+gremlin> g.v('tg:1').outE[[label:g.ns('tg:knows')]].inV[[id:g.ns('tg:2')]].outE[[label:g.ns('tg:name')]].inV.value
 ==>vadas
 ```
 
@@ -112,7 +119,7 @@ SELECT ?z WHERE {
 then in Gremlin do the following.
 
 ```text
-gremlin> g.E[[label:'http://tinkerpop.com#knows']].inV
+gremlin> g.E[[label:g.ns('tg:knows')]].inV
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
 ```
