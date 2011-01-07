@@ -19,6 +19,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Defining a Property Graph]]
   ** [[Basic Graph Traversals]]
   ** [[Gremlin Steps]]
+  ** Gremlin Methods
 # Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** [[Optimizing Path Expressions]]
