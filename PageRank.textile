@@ -1,4 +1,4 @@
-As described in a previous section, [[spreading activation]] is a way to rank a local region of a graph with respect to a root set of vertices !http://chart.apis.google.com/chart?cht=tx&chl=R!. What if the root set of vertices is the entire set of vertices in !http://chart.apis.google.com/chart?cht=tx&chl=V!? In other words, what if !http://chart.apis.google.com/chart?cht=tx&chl=R=V!. If the graph is strongly connected and aperiodic, then spreading activation algorithm converges to the "primary eigenvector":http://en.wikipedia.org/wiki/Eigenvalue,_eigenvector_and_eigenspace#Eigenvalues_of_a_graph of the graph. For those graphs that are not strongly connected or aperiodic, its possible to induce these qualities by overlaying a "teleportation" graph. This is how the now famous "PageRank":http://en.wikipedia.org/wiki/PageRank algorithm works. This section will definite a grammar-based PageRank over the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]]. It is advised that you first read about [[grammar-based random walkers]] and [[spreading activation]] as this section is an extension of these sections.
+As described in a previous section, [[spreading activation]] is a way to rank a local region of a graph with respect to a root set of vertices !http://chart.apis.google.com/chart?cht=tx&chl=R!. What if the root set of vertices is the entire set of vertices in !http://chart.apis.google.com/chart?cht=tx&chl=V!? In other words, what if !http://chart.apis.google.com/chart?cht=tx&chl=R=V!. If the graph is strongly connected and aperiodic, then spreading activation algorithm converges to the "primary eigenvector":http://en.wikipedia.org/wiki/Eigenvalue,_eigenvector_and_eigenspace#Eigenvalues_of_a_graph of the graph. For those graphs that are not strongly connected or aperiodic, its possible to induce these qualities by overlaying a "teleportation" graph. This is how the now famous "PageRank":http://en.wikipedia.org/wiki/PageRank algorithm works. This section will definite a grammar-based PageRank over the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]]. It is advised that you first read about [[graph grammars and automata]] and [[spreading activation]] as this section is an extension of these sections.
 
 # "Defining PageRank":#defining_pagerank
 # "PageRank Over the Followed-By Sub-Graph of the Grateful Dead Graph":#followed_by_pagerank
@@ -12,63 +12,58 @@ h2(#followed_by_pagerank). PageRank Over the Followed-By Sub-Graph of the Gratef
 
 Before defining a complicated grammar, lets perform a PageRank over the explicit @followed_by@ edges of the Grateful Dead graph. This edge is defined as follows.
 
-bc. ./outE[@label='followed_by']
+```text
+_().outE[[label:'followed_by']]
+```
 
 However, we need to randomly select one of the outgoing edges for the walker to take. This is done using @gather@ and the @rand-nat(number?)@ function. Lets create a step that wraps this functionality.
 
-bc. step random
-  $rand := .[g:rand-nat(g:count(.))]
-  end
-
-The reason @gather@ is needed is because all objects previous to @gather@ need to be aggregated so they can be counted and a random one can be emitted.
-
-bc. ./outE[@label='followed_by']/gather/random
-
-But its not the edge we are arriving to, its the vertex, thus, we need to get the vertex at the head of that edge (i.e. the in-vertex).
-
-bc. ./outE[@label='followed_by']/gather/random/inV
+```text
+rand = new Random()
+_().step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}
+```
 
 Next, sometimes the walker will need to teleport to a random vertex in !http://chart.apis.google.com/chart?cht=tx&chl=V!. This is accomplished by randomly selecting a vertex. We know that we want to only rank song vertices, so lets select a random vertex from the set of song vertices (as there are also artist vertices in the Grateful Dead graph). If we have vertex property indexing turned on, then we can do the following.
 
-bc. $_ := g:key-v('type', 'song')/gather/random
+```text
+roots = g:idx(T.v)[[type:'song']] as List
+roots.get(rand.nextInt(roots.size))
+```
 
 From these pieces we can now implement the PageRank algorithm. Here is the algorithm all together, where we let the walker walk for 2500 timesteps. Note that this is not the most efficient implementation. For one, with every random selection of a song vertex we are re-querying the index as opposed to saving the set of song vertices in memory as a variable.
 
-bc. $_g := tg:open()
-g:load('data/graph-example-2.xml')
-$m := g:map()
-$_ := g:key-v('type', 'song')/gather/random
-repeat 2500
-  $jump := false
-  if g:count(./outE[@label='followed_by']) > 1l
-    $_ := ./outE[@label='followed_by']/gather/random/inV
-    g:op-value('+',$m,./@name, 1.0)
-  else
-    $jump := true
-    end
-  if g:rand-real() > 0.85d or $jump
-    $_ := g:key-v('type', 'song')/gather/random
-  end
-end
+```text
+g = new TinkerGraph()
+GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+rand = new Random()
+roots = g.idx(T.v)[[type:'song']] as List
+v = roots.get(rand.nextInt(roots.size))
+m = [:].withDefault { 0 }
+e = 1.0f
+for(i in 1..2500) {
+  if(PipeHelper.counter(v.outE[[label:'followed_by']]) > 0) {
+    v = v._.step{ list = []; starts.next().outE[[label:'followed_by']] >> list; list[rand.nextInt(list.size)]}.inV{ m[it.name] = m[it.name] + e }
+    if(rand.nextDouble() > 0.85d)
+      v = roots.get(rand.nextInt(roots.size))  
+  }
+  else 
+    v  =  roots.get(rand.nextInt(roots.size))
+}
+```
 
 Lets rank the resultant map.
 
-bc. gremlin> g:sort($m,'value',true)
-==>DRUMS=44.0
-==>PLAYING IN THE BAND=38.0
-==>ME AND MY UNCLE=32.0
-==>TRUCKING=31.0
-==>CUMBERLAND BLUES=29.0
-==>PROMISED LAND=29.0
-==>THE MUSIC NEVER STOPPED=29.0
-==>CASSIDY=26.0
-==>DARK STAR=26.0
-==>NOT FADE AWAY=26.0
-==>CHINA CAT SUNFLOWER=25.0
-==>JACK STRAW=25.0
-==>TOUCH OF GREY=24.0
-==>BEAT IT ON DOWN THE LINE=23.0
-==>BERTHA=23.0
+bc. gremlin> m.sort{ a,b -> b.value <=> a.value } 
+==>DRUMS=23.0
+==>NOT FADE AWAY=14.0
+==>TRUCKING=13.0
+==>LOOKS LIKE RAIN=10.0
+==>CUMBERLAND BLUES=10.0
+==>TOUCH OF GREY=10.0
+==>WHEN I PAINT MY MASTERPIECE=10.0
+==>EL PASO=10.0
+==>DIRE WOLF=9.0
+==>JACK STRAW=8.0
 ...
 
 A classic (i.e. centrally located) set of Grateful Dead songs. As more and more walks are taken, the resultant map converges to the PageRank of the @followed_by@ sub-graph of the Grateful Dead graph. Realize that your results may differ as the algorithm is a random process.
