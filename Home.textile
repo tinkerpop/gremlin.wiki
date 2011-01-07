@@ -28,6 +28,8 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
   ** [[Graph Grammars and Automata]]
+    **** [[Spreading Activation]]
+    **** [[PageRank]]
 # [[Graph Framework Connectors]]
   ** [[SPARQL vs. Gremlin]]
 # Conclusion
@@ -36,12 +38,8 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 *ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
 
-  **** [[Graph Rewriting]]
-      ****** [[Spreading Activation]]
-      ****** [[PageRank]]
-
-
-    ** [[LinkedData Sail]]
+[[Graph Rewriting]]
+[[LinkedData Sail]]
 [[Gremlin Function Library]]
 [[User Defined Functions]]
 
