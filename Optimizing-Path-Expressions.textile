@@ -1,4 +1,4 @@
-[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-running.png|width=125px|align=left|float]] *Run Gremlin! Run!*
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-running.png|width=125px|align=left|float]]
 
 The general rule is to avoid "Groovy closures":http://groovy.codehaus.org/Closures if possible. While using Groovy closures may make a path expression easier to read, unfortunately, its slower than the corresponding Pipe. However, when no corresponding Pipe exists, then a closure is the appropriate solution.
 
