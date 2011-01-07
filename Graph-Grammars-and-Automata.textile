@@ -14,21 +14,23 @@ The common conception of a word in a formal language is a linear sequence of ele
 
 A grammar for the language !http://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}! that has an alphabet that is within the space of the elements and properties of the Grateful Dead graph (see [[Defining a More Complex Property Graph]]) may specify that a legal word is one which contains a vertex of @type="song"@ connected to a vertex of @type="song"@ by an edge of @label="followed_by"@, such that the tail vertex was of @song_type="original"@ and the head vertex was of @song_type="cover"@. An automata to recognize words of this form would follow the path expression:
 
-bc. .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@type='song' and @song_type='cover']
+bc. _(){it.type=='song' & it.song_type=='original'}.outE[[label:'followed_by']].inV{it.type=='song' & it.song_type=='cover'}
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert2.jpg!
 
 Given the vertex named "Dark Star":http://en.wikipedia.org/wiki/Dark_Star_%28song%29 in the Grateful Dead graph as the root vertex, we can traverse the set of grammatically correct paths emanating from this vertex to a set of sink vertices at the tail end of these paths.
 
-bc. gremlin> $_g := tg:open()
-==>tinkergraph[vertices:0]
-gremlin> g:load('data/graph-example-2.xml')
-==>true
-gremlin> $_ := g:key-v('name','DARK STAR')
+bc. gremlin> g = new TinkerGraph()
+==>tinkergraph[vertices:0 edges:0]
+gremlin> GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+==>null
+gremlin> g
+==>tinkergraph[vertices:809 edges:8049]
+gremlin> v = g.idx(T.v)[[name:'DARK STAR']].iterator().next()
 ==>v[89]
-gremlin> ./@name
+gremlin> v.name
 ==>DARK STAR
-gremlin> .[@type='song' and @song_type='original']/outE[@label='followed_by']/inV[@type='song' and @song_type='cover']
+gremlin> v._(){it.type=='song' & it.song_type=='original'}.outE[[label:'followed_by']].inV{it.type=='song' & it.song_type=='cover'}
 ==>v[206]
 ==>v[127]
 ==>v[18]
@@ -37,7 +39,7 @@ gremlin> .[@type='song' and @song_type='original']/outE[@label='followed_by']/in
 ==>v[3]
 ==>v[22]
 ==>v[26]
-gremlin> $_last/@name
+gremlin> v._(){it.type=='song' & it.song_type=='original'}.outE[[label:'followed_by']].inV{it.type=='song' & it.song_type=='cover'}.name
 ==>SING ME BACK HOME
 ==>MORNING DEW
 ==>EL PASO
