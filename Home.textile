@@ -37,7 +37,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 *ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
 
   **** [[Graph Rewriting]]
-  **** [[Grammar-Based Random Walkers]]
       ****** [[Spreading Activation]]
       ****** [[PageRank]]
 
