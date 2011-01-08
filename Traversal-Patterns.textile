@@ -100,3 +100,25 @@ Of course, for the sake of readability, this can be a [[User Defined Steps]]. Fo
 Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, 21(7), pp. 727-739, 2008.
 
 h2. The Paths Pattern
+
+```text
+gremlin> g.v(1)
+==>v[1]
+gremlin> g.v(1).outE
+==>e[7][1-knows->2]
+==>e[9][1-created->3]
+==>e[8][1-knows->4]
+gremlin> g.v(1).outE.inV
+==>v[2]
+==>v[3]
+==>v[4]
+gremlin> 
+gremlin> g.v(1).outE.inV.name
+==>vadas
+==>lop
+==>josh
+gremlin> g.v(1).outE.inV.name.paths
+==>[v[1], e[7][1-knows->2], v[2], vadas]
+==>[v[1], e[9][1-created->3], v[3], lop]
+==>[v[1], e[8][1-knows->4], v[4], josh]
+```
