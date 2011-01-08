@@ -28,4 +28,4 @@ h2. ClosureFilterPIpe vs And/OrFilterPipe
 ~300ms: g.V.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
-The closure approach in the first expression is an order of magnitude slower than using the respect pure Pipes model. This example articulates the point of the trade off between readability vs. speed.
+The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model. This example articulates the point of the trade-off between readability and speed.
