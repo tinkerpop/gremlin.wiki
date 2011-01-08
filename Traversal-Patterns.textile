@@ -50,6 +50,15 @@ gremlin> (g.v(1).outE.inV >> x)._().outE.inV{!x.contains(it)}
 ==>v[5]
 ```
 
+Finally, this pattern is so common, that a high-level pipe called @aggregate@ is provided. This pipe, in essence, accomplishes this behavior: @gather._{x.addAll(it)}.scatter@.
+
+```text
+gremlin> x = [] as Set
+gremlin> g.v(1).outE.inV.aggregate.outE.inV{!x.contains(it)}
+==>v[5]
+```
+
+
 h2. The Flow Rank Pattern
 
 Many times its important to determine how many times a particular element is traversed over. That is, determine the flow through an element. Particular examples include:
