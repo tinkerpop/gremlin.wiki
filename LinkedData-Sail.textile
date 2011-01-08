@@ -2,7 +2,7 @@
 
 The Web of Data is the graph of RDF data out there on the World Wide Web.[1] Other terms used for the Web of Data include the "Semantic Web":http://www.w3.org/2001/sw/ and the "Linked Data":http://linkeddata.org/ Web.[2] Of particular interest to this section are those URIs on the Web of Data that are Linked Data URIs. A Linked Data URI is a URI that can be resolved in order to retrieve RDF data that pertains to that URI. In many cases, what is returned is the RDF statements (triples or quads) in which that URI is the subject or object. Thus, by resolving a Linked Data URI, more URIs are returned and in effect can be resolved as well. This process of resolving Linked Data URIs is the process of walking the Web of Data.
 
-The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData Sail developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com. LinkedData Sail was originally developed to work with the functional language "Ripple":http://ripple.googlecode.com, but is generally useful for creating a Sail representation of the Web of Data.[3] To recap, Sail is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/ (see [[Sesame Sail Quad Store]]). LinkedData Sail is a particular implementation of the Sail interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through Sail, it is possible to process the Web of Data.
+The Web of Data can be processed using Gremlin. Gremlin comes with a connector to the LinkedData Sail developed by "Joshua Shinavier":http://fortytwo.net of "RPI":http://www.rpi.edu and "TinkerPop":http://tinkerpop.com. LinkedData Sail was originally developed to work with the functional language "Ripple":http://ripple.googlecode.com, but is generally useful for creating a Sail representation of the Web of Data.[3] To recap, Sail is a collection of interfaces developed by "OpenRDF":http://www.openrdf.org/. LinkedData Sail is a particular implementation of the Sail interfaces that treats the Web of Data as a single RDF store. In other words, with Gremlin, through Sail, it is possible to process the Web of Data.
 
 # "The Mechanics of the LinkedData Sail":#mechanics
 # "A Recommendation Algorithm over DBPedia":#recommendation
@@ -157,61 +157,68 @@ gremlin> v.outE{labels.contains(it.label)}.inV.outE[[label:g.uri('foaf:name')]].
 ==>Donna Jean Godchaux
 ```
 
+For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 5 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @labels@.
 
-For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 5 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @$labels@.
+```text 
+rand = new Random(); e = 1; m = [:].withDefault{0}; list = [g.v('http://dbpedia.org/resource/Grateful_Dead')]
+for(i in 1..5) {
+  temp = []
+  list.outE{labels.contains(it.label)}.inV._{println it; m[it.value] = m[it.value] + 1; rand.nextBoolean()} >> temp
+  list = temp
+}
+```
 
-bc. g:p()[g:p($e := 1.0d)][g:p($m := g:map())][g:p($_ := g:id-v('http://dbpedia.org/resource/Grateful_Dead'))]
-repeat 5
-  $_ := ./outE[g:includes($labels, ./@label)]/inV[g:rand-real() < $e][g:p(g:print(.))][g:p(g:op-value('+',$m,./outE[@label=sail:ns('foaf:name')]/inV/@value,$e))]
-  $e := $e * 0.85
-end
+The results of the spreading activation are stored in the map referenced by @m@. Note that if you have a slow internet connection, this process may take some time. For this reason, a @rand.nextBoolean()@ "coin toss" is provided to half the amount of data processed. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @println it@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @m@ is the total flow through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
-The results of the spreading activation are stored in the map referenced by @$m@. Note that if you have a slow internet connection, this process may take some time. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @g:print(.)@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @$m@ is the total amount of energy (@$e@) that has flowed through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
-
-bc. gremlin> g:unassign($m,null)
-==>2246.0004953577536
-gremlin> g:sort($m,'value',true)
-gremlin> g:sort($m,'value',true)
-==>Grateful Dead=882.2989548281444
-==>The Other Ones=231.74619811086842
-==>Tom Constanten=187.20120101934822
-==>Donna Jean Godchaux=183.6093130936398
-==>Vince Welnick=182.43705685194874
-==>Jerry Garcia=181.1322006099835
-==>Phil Lesh=181.11307561552672
-==>Keith Godchaux=178.40699451806705
-==>Bill Kreutzmann=175.50647526310826
-==>Bob Weir=171.83543121614593
-==>Ron "Pigpen" McKernan=165.36979937405715
-==>Mickey Hart=163.96092417444112
-==>The Dead=163.7270126459611
-==>Jerry Garcia Band=94.23376989617388
-==>Bobby and the Midnites=83.99052535966663
-==>Heart of Gold Band=82.65676901617077
-==>Legion of Mary=59.708785880267676
-==>Jerry Garcia Acoustic Band=58.43176703968054
-==>New Riders of the Purple Sage=50.72088520724779
-==>The Tubes=43.87487852269417
-==>Donna Jean Godchaux Band=43.51575343763834
-==>Old and In the Way=41.956640870297015
-==>Kingfish=41.60112817519908
-==>Rhythm Devils=37.2278779430986
-==>Brent Mydland=23.319008090984866
-==>Furthur=20.01325150167946
-==>RatDog=16.220126202762163
-==>JGB=10.998257068526767
+```text
+gremlin> m.sort{ a,b -> b.value <=> a.value }
+==>null=38107
+==>Grateful Dead=166
+==>Dave Ellis=136
+==>Phil Lesh=128
+==>Rob Barraco=128
+==>Bob Weir=128
+==>Mickey Hart=128
+==>Jimmy Herring=128
+==>Bruce Hornsby=128
+==>Steve Kimock=128
+==>Susan Tedeschi=128
+==>Alphonso Johnson=128
+==>Jeff Chimenti=128
+==>Bill Kreutzmann=128
+==>Kingfish=89
+==>Bobby and the Midnites RatDog The Other Ones The Dead Furthur=89
+==>The Warlocks=87
+==>Grateful Dead Backbone The Other Ones The Dead SerialPod Rhythm Devils BK3=84
+==>Rhythm Devils=77
+==>The Dead=77
+==>The Other Ones=77
+==>Grateful Dead The Other Ones Phil Lesh and Friends The Dead Furthur=70
+==>David Killingsworth=34
+==>Mingo Lewis=34
+==>Gary Cambra=34
+==>Michael Cotten=34
+==>Jeff Foltz=34
+==>Re Styles=34
+==>Johnnie Johnson=8
+==>Rob Wasserman=8
+==>Vince Welnick=8
+==>Dave McNabb=8
+==>Mookie Siegel=8
+==>Matthew Kelly=8
+```
 
 For those familiar with the Grateful Dead, this is a good representation of related bands. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm where in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/structures-processes.jpg!
 
-Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set @$_@ to another band. For example, try:
+Finally, note that we used the Grateful Dead in our examples, but any musical act URI would work. For example, try the above code again, but set the root to another band. For example, try:
 
 * "http://dbpedia.org/resource/The_Postal_Service":http://dbpedia.org/resource/The_Postal_Service
 * "http://dbpedia.org/resource/Ryan_Adams":http://dbpedia.org/resource/Ryan_Adams (not Brian Adams)
 * "http://dbpedia.org/resource/Michael_Jackson":http://dbpedia.org/resource/Michael_Jackson
 
-What was presented was a recommendation algorithm for finding musical artists related to some source artist by the labels defined in @$labels@. Using the concepts presented here, its easy to create a recommendation service for other domains (e.g. related movies, TV shows, actors, restaurants, scholarly articles, etc.). Just redefine @$labels@ and pick an appropriate source vertex. Moreover, try the code with multiple source vertices to get the intersection of two spreading activation flows.
+What was presented was a recommendation algorithm for finding musical artists related to some source artist by the labels defined in @labels@. Using the concepts presented here, its easy to create a recommendation service for other domains (e.g. related movies, TV shows, actors, restaurants, scholarly articles, etc.). Just redefine @$labels@ and pick an appropriate source vertex. Moreover, try the code with multiple source vertices to get the intersection of two spreading activation flows.
 
 ==<hr/>==
 
