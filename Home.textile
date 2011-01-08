@@ -30,16 +30,14 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Graph Grammars and Automata]]
     **** [[Spreading Activation]]
     **** [[PageRank]]
+    **** [[Graph Rewriting]]
 # [[Graph Framework Connectors]]
   ** [[SPARQL vs. Gremlin]]
+  ** [[LinkedData Sail]]
 # Conclusion
   ** [[Acknowledgments]]
   ** [[Release Notes]]
 
-*ABOVE IS COMPLIANT WITH GREMLIN 0.7. BELOW IS COMPLIANT WITH GREMLIN 0.6*
-
-[[Graph Rewriting]]
-[[LinkedData Sail]]
-[[Gremlin Function Library]]
+*NOTE*: The Gremlin 0.6 function library documentation can be found at [[Gremlin Function Library]]. When 0.7 is officially released, this document will be deleted from the Wiki and will be accessible through the distribution on source tag in GitHub.
 
 fn1. Gremlin documentation is up to date with the current Gremlin "codebase":http://github.com/tinkerpop/gremlin/tree/master, not with the latest Gremlin "release":http://github.com/tinkerpop/gremlin/downloads.
