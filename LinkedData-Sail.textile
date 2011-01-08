@@ -14,7 +14,7 @@ In order to understand how Gremlin works over the Web of Data, it is important t
 ```text
 gremlin> g = new LinkedDataSailGraph(new MemoryStoreSailGraph())
 ==>sailgraph[linkeddatasail]
-gremlin> com.tinkerpop.gremlin.util.SailSupport.load()
+gremlin> com.tinkerpop.gremlin.loaders.SailGraphLoader.load()
 ==>null
 ```
 
