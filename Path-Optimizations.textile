@@ -10,10 +10,22 @@ GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
 h2. ClosureFilterPipe vs. PropertyFIlterPipe
 
 ```text
-~9000ms: g.V.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV >> -1
+~9000ms: g.V.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV >>-1
 ~6000ms: g.V.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV >>-1
 ```
 
 The segment @outE[label:'followed_by']@ is two pipes: @VertexEdgePipe@ and @LabelFilterPipe@. The segment, @outE{it.label=='followed_by'}@ is two pipes: @VertexEdgePipe@ and @ClosureFilterPipe@. Every time an object enters a @ClosureFilterPipe@, the closure is evaluated (which is not represented in native Java, but instead, Groovy). The truth-value returned by the closure @{it.label=='followed_by'}@ determines whether @it@ is passed to the next step or not.
 
+h2. ClosureFilterPIpe vs And/OrFilterPipe
 
+```text
+~30000ms: g.V.outE{it.label=='followed_by' & it.weight>0.0}.inV.outE{it.label=='followed_by' & it.weight>0.0}.inV >>-1
+~350ms: g.V.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
+```
+
+```text
+~30000ms: g.V.outE{it.label=='followed_by' | it.weight>0.0}.inV.outE{it.label=='followed_by' | it.weight>0.0}.inV >>-1
+~300ms: g.V.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
+```
+
+The closure approach in the first expression is an order of magnitude slower than using the respect pure Pipes model. This example articulates the point of the trade off between readability vs. speed.
