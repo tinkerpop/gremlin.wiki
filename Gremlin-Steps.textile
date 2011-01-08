@@ -2,6 +2,8 @@
 
 Gremlin comes with a collection of predefined steps. Primitive Gremlin steps map to a particular @Pipe@ in "Pipes":http://pipes.tinkerpop.com. A complex step makes to a composite of pipes. A @Pipe<S,E>@ extends @Iterator<E>@ and @Iterable<E>@. It takes an object of type @S@ and emits and object of type @E@. Chaining pipes together creates a @Pipeline@. In essence, Gremlin is a "DSL":http://en.wikipedia.org/wiki/Domain-specific_language for constructing @Pipeline@ objects.
 
+*Developer Note*: If you come up a with a generally useful step/pipe and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
+
 h2(#defined). Predefined Steps
 
 |_. step |_. <S,E> |_. description |_. pipe |
