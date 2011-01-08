@@ -38,7 +38,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Acknowledgments]]
   ** [[Release Notes]]
 
-*NOTE*: The Gremlin 0.6 function library documentation can be found at [[Gremlin Function Library]]. When 0.7 is officially released, this document will be deleted from the Wiki and will be accessible through the 0.6 distribution and GitHub source tag.
+*NOTE*: Gremlin 0.6 function library documentation can be found at [[Gremlin Function Library]]. When 0.7 is officially released, this document will be deleted from the Wiki and will be accessible through the 0.6 distribution and GitHub source tag.
 
 ==<hr/>==
 
