@@ -18,7 +18,7 @@ gremlin> com.tinkerpop.gremlin.util.SailSupport.load()
 ==>null
 ```
 
-Next, lets set the root vertex to a Linked Data URI. We will use "Chris Bizer":http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/ (one of the main advocates of Linked Data). One of his URIs is @http://www4.wiwiss.fu-berlin.de/is-group/resource/persons/Person4@.
+Next, lets set the root vertex to a Linked Data URI. We will use "Chris Bizer":http://www.wiwiss.fu-berlin.de/en/institute/pwo/bizer/ (one of the main advocates of Linked Data). One of his URIs is @http://data.semanticweb.org/person/christian-bizer@.
 
 ```text
 gremlin> v = g.v('http://data.semanticweb.org/person/christian-bizer')
