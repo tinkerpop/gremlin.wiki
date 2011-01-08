@@ -2,6 +2,8 @@ The full "Java API":http://download.oracle.com/javase/6/docs/api/ can be seamles
 
 For those method that are commonly used in Gremlin, Gremlin adds @MetaClass@ methods/operators to make it easier and faster to work with the Blueprints and Pipes APIs. These @MetaClass@ methods/operators are provided below.
 
+*Developer Note*: If you come up a with a generally useful method and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
+
 |_. method/operator |_. equivalence |_. description |
 | @Graph.v(Object)@ | @Graph.getVertex(Object)@ | get a vertex by its id |
 | @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
