@@ -21,10 +21,10 @@ gremlin> g.loadRDF(new FileInputStream('data/graph-example-1.ntriple'), 'http://
 ==>null
 ```
 
-Its handy to load the @SailSupport@ utility to get access to shorter, easier to use methods.
+Its handy to load the @SailGraphLoader@ to get access to shorter, easier to use methods.
 
 ```text
-gremlin> com.tinkerpop.gremlin.util.SailSupport.load();
+gremlin> com.tinkerpop.gremlin.loaders.SailGraphLoader.load();
 ==>null
 ```
 
