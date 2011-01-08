@@ -56,7 +56,7 @@ gremlin> PipeHelper.counter(v.outE[[label:'followed_by']])
 However, some songs more frequently followed Terrapin Station than others.
 
 ```text
-v.outE[[label:'followed_by']]/weight
+gremlin> v.outE[[label:'followed_by']]/weight
 ==>1
 ==>2
 ==>3
