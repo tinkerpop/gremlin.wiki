@@ -34,6 +34,7 @@ h2(#defined). Predefined Steps
 | @step{closure}@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
 | @group_count@ | yes |  @<Object,Map<Object,Long>>@ | emits a map of counts for each object inputted | @SideEffectCapPipe(CountCombinePipe())@ |
+| @aggregate(collection)@ | no | @<Object,Object>@ | emits input, but saves input to collection | @AggregatorPipe(collection)@ |
 
 *Notes*
   * The steps @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
