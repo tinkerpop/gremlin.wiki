@@ -10,7 +10,7 @@ Gremlin comes with a collection of built-in step definitions (see [[Gremlin Step
 
 ```text
 c = {_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{x != it}}
-[Iterable,Iterator,Vertex].each{it.metaClass.co_developer = { Gremlin.compose(delegate, c()) }} 
+[Iterable,Iterator,Vertex].each{it.metaClass.codeveloper = { Gremlin.compose(delegate, c()) }} 
 ```
 
 In the code above, @c@ is a closure to create the desired composite step and the second line is required to add @c@ as the @co_developer@ step. Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
@@ -20,7 +20,7 @@ In the code above, @c@ is a closure to create the desired composite step and the
 ```text
 gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
-gremlin> g.v(1).co_developer
+gremlin> g.v(1).codeveloper
 ==>v[4]
 ==>v[6]
 ```
@@ -28,7 +28,7 @@ gremlin> g.v(1).co_developer
 Realize that this step definition can be used like any other step definition.
 
 ```text
-gremlin> g.v(1).co_developer.name
+gremlin> g.v(1).codeveloper.name
 ==>josh
 ==>peter
 ```
@@ -42,7 +42,7 @@ _{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{x != it}
 you can work at the more semantically natural level of
 
 ```text
-co_developer
+codeveloper
 ```
 
 h2(#defineanony). Defining an Anonymous Step in Gremlin
@@ -67,13 +67,15 @@ To ensure speed, it is possible to define steps in Java and then load the paths 
 ```java
 public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
   public CoDeveloperPipe() {
+     Pipe pipe0 = new AggregatorPipe(new ArrayList());
      Pipe pipe1 = new VertexEdgePipe(Step.OUT_EDGES);
      Pipe pipe2 = new LabelFilterPipe("created", Filter.NOT_EQUALS);
      Pipe pipe3 = new EdgeVertexPipe(Step.IN_VERTEX);
      Pipe pipe4 = new VertexEdgePipe(Step.IN_EDGES);
      Pipe pipe5 = new LabelFilterPipe("created", Filter.NOT_EQUALS);
      Pipe pipe6 = new EdgeVertexPipe(Step.OUT_VERTEX);
-     this.setPipes(pipe1, pipe2, pipe3, pipe4, pipe5, pipe6);
+     Pipe pipe7 = new ObjectFilterPipe(pipe0.getSideEffect(), Filter.EQUALS);
+     this.setPipes(pipe0, pipe1, pipe2, pipe3, pipe4, pipe5, pipe6, pipe7);
    }
 }
 ```
@@ -81,5 +83,5 @@ public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
 Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
 
 ```text
-[Iterable,Iterator,Vertex].each{ it.metaClass.co_developer = {Gremlin.compose(delegate, new CoDeveloperPipe())}}
+[Iterable,Iterator,Vertex].each{ it.metaClass.codeveloper = {Gremlin.compose(delegate, new CoDeveloperPipe())}}
 ```
