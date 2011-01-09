@@ -119,6 +119,10 @@ gremlin> list.inE()[[label:'knows']]
 ==>e[7][1-knows->2]
 gremlin> list.inE()[[label:'knows']].outV.name
 ==>marko
+gremlin> // to string the pipeline to see what its composed of
+gremlin> println list.inE()[[label:'knows']].outV.name
+GremlinPipeline[VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,PropertyPipe]
+==>null
 ```
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss path construction and their use in performing graph algorithms on property graph structures.
