@@ -33,7 +33,7 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
     **** [[Graph Rewriting]]
 # [[Graph Framework Connectors]]
   ** [[SPARQL vs. Gremlin]]
-  ** [[LinkedData Sail]]
+  ** [[LinkedData Sail]] (Traversing the Web of Data)
 # Conclusion
   ** [[Acknowledgments]]
   ** [[Release Notes]]
