@@ -25,16 +25,16 @@ h2(#defined). Predefined Steps
 | @propf(key,T,value)@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @['key']@ | no | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @key@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
-| @gather@ | no | @<Object,List>@ | collect all objects up to that step | @GatherPipe()@ |
+| @gather(closure?)@ | no | @<Object,List>@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
 | @scatter@ | yes | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @futuref@ | no | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
-| @andf(p1,p2)@ | no | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(p1,p2)@ |
-| @orf(p1,p2)@ | no | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(p1,p2)@ |
+| @andf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(pipes)@ |
+| @orf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(pipes)@ |
 | @paths@ | yes | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
-| @step{closure}@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
+| @step(closure)@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @groupCount(map)@ | no |  @<Object,Map<Object,Long>>@ | emits a map of counts for each object inputted | @GroupCountPipe(map)@ |
-| @aggregate(collection?)@ | no | @<Object,Object>@ | emits input, but saves input to collection | @AggregatorPipe(collection?)@ |
+| @groupCount(map?)@ | no |  @<Object,Map<Object,Long>>@ | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
+| @aggregate(collection?)@ | no | @<Object,Object>@ | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
 
 *Notes*
   * The steps @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
