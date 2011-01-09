@@ -33,7 +33,7 @@ h2(#defined). Predefined Steps
 | @paths@ | yes | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @group_count@ | yes |  @<Object,Map<Object,Long>>@ | emits a map of counts for each object inputted | @SideEffectCapPipe(CountCombinePipe())@ |
+| @group_count@ | yes |  @<Object,Map<Object,Long>>@ | emits a map of counts for each object inputted | @SideEffectCapPipe(GroupCountPipe())@ |
 | @aggregate(collection)@ | no | @<Object,Object>@ | emits input, but saves input to collection | @AggregatorPipe(collection)@ |
 
 *Notes*
