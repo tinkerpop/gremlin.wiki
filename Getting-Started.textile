@@ -119,7 +119,7 @@ gremlin> list.inE()[[label:'knows']]
 ==>e[7][1-knows->2]
 gremlin> list.inE()[[label:'knows']].outV.name
 ==>marko
-gremlin> // to string the pipeline to see what its composed of
+gremlin> // toString() the pipeline to see what its composed of
 gremlin> println list.inE()[[label:'knows']].outV.name
 GremlinPipeline[VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,PropertyPipe]
 ==>null
