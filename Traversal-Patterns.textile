@@ -78,14 +78,26 @@ gremlin> software
 Vertices @v[3]@ and @v[5]@ are software projects. Lets determine who is the more active developer of these projects as a whole. In other words, lets traverse out of these vertices and see which developer vertices get the most flow.
 
 ```text
-gremlin> software._().inE[[label:'created']].outV.name.group_count>>1
+gremlin> software._().inE[[label:'created']].outV.name.groupCount.cap>>1
 ==>marko=1
 ==>peter=1
 ==>josh=2
 ```
 
-Josh received the most traversals through him. The @group_count@ step maintains an internal @Map<Object,Long>@ emits that map once its exhausted all incoming objects.
+Josh received the most traversals through him. The @groupCount@ step maintains an internal @Map<Object,Long>@. The @cap@ step is used to "cap" the @groupCount@ step and have it emit its internal map, not the elements that flow through it. Review this example to better understand "capping" a step that yields a side effect.
 
+```text
+gremlin> m = [:]
+gremlin> software._().inE[[label:'created']].outV.name.groupCount(m)
+==>marko
+==>josh
+==>peter
+==>josh
+gremlin> m
+==>marko=1
+==>josh=2
+==>peter=1
+```
 
 h2. The Random Walker Pattern
 
