@@ -23,6 +23,8 @@ Rodriguez, M.A., "Social Decision Making with Multi-Relational Networks and Gram
 
 h2(#presentations). Presentations
 
+Rodriguez, M.A., "Memoirs of a Graph Addict: Despair to Redemption":http://www.slideshare.net/slidarko/memoirs-of-a-graph-addict-despair-to-redemption, Invited Speaker, Winterland Wirldwind Tour, Chicago-to-Malmo, January, 2011.
+
 Rodriguez, M.A., "Problem-Solving using Graph Traversals: Searching, Scoring, Ranking, and Recommendation":http://www.slideshare.net/slidarko/problemsolving-using-graph-traversals-searching-scoring-ranking-and-recommendation, Technical Talk Seminar, AT&T Interactive, Glendale, California, July 2010.
 
 Rodriguez, M.A., "The Graph Traversal Programming Pattern":http://www.slideshare.net/slidarko/graph-windycitydb2010, Invited Speaker, WindyCity DB, Chicago, Illinois, June 2010.
