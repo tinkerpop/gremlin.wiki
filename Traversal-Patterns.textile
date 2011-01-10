@@ -106,17 +106,19 @@ A random walk is useful for calculating eigenvector-based metrics or to do an en
 ```text
 gremlin> rand = new Random()
 ==>java.util.Random@5c76458f
-gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+gremlin> randomWalk = { list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}
+==>groovysh_evaluate$_run_closure1@63b5a40a
+gremlin> g.v(1)._.step(randomWalk).inV
 ==>v[4]
-gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+gremlin> g.v(1)._.step(randomWalk).inV
 ==>v[2]
-gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+gremlin> g.v(1)._.step(randomWalk).inV
 ==>v[2]
-gremlin> g.v(1)._.step{ list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}.inV
+gremlin> g.v(1)._.step(randomWalk).inV
 ==>v[3]
 ```
 
-Of course, for the sake of readability, this can be a [[User Defined Steps]]. For more information on random walkers in property graphs, see:
+For more information on random walkers in property graphs, see:
 
 Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, 21(7), pp. 727-739, 2008.
 
