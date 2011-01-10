@@ -67,7 +67,14 @@ To ensure speed, it is possible to define steps in Java and then load the paths 
 ```java
 public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
   public CoDeveloperPipe() {
-     Pipe pipe0 = new AggregatorPipe(new ArrayList());
+     List singleObjectList = new ArrayList() {
+            public boolean add(Object object) {
+                this.clear();
+                super.add(object);
+                return true;
+            }
+        };
+     Pipe pipe0 = new AggregatorPipe(singleObjectList);
      Pipe pipe1 = new VertexEdgePipe(Step.OUT_EDGES);
      Pipe pipe2 = new LabelFilterPipe("created", Filter.NOT_EQUALS);
      Pipe pipe3 = new EdgeVertexPipe(Step.IN_VERTEX);
