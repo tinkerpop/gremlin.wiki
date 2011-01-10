@@ -155,3 +155,7 @@ gremlin> g.v(1).outE.inV.name.paths{ println it[1].weight; true }
 1.0
 ==>[v[1], e[8][1-knows->4], v[4], josh]
 ```
+
+h2. The Split/Merge Pattern
+
+h2. The Regular Path Pattern
