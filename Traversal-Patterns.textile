@@ -10,6 +10,9 @@ Rodriguez, M.A., "Problem-Solving using Graph Traversals: Searching, Scoring, Ra
 * The Flow Rank Pattern
 * The Random Walker Pattern
 * The Paths Pattern
+* The Backtrack Pattern
+* The Split/Merge Pattern
+* The Regular Paths Pattern
 
 h2. The Except/Retain Pattern
 
