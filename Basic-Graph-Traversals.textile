@@ -71,11 +71,11 @@ In this expression, the @[ ]@ notation serves to filter results of previous step
 To conclude, let's do a more complicated graph traversal that uses backtracking and an in-line regular expression.
 
 ```text
-gremlin> v.outE{it.label=='knows'}.inV{it.age > 21}.futuref(_().name._(){it.matches('jo.{2}|JO.{2}')}).age
+gremlin> v.outE{it.label=='knows'}.inV{it.age > 21}.name._(){it.matches('jo.{2}|JO.{2}')}.back(3).age
 ==>32
 ```
 
-With the root vertex being vertex 1, this path expression returns the age of those vertices that vertex 1 knows, are older than 21, and whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates using closures to call functions on properties as well as backtracking (known as a "future filter" -- @futuref@) to a vertex previously visited.
+With the root vertex being vertex 1, this path expression returns the age of those vertices that vertex 1 knows, are older than 21, and whose names are 4 characters and start with a 'jo' or 'JO'. While contrived, it demonstrates using closures to call functions on properties as well as backtracking to a vertex previously visited (see [[Traversal Patterns]]).
 
 This expression does the same thing without backtracking. Both are provided in order to demonstrate the many ways in which to express the same thing.
 
