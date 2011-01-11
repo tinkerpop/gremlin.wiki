@@ -161,6 +161,23 @@ gremlin> g.v(1).outE.inV.name.paths{ println it[1].weight; true }
 ==>[v[1], e[8][1-knows->4], v[4], josh]
 ```
 
+h2. The Backtrack Pattern
+
+Many times its desirable to check out a particular path and if some criteria is met at the end of that path, then go back to the element from n-steps ago. 
+
+* "Of my friends' friends that are older than 35, what is the age of my friend?"
+
+The query below says, in plain English: "Which vertices know people that are 30+ years old?" The call to @back(4)@ refers to the elements 4 steps ago that have paths up to the @back(4)@ step (i.e. back to the @V@ step).
+
+```text
+gremlin> g.V.outE[[label:'knows']].inV{it.age > 30}.back(4) 
+==>v[1]
+gremlin> println g.V.outE[[label:'knows']].inV{it.age > 30}
+GremlinPipeline[GraphElementPipe,VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,ClosureFilterPipe]
+gremlin> println g.V.outE[[label:'knows']].inV{it.age > 30}.back(4)
+GremlinPipeline[GraphElementPipe,FutureFilterPipe]
+```
+
 h2. The Split/Merge Pattern
 
 h2. The Regular Path Pattern
