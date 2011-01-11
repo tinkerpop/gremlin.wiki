@@ -167,15 +167,15 @@ Many times its desirable to check out a particular path and if some criteria is 
 
 * "Of my friends' friends that are older than 35, what is the age of my friend?"
 
-The query below says, in plain English: "Which vertices know people that are 30+ years old?" The call to @back(4)@ refers to the elements 4 steps ago that have paths up to the @back(4)@ step (i.e. back to the @V@ step).
+The query below says, in plain English: "What is the age of the people that know people that are 30+ years old?" The call to @back(4)@ refers to the elements 4 steps ago that have paths up to the @back(4)@ step (i.e. back to the @V@ step).
 
 ```text
-gremlin> g.V.outE[[label:'knows']].inV{it.age > 30}.back(4) 
-==>v[1]
+gremlin> g.V.outE[[label:'knows']].inV{it.age > 30}.back(4).age
+==>29
 gremlin> println g.V.outE[[label:'knows']].inV{it.age > 30}
 GremlinPipeline[GraphElementPipe,VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,ClosureFilterPipe]
-gremlin> println g.V.outE[[label:'knows']].inV{it.age > 30}.back(4)
-GremlinPipeline[GraphElementPipe,FutureFilterPipe]
+gremlin> println g.V.outE[[label:'knows']].inV{it.age > 30}.back(4).age
+GremlinPipeline[GraphElementPipe,FutureFilterPipe,PropertyPipe]
 ```
 
 h2. The Split/Merge Pattern
