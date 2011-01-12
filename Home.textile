@@ -25,8 +25,12 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Defining a More Complex Property Graph]]
   ** [[Path Optimizations]]
     **** Path Equivalencies
-  ** [[MetaSteps]]
   ** [[Traversal Patterns]]
+    ** [[Backtrack Pattern]]
+    ** [[Except/Retain Pattern]]
+    ** [[Flow Rank Pattern]]
+    ** [[Random Walk Pattern]]
+    ** [[Paths Pattern]]
   ** [[User Defined Steps]]
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
