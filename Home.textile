@@ -18,12 +18,14 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Learning Dependencies]]
   ** [[Defining a Property Graph]]
   ** [[Basic Graph Traversals]]
-  ** [[Gremlin Steps]]
-  ** [[Gremlin Methods]]
+  ** Gremlin Library
+    **** [[Gremlin Steps]]
+    **** [[Gremlin Methods]]
 # Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** [[Path Optimizations]]
     **** Path Equivalencies
+  ** [[MetaSteps]]
   ** [[Traversal Patterns]]
   ** [[User Defined Steps]]
 * Advanced Concepts
