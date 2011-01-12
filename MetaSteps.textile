@@ -1,0 +1,50 @@
+There is a collection of steps that are used to wrap a steps. These types of steps are called "meta step."
+
+* @back@ step
+* @loop@ step
+
+The examples in this section will use the [[Defining a More Complex Property Graph]] Grateful Dead graph.
+
+```text
+g = new TinkerGraph()
+GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+```
+
+h2. Backtracking with the @back@ Step
+
+Backtracking allows one to explore a particular path and if some aspect of that path "holds," then return to some previous spot in the path and continue with the traversal. The example query below states the following:
+
+* get the song with id @89@ (Dark Star).
+* get all the songs that follow Dark Star in concert.
+* get the singers of those songs.
+* filter to only those songs that are sung by Jerry Garcia.
+* go back 4 steps to yield those songs that follow Dark Star and are sung by Jerry Garcia.
+* get the names of those songs that follow Dark Star and are sung by Jerry Garcia.
+
+```text
+gremlin> g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[name:'Garcia']].back(4).name
+==>EYES OF THE WORLD
+==>SING ME BACK HOME
+==>MORNING DEW
+==>HES GONE
+==>CHINA DOLL
+==>WHARF RAT
+==>BROKEDOWN PALACE
+==>TERRAPIN STATION
+==>DEAL
+==>ATTICS OF MY LIFE
+==>COMES A TIME
+==>STELLA BLUE
+==>BERTHA
+```
+
+In order to determine how many steps to go back, the @GremlinPipeline.toString()@ can be handy for displaying all the steps in an expression.
+
+```text
+gremlin> println g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[name:'Garcia']]     
+GremlinPipeline[VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,PropertyFilterPipe]
+==>null
+```
+
+h2. Looping with the @loop@ Step
+
