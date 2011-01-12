@@ -26,11 +26,11 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
   ** [[Path Optimizations]]
     **** Path Equivalencies
   ** [[Traversal Patterns]]
-    ** [[Backtrack Pattern]]
-    ** [[Except/Retain Pattern]]
-    ** [[Flow Rank Pattern]]
-    ** [[Random Walk Pattern]]
-    ** [[Paths Pattern]]
+    **** [[Backtrack Pattern]]
+    **** [[Except/Retain Pattern]]
+    **** [[Flow Rank Pattern]]
+    **** [[Random Walk Pattern]]
+    **** [[Paths Pattern]]
   ** [[User Defined Steps]]
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
