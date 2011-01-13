@@ -15,30 +15,16 @@ gremlin> g.v(1).outE.inV.outE.inV
 ==>v[3]
 ```
 
-Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @outE.inV@.
+Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @outE.inV@. This pattern is so common, that there are high-level pipes called @aggregate@, @except@, and @retain@.
 
 ```text
 gremlin> x = [] as Set
-gremlin> g.v(1).outE.inV.gather._{x.addAll(it)}.scatter.outE.inV{!x.contains(it)} 
-==>v[5]
-```
-The @gather@ step aggregates all the results up to that stage in the pipeline. Those results are stored in @x@. The @scatter@ step emits the gathered individual objects. The closure at the end checks to make sure the vertex is not contained in @x@.
-
-Expressed in other ways.
-
-```text
-gremlin> x = [] as Set
-gremlin> g.v(1).outE.inV >> x; x._().outE.inV{!x.contains(it)}
-==>v[5]
-gremlin> x = [] as Set                                        
-gremlin> (g.v(1).outE.inV >> x)._().outE.inV{!x.contains(it)} 
+gremlin> g.v(1).outE.inV.aggregate(x).outE.inV.except(x)
 ==>v[5]
 ```
 
-Finally, this pattern is so common, that a high-level pipe called @aggregate@ is provided. This pipe, in essence, accomplishes the behavior of @gather._{x.addAll(it)}.scatter@.
-
 ```text
 gremlin> x = [] as Set
-gremlin> g.v(1).outE.inV.aggregate(x).outE.inV{!x.contains(it)}
-==>v[5]
+gremlin> g.v(1).outE.inV.aggregate(x).outE.inV.retain(x)
+==>v[3]
 ```
