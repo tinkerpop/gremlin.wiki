@@ -37,8 +37,8 @@ h2(#defined). Predefined Steps
 | @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
 | @groupCount(map?)@ | no |  @<Object,Map<Object,Long>>@ | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
 | @aggregate(collection?)@ | no | @<Object,Object>@ | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
-| @except(collection)@ | yes | @<Object,Object>@ | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
-| @retain(collection)@ | yes | @<Object,Object>@ | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
+| @except(collection)@ | no | @<Object,Object>@ | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
+| @retain(collection)@ | no | @<Object,Object>@ | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
 | @cap@ | yes | @<Object,Object>@ | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 
 *Notes*
