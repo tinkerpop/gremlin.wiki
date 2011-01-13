@@ -40,7 +40,7 @@ g.V.outE.inV.groupCount(m).loop(3){c++ < 1000}
   ** [[User Defined Steps]]
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
-  ** [[Graph Grammars and Automata]]
+  ** Energy Diffusion Models
     **** [[Spreading Activation]]
     **** [[PageRank]]
     **** [[Graph Rewriting]]
