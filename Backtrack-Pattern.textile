@@ -1,6 +1,10 @@
 Many times its desirable to check out a particular path and if some criteria is met at the end of that path, then go back to the element from n-steps ago. 
 
-* "Of my friends' friends that are older than 35, what is the age of my friend?"
+* "What is the age of my friends who have friends who are older than 30 years old?"
+
+```text
+g = TinkerGraphFactory.createTinkerGraph()
+```
 
 The query below says, in plain English: "What is the age of the people that know people that are 30+ years old?" The call to @back(4)@ refers to the elements 4 steps ago that have paths up to the @back(4)@ step (i.e. back to the @V@ step).
 
@@ -46,6 +50,6 @@ In order to determine how many steps to go back, the @GremlinPipeline.toString()
 
 ```text
 gremlin> println g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[name:'Garcia']]     
-GremlinPipeline[VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,PropertyFilterPipe]
+[VertexEdgePipe<OUT_EDGES>, LabelFilterPipe<NOT_EQUAL,followed_by>, EdgeVertexPipe<IN_VERTEX>, VertexEdgePipe<OUT_EDGES>, LabelFilterPipe<NOT_EQUAL,sung_by>, EdgeVertexPipe<IN_VERTEX>, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]
 ==>null
 ```
