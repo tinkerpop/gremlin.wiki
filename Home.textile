@@ -10,7 +10,6 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 // calculate the primary eigenvector of a graph:
 m = [:]; c = 0;
 g.V.outE.inV.groupCount(m).loop(3){c++ < 1000}
-m.sort()
 ```
 
 ==<hr/>==
