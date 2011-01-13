@@ -6,6 +6,13 @@ Please join the Gremlin users group at "http://groups.google.com/group/gremlin-u
 
 *NOTE*: Gremlin is going through a major re-factoring to use Groovy as the host language. All the documentation below references the new constructs in Gremlin 0.7-SNAPSHOT which are far from compatible (syntactically) from Gremlin 0.6 and below. Please see the 0.6 release @doc/wiki@ directory for "old documentation":https://github.com/tinkerpop/gremlin/tree/0.6/doc/wiki.
 
+```text
+// calculate the primary eigenvector of a graph:
+m = [:]; c = 0;
+g.V.outE.inV.groupCount(m).loop(3){c++ < 1000}
+m.sort()
+```
+
 ==<hr/>==
 # [[The Benefits of Gremlin]]
   ** [[Related Material]]
