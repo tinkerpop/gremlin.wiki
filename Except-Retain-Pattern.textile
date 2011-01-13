@@ -3,7 +3,7 @@ In many instances its desirable to traverse to only those elements that have not
 * "Who are my friends friends that are not already my friends?" 
 * "What is liked by the people that like the same things as me that I don't already like?"
 
-The solution to these types of problems is called the except pattern. Its opposite is the retain pattern--only traverse to those vertices that have been seen in a previous step.
+The solution to these types of problems is provided by the except pattern. Its opposite is the retain pattern--only traverse to those vertices that have been seen in a previous step.
 
 ```text
 gremlin> g.v(1).outE.inV
