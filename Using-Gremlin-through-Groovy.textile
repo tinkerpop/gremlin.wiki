@@ -2,6 +2,10 @@
 
 Gremlin works by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities provided by "Groovy":http://groovy.codehaus.org/. There is single Groovy class called @Gremlin.groovy@. If that class is constructed, then it appends particular properties and methods to various @MetaClass@ objects. Thus, to use Gremlin while in Groovy, simply do @Gremlin.load()@ (be sure Gremlin is in the classpath).
 
+h2. Groovy Shell
+
+Gremlin shell (@gremlin.sh@) is basically the Groovy shell wrapped to have the Gremlin look and feel. For example, do @\h@ at the @gremlin>@ prompt.
+
 ```text
 marko:~$ groovysh 
 Groovy Shell (1.7.2, JVM: 1.6.0_22)
@@ -10,7 +14,9 @@ Type 'help' or '\h' for help.
 groovy:000> com.tinkerpop.gremlin.Gremlin.load()
 ```
 
-If you are using Groovy classes, its very easy to use Gremlin.
+h2. Groovy Classes
+
+If you are using Groovy classes, its easy to use Gremlin. In this way, your Java code and your Gremlin/Groovy code seamless interact through standard class mechanisms.
 
 ```text
 class CountPipeTest extends TestCase {
