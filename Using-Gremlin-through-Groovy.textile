@@ -9,3 +9,16 @@ Type 'help' or '\h' for help.
 -------------------------------------------------------------------------------
 groovy:000> com.tinkerpop.gremlin.Gremlin.load()
 ```
+
+If you are using Groovy classes, its very easy to use Gremlin.
+
+```text
+class CountPipeTest extends TestCase {
+  public void testCountingObjects() {
+    Gremlin.load()
+    Graph g = TinkerGraphFactory.createTinkerGraph()
+    def results = []
+    g.v(1).outE.inV >> results
+  }
+}
+```
