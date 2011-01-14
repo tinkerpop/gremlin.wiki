@@ -52,13 +52,13 @@ You can also create an anonymous step (or "lambda step") using the @step@ step. 
 ```text
 gremlin> g = TinkerGraphFactory.createTinkerGraph()    
 ==>tinkergraph[vertices:6 edges:6]
-gremlin> g.v(1).outE.inV.step{ starts.next().map }
+gremlin> g.v(1).outE.inV.step{ s().map }
 ==>{name=vadas, age=27}
 ==>{name=lop, lang=java}
 ==>{name=josh, age=32}
 ```
 
-The property @starts@ is defined in "Pipes":http://pipes.tinkerpop.com and represents the previous pipe in the pipeline. For those familiar with Pipes, the provided @step@ closure becomes the method @AbstractPipe.processNextStart()@. 
+The method @s()@ is equivalent to @starts.next()@ which is defined in "Pipes":http://pipes.tinkerpop.com and represents the next end of the previous pipe. For those familiar with Pipes, the provided @step@ closure becomes the method @AbstractPipe.processNextStart()@. 
 
 h2(#definejava). Defining a Step in Java
 
