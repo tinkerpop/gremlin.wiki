@@ -1,3 +1,5 @@
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
+
 In many instances its desirable to traverse to only those elements that have not been seen in a previous step. Specific use cases are: 
 
 * "Who are my friends friends that are not already my friends?" 
@@ -17,7 +19,7 @@ gremlin> g.v(1).outE.inV.outE.inV
 ==>v[3]
 ```
 
-Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @outE.inV@. This pattern is so common, that there are high-level pipes called @aggregate@, @except@, and @retain@.
+Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @outE.inV@. There are three high-level pipes called @aggregate@, @except@, and @retain@. In the examples below, @x@ stores all the values seen up to the @aggregate@ step. Note that, everything in @inV@ is "drained" into @x@ before going to the next @outE@.
 
 ```text
 gremlin> x = [] as Set
