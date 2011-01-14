@@ -22,13 +22,14 @@ gremlin> g.v(1).outE.inV.outE.inV
 Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @outE.inV@. There are three high-level pipes called @aggregate@, @except@, and @retain@. In the examples below, @x@ stores all the values seen up to the @aggregate@ step. Note that, everything in @inV@ is "drained" into @x@ before going to the next @outE@.
 
 ```text
-gremlin> x = [] as Set
+gremlin> x = []
 gremlin> g.v(1).outE.inV.aggregate(x).outE.inV.except(x)
 ==>v[5]
 ```
 
 ```text
-gremlin> x = [] as Set
+gremlin> x = []
 gremlin> g.v(1).outE.inV.aggregate(x).outE.inV.retain(x)
+==>v[3]
 ==>v[3]
 ```
