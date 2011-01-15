@@ -38,6 +38,7 @@ m.sort{a,b -> a.value <=> b.value}
     **** [[Flow Rank Pattern]]
     **** [[Random Walk Pattern]]
     **** [[Paths Pattern]]
+    **** [[Loop Pattern]]
   ** [[User Defined Steps]]
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
