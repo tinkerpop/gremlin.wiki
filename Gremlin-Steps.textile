@@ -29,11 +29,11 @@ h2(#defined). Predefined Steps
 | @scatter@ | yes | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @futuref@ | no | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
 | @back(integer)@ | no | @<Object,Object>@ | go back to the results from n-steps ago | @FutureFilterPipe(Pipe())@ |
-| @loop(integer?, closure)@ | no | @<Object,Object>@ | if closure true for emitted object, put it back at start | @LoopPipe(Pipe(),closure)@ |
+| @loop(integer?){closure}@ | no | @<Object,Object>@ | if closure true for emitted object, put it back at start | @LoopPipe(Pipe(),closure)@ |
 | @andf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(pipes)@ |
 | @orf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(pipes)@ |
 | @paths@ | yes | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
-| @step(closure)@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
+| @step{closure}@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
 | @groupCount(map?)@ | no |  @<Object,Map<Object,Long>>@ | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
 | @aggregate(collection?)@ | no | @<Object,Object>@ | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
