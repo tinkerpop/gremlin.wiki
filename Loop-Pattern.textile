@@ -1,13 +1,13 @@
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
 
-Looping is essential for traversing to an arbitrary depth. The @loop@ step allows one to loop over a particular aspect of the pipeline. For the examples to follow, the Grateful Dead graph discussed in [[Defining a More Complex Property Graph]] is used.
+Looping is essential for traversing to an arbitrary depth. The @loop@ step allows you to loop over a particular set of steps in the pipeline. For the examples to follow, the Grateful Dead graph discussed in [[Defining a More Complex Property Graph]] is used.
 
 ```java
 g = new TinkerGraph()
 GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
 ```
 
-You can make an explicit pipeline to walk a particular path through the graph.
+Lets start off with a simple example. You can make an explicit pipeline to walk a particular path through the graph (@outE.inV@).
 
 ```text
 gremlin> g.v(89).outE.inV.paths
@@ -18,7 +18,7 @@ gremlin> g.v(89).outE.inV.paths
 ...
 ```
 
-You can also loop to a particular depth (i.e. number of loops through the looped section of the pipeline). In the example below, the @loop@ step is used. The argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop while the number of loops that have occurred is less than 3. Thus, what is returned is the @paths@ of length 3 emanating from vertex 89 (Dark Star).
+You can also loop for an arbitrary depth (i.e. a number of loops through the looped section). In the example below, the @loop@ step is used for this. The argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop while the number of loops that have occurred is less than 3. Thus, what is returned from loop is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @paths@ step is used to emit the paths of length 2 emanating from vertex 89.
 
 ```text
 gremlin> g.v(89).outE.inV.loop(2){it.loops < 3}.paths
@@ -29,13 +29,13 @@ gremlin> g.v(89).outE.inV.loop(2){it.loops < 3}.paths
 ...
 ```
 
-The @it@ component of the closure has three properties that can be accessed in the loop closure:
+The @it@ component of the closure has three properties that can be accessed in the loop closure. These properties can be used to reason about when to break out of the loop.
 
 # @it.object@: the object moving through the pipeline.
 # @it.path@: the current path of the object.
 # @it.loops@: the number of times the traverse has looped through the loop section of the pipeline.
 
-Use the @toString()@ method of @GremlinPipeline@ to see how loop wraps a section of the pipeline.
+Finally, use the @toString()@ method of @GremlinPipeline@ to see how loop wraps a section of the pipeline.
 
 ```text
 gremlin> println g.v(89).outE.inV.paths              
