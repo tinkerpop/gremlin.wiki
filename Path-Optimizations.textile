@@ -20,12 +20,16 @@ h2. ClosureFilterPIpe vs And/OrFilterPipe
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' & it.weight>0.0}.inV.outE{it.label=='followed_by' & it.weight>0.0}.inV >>-1
+~600ms: g.V.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV >>-1
 ~350ms: g.V.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' | it.weight>0.0}.inV.outE{it.label=='followed_by' | it.weight>0.0}.inV >>-1
+~500ms: g.V.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV >>-1
 ~300ms: g.V.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
-The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model. This example articulates the point of the trade-off between readability and speed.
+The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model. Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster because a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. 
+
+Theses example articulates the point of the trade-off between readability and speed.
