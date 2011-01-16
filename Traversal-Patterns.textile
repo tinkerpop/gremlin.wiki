@@ -1,5 +1,0 @@
-[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
-
-There are various patterns that are consistently reused when traversing a property graph. The following subsections discuss each pattern in detail and provide real-world use cases for their application.
-
-Rodriguez, M.A., "Problem-Solving using Graph Traversals: Searching, Scoring, Ranking, and Recommendation":http://www.slideshare.net/slidarko/problemsolving-using-graph-traversals-searching-scoring-ranking-and-recommendation, AT&Ti Technical Talk, Glendale, California, July 2010.
