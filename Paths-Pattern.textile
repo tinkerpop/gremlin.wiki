@@ -1,3 +1,4 @@
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
 
 ```text
 gremlin> g.v(1)
@@ -12,23 +13,11 @@ gremlin> g.v(1).outE.inV.name.paths
 ==>[v[1], e[8][1-knows->4], v[4], josh]
 ```
 
-You can also do embedded paths.
+Its possible to do embedded paths. In this way, the list of objects in the first @paths@ become an object in in the list of the second @paths@.
 
 ```text
-gremlin> g.v(1).outE.inV.name.paths.step{ starts.next()[2] }.paths
-==>[v[1], e[7][1-knows->2], v[2], vadas, [v[1], e[7][1-knows->2], v[2], vadas], v[2]]
-==>[v[1], e[9][1-created->3], v[3], lop, [v[1], e[9][1-created->3], v[3], lop], v[3]]
-==>[v[1], e[8][1-knows->4], v[4], josh, [v[1], e[8][1-knows->4], v[4], josh], v[4]]
-```
-
-Finally, you can branch within a path.
-
-```text
-gremlin> g.v(1).outE.inV.name.paths{ println it[1].weight; true }              
-0.5
-==>[v[1], e[7][1-knows->2], v[2], vadas]
-0.4
-==>[v[1], e[9][1-created->3], v[3], lop]
-1.0
-==>[v[1], e[8][1-knows->4], v[4], josh]
+gremlin> g.v(1).outE.inV.name.paths.step{ s()[2] }.name.paths
+==>[v[1], e[7][1-knows->2], v[2], vadas, [v[1], e[7][1-knows->2], v[2], vadas], v[2], vadas]
+==>[v[1], e[9][1-created->3], v[3], lop, [v[1], e[9][1-created->3], v[3], lop], v[3], lop]
+==>[v[1], e[8][1-knows->4], v[4], josh, [v[1], e[8][1-knows->4], v[4], josh], v[4], josh]
 ```
