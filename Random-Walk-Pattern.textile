@@ -1,4 +1,4 @@
-A random walk is useful for calculating eigenvector-based metrics or to do an energy diffusion without having to explore every path.
+A random walk is useful for approximating eigenvector-based metrics or to do a traversal without having to explore every path.
 
 ```text
 gremlin> rand = new Random()
