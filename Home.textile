@@ -43,7 +43,6 @@ m.sort{a,b -> a.value <=> b.value}
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
   ** Energy Diffusion Models
-    **** [[Spreading Activation]]
     **** [[PageRank]]
     **** [[Graph Rewriting]]
 # [[Graph Framework Connectors]]
