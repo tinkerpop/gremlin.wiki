@@ -8,8 +8,8 @@ h2(#defined). Predefined Steps
 
 |_. step |_. filter? |_. <S,E> |_. description |_. pipe |
 | @_@ | yes | @<Object,Object>@ | emit the incoming object unchanged | @IdentityPipe()@ |
-| @[i]@ | no |@<Object,Object>@ | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
-| @[i..j]@ | no | @<Object,Object>@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
+| @[i]@ | yes |@<Object,Object>@ | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
+| @[i..j]@ | yes | @<Object,Object>@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @V@ | yes | @<Graph,Vertex>@| the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
 | @E@ | yes | @<Graph,Edge>@| the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
 | @id@ | yes |@<Element,Object>@ | the identifier of the element | @IdPipe()@ |
@@ -20,10 +20,10 @@ h2(#defined). Predefined Steps
 | @outV@ | yes | @<Edge,Vertex>@ | the outgoing tail vertex of the edge | @EdgeVertexPipe(OUT_VERTEX)@ |
 | @inV@ | yes | @<Edge,Vertex>@ | the incoming head vertex of the edge | @EdgeVertexPipe(IN_VERTEX)@ |
 | @bothV@ | yes | @<Edge,Vertex>@ | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(BOTH_VERTICES)@ |
-| @[key:value]@ | no | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
-| @[key:[T,value]]@ | no | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
+| @[key:value]@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
+| @[key:[T,value]]@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @propf(key,T,value)@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
-| @['key']@ | no | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
+| @['key']@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @key@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @gather{closure?}@ | no | @<Object,List>@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
 | @scatter@ | yes | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
@@ -35,10 +35,11 @@ h2(#defined). Predefined Steps
 | @paths@ | yes | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @groupCount(map?)@ | no |  @<Object,Map<Object,Long>>@ | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
-| @aggregate(collection?)@ | no | @<Object,Object>@ | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
-| @except(collection)@ | no | @<Object,Object>@ | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
-| @retain(collection)@ | no | @<Object,Object>@ | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
+| @objectCount | yes | @<Object,Object>@ | emits input, but maintains a count of each object through it  | @CountPipe()@ |
+| @groupCount(map?)@ | yes |  @<Object,Map<Object,Long>>@ | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
+| @aggregate(collection?)@ | yes | @<Object,Object>@ | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
+| @except(collection)@ | yes | @<Object,Object>@ | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
+| @retain(collection)@ | yes | @<Object,Object>@ | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
 | @cap@ | yes | @<Object,Object>@ | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 
 *Notes*
