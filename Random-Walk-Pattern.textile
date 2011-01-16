@@ -1,3 +1,5 @@
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
+
 A random walk is useful for approximating eigenvector-based metrics or to do a traversal without having to explore every path.
 
 ```text
