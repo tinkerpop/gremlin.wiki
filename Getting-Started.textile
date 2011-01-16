@@ -121,7 +121,7 @@ gremlin> list.inE()[[label:'knows']].outV.name
 ==>marko
 gremlin> // toString() the pipeline to see what its composed of
 gremlin> println list.inE()[[label:'knows']].outV.name
-GremlinPipeline[VertexEdgePipe,LabelFilterPipe,EdgeVertexPipe,PropertyPipe]
+[VertexEdgePipe<IN_EDGES>, LabelFilterPipe<NOT_EQUAL,knows>, EdgeVertexPipe<OUT_VERTEX>, PropertyPipe<name>]
 ==>null
 ```
 
