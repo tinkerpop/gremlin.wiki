@@ -29,8 +29,6 @@ m.sort{a,b -> a.value <=> b.value}
     **** [[Gremlin Methods]] (Cheat Sheet)
 # Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
-  ** [[Path Optimizations]]
-    **** Path Equivalencies
   ** Traversal Patterns
     **** [[Backtrack Pattern]]
     **** [[Except/Retain Pattern]]
@@ -42,6 +40,8 @@ m.sort{a,b -> a.value <=> b.value}
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
   ** [[Graph Rewriting]]
+  ** [[Path Optimizations]]
+    **** Path Equivalencies
 # [[Graph Framework Connectors]]
   ** [[SPARQL vs. Gremlin]]
   ** [[LinkedData Sail]] (Traversing the Web of Data)
