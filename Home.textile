@@ -32,7 +32,7 @@ m.sort{a,b -> a.value <=> b.value}
   ** [[Defining a More Complex Property Graph]]
   ** [[Path Optimizations]]
     **** Path Equivalencies
-  ** [[Traversal Patterns]]
+  ** Traversal Patterns
     **** [[Backtrack Pattern]]
     **** [[Except/Retain Pattern]]
     **** [[Flow Rank Pattern]]
