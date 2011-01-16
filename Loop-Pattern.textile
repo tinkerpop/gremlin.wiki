@@ -40,6 +40,13 @@ gremlin> g.v(89).outE.inV.outE.inV.paths
 ...
 ```
 
+In fact:
+
+```text
+gremlin> g.v(89).outE.inV.loop(2){it.loops < 3} == g.v(89).outE.inV.outE.inV            
+==>true
+```
+
 The @it@ component of the @loop@ step closure has three properties that are accessible. These properties can be used to reason about when to break out of the loop.
 
 # @it.object@: the object moving through the pipeline.
