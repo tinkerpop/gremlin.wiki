@@ -35,7 +35,7 @@ h2(#defined). Predefined Steps
 | @paths@ | yes | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
 | @step{closure}@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @objectCount | yes | @<Object,Object>@ | emits input, but maintains a count of each object through it  | @CountPipe()@ |
+| @objectCount@ | yes | @<Object,Object>@ | emits input, but maintains a count of each object through it  | @CountPipe()@ |
 | @groupCount(map?)@ | yes |  @<Object,Map<Object,Long>>@ | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
 | @aggregate(collection?)@ | yes | @<Object,Object>@ | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
 | @except(collection)@ | yes | @<Object,Object>@ | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
