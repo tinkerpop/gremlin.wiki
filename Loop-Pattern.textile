@@ -18,7 +18,7 @@ gremlin> g.v(89).outE.inV.paths
 ...
 ```
 
-You can also loop for an arbitrary depth (i.e. a number of loops through the looped section). In the example below, the @loop@ step is used for this. The argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop while the number of loops that have occurred is less than 3. Thus, what is returned from loop is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @paths@ step is used to emit the paths of length 2 emanating from vertex 89.
+You can also loop for an arbitrary depth (i.e. any arbitrary number of loops through the looped section of the pipeline). In the example below, the @loop@ step is used for this. The argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop while the number of loops that have occurred is less than 3. Thus, what is emitted from @loop@ is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @paths@ step is used to emit the paths of length 2 emanating from vertex 89.
 
 ```text
 gremlin> g.v(89).outE.inV.loop(2){it.loops < 3}.paths
@@ -29,13 +29,24 @@ gremlin> g.v(89).outE.inV.loop(2){it.loops < 3}.paths
 ...
 ```
 
-The @it@ component of the closure has three properties that can be accessed in the loop closure. These properties can be used to reason about when to break out of the loop.
+Note the the expression above is equivalent to the "unrolled" version below.
+
+```text
+gremlin> g.v(89).outE.inV.outE.inV.paths        
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1411][83-followed_by->13], v[13]]
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1410][83-followed_by->12], v[12]]
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1415][83-followed_by->114], v[114]]
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1414][83-followed_by->15], v[15]]
+...
+```
+
+The @it@ component of the @loop@ step closure has three properties that are accessible. These properties can be used to reason about when to break out of the loop.
 
 # @it.object@: the object moving through the pipeline.
 # @it.path@: the current path of the object.
 # @it.loops@: the number of times the traverse has looped through the loop section of the pipeline.
 
-Finally, use the @toString()@ method of @GremlinPipeline@ to see how loop wraps a section of the pipeline.
+Finally, use @GremlinPipeline.toString()@ to see how @loop@ wraps a section of the pipeline.
 
 ```text
 gremlin> println g.v(89).outE.inV.paths              
