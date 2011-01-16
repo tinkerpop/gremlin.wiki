@@ -94,7 +94,8 @@ h2(#recommendation). A Recommendation Algorithm over DBPedia
 
 In this section, we will do a music recommendation. In short, lets find all those bands that are most related to the Grateful Dead according to how the Grateful Dead URI is embedded topologically within the greater Web of Data. First lets create a LinkedData Sail and set the DBPedia Grateful Dead URI as the root vertex. Next, lets add @http://dbpedia.org/resource/@ as a namespace with a prefix of @dbpedia@ to ensure that our results look concise.
 
-bc. gremlin> g = new LinkedDataSailGraph(new MemoryStoreSailGraph())                                 
+```text
+gremlin> g = new LinkedDataSailGraph(new MemoryStoreSailGraph())                                 
 ==>sailgraph[linkeddatasail]
 gremlin> v = g.v('http://dbpedia.org/resource/Grateful_Dead')
 ==>v[http://dbpedia.org/resource/Grateful_Dead]
@@ -133,12 +134,14 @@ The edge list goes on and on. However, lets identify a set of predicates (i.e. e
 
 Lets save all these edge labels in a list for later use.
 
-bc. gremlin> labels = [g.uri('dbpprop:associatedActs'), g.uri('dbpedia-owl:associatedMusicalArtist'), g.uri('dbpedia-owl:MusicalArtist/associatedBand'), g.uri('dbpprop:pastMembers'), g.uri('owl:sameAs')]
+```text
+gremlin> labels = [g.uri('dbpprop:associatedActs'), g.uri('dbpedia-owl:associatedMusicalArtist'), g.uri('dbpedia-owl:MusicalArtist/associatedBand'), g.uri('dbpprop:pastMembers'), g.uri('owl:sameAs')]
 ==>http://dbpedia.org/property/associatedActs
 ==>http://dbpedia.org/ontology/associatedMusicalArtist
 ==>http://dbpedia.org/ontology/MusicalArtist/associatedBand
 ==>http://dbpedia.org/property/pastMembers
 ==>http://www.w3.org/2002/07/owl#sameAs
+```
 
 Next, just for the purpose of testing, lets find all the resources related to the Grateful Dead by these types of edges and return their @foaf:name@s.
 
@@ -157,55 +160,29 @@ gremlin> v.outE{labels.contains(it.label)}.inV.outE[[label:g.uri('foaf:name')]].
 ==>Donna Jean Godchaux
 ```
 
-For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 5 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @labels@.
+For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 3 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @labels@.
 
-```text 
-rand = new Random(); e = 1; m = [:].withDefault{0}; list = [g.v('http://dbpedia.org/resource/Grateful_Dead')]
-for(i in 1..5) {
-  temp = []
-  list.outE{labels.contains(it.label)}.inV._{println it; m[it.value] = m[it.value] + 1; rand.nextBoolean()} >> temp
-  list = temp
-}
-```
+bc. rand = new Random()
+m = [:]
+v = g.v('http://dbpedia.org/resource/Grateful_Dead')
+v.outE{labels.contains(it.label) & rand.nextBoolean()}.inV.groupCount(m).loop(4){it.loops < 4}
+
+
 
 The results of the spreading activation are stored in the map referenced by @m@. Note that if you have a slow internet connection, this process may take some time. For this reason, a @rand.nextBoolean()@ "coin toss" is provided to half the amount of data processed. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @println it@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @m@ is the total flow through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
 ```text
 gremlin> m.sort{ a,b -> b.value <=> a.value }
-==>null=38107
-==>Grateful Dead=166
-==>Dave Ellis=136
-==>Phil Lesh=128
-==>Rob Barraco=128
-==>Bob Weir=128
-==>Mickey Hart=128
-==>Jimmy Herring=128
-==>Bruce Hornsby=128
-==>Steve Kimock=128
-==>Susan Tedeschi=128
-==>Alphonso Johnson=128
-==>Jeff Chimenti=128
-==>Bill Kreutzmann=128
-==>Kingfish=89
-==>Bobby and the Midnites RatDog The Other Ones The Dead Furthur=89
-==>The Warlocks=87
-==>Grateful Dead Backbone The Other Ones The Dead SerialPod Rhythm Devils BK3=84
-==>Rhythm Devils=77
-==>The Dead=77
-==>The Other Ones=77
-==>Grateful Dead The Other Ones Phil Lesh and Friends The Dead Furthur=70
-==>David Killingsworth=34
-==>Mingo Lewis=34
-==>Gary Cambra=34
-==>Michael Cotten=34
-==>Jeff Foltz=34
-==>Re Styles=34
-==>Johnnie Johnson=8
-==>Rob Wasserman=8
-==>Vince Welnick=8
-==>Dave McNabb=8
-==>Mookie Siegel=8
-==>Matthew Kelly=8
+==>v[http://dbpedia.org/resource/Grateful_Dead]=27
+==>v[http://dbpedia.org/resource/Tom_Constanten]=21
+==>v[http://dbpedia.org/resource/Bob_Weir]=21
+==>v[http://dbpedia.org/resource/Brent_Mydland]=19
+==>v[http://dbpedia.org/resource/The_Other_Ones]=18
+==>v[http://dbpedia.org/resource/Bill_Kreutzmann]=17
+==>v[http://dbpedia.org/resource/Jerry_Garcia]=15
+==>v[http://dbpedia.org/resource/Vince_Welnick]=15
+==>v[http://dbpedia.org/resource/Keith_Godchaux]=14
+...
 ```
 
 For those familiar with the Grateful Dead, this is a good representation of related bands. Thus, using Gremlin over the Web of Data, we have created a music recommendation engine. With this engine, we have no data of our own --- only the data that exists out there on the Web of Data. The Web of Data creates a new application development paradigm in which there is a clean separation between data provider and data processor.[4] This distinction is identified in the diagram below, where *a* denotes the old paradigm where in which the data provider and data processor are tightly coupled and *b* denotes the Web of Data paradigm where these two actors are decoupled.
