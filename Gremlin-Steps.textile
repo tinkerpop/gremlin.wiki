@@ -25,11 +25,11 @@ h2(#defined). Predefined Steps
 | @propf(key,T,value)@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @['key']@ | no | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @key@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
-| @gather(closure?)@ | no | @<Object,List>@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
+| @gather{closure?}@ | no | @<Object,List>@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
 | @scatter@ | yes | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @futuref@ | no | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
 | @back(integer)@ | no | @<Object,Object>@ | go back to the results from n-steps ago | @FutureFilterPipe(Pipe())@ |
-| @loop(integer?){closure}@ | no | @<Object,Object>@ | if closure true for emitted object, put it back at start | @LoopPipe(Pipe(),closure)@ |
+| @loop(integer?){closure}@ | no | @<Object,Object>@ | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
 | @andf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(pipes)@ |
 | @orf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(pipes)@ |
 | @paths@ | yes | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
