@@ -8,8 +8,8 @@ h2(#defined). Predefined Steps
 
 |_. step |_. filter? |_. <S,E> |_. description |_. pipe |
 | @_@ | yes | @<Object,Object>@ | emit the incoming object unchanged | @IdentityPipe()@ |
-| @[i]@ | yes |@<Object,Object>@ | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
-| @[i..j]@ | yes | @<Object,Object>@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
+| @[i]@ | no |@<Object,Object>@ | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
+| @[i..j]@ | no | @<Object,Object>@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @V@ | yes | @<Graph,Vertex>@| the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
 | @E@ | yes | @<Graph,Edge>@| the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
 | @id@ | yes |@<Element,Object>@ | the identifier of the element | @IdPipe()@ |
@@ -20,8 +20,8 @@ h2(#defined). Predefined Steps
 | @outV@ | yes | @<Edge,Vertex>@ | the outgoing tail vertex of the edge | @EdgeVertexPipe(OUT_VERTEX)@ |
 | @inV@ | yes | @<Edge,Vertex>@ | the incoming head vertex of the edge | @EdgeVertexPipe(IN_VERTEX)@ |
 | @bothV@ | yes | @<Edge,Vertex>@ | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(BOTH_VERTICES)@ |
-| @[key:value]@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
-| @[key:[T,value]]@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
+| @[key:value]@ | no | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
+| @[key:[T,value]]@ | no | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @propf(key,T,value)@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @['key']@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
 | @key@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
