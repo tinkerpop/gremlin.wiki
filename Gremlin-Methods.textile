@@ -7,7 +7,8 @@ The full "Java API":http://download.oracle.com/javase/6/docs/api/ can be seamles
 | @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
 | @Graph.idx(String)@ | @Graph.getIndex(String, Class, Type)@ | get an index by its name |
 | @Index[Map.Entry]@ | @Index.get(String, Object)@ | get an element by its key/value |
-| @Element.XXX@ | @Element.getProperty(XXX)@ | get the value of property XXX |
+| @Element.key@ | @Element.getProperty(key)@ | get the value of a property by key |
+| @Element[key]@ | @Element.getProperty(key)@ | get the value of a property by key |
 | @Element.keys()@ | @Element.getPropertyKeys()@ | get the property keys of the element |
 | @Element.values()@ | no simple representation | get the property values of the element |
 | @Element.map()@ | no simple representation | get the property map of the element |
