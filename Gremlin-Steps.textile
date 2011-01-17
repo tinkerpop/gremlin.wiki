@@ -41,6 +41,7 @@ h2(#defined). Predefined Steps
 | @except(collection)@ | yes | @<Object,Object>@ | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
 | @retain(collection)@ | yes | @<Object,Object>@ | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
 | @cap@ | yes | @<Object,Object>@ | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
+| @foreach{closure}@ | no | @<Object,Object>@ | emits the input, but calls a closure on each input first | @ForeachPipe(closure)@ |
 
 *Notes*
   * If a pipe's argument is postfixed with a @?@, then the argument is optional. When no argument is provided, a reasonable default argument is created.
