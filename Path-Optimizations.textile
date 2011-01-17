@@ -6,11 +6,21 @@ There are numerous ways to denote the same path expression. The trade off is bet
 g = new TinkerGraph()
 GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
 ```
+All the examples make use of the following code snippet to determine timing:
+
+```java
+t = System.currentTimeMillis()
+// the expression
+System.currentTimeMillis() - t
+```
+
 
 h2. ClosureFilterPipe vs. PropertyFIlterPipe
 
 ```text
+~20000ms: g.V.outE{it['label']=='followed_by'}.inV.outE{it['label']=='followed_by'}.inV.outE{it['label']=='followed_by'}.inV >>-1
 ~9000ms: g.V.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV >>-1
+~8500ms: g.V.outE{it.getLabel()=='followed_by'}.inV.outE{it.getLabel()=='followed_by'}.inV.outE{it.getLabel()=='followed_by'}.inV >>-1
 ~6000ms: g.V.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV >>-1
 ```
 
@@ -20,16 +30,18 @@ h2. ClosureFilterPIpe vs And/OrFilterPipe
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' & it.weight>0.0}.inV.outE{it.label=='followed_by' & it.weight>0.0}.inV >>-1
+~1000ms: g.V.outE{it['label']=='followed_by' & it['weight']>0.0}.inV.outE{it['label']=='followed_by' & it['weight']>0.0}.inV >>-1
 ~600ms: g.V.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV >>-1
 ~350ms: g.V.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' | it.weight>0.0}.inV.outE{it.label=='followed_by' | it.weight>0.0}.inV >>-1
+~1200ms: g.V.outE{it['label']=='followed_by' | it['weight']>0.0}.inV.outE{it['label']=='followed_by' | it['weight']>0.0}.inV >>-1
 ~500ms: g.V.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV >>-1
 ~300ms: g.V.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
-The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model. Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster because a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. 
+The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model (the last and fastest expression). Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster because a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
 
 Theses example articulates the point of the trade-off between readability and speed.
