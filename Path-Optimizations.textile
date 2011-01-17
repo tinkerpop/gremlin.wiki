@@ -30,14 +30,14 @@ h2. ClosureFilterPIpe vs And/OrFilterPipe
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' & it.weight>0.0}.inV.outE{it.label=='followed_by' & it.weight>0.0}.inV >>-1
-~1000ms: g.V.outE{it['label']=='followed_by' & it['weight']>0.0}.inV.outE{it['label']=='followed_by' & it['weight']>0.0}.inV >>-1
+~1200ms: g.V.outE{it['label']=='followed_by' & it['weight']>0.0}.inV.outE{it['label']=='followed_by' & it['weight']>0.0}.inV >>-1
 ~600ms: g.V.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV >>-1
 ~350ms: g.V.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.andf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' | it.weight>0.0}.inV.outE{it.label=='followed_by' | it.weight>0.0}.inV >>-1
-~1200ms: g.V.outE{it['label']=='followed_by' | it['weight']>0.0}.inV.outE{it['label']=='followed_by' | it['weight']>0.0}.inV >>-1
+~1000ms: g.V.outE{it['label']=='followed_by' | it['weight']>0.0}.inV.outE{it['label']=='followed_by' | it['weight']>0.0}.inV >>-1
 ~500ms: g.V.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV >>-1
 ~300ms: g.V.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.orf(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
