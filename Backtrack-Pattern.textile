@@ -49,6 +49,8 @@ gremlin> g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[na
 ==>BERTHA
 ```
 
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/jerry-followed_by-example.jpg]]
+
 In order to determine how many steps to go back, the @GremlinPipeline.toString()@ can be handy for displaying all the steps in an expression.
 
 ```text
