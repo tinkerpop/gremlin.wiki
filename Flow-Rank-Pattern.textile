@@ -38,6 +38,8 @@ gremlin> m
 ==>peter=1
 ```
 
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert2.jpg]]
+
 Here is a more complicated example using the @loop@ step and the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]]. 
 
 ```text
