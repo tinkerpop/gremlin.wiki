@@ -2,7 +2,7 @@
 
 h2(#compile). Compiling Gremlin from Java
 
-Gremlin makes use of "Groovy":http://groovy.codehaus.org/ as its host language. As such, @Gremlin.groovy@ compiles down to a @Groovy.class@. It is possible to use Gremlin in a Java application. The primary to interact with @Gremlin.groovy@ is through the @Gremlin.compile(String gremlin)@ method. This method creates a @Pipe@ (see "Pipes":http://pipes.tinkerpop.com) that can be iterated. An example is provided below.
+Gremlin makes use of "Groovy":http://groovy.codehaus.org/ as its host language. As such, @Gremlin.groovy@ compiles down to a @Groovy.class@. It is possible to use Gremlin in a Java application. The primary way to interact with @Gremlin.groovy@ is through the @Gremlin.compile(String gremlin)@ method. This method creates a @Pipe@ (see "Pipes":http://pipes.tinkerpop.com) that can be iterated. An example is provided below.
 
 ```java
 Graph graph = TinkerGraphFactory.createTinkerGraph();
