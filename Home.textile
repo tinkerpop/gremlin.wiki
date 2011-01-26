@@ -15,20 +15,20 @@ m.sort{a,b -> a.value <=> b.value}
 "Gremlin Tutorial 1":http://www.youtube.com/watch?v=5wpTtEBK4-E (*Screencast*)
 
 ==<hr/>==
-# [[The Benefits of Gremlin]]
-# [[Getting Started]]
+* [[The Benefits of Gremlin]]
+* [[Getting Started]]
   ** [[Building Gremlin from Source]]
   ** [[Using Gremlin through Groovy]]
   ** [[Using Gremlin through Java]]
   ** [[Using Gremlin from the Command Line]]
-# Basic Concepts
+* Basic Concepts
   ** [[Learning Dependencies]]
   ** [[Defining a Property Graph]]
   ** [[Basic Graph Traversals]]
   ** Gremlin Library
     **** [[Gremlin Steps]] (*Cheat Sheet*)
     **** [[Gremlin Methods]] (*Cheat Sheet*)
-# Intermediate Concepts
+* Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** Traversal Patterns
     **** [[Backtrack Pattern]]
@@ -42,10 +42,10 @@ m.sort{a,b -> a.value <=> b.value}
   ** [[Depth-First vs. Breadth-First]]
   ** [[Path Optimizations]]
     **** Path Equivalencies
-# [[Graph Framework Connectors]]
+* [[Graph Framework Connectors]]
   ** [[SPARQL vs. Gremlin]]
   ** [[LinkedData Sail]] (Traversing the Web of Data)
-# Conclusion
+* Conclusion
   ** [[Troubleshooting]]
   ** [[Related Material]]
   ** [[Acknowledgments]]
