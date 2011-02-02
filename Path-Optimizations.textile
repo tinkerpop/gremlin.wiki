@@ -15,7 +15,7 @@ System.currentTimeMillis() - t
 ```
 
 
-h2. ClosureFilterPipe vs. PropertyFIlterPipe
+h2. ClosureFilterPipe vs. PropertyFilterPipe
 
 ```text
 ~20000ms: g.V.outE{it['label']=='followed_by'}.inV.outE{it['label']=='followed_by'}.inV.outE{it['label']=='followed_by'}.inV >>-1
@@ -26,7 +26,7 @@ h2. ClosureFilterPipe vs. PropertyFIlterPipe
 
 The segment @outE[label:'followed_by']@ is two pipes: @VertexEdgePipe@ and @LabelFilterPipe@. The segment, @outE{it.label=='followed_by'}@ is two pipes: @VertexEdgePipe@ and @ClosureFilterPipe@. Every time an object enters a @ClosureFilterPipe@, the closure is evaluated (which is not represented in native Java, but instead, Groovy). The truth-value returned by the closure @{it.label=='followed_by'}@ determines whether @it@ is passed to the next step or not.
 
-h2. ClosureFilterPIpe vs And/OrFilterPipe
+h2. ClosureFilterPipe vs And/OrFilterPipe
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' & it.weight>0.0}.inV.outE{it.label=='followed_by' & it.weight>0.0}.inV >>-1
