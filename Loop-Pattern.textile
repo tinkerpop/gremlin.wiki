@@ -7,7 +7,7 @@ g = new TinkerGraph()
 GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
 ```
 
-Lets start off with a simple example. You can make an explicit pipeline to walk a particular path through the graph (@outE.inV@).
+You can create an explicit pipeline to walk a particular path through the graph (@outE.inV@).
 
 ```text
 gremlin> g.v(89).outE.inV.paths
@@ -18,7 +18,7 @@ gremlin> g.v(89).outE.inV.paths
 ...
 ```
 
-You can also loop for an arbitrary depth (i.e. any arbitrary number of loops through the looped section of the pipeline). In the example below, the @loop@ step is used for this. The argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop while the number of loops that have occurred is less than 3. Thus, what is emitted from @loop@ is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @paths@ step is used to emit the paths of length 2 emanating from vertex 89.
+You can also loop for an arbitrary depth (i.e. any arbitrary number of loops through the looped section of the pipeline). In the example below, the @loop@ step is used. The single integer argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop *while* the number of loops that have occurred is less than 3. Thus, what is emitted from @loop@ is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @paths@ step is used to emit the paths of length 2 emanating from vertex 89.
 
 ```text
 gremlin> g.v(89).outE.inV.loop(2){it.loops < 3}.paths
@@ -49,9 +49,9 @@ gremlin> g.v(89).outE.inV.loop(2){it.loops < 3} == g.v(89).outE.inV.outE.inV
 
 The @it@ component of the @loop@ step closure has three properties that are accessible. These properties can be used to reason about when to break out of the loop.
 
-# @it.object@: the object moving through the pipeline.
-# @it.path@: the current path of the object.
-# @it.loops@: the number of times the traverse has looped through the loop section of the pipeline.
+# @it.object@: the current object of the traverser.
+# @it.path@: the current path of the traverser.
+# @it.loops@: the number of times the traverser has looped through the loop section.
 
 Finally, use @GremlinPipeline.toString()@ to see how @loop@ wraps a section of the pipeline.
 
