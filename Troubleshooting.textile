@@ -2,7 +2,7 @@ When working with Gremlin, there may be issues that arise. This section hopes to
 
 h2. Nearly everything is an iterator
 
-The expression @g.V[0]@ seems like it is returning the first vertex in the graph. However, this statement is in fact creating an iterator/iterable (i.e. a pipe) that will return the first vertex in the graph when @next()@ is called on it. Thus, use @g.V>>1@ to return the first vertex in the graph. The notation @>>1@ mean "pop off the first object in the iterator and return it.
+The expression @g.V[0]@ seems like it is returning the first vertex in the graph. However, this statement is in fact creating an iterator/iterable (i.e. a "Pipe":http://pipes.tinkerpop.com) that will return the first vertex in the graph when @next()@ is called on it. Thus, use @g.V[0]>>1@ to return the first vertex in the graph. Better yes, just use @g.V>>1@. The notation @>>1@ means "pop off the first object in the iterator and return it."
 
 h2. When the terminal is stuck, use clear
 
