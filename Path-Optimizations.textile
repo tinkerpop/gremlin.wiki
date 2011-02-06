@@ -45,3 +45,29 @@ h2. ClosureFilterPipe vs And/OrFilterPipe
 The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model (the last and fastest expression). Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster because a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
 
 Theses example articulates the point of the trade-off between readability and speed.
+
+h2. Method Notation vs. Property Notation
+
+Gremlin makes use of a dot-notation syntax, where (in Groovy/Java-speak) the references are to properties, not methods. What makes this possible is dynamic programming in Groovy and the ability to make a property return the evaluation of a method. 
+
+```java
+Pipe.metaClass.propertyMissing = {final String name ->
+  if (Gremlin.isExistingMethod(delegate.getClass(), name)) {
+    return delegate."$name"();
+  } 
+  ...
+}
+```
+
+However, the drawback of Gremlin's terse syntax is that it takes Groovy longer to compile the Gremlin statement as it requires heavy reflection (e.g. the @isMissingMethod()@ method in the snippet above walks the class hiearchy looking for meta-methods.). Below are some timings of identical Gremlin statements. The first uses the standard, terse property notation. The latter, uses the Java/Groovy method notation. The times presented are the times required to construct the pipeline, not to evaluate it. The evaluation of both styles is identical.
+
+```text
+~2ms: g.V.outE
+~0.2ms: g.V().outE()
+
+~1.5ms: g.V.outE.inV
+~0.35ms: g.V.outE().inV()
+
+~3.5ms: g.V.outE[[label:'knows']].inV.outE.inV
+~1.5ms: g.V().outE()[[label:'knows']].inV().outE().inV()
+```
