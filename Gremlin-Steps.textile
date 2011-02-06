@@ -42,7 +42,7 @@ h2(#defined). Predefined Steps
 | @cap@ | yes | @<Object,Object>@ | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 | @foreach{closure}@ | no | @<Object,Object>@ | emits the input, but calls a closure on each input first | @ForeachPipe(closure)@ |
 | @emit{closure}@ | no | @<Object,Object>@ | emit the result of the closure | @EmitPipe(closure)@ |
-| @ifelse{ifClosure}{thenClosure}{elseClosure}@ | no | @<Object,Object>@ | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure)@ |
+| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | @<Object,Object>@ | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure)@ |
 
 *Notes*
   * If a pipe's argument is postfixed with a @?@, then the argument is optional. When no argument is provided, a reasonable default argument is created.
