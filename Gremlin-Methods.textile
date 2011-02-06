@@ -3,6 +3,7 @@ The full "Java API":http://download.oracle.com/javase/6/docs/api/ can be seamles
 *Developer Note*: If you come up a with a generally useful method and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
 
 |_. method/operator |_. equivalence |_. description |
+| @Object.mean()@ | no simple representation | the average of the delegate |
 | @Graph.v(Object)@ | @Graph.getVertex(Object)@ | get a vertex by its id |
 | @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
 | @Graph.idx(String)@ | @Graph.getIndex(String, Class, Type)@ | get an index by its name |
