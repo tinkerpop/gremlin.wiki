@@ -9,6 +9,7 @@ h2(#definegremlin). Defining a Step in Gremlin
 Gremlin comes with a collection of built-in step definitions (see [[Gremlin Steps]]). It is possible for developers to create their own step definitions. Simply add a closure that represents the step to the respective classes. 
 
 ```text
+Gremlin.addStep("codeveloper")
 c = {_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{!x.equals(it)}}
 [Iterable,Iterator,Vertex].each{it.metaClass.codeveloper = { Gremlin.compose(delegate, c()) }} 
 ```
@@ -90,5 +91,6 @@ public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
 Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
 
 ```text
+Gremlin.addStep("codeveloper")
 [Iterable,Iterator,Vertex].each{ it.metaClass.codeveloper = {Gremlin.compose(delegate, new CoDeveloperPipe())}}
 ```
