@@ -23,6 +23,8 @@ Rodriguez, M.A., "Social Decision Making with Multi-Relational Networks and Gram
 
 h2(#presentations). Presentations
 
+Rodriguez, M.A., "The Gremlin in the Graph":http://www.slideshare.net/slidarko/the-gremlin-in-the-graph, Invited Lecture, "First University-Industry Meeting on Graph Databases":http://www.dama.upc.edu/research-2/UIM-GDB (UIM-GDB), Universitat Politècnica de Catalunya, February 2011.
+
 Rodriguez, M.A., "Memoirs of a Graph Addict: Despair to Redemption":http://www.slideshare.net/slidarko/memoirs-of-a-graph-addict-despair-to-redemption, Invited Speaker, Winterland Wirldwind Tour, Chicago-to-Malmo, January, 2011.
 
 Rodriguez, M.A., "Problem-Solving using Graph Traversals: Searching, Scoring, Ranking, and Recommendation":http://www.slideshare.net/slidarko/problemsolving-using-graph-traversals-searching-scoring-ranking-and-recommendation, Technical Talk Seminar, AT&T Interactive, Glendale, California, July 2010.
