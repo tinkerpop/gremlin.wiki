@@ -2,10 +2,6 @@ Example of loading a Neo4jGraph and traversing it in Gremlin
 
 <nowiki>
 
-
-         \,,,/
-         (o o)
------oOOo-(_)-oOOo-----
 gremlin> g = new Neo4jGraph('/tmp/deadgraph')
 ==>neo4jgraph[EmbeddedGraphDatabase [/tmp/deadgraph]]
 gremlin> GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
