@@ -2,10 +2,10 @@
 
 This section of documentation has a collection of recipes from Gremlin users. These recipes articulate common patterns seen when using Gremlin. Please feel free to add your own recipes to this wiki.
 
-==Basics==
+h2. Basics
 
 [[My First Graph]]
 
-==Path Expressions==
+h2. Path Expressions
 
 [[Emitting Collections]]
