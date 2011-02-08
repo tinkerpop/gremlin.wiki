@@ -1,6 +1,8 @@
 Example of loading a Neo4jGraph and traversing it in Gremlin
 
-<literal>
+<nowiki>
+
+
          \,,,/
          (o o)
 -----oOOo-(_)-oOOo-----
@@ -49,4 +51,4 @@ gremlin> g.idx(T.v)[[name:'DARK STAR']].outE
 ==>e[3913][165-written_by->94]
 gremlin> g.shutdown()
 ==>null
-</literal>
+</nowiki>
