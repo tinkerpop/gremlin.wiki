@@ -27,3 +27,14 @@ gremlin> 1
 h2. Sometimes function notation is required
 
 There is a single meta method added to @Object@. This method is @_@. The @_@ method denotes the @IdentityPipe@. If all else fails in terms of trying to get an object to go through a pipe, use @_@ or @_()@.
+
+h2. Use the string representation to help with looping and backtracking
+
+Looping (@loop@) and backtracking (@back@) require the specification of how many steps to jump/backup to. For those not familiar with Gremlin's mapping to "Pipes":http://pipes.tinkerpop.com, you can use the string presentation of the Gremlin expression to see how many steps back are required.
+
+```text
+gremlin> g.v(1).outE[[label:'knows']].inV.toString()
+==>[VertexEdgePipe<OUT_EDGES>, LabelFilterPipe<NOT_EQUAL,knows>, EdgeVertexPipe<IN_VERTEX>]
+gremlin> g.v(1).outE[[label:'knows']].inV.back(2).toString()
+==>[VertexEdgePipe<OUT_EDGES>, FutureFilterPipe<[LabelFilterPipe<NOT_EQUAL,knows>, EdgeVertexPipe<IN_VERTEX>]>]
+```
