@@ -11,4 +11,5 @@ gremlin> g.V.emit{[it.name, it.outE.inV.name >> []]}
 ==>[ripple, []]
 ==>[josh, [ripple, lop]]
 ```
+
 This @emit@ above creates an array that contains the vertex name and the name of the vertices connected to that vertex.
