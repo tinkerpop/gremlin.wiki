@@ -1,3 +1,4 @@
+<code>
          \,,,/
          (o o)
 -----oOOo-(_)-oOOo-----
@@ -46,3 +47,4 @@ gremlin> g.idx(T.v)[[name:'DARK STAR']].outE
 ==>e[3913][165-written_by->94]
 gremlin> g.shutdown()
 ==>null
+</code>
