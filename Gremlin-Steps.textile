@@ -6,43 +6,43 @@ Gremlin comes with a collection of predefined steps. Gremlin steps map to a part
 
 h2(#defined). Predefined Steps
 
-|_. step |_. filter? |_. <S,E> |_. description |_. pipe |
-| @_@ | yes | @<Object,Object>@ | emit the incoming object unchanged | @IdentityPipe()@ |
-| @[i]@ | no |@<Object,Object>@ | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
-| @[i..j]@ | no | @<Object,Object>@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
-| @V@ | yes | @<Graph,Vertex>@| the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
-| @E@ | yes | @<Graph,Edge>@| the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
-| @id@ | yes |@<Element,Object>@ | the identifier of the element | @IdPipe()@ |
-| @label@ | yes | @<Edge,String>@| the label of the edge | @LabelPipe()@ |
-| @outE@ | yes | @<Vertex,Edge>@ | the outgoing edges of the vertex | @VertexEdgePipe(OUT_EDGES)@ |
-| @inE@ | yes | @<Vertex,Edge>@ | the incoming edges of the vertex | @VertexEdgePipe(IN_EDGES)@ |
-| @bothE@ | yes | @<Vertex,Edge>@ | both incoming and outgoing edges of the vertex | @VertexEdgePipe(BOTH_EDGES)@ |
-| @outV@ | yes | @<Edge,Vertex>@ | the outgoing tail vertex of the edge | @EdgeVertexPipe(OUT_VERTEX)@ |
-| @inV@ | yes | @<Edge,Vertex>@ | the incoming head vertex of the edge | @EdgeVertexPipe(IN_VERTEX)@ |
-| @bothV@ | yes | @<Edge,Vertex>@ | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(BOTH_VERTICES)@ |
-| @[key:value]@ | no | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
-| @[key:[T,value]]@ | no | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
-| @propf(key,T,value)@ | yes | @<Element,Element>@ | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
-| @['key']@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
-| @key@ | yes | @<Element,Object>@ | get the property value of an element | @PropertyPipe(key)@ |
-| @gather{closure?}@ | no | @<Object,List>@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
-| @scatter@ | yes | @<Object,Object>@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
-| @futuref@ | no | @<Object,Object>@ | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
-| @back(integer)@ | no | @<Object,Object>@ | go back to the results from n-steps ago | @FutureFilterPipe(Pipe())@ |
-| @loop(integer?){closure}@ | no | @<Object,Object>@ | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
-| @andf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is all pipes emit results | @AndFilterPipe(pipes)@ |
-| @orf(pipes...)@ | no | @<Object,Object>@ | emit the incoming object is any pipe emit results | @OrFilterPipe(pipes)@ |
-| @paths@ | yes | @<Object,List>@  | the path through the pipeline up to this point | @PathPipe()@ |
-| @step{closure}@ | no | @<Object,Object>@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
-| @unique@ | yes | @<Object,Object>@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @groupCount(map?)@ | yes |  @<Object,Map<Object,Long>>@ | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
-| @aggregate(collection?)@ | yes | @<Object,Object>@ | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
-| @except(collection)@ | yes | @<Object,Object>@ | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
-| @retain(collection)@ | yes | @<Object,Object>@ | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
-| @cap@ | yes | @<Object,Object>@ | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
-| @foreach{closure}@ | no | @<Object,Object>@ | emits the input, but calls a closure on each input first | @ForeachPipe(closure)@ |
-| @emit{closure}@ | no | @<Object,Object>@ | emit the result of the closure | @EmitPipe(closure)@ |
-| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | @<Object,Object>@ | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure?)@ |
+|_. step |_. filter? |_. description |_. pipe |
+| @_@ | yes | emit the incoming object unchanged | @IdentityPipe()@ |
+| @[i]@ | no | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
+| @[i..j]@ | no | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
+| @V@ | yes | the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
+| @E@ | yes | the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
+| @id@ | yes | the identifier of the element | @IdPipe()@ |
+| @label@ | yes | the label of the edge | @LabelPipe()@ |
+| @outE@ | yes | the outgoing edges of the vertex | @VertexEdgePipe(OUT_EDGES)@ |
+| @inE@ | yes | the incoming edges of the vertex | @VertexEdgePipe(IN_EDGES)@ |
+| @bothE@ | yes | both incoming and outgoing edges of the vertex | @VertexEdgePipe(BOTH_EDGES)@ |
+| @outV@ | yes | the outgoing tail vertex of the edge | @EdgeVertexPipe(OUT_VERTEX)@ |
+| @inV@ | yes | the incoming head vertex of the edge | @EdgeVertexPipe(IN_VERTEX)@ |
+| @bothV@ | yes | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(BOTH_VERTICES)@ |
+| @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
+| @[key:[T,value]]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
+| @propf(key,T,value)@ | yes | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
+| @['key']@ | yes | get the property value of an element | @PropertyPipe(key)@ |
+| @key@ | yes | get the property value of an element | @PropertyPipe(key)@ |
+| @gather{closure?}@ | no | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
+| @scatter@ | yes | unroll all objects in the iterable at that step | @ScatterPipe()@ |
+| @futuref@ | no | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
+| @back(integer)@ | no | go back to the results from n-steps ago | @FutureFilterPipe(Pipe())@ |
+| @loop(integer){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
+| @andf(pipes...)@ | no | emit the incoming object is all pipes emit results | @AndFilterPipe(pipes)@ |
+| @orf(pipes...)@ | no | emit the incoming object is any pipe emit results | @OrFilterPipe(pipes)@ |
+| @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
+| @step{closure}@ | no | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
+| @unique@ | yes | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
+| @groupCount(map?)@ | yes | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
+| @aggregate(collection?)@ | yes | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
+| @except(collection)@ | yes | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
+| @retain(collection)@ | yes | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
+| @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
+| @foreach{closure}@ | no | emits the input, but calls a closure on each input first | @ForeachPipe(closure)@ |
+| @emit{closure}@ | no | emit the result of the closure | @EmitPipe(closure)@ |
+| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure?)@ |
 
 *Notes*
   * If a pipe's argument is postfixed with a @?@, then the argument is optional. When no argument is provided, a reasonable default argument is created.
@@ -51,12 +51,12 @@ h2(#defined). Predefined Steps
 
 h3. SailGraph Steps
 
-|_. step |_. <S,E> |_. description |_. pipe |
-| @lang@ | @<SailVertex,String>@| the language of the literal | @PropertyPipe("lang")@ |
-|  @type@ | @<SailVertex,String>@| the data type of the literal | @PropertyPipe("type")@ |
-| @value@ | @<SailVertex,String>@| the typecasted value of the literal | @PropertyPipe("value")@ |
-| @kind@ | @<SailVertex,String>@| whether the vertex is a uri, literal, or bnode | @PropertyPipe("kind")@ |
-| @ng@ | @<SailEdge,String>@| the named graph of the edge | @PropertyPipe("ng")@ |
+|_. step |_. description |_. pipe |
+| @lang@ | the language of the literal | @PropertyPipe("lang")@ |
+|  @type@ | the data type of the literal | @PropertyPipe("type")@ |
+| @value@ | the typecasted value of the literal | @PropertyPipe("value")@ |
+| @kind@ | whether the vertex is a uri, literal, or bnode | @PropertyPipe("kind")@ |
+| @ng@ | the named graph of the edge | @PropertyPipe("ng")@ |
 
 h2(#how). Groovy and Steps
 
