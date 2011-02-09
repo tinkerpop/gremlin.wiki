@@ -18,5 +18,6 @@ The full "Java API":http://download.oracle.com/javase/6/docs/api/ can be seamles
 | @Pipe>>Integer@ | no simple representation | get the next @n@ objects in pipe and return as a list |
 | @Pipe>>-1@ | no simple representation | @next()@ all the objects out of the pipe |
 | @Pipe>>Collection@ | no simple representation | add all the pipe objects to the collection |
+| @Pipe.count()@ | @PipeHelper.counter(Pipe)@ | count the number of elements in the pipe |
 
 *Note*: All @Pipe@ methods/operators also work for @Iterator@ and @Iterable@.
