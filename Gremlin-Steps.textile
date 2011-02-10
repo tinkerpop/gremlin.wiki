@@ -2,14 +2,25 @@
 
 Gremlin comes with a collection of predefined steps. Gremlin steps map to a particular @Pipe@ in "Pipes":http://pipes.tinkerpop.com. A @Pipe<S,E>@ extends @Iterator<E>@ and @Iterable<E>@. It takes an object of type @S@ and emits and object of type @E@. Chaining pipes together creates a @Pipeline@. In essence, Gremlin is a "DSL":http://en.wikipedia.org/wiki/Domain-specific_language for constructing @Pipeline@ objects.
 
+* @step@: a generic, general-purpose computational step.
+** @emit@: take and object and emit and transformation of it.
+** @filter@: decide whether to allow an object to pass or not.
+** @foreach@: pass the object, but yield some side effect.
+
+
 *Developer Note*: If you come up a with a generally useful step/pipe and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
 
-h2(#defined). Predefined Steps
+h2. The Anonymous Step
 
 |_. step |_. filter? |_. description |_. pipe |
+| @step{closure}@ | no | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
+
+
+h2. Emit-Based Steps
+
+|_. step |_. filter? |_. description |_. pipe |
+| @emit{closure}@ | no | emit the result of the closure | @EmitPipe(closure)@ |
 | @_@ | yes | emit the incoming object unchanged | @IdentityPipe()@ |
-| @[i]@ | no | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
-| @[i..j]@ | no | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @V@ | yes | the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
 | @E@ | yes | the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
 | @id@ | yes | the identifier of the element | @IdPipe()@ |
@@ -20,43 +31,43 @@ h2(#defined). Predefined Steps
 | @outV@ | yes | the outgoing tail vertex of the edge | @EdgeVertexPipe(OUT_VERTEX)@ |
 | @inV@ | yes | the incoming head vertex of the edge | @EdgeVertexPipe(IN_VERTEX)@ |
 | @bothV@ | yes | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(BOTH_VERTICES)@ |
-| @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
-| @[key:[T,value]]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
-| @propf(key,T,value)@ | yes | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @['key']@ | yes | get the property value of an element | @PropertyPipe(key)@ |
 | @key@ | yes | get the property value of an element | @PropertyPipe(key)@ |
 | @gather{closure?}@ | no | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
 | @scatter@ | yes | unroll all objects in the iterable at that step | @ScatterPipe()@ |
+| @loop(integer){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
+| @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
+| @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
+| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure?)@ |
+
+h2(#defined). Filter-Based Steps
+
+|_. step |_. filter? |_. description |_. pipe |
+| @filter{closure}@ | no | return true to allow the object to pass | @ClosureFilterPipe(closure)@ |
+| @[i]@ | no | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
+| @[i..j]@ | no | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
+| @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
+| @[key:[T,value]]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
+| @propf(key,T,value)@ | yes | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
 | @futuref@ | no | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
 | @back(integer)@ | no | go back to the results from n-steps ago | @FutureFilterPipe(Pipe())@ |
-| @loop(integer){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
 | @andf(pipes...)@ | no | emit the incoming object is all pipes emit results | @AndFilterPipe(pipes)@ |
 | @orf(pipes...)@ | no | emit the incoming object is any pipe emit results | @OrFilterPipe(pipes)@ |
-| @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
-| @step{closure}@ | no | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 | @unique@ | yes | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @groupCount(map?)@ | yes | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
-| @aggregate(collection?)@ | yes | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
 | @except(collection)@ | yes | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
 | @retain(collection)@ | yes | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
-| @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
+
+h2(#defined). Foreach-Based Steps
+
+|_. step |_. filter? |_. description |_. pipe |
 | @foreach{closure}@ | no | emits the input, but calls a closure on each input first | @ForeachPipe(closure)@ |
-| @emit{closure}@ | no | emit the result of the closure | @EmitPipe(closure)@ |
-| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure?)@ |
+| @groupCount(map?)@ | yes | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
+| @aggregate(collection?)@ | yes | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
 
 *Notes*
   * If a pipe's argument is postfixed with a @?@, then the argument is optional. When no argument is provided, a reasonable default argument is created.
   * The steps @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
   * The @filter?@ column denotes whether a closure is allowed after the step name. If a closure is provided, the closure is passed to a @ClosureFilterPipe@. The closure must return "Groovy truth":http://docs.codehaus.org/display/GROOVY/Groovy+Truth which determines whether the @it@ element is filtered or not. E.g. @outE{ it.weight > 0.5 }@.
-
-h3. SailGraph Steps
-
-|_. step |_. description |_. pipe |
-| @lang@ | the language of the literal | @PropertyPipe("lang")@ |
-|  @type@ | the data type of the literal | @PropertyPipe("type")@ |
-| @value@ | the typecasted value of the literal | @PropertyPipe("value")@ |
-| @kind@ | whether the vertex is a uri, literal, or bnode | @PropertyPipe("kind")@ |
-| @ng@ | the named graph of the edge | @PropertyPipe("ng")@ |
 
 h2(#how). Groovy and Steps
 
