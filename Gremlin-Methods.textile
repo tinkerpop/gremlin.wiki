@@ -9,6 +9,7 @@ The full "Java API":http://download.oracle.com/javase/6/docs/api/ can be seamles
 | @Graph.idx(String)@ | @Graph.getIndex(String, Class, Type)@ | get an index by its name |
 | @Index[Map.Entry]@ | @Index.get(String, Object)@ | get an element by its key/value |
 | @Element.key@ | @Element.getProperty(key)@ | get the value of a property by key |
+| @Element.key = value@ | @Element.setProperty(key,value)@ | set the value of a property |
 | @Element[key]@ | @Element.getProperty(key)@ | get the value of a property by key |
 | @Element[key] = value@ | @Element.setProperty(key,value)@ | set the value of a property |
 | @Element.keys()@ | @Element.getPropertyKeys()@ | get the property keys of the element |
