@@ -2,21 +2,24 @@
 
 Gremlin comes with a collection of predefined steps. Gremlin steps map to a particular @Pipe@ in "Pipes":http://pipes.tinkerpop.com. A @Pipe<S,E>@ extends @Iterator<E>@ and @Iterable<E>@. It takes an object of type @S@ and emits and object of type @E@. Chaining pipes together creates a @Pipeline@. In essence, Gremlin is a "DSL":http://en.wikipedia.org/wiki/Domain-specific_language for constructing @Pipeline@ objects.
 
+==<hr/>==
+
+h1. Step Library
+
+There is a structure to steps. This structure is articulated in the itemization below. All steps can be categorized as either being emit-, filter-, or foreach-based.
+
 * @step@: a generic, general-purpose computational step.
-** @emit@: take and object and emit and transformation of it.
+** @emit@: take an object and emit a transformation of it.
 ** @filter@: decide whether to allow an object to pass or not.
 ** @foreach@: pass the object, but yield some side effect.
 
-
-*Developer Note*: If you come up a with a generally useful step/pipe and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
-
-h2. The Anonymous Step
+h2. The Step
 
 |_. step |_. filter? |_. description |_. pipe |
 | @step{closure}@ | no | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 
 
-h2. Emit-Based Steps
+h2. The Emit-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
 | @emit{closure}@ | no | emit the result of the closure | @EmitPipe(closure)@ |
@@ -40,7 +43,7 @@ h2. Emit-Based Steps
 | @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 | @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure?)@ |
 
-h2(#defined). Filter-Based Steps
+h2. The Filter-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
 | @filter{closure}@ | no | return true to allow the object to pass | @ClosureFilterPipe(closure)@ |
@@ -57,19 +60,23 @@ h2(#defined). Filter-Based Steps
 | @except(collection)@ | yes | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
 | @retain(collection)@ | yes | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
 
-h2(#defined). Foreach-Based Steps
+h2. The Foreach-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
 | @foreach{closure}@ | no | emits the input, but calls a closure on each input first | @ForeachPipe(closure)@ |
 | @groupCount(map?)@ | yes | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
 | @aggregate(collection?)@ | yes | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
 
-*Notes*
+h3. Notes
+
   * If a pipe's argument is postfixed with a @?@, then the argument is optional. When no argument is provided, a reasonable default argument is created.
   * The steps @[key:value]@, @[key:[T,value]]@, and @propf(key,T,value)@ map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
   * The @filter?@ column denotes whether a closure is allowed after the step name. If a closure is provided, the closure is passed to a @ClosureFilterPipe@. The closure must return "Groovy truth":http://docs.codehaus.org/display/GROOVY/Groovy+Truth which determines whether the @it@ element is filtered or not. E.g. @outE{ it.weight > 0.5 }@.
+  * If you come up a with a generally useful step/pipe and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
 
-h2(#how). Groovy and Steps
+==<hr/>==
+
+h1. Groovy and Steps
 
 In many situations, a step looks like an object property from a Java/Groovy perspective. In fact, each step is a method. However, by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities offered by Groovy, its possible to "trick" Groovy into thinking that a property is a method. For example, assume the following pipeline:
 
