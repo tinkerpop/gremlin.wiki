@@ -41,7 +41,7 @@ h2. The Emit-Based Steps
 | @loop(integer){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
 | @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
 | @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
-| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure, thenClosure, elseClosure?)@ |
+| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure,thenClosure,elseClosure?)@ |
 
 h2. The Filter-Based Steps
 
@@ -52,23 +52,23 @@ h2. The Filter-Based Steps
 | @bothE('label')@ | yes | both incoming and outgoing label-edges of the vertex | @VertexEdgeLabelFilterPipe(BOTH_EDGES,'label')@ |
 | @[i]@ | no | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
 | @[i..j]@ | no | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
-| @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
-| @[key:[T,value]]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
-| @propf(key,T,value)@ | yes | filter elements by their properties | @PropertyFilterPipe(key,value,T)@ |
+| @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe('key',value,EQUALS)@ |
+| @[key:[T,value]]@ | no | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
+| @propf('key',T,value)@ | yes | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
 | @futuref@ | no | filter an object based on if it has a future | @FutureFilterPipe(Pipe())@ |
 | @back(integer)@ | no | go back to the results from n-steps ago | @FutureFilterPipe(Pipe())@ |
-| @andf(pipes...)@ | no | emit the incoming object is all pipes emit results | @AndFilterPipe(pipes)@ |
-| @orf(pipes...)@ | no | emit the incoming object is any pipe emit results | @OrFilterPipe(pipes)@ |
+| @andf(pipes...)@ | no | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes)@ |
+| @orf(pipes...)@ | no | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes)@ |
 | @unique@ | yes | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @except(collection)@ | yes | allow everything to pass except whats in @x@ | @CollectionFilterPipe(collection, EQUALS)@ |
-| @retain(collection)@ | yes | allow everything to pass except what is not in @x@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
+| @except(collection)@ | yes | allow everything to pass except what is in @collection@ | @CollectionFilterPipe(collection, EQUALS)@ |
+| @retain(collection)@ | yes | allow everything to pass except what is not in @collection@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
 
 h2. The Foreach-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
-| @foreach{closure}@ | no | emits the input, but calls a closure on each input first | @ForeachPipe(closure)@ |
-| @groupCount(map?)@ | yes | emits input, but updates a map of counts for each object | @GroupCountPipe(map?)@ |
-| @aggregate(collection?)@ | yes | emits input, but updates a collection of each object | @AggregatorPipe(collection?)@ |
+| @foreach{closure}@ | no | emits the input, but calls a side effect closure on each input | @ForeachPipe(closure)@ |
+| @groupCount(map?,closure?)@ | no | emits input, but updates a map for each input (closure provides generic map update) | @GroupCountPipe(map?)@ or @GroupCountClosurePipe(map?,closure)@ |
+| @aggregate(collection?)@ | yes | emits input, but adds input to a collection | @AggregatorPipe(collection?)@ |
 
 h3. Notes
 
