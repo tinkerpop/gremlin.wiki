@@ -53,7 +53,7 @@ The example below will continue to loop until a counter reaches 1000 (so the loo
 gremlin> c = 0                                                                
 ==>0
 gremlin> m = [:]                                                              
-gremlin> g.v(12).outE.inV.name.groupCount(m).back(2).loop{c++ < 1000}.filter{false}
+gremlin> g.v(12).outE.inV.name.groupCount(m).back(2).loop(3){c++ < 1000}.filter{false}
 gremlin> m
 ==>CHINA CAT SUNFLOWER=533
 ==>RAMBLE ON ROSE=521
@@ -69,7 +69,7 @@ gremlin> m
 ==>DONT EASE ME IN=475
 ==>BIRD SONG=403
 ...
-gremlin> println g.v(12).outE.inV.name.groupCount(m).back(2).loop{c++ < 1000}.filter{false}
-[LoopPipe<[VertexEdgePipe<OUT_EDGES>, EdgeVertexPipe<IN_VERTEX>, FutureFilterPipe<[PropertyPipe<name>, GroupCountPipe]>]>, IdentityPipe, ClosureFilterPipe]
+gremlin> println g.v(12).outE.inV.name.groupCount(m).back(2).loop(3){c++ < 1000}.filter{false}
+[LoopPipe<[VertexEdgePipe<OUT_EDGES>, EdgeVertexPipe<IN_VERTEX>, FutureFilterPipe<[PropertyPipe<name>, GroupCountPipe]>]>, ClosureFilterPipe]
 ==>null
 ```
