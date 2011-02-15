@@ -9,7 +9,7 @@ Many times its desirable to traverse a particular path and if some criteria is m
 g = TinkerGraphFactory.createTinkerGraph()
 ```
 
-The query below says, in plain English: "What are the ages of the people that know people that are 30+ years old?" The call to @back(4)@ refers to the elements 4 steps ago that have paths up to the @back(4)@ step (i.e. back to the @V@ step). In the example below, @back(4)@ "wraps" @outE[label:'knows'].inV{it.age > 30}@.
+The query below says, in plain English: "What are the ages of the people that know people that are 30+ years old?" The call to @back(3)@ refers to the elements 3 steps ago that have paths up to the @back(3)@ step (i.e. back to the @V@ step). In the example below, @back(3)@ "wraps" @outE('knows').inV{it.age > 30}@.
 
 ```text
 gremlin> g.V.outE('knows').inV{it.age > 30}.back(3).age
