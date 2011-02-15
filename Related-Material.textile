@@ -1,9 +1,6 @@
 Gremlin was created after many years of research into analyzing multi-relational graphs (e.g. property graphs). The following is a itemization of related articles and presentations that help provide more information about the theory and applications of Gremlin.
 
-# "Articles":#articles
-# "Presentations":#presentations
-
-h2(#articles). Articles
+h2. Articles
 
 Rodriguez, M.A., Neubauer, P., "A Path Algebra for Multi-Relational Graphs":http://arxiv.org/abs/1011.0390, 2nd International Workshop on Graph Data Management (GDM’11), ICDE Proceedings, IEEE, in press, December 2010.
 
@@ -21,7 +18,7 @@ Rodriguez, M.A., Geldart, J., "An Evidential Path Logic for Multi-Relational Net
 
 Rodriguez, M.A., "Social Decision Making with Multi-Relational Networks and Grammar-Based Particle Swarms":http://arxiv.org/abs/cs/0609034, Hawaii International Conference on Systems Science (HICSS), Track: Collaboration Technology - Social Cognition and Knowledge Creation Using Collaborative Technology, pages 39-49, Waikoloa, Hawaii, IEEE Computer Society, ISSN: 1530-1605, doi:10.1109/HICSS.2007.487, LA-UR-06-2139, January 2007.
 
-h2(#presentations). Presentations
+h2. Presentations
 
 Rodriguez, M.A., "The Gremlin in the Graph":http://www.slideshare.net/slidarko/the-gremlin-in-the-graph, Invited Lecture, "First University-Industry Meeting on Graph Databases":http://www.dama.upc.edu/research-2/UIM-GDB (UIM-GDB), Universitat Politècnica de Catalunya, February 2011.
 
