@@ -1,4 +1,4 @@
-Example of loading a Neo4jGraph and traversing it in Gremlin
+An example of loading a @Neo4jGraph@ with data, using an index to retrieve a vertex, and traversing one step out from that vertex.
 
 ```text
          \,,,/
