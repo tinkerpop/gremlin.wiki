@@ -12,7 +12,7 @@ g = TinkerGraphFactory.createTinkerGraph()
 The query below says, in plain English: "What are the ages of the people that know people that are 30+ years old?" The call to @back(4)@ refers to the elements 4 steps ago that have paths up to the @back(4)@ step (i.e. back to the @V@ step). In the example below, @back(4)@ "wraps" @outE[label:'knows'].inV{it.age > 30}@.
 
 ```text
-gremlin> g.V.outE[[label:'knows']].inV{it.age > 30}.back(4).age
+gremlin> g.V.outE('knows').inV{it.age > 30}.back(3).age
 ==>29
 ```
 
@@ -33,7 +33,7 @@ The example query below states the following:
 * get the names of those songs that follow Dark Star and are sung by Jerry Garcia.
 
 ```text
-gremlin> g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[name:'Garcia']].back(4).name
+gremlin> g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']].back(3).name
 ==>EYES OF THE WORLD
 ==>SING ME BACK HOME
 ==>MORNING DEW
@@ -54,15 +54,15 @@ gremlin> g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[na
 In order to determine how many steps to go back, the @GremlinPipeline.toString()@ can be handy for displaying all the steps in an expression.
 
 ```text
-gremlin> println g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[name:'Garcia']]     
-[VertexEdgePipe<OUT_EDGES>, LabelFilterPipe<NOT_EQUAL,followed_by>, EdgeVertexPipe<IN_VERTEX>, VertexEdgePipe<OUT_EDGES>, LabelFilterPipe<NOT_EQUAL,sung_by>, EdgeVertexPipe<IN_VERTEX>, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]
+gremlin> println g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']]     
+[VertexEdgeLabelFilterPipe<OUT_EDGES,followed_by>, EdgeVertexPipe<IN_VERTEX>, VertexEdgeLabelFilterPipe<OUT_EDGES,sung_by>, EdgeVertexPipe<IN_VERTEX>, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]
 ==>null
 ```
 
-Now, using the @back@ step, notice how @back(4)@ wraps 4 pipes prior to it. The name of the pipe in Pipes is @FutureFilterPipe@.
+Now, using the @back@ step, notice how @back(3)@ wraps 3 pipes prior to it. The name of the pipe in "Pipes":http://pipes.tinkerpop.com is @FutureFilterPipe@.
 
 ```text
-gremlin> println g.v(89).outE[[label:'followed_by']].inV.outE[[label:'sung_by']].inV[[name:'Garcia']].back(4).name
-[VertexEdgePipe<OUT_EDGES>, LabelFilterPipe<NOT_EQUAL,followed_by>, EdgeVertexPipe<IN_VERTEX>, FutureFilterPipe<[VertexEdgePipe<OUT_EDGES>, LabelFilterPipe<NOT_EQUAL,sung_by>, EdgeVertexPipe<IN_VERTEX>, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]>, PropertyPipe<name>]
+gremlin> println g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']].back(3).name
+[VertexEdgeLabelFilterPipe<OUT_EDGES,followed_by>, EdgeVertexPipe<IN_VERTEX>, FutureFilterPipe<[VertexEdgeLabelFilterPipe<OUT_EDGES,sung_by>, EdgeVertexPipe<IN_VERTEX>, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]>, PropertyPipe<name>]
 ==>null
 ```
