@@ -34,7 +34,7 @@ h2. The Emit-Based Steps
 | @outV@ | yes | the outgoing tail vertex of the edge | @EdgeVertexPipe(OUT_VERTEX)@ |
 | @inV@ | yes | the incoming head vertex of the edge | @EdgeVertexPipe(IN_VERTEX)@ |
 | @bothV@ | yes | both incoming and outgoing vertices of the edge | @EdgeVertexPipe(BOTH_VERTICES)@ |
-| @['key']@ | yes | get the property value of an element | @PropertyPipe(key)@ |
+| @['key']@ | yes | get the property value of an element | @PropertyPipe('key')@ |
 | @key@ | yes | get the property value of an element | @PropertyPipe(key)@ |
 | @gather{closure?}@ | no | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
 | @scatter@ | yes | unroll all objects in the iterable at that step | @ScatterPipe()@ |
@@ -47,6 +47,9 @@ h2. The Filter-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
 | @filter{closure}@ | no | return true to allow the object to pass | @ClosureFilterPipe(closure)@ |
+| @outE('label')@ | yes | the outgoing label-edges of the vertex | @VertexEdgeLabelFilterPipe(OUT_EDGES,'label')@ |
+| @inE('label')@ | yes | the incoming label-edges of the vertex | @VertexEdgeLabelFilterPipe(IN_EDGES,'label')@ |
+| @bothE('label')@ | yes | both incoming and outgoing label-edges of the vertex | @VertexEdgeLabelFilterPipe(BOTH_EDGES,'label')@ |
 | @[i]@ | no | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
 | @[i..j]@ | no | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe(key,value,EQUALS)@ |
