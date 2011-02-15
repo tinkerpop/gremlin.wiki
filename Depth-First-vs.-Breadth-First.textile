@@ -13,7 +13,7 @@ Gremlin is naturally a depth-first traversal language/engine. Typical path expre
 ```text
 gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
-gremlin> g.v(1).outE[[label:'created']].inV.inE[[label:'created']].outV
+gremlin> g.v(1).outE('created').inV.inE('created').outV
 ==>v[1]
 ==>v[4]
 ==>v[6]
@@ -38,7 +38,7 @@ h2(#breadth). Breadth-First Traversal
 In a breadth-first traversal, all results for each step of the process are gathered before the next step is evaluated. The equivalent breadth-first traversal for the previous "co-created" expression is as follows.
 
 ```text
-gremlin> g.v(1).outE[[label:'created']].gather.scatter.inV.gather.scatter.inE[[label:'created']].gather.scatter.outV.gather.scatter
+gremlin> g.v(1).outE('created').gather.scatter.inV.gather.scatter.inE('created').gather.scatter.outV.gather.scatter
 ==>v[1]
 ==>v[4]
 ==>v[6]
