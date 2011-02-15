@@ -10,6 +10,32 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 ==<hr/>==
 
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremstefani.png!
+
+h3. Version 0.8 (Grem Stefani -- NOT OFFICIALLY RELEASED YET)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>0.8-SNAPSHOT</version>
+</dependency>
+```
+
+* Added new steps
+** @emit@ to emit results of provided closure
+** @ifelse@ to perform a if/then/else branch
+* Added new methods
+** @Object.mean()@ to calculate the average of delegate
+** @Pipe.count()@ to calculate the number of objects in pipe
+* Added support for stack trace printing during an error in the console
+* @loop@ step now requires "back integer"
+* Added step caching model to increase speed of property notation
+* Added @outE(label)@, @inE(label)@ and @bothE(label)@ support
+* Added support for dynamic counter adjustment in @groupCount@
+
+==<hr/>==
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremopoly.png!
 
 h3. Version 0.7 (Gremopoly -- January 22, 2011)
