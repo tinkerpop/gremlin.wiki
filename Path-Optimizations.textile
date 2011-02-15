@@ -6,6 +6,7 @@ There are numerous ways to denote the same path expression. The trade off is bet
 g = new TinkerGraph()
 GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
 ```
+
 All the examples make use of the following code snippet to determine timing:
 
 ```java
