@@ -10,7 +10,7 @@ Gremlin comes with a collection of built-in step definitions (see [[Gremlin Step
 
 ```text
 Gremlin.addStep("codeveloper")
-c = {_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{!x.equals(it)}}
+c = {_{x = it}.outE('created').inV.inE('created').outV{!x.equals(it)}}
 [Iterable,Iterator,Vertex].each{it.metaClass.codeveloper = { Gremlin.compose(delegate, c()) }} 
 ```
 
@@ -37,7 +37,7 @@ gremlin> g.v(1).codeveloper.name
 What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
 ```text
-_{x = it}.outE[[label:'created']].inV.inE[[label:'created']].outV{x != it}
+_{x = it}.outE('created').inV.inE('created').outV{x != it}
 ```
 
 you can work at the more semantically natural level of
