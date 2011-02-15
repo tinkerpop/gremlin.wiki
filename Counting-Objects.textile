@@ -26,8 +26,6 @@ gremlin> m
 Next, it is possible to dynamically alter the counting method by providing a closure to @groupCount@. This is useful for simulating an energy diffusion over the graph. That is, where as more steps progress, the energy decays. Every time an object passes through @groupCount@, the provided closure is called with @it@ set to the current value of the object in the @Map@ and with the return of the closure being the new value for the @Map@. Note that @m@ is defined as @[:].withDefaultValue{0}@ so that a @null@ check is not required (a handy trick).
 
 ```text
-gremlin> g = TinkerGraphFactory.createTinkerGraph()
-==>tinkergraph[vertices:6 edges:6]
 gremlin> m = [:].withDefault{0}
 gremlin> g.v(1).outE.inV.groupCount(m){it+1.0}.outE.inV.groupCount(m){it+0.5}
 ==>v[5]
