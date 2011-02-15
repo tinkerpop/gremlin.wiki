@@ -28,7 +28,7 @@ gremlin> v = g.v('http://data.semanticweb.org/person/christian-bizer')
 Now lets locate some of the articles that Bizer has written.
 
 ```text
-gremlin> v.outE[[label:g.uri('foaf:made')]].inV       
+gremlin> v.outE('foaf:made').inV       
 ==>v[http://data.semanticweb.org/conference/iswc-aswc/2007/tracks/in-use/papers/715]
 ==>v[http://data.semanticweb.org/conference/eswc/2007/demo-3]
 ==>v[http://data.semanticweb.org/conference/iswc/2006/paper-24]
@@ -72,7 +72,7 @@ All the statements in the retrieved RDF document are stored in an RDF graph on y
 Lets determine the titles of these articles written by Chris Bizer.
 
 ```text
-gremlin> v.outE[[label:g.uri('foaf:made')]].inV.outE[[label:g.uri('dcterms:title')]].inV.value
+gremlin> v.outE('foaf:made').inV.outE('dcterms:title').inV.value
 ==>DBpedia: A Nucleus for a Web of Open Data
 ==>Fresnel: A Browser-Independent Presentation Vocabulary for RDF
 ==>DBpedia Mobile: A Location-Enabled Linked Data Browser
@@ -146,42 +146,68 @@ gremlin> labels = [g.uri('dbpprop:associatedActs'), g.uri('dbpedia-owl:associate
 Next, just for the purpose of testing, lets find all the resources related to the Grateful Dead by these types of edges and return their @foaf:name@s.
 
 ```text
-gremlin> v.outE{labels.contains(it.label)}.inV.outE[[label:g.uri('foaf:name')]].inV.value                                   
-==>Tom Constanten                                                           
-==>Bill Kreutzmann
-==>Phil Lesh
-==>Grateful Dead
-==>Ron "Pigpen" McKernan
-==>Bob Weir
+gremlin> v.outE{labels.contains(it.label)}.inV.outE('foaf:name').inV.value                                   
+==>Heart of Gold Band
 ==>The Other Ones
+==>Old & In the Way
+==>7 Walkers
+==>RatDog
+==>Brent Mydland
+==>Bob Dylan
+==>Phil Lesh
+==>New Riders of the Purple Sage
+==>Bill Kreutzmann
+==>Jerry Garcia Acoustic Band
+==>Donna Jean Godchaux Band
+==>BK3
+==>Tom Constanten
 ==>Grateful Dead
-==>Vince Welnick
-==>Mickey Hart
+==>Rhythm Devils
 ==>Donna Jean Godchaux
+==>Bobby and the Midnites
+==>Bruce Hornsby
+==>Jerry Garcia Band
+==>Keith Godchaux
+==>Phil Lesh and Friends
+==>The Tubes
+==>Jerry Garcia
+==>Bob Weir
+==>Mickey Hart
 ```
 
 For those familiar with the Grateful Dead, this is a good set of artists related to the Grateful Dead. However, lets now do this process for many steps (not just to those directly adjacent to the Grateful Dead). Given the subjectively determined edge labels for "musical relatedness" presented previously, lets perform a grammar-based [[spreading activation]] in order to identify bands related to the Grateful Dead. Below is the code to perform a 3 step random walk over the Web of Data emanating from the Grateful Dead URI. Remember, vertices are deemed related to other vertices by the subjectively determined edge labels defined in @labels@.
 
-bc. rand = new Random()
+```text
+rand = new Random()
 m = [:]
 v = g.v('http://dbpedia.org/resource/Grateful_Dead')
 v.outE{labels.contains(it.label) & rand.nextBoolean()}.inV.groupCount(m).loop(4){it.loops < 4}
-
-
+```
 
 The results of the spreading activation are stored in the map referenced by @m@. Note that if you have a slow internet connection, this process may take some time. For this reason, a @rand.nextBoolean()@ "coin toss" is provided to half the amount of data processed. Please read about [[spreading activation]] to understand the algorithm in more detail. The call to @println it@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @m@ is the total flow through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
 
 ```text
 gremlin> m.sort{ a,b -> b.value <=> a.value }
-==>v[http://dbpedia.org/resource/Grateful_Dead]=27
-==>v[http://dbpedia.org/resource/Tom_Constanten]=21
-==>v[http://dbpedia.org/resource/Bob_Weir]=21
-==>v[http://dbpedia.org/resource/Brent_Mydland]=19
-==>v[http://dbpedia.org/resource/The_Other_Ones]=18
-==>v[http://dbpedia.org/resource/Bill_Kreutzmann]=17
-==>v[http://dbpedia.org/resource/Jerry_Garcia]=15
-==>v[http://dbpedia.org/resource/Vince_Welnick]=15
-==>v[http://dbpedia.org/resource/Keith_Godchaux]=14
+==>v[http://dbpedia.org/resource/Grateful_Dead]=88
+==>v[http://dbpedia.org/resource/The_Other_Ones]=45
+==>v[http://dbpedia.org/resource/Jerry_Garcia_Band]=44
+==>v[http://dbpedia.org/resource/New_Riders_of_the_Purple_Sage]=42
+==>v[http://dbpedia.org/resource/BK3]=41
+==>v[http://dbpedia.org/resource/Bob_Dylan]=40
+==>v[http://dbpedia.org/resource/Rhythm_Devils]=40
+==>v[http://dbpedia.org/resource/Jerry_Garcia_Acoustic_Band]=39
+==>v[http://dbpedia.org/resource/The_Tubes]=39
+==>v[http://dbpedia.org/resource/Bill_Kreutzmann]=39
+==>v[http://dbpedia.org/resource/7_Walkers]=36
+==>v[http://dbpedia.org/resource/Donna_Jean_Godchaux_Band]=36
+==>v[http://dbpedia.org/resource/Keith_Godchaux]=35
+==>v[http://dbpedia.org/resource/RatDog]=34
+==>v[http://dbpedia.org/resource/Bruce_Hornsby]=34
+==>v[http://dbpedia.org/resource/Heart_of_Gold_Band]=33
+==>v[http://dbpedia.org/resource/Phil_Lesh_and_Friends]=32
+==>v[http://dbpedia.org/resource/Brent_Mydland]=31
+==>v[http://dbpedia.org/resource/Phil_Lesh]=31
+==>v[http://dbpedia.org/resource/Bobby_and_the_Midnites]=30
 ...
 ```
 
