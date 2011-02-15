@@ -117,7 +117,7 @@ gremlin> list.inE{it.label=='knows'}
 ==>e[7][1-knows->2]
 gremlin> list.inE()[[label:'knows']]
 ==>e[7][1-knows->2]
-gremlin> list.inE()[[label:'knows']].outV.name
+gremlin> list.inE('knows').outV.name
 ==>marko
 gremlin> // toString() the pipeline to see what its composed of
 gremlin> println list.inE()[[label:'knows']].outV.name
