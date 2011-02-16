@@ -1,12 +1,22 @@
 !http://weblogs.java.net/blog/terrencebarr/thumb-java-duke-guitar.png!
 
-h2. Compiling Gremlin from Java
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>??</version>
+</dependency>
+```
+
+==<hr/>==
+
+h2. Compiling Gremlin from Java to Create Pipes
 
 Gremlin makes use of "Groovy":http://groovy.codehaus.org/ as its host language. As such, @Gremlin.groovy@ compiles down to a @Groovy.class@. It is possible to use Gremlin in a Java application. The primary way to interact with @Gremlin.groovy@ is through the @Gremlin.compile(String gremlin)@ method. This method creates a @Pipe@ (see "Pipes":http://pipes.tinkerpop.com) that can be iterated. An example is provided below.
 
 ```java
 Graph graph = TinkerGraphFactory.createTinkerGraph();
-Pipe pipe = Gremlin.compile("_.outE.inV.name");
+Pipe pipe = Gremlin.compile("outE('knows').inV.name");
 pipe.setStarts(graph.getVertex(1));
 for(String name : pipe) {
   System.out.println(name);
@@ -14,6 +24,8 @@ for(String name : pipe) {
 ```
 
 The best way to integrate Gremlin into a larger Java project is via Groovy. See [[Using Gremlin through Groovy]] for more information and some examples on how to intercommunicate Gremlin, Groovy, and Java.
+
+==<hr/>==
 
 h2. Using JSR 223 GremlinScriptEngine
 
