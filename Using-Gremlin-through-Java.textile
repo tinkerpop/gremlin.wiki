@@ -1,6 +1,6 @@
 !http://weblogs.java.net/blog/terrencebarr/thumb-java-duke-guitar.png!
 
-h2(#compile). Compiling Gremlin from Java
+h2. Compiling Gremlin from Java
 
 Gremlin makes use of "Groovy":http://groovy.codehaus.org/ as its host language. As such, @Gremlin.groovy@ compiles down to a @Groovy.class@. It is possible to use Gremlin in a Java application. The primary way to interact with @Gremlin.groovy@ is through the @Gremlin.compile(String gremlin)@ method. This method creates a @Pipe@ (see "Pipes":http://pipes.tinkerpop.com) that can be iterated. An example is provided below.
 
@@ -13,9 +13,9 @@ for(String name : pipe) {
 }
 ```
 
-You can also compile pipelines (as well as evaluate more complex scripts) using the JSR 223 @GremlinScriptEngine@.
+The best way to integrate Gremlin into a larger Java project is via Groovy. See [[Using Gremlin through Groovy]] for more information and some examples on how to intercommunicate Gremlin, Groovy, and Java.
 
-h2(#jsr223). An Introduction to JSR 223
+h2. Using JSR 223 GremlinScriptEngine
 
 One of the exciting developments that occurred in Java 1.6+ was the creation of a collection of interfaces that allow developers to tie other languages to the Java virtual machine ("JSR 223":http://www.jcp.org/en/jsr/detail?id=223). In this way, these languages, through a standard set of methods, can be used within any Java 1.6+ application. Thus, it's possible to capitalize on the features of another language when building a Java application. For Java applications that make use of graphs, Gremlin is a prime candidate for inclusion.
 
