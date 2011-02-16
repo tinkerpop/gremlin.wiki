@@ -1,6 +1,6 @@
 !http://groovy.codehaus.org/download/attachments/1866/groovydukemed.jpg!
 
-Gremlin works by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities provided by "Groovy":http://groovy.codehaus.org/. There is single Groovy class called @Gremlin.groovy@. To use Gremlin while in Groovy, simply do @Gremlin.load()@ (be sure Gremlin is in the classpath).
+Gremlin works by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities provided by "Groovy":http://groovy.codehaus.org/. Groovy is used to compile Gremlin syntax down to raw Java "Pipes":http://pipes.tinkerpop.com.
 
 h2. Groovy Shell
 
@@ -14,9 +14,11 @@ Type 'help' or '\h' for help.
 groovy:000> com.tinkerpop.gremlin.Gremlin.load()
 ```
 
+==<hr/>==
+
 h2. Groovy Classes
 
-If you are using Groovy classes, its trivial to access Gremlin. In this way, your Java code and your Gremlin/Groovy code seamless interact through standard class mechanisms.
+If you are using Groovy classes, its trivial to access Gremlin. In this way, your Java code and your Gremlin/Groovy code seamless interact through standard class mechanisms. There is a Groovy class called @Gremlin.groovy@. To use Gremlin while in Groovy, simply invoke @Gremlin.load()@ (be sure Gremlin is in the classpath).
 
 ```java
 class SimpleExample {
@@ -26,6 +28,30 @@ class SimpleExample {
     def results = []
     g.v(1).outE.inV >> results
     return results;
+  }
+}
+```
+
+Here is a typical pattern when mixing Gremlin/Groovy and Java classes.
+
+```java
+// a Groovy class
+class GraphAlgorithms {
+  static { 
+    Gremlin.load(); 
+  }
+  
+  public static Map<Vertex, Integer> eigenvectorRank(Graph g) {  
+    Map<Vertex,Integer> m = [:]; int c = 0;
+    g.V.outE.inV.groupCount(m).loop(3) {c++ < 1000} >> -1;
+    return m;
+  }
+}
+
+// a Java class
+public class GraphFramework {
+  public static void main(String[] args) {
+    System.out.println(GraphAlgorithms.eigenvectorRank(new Neo4jGraph("/tmp/graphdata"));
   }
 }
 ```
