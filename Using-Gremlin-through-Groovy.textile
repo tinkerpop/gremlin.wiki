@@ -34,7 +34,7 @@ class SimpleExample {
 }
 ```
 
-Here is a typical used pattern when mixing Gremlin/Groovy and Java classes. In this example, the Java class calls the methods of the Groovy class as if it were a Java class. This is one of the benefits of Groovy--it works seamlessly within a large Java project while providing useful language features and, of course, Gremlin.
+Here is a typical used pattern when mixing Gremlin/Groovy and Java classes. In this example, the Java class calls the methods of the Groovy class as if it were a Java class. This is one of the benefits of Groovy--it works seamlessly within a larger Java project while providing useful language features and, of course, Gremlin.
 
 ```java
 // a Groovy class
