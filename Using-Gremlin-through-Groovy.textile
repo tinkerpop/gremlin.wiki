@@ -1,5 +1,13 @@
 !http://groovy.codehaus.org/download/attachments/1866/groovydukemed.jpg!
 
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>??</version>
+</dependency>
+```
+
 Gremlin works by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities provided by "Groovy":http://groovy.codehaus.org/. Groovy is used to compile Gremlin syntax down to raw Java "Pipes":http://pipes.tinkerpop.com.
 
 ==<hr/>==
