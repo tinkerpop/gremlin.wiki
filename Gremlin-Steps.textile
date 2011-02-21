@@ -60,6 +60,7 @@ h2. The Filter-Based Steps
 | @andf(pipes...)@ | no | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes)@ |
 | @orf(pipes...)@ | no | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes)@ |
 | @unique@ | yes | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
+| @uniquePath@ | yes | emit the object only if the current path has no repeated elements | @UniquePathFilterPipe()@ |
 | @except(collection)@ | yes | allow everything to pass except what is in @collection@ | @CollectionFilterPipe(collection, EQUALS)@ |
 | @retain(collection)@ | yes | allow everything to pass except what is not in @collection@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
 
