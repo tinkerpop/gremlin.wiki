@@ -2,8 +2,6 @@
 
 Gremlin comes with a collection of predefined steps. Gremlin steps map to a particular @Pipe@ in "Pipes":http://pipes.tinkerpop.com. A @Pipe<S,E>@ extends @Iterator<E>@ and @Iterable<E>@. It takes an object of type @S@ and emits and object of type @E@. Chaining pipes together creates a @Pipeline@. In essence, Gremlin is a "DSL":http://en.wikipedia.org/wiki/Domain-specific_language for constructing @Pipeline@ objects.
 
-==<hr/>==
-
 h1. Step Library
 
 There is a structure to steps. This structure is articulated in the itemization below. All steps can be categorized as either being emit-, filter-, or foreach-based.
@@ -17,7 +15,6 @@ h2. The Step
 
 |_. step |_. filter? |_. description |_. pipe |
 | @step{closure}@ | no | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
-
 
 h2. The Emit-Based Steps
 
