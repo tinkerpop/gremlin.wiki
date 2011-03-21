@@ -48,7 +48,7 @@ The @gather@ step is used to aggregate all the results of the previous step into
 
 With @gather@, the generated list can be analyzed by a step to determine some desired property that is a function of all current objects in the breadth of the path. For example.
 
-bc. gremlin> g.v(1).outE.gather{ s=s(); println "processing: ${s}"; return s[0] }.inV
+bc. gremlin> g.v(1).outE.gather{ println "processing: ${it}"; return it.get(0) }.inV
 processing: [e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
 ==>v[2]
 
