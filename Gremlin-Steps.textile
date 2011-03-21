@@ -33,7 +33,7 @@ h2. The Emit-Based Steps
 | @bothV@ | yes | both incoming and outgoing vertices of the edge | @BothVerticesPipe()@ |
 | @['key']@ | yes | get the property value of an element | @PropertyPipe('key')@ |
 | @key@ | yes | get the property value of an element | @PropertyPipe(key)@ |
-| @gather{closure?}@ | no | collect all objects up to that step and process with provided closure | @GatherPipe()@ |
+| @gather{closure?}@ | no | collect all objects up to that step and process with provided closure | @GatherPipe()@ and @ClosureTransformPipe(closure)@ |
 | @scatter@ | yes | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @loop(integer){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
 | @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
