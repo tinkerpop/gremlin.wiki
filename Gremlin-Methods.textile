@@ -3,7 +3,6 @@
 *Developer Note*: If you come up a with a generally useful method and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
 
 |_. method/operator |_. equivalence |_. description |
-| @Object.mean()@ | no simple representation | the average of the delegate |
 | @Graph.v(Object)@ | @Graph.getVertex(Object)@ | get a vertex by its id |
 | @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
 | @Graph.idx(String)@ | @Graph.getIndex(String, Class, Type)@ | get an index by its name |
@@ -25,5 +24,6 @@
 | @Pipe>>-1@ | no simple representation | @next()@ all the objects out of the pipe |
 | @Pipe>>Collection@ | no simple representation | add all the pipe objects to the collection |
 | @Pipe.count()@ | @PipeHelper.counter(Pipe)@ | count objects in the pipe |
+| @Pipe.mean()@ | no simple representation | the average of the objects in the pipe |
 
 *Note*: All @Pipe@ methods/operators also work for @Iterator@ and @Iterable@.
