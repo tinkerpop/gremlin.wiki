@@ -7,7 +7,7 @@ Many times its important to determine how many times a particular element is tra
 
 ```text
 gremlin> software = []
-gremlin> software.addAll(g.idx(T.v)[[lang:'java']])
+gremlin> g.idx(T.v)[[lang:'java']] >> software
 ==>true
 gremlin> software                                  
 ==>v[3]
