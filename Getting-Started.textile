@@ -108,21 +108,22 @@ gremlin> list*.map()
 ==>{name=vadas, age=27}
 ==>{name=lop, lang=java}
 gremlin> // lets get their incoming edge sets
-gremlin> list.inE()       
+gremlin> list._().inE       
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
-gremlin> list.inE{it.label=='knows'}     
+gremlin> list._().inE{it.label=='knows'}     
 ==>e[7][1-knows->2]
 gremlin> list.inE()[[label:'knows']]
 ==>e[7][1-knows->2]
-gremlin> list.inE('knows').outV.name
+gremlin> list._().inE('knows').outV.name
 ==>marko
 gremlin> // toString() the pipeline to see what its composed of
-gremlin> println list.inE()[[label:'knows']].outV.name
-[VertexEdgePipe<IN_EDGES>, LabelFilterPipe<NOT_EQUAL,knows>, EdgeVertexPipe<OUT_VERTEX>, PropertyPipe<name>]
+gremlin> println list._().inE[[label:'knows']].outV.name
+[IdentityPipe, InEdgesPipe, LabelFilterPipe<NOT_EQUAL,knows>, OutVertexPipe, PropertyPipe<name>]
 ==>null
+
 ```
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss path construction and their use in performing graph algorithms on property graph structures.
