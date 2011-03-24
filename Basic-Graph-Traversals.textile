@@ -44,7 +44,7 @@ Moreover, it is possible to make use of Groovy's language to repeat patterns. Fo
 ```text
 gremlin> list = [v]
 gremlin> for(i in 1..2)
-           list = list.outE().inV.collect{it}
+           list = list._().outE.inV.collect{it}
 gremlin> list
 ==>v[5]
 ==>v[3]
