@@ -88,7 +88,7 @@ This can be re-written in more Java/Groovy friendly syntax as:
 v.outE().inV().name
 ```
 
-In the first example, when Groovy realizes that @outE@ is not a property of @v@, it calls the @propertyMissing@ method of the @MetaClass@ of @Vertex@. Gremlin uses this method to say "oh, @outE@ is not a property, its a method. Let me resolve that method and return its value." At which point, Gremlin returns the running @Pipeline@ with the new @VertexEdgePipe(Step.OUT_EDGES)@ appended to it.
+In the first example, when Groovy realizes that @outE@ is not a property of @v@, it calls the @propertyMissing@ method of the @MetaClass@ of @Vertex@. Gremlin uses this method to say "oh, @outE@ is not a property, its a method. Let me resolve that method and return its value." At which point, Gremlin returns the running @Pipeline@ with the new @OutEdgePipe@ appended to it.
 
 There are many situations in which calling the method instead of the property representation of a @Pipe@ is necessary. 
 
