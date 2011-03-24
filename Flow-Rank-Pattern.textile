@@ -17,7 +17,7 @@ gremlin> software
 Vertices @v[3]@ and @v[5]@ are software projects. Lets determine who is on the most software projects. In other words, lets traverse out of these vertices and see which developer vertices get the most flow.
 
 ```text
-gremlin> software.inE('created').outV.name.groupCount.cap>>1  
+gremlin> software._().inE('created').outV.name.groupCount.cap>>1  
 ==>marko=1
 ==>peter=1
 ==>josh=2
@@ -27,7 +27,7 @@ Josh received the most traversals through him. The @groupCount@ step maintains a
 
 ```text
 gremlin> m = [:]
-gremlin> software.inE('created').outV.name.groupCount(m)
+gremlin> software._().inE('created').outV.name.groupCount(m)
 ==>marko
 ==>josh
 ==>peter
