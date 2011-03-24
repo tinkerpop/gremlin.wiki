@@ -11,7 +11,7 @@ Gremlin comes with a collection of built-in step definitions (see [[Gremlin Step
 ```text
 Gremlin.addStep("codeveloper")
 c = {_{x = it}.outE('created').inV.inE('created').outV{!x.equals(it)}}
-[Iterable,Iterator,Vertex].each{it.metaClass.codeveloper = { Gremlin.compose(delegate, c()) }} 
+[Pipe,Vertex].each{it.metaClass.codeveloper = { Gremlin.compose(delegate, c()) }} 
 ```
 
 In the code above, @c@ is a closure to create the desired composite step and the second line is required to add @c@ as the @co_developer@ step. Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
