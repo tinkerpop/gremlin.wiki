@@ -55,7 +55,7 @@ In order to determine how many steps to go back, the @GremlinPipeline.toString()
 
 ```text
 gremlin> println g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']]     
-[VertexEdgeLabelFilterPipe<OUT_EDGES,followed_by>, EdgeVertexPipe<IN_VERTEX>, VertexEdgeLabelFilterPipe<OUT_EDGES,sung_by>, EdgeVertexPipe<IN_VERTEX>, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]
+[OutEdgesPipe<followed_by>, InVertexPipe, OutEdgesPipe<sung_by>, InVertexPipe, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]
 ==>null
 ```
 
@@ -63,6 +63,6 @@ Now, using the @back@ step, notice how @back(3)@ wraps 3 pipes prior to it. The 
 
 ```text
 gremlin> println g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']].back(3).name
-[VertexEdgeLabelFilterPipe<OUT_EDGES,followed_by>, EdgeVertexPipe<IN_VERTEX>, FutureFilterPipe<[VertexEdgeLabelFilterPipe<OUT_EDGES,sung_by>, EdgeVertexPipe<IN_VERTEX>, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]>, PropertyPipe<name>]
+[OutEdgesPipe<followed_by>, InVertexPipe, FutureFilterPipe<[OutEdgesPipe<sung_by>, InVertexPipe, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]>, PropertyPipe<name>]
 ==>null
 ```
