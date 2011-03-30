@@ -9,7 +9,7 @@ g = new Neo4jGraph('/tmp/neo4j')
 
 // calculate basic collaborative filtering for vertex 1
 m = [:]
-g.v(1).outE('liked').inV.inE('liked').outV.groupCount(m)
+g.v(1).outE('likes').inV.inE('likes').outV.outE('likes').inV.groupCount(m)
 m.sort{a,b -> a.value <=> b.value}
 
 // calculate the primary eigenvector (eigenvector centrality) of a graph
