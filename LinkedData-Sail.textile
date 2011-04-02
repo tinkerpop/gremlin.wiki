@@ -99,6 +99,8 @@ In this section, we will do a music recommendation. In short, lets find all thos
 ```text
 gremlin> g = new LinkedDataSailGraph(new MemoryStoreSailGraph())                                 
 ==>sailgraph[linkeddatasail]
+gremlin> com.tinkerpop.gremlin.loaders.SailGraphLoader.load()
+==>null
 gremlin> v = g.v('http://dbpedia.org/resource/Grateful_Dead')
 ==>v[http://dbpedia.org/resource/Grateful_Dead]
 gremlin> g.addNamespace('dbpedia','http://dbpedia.org/resource/')  
