@@ -7,6 +7,8 @@ The Web of Data can be processed using Gremlin. Gremlin comes with a connector t
 # "The Mechanics of the LinkedData Sail":#mechanics
 # "A Recommendation Algorithm over DBPedia":#recommendation
 
+*NOTE*: The Gremlin code in this tutorial builds on itself. If you skip ahead without going through the tutorial line-by-line, you may encounter errors.
+
 h2(#mechanics). The Mechanics of the LinkedData Sail 
 
 In order to understand how Gremlin works over the Web of Data, it is important to understand the LinkedData Sail. This explanation will come by way of examples. First lets open up a LinkedData Sail connection.
