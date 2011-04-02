@@ -1,6 +1,6 @@
 bq. "JUNG":http://jung.sourceforge.net/ is a software library that provides a common and extendible language for the modeling, analysis, and visualization of data that can be represented as a graph or network. It is written in Java, which allows JUNG-based applications to make use of the extensive built-in capabilities of the Java API, as well as those of other existing third-party Java libraries.
 
-Its possible to make use of JUNG's visualization and algorithm packages in Gremlin by means of @GraphJung@. @GraphJung@ is a Blueprints class that takes any Blueprints @Graph@ and exposes it as JUNG graph.
+Its possible to make use of JUNG's visualization and algorithm packages in Gremlin by means of @GraphJung@. @GraphJung@ is a "Blueprints":http://blueprints.tinkerpop.com class that takes any Blueprints @Graph@ and exposes it as JUNG graph.
 
 h2. Gremlin and JUNG Algorithms
 
@@ -37,10 +37,10 @@ gremlin> g.getVertices().collect{ [it, pr.getVertexScore(it)] }
 ==>[v[4], 0.14598540145985392]
 ```
 
-Note that all edges are treated equally. That is, there is, with JUNG, you can not discriminate the calculation to traverse particular paths. The best that we can achieve with JUNG is to bias it with edge weights and filtered edge labels. In the example below, an @EdgeLabelTransformer@ is used to only allow the traverser to follow @knows@ edges in the graph. As such, besides the background alpha-probability, only vertices @2@ and @4@ get rank as they are the head of @knows@ edges.
+Note that all edges are treated equally. That is, with JUNG, you can not discriminate the calculation to traverse particular paths. For those familiar with PageRank, you can't arbitrarily bias the random walker (see "Grammar-Based Random Walkers in Semantics Networks":http://arxiv.org/abs/0803.4355). The best that we can achieve with JUNG is to bias it with edge weights and filtered edge labels. In the example below, an @EdgeLabelTransformer@ (from Blueprints) is used to only allow the traverser to follow @knows@ edges in the graph. As such, besides the background alpha-probability, only vertices @2@ and @4@ get rank as they are the head of @knows@ edges.
 
 ```text
-gremlin> t = new EdgeLabelTransformer(['knows'] as Set, false, 0, false)
+gremlin> t = new EdgeLabelTransformer(['knows'] as Set, false)
 gremlin> pr = new PageRank<Vertex,Edge>(g, t, 0.15d)
 gremlin> pr.evaluate()
 gremlin> g.getVertices().collect{ [it, pr.getVertexScore(it)] }      
