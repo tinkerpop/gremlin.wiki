@@ -41,8 +41,11 @@ Note that all edges are treated equally. That is, with JUNG, you can not discrim
 
 ```text
 gremlin> t = new EdgeLabelTransformer(['knows'] as Set, false)
+==>com.tinkerpop.blueprints.pgm.oupls.jung.util.EdgeLabelTransformer@301abf87
 gremlin> pr = new PageRank<Vertex,Edge>(g, t, 0.15d)
+==>edu.uci.ics.jung.algorithms.scoring.PageRank@da3b359
 gremlin> pr.evaluate()
+==>null
 gremlin> g.getVertices().collect{ [it, pr.getVertexScore(it)] }      
 ==>[v[3], 0.05499541704857928]
 ==>[v[2], 0.10174152153987166]
