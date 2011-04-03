@@ -1,4 +1,4 @@
-!https://github.com/tinkerpop/gremlin/blob/master/doc/images/gremlin-pipe.png!
+[[https://github.com/tinkerpop/gremlin/blob/master/doc/images/gremlin-pipe.png]]
 
 Gremlin provides graph traversal related syntactic sugar to "Groovy":http://groovy.codehaus.org/. Groovy provides dynamic language syntactic sugar to "Java":http://www.java.com/. This section will focus specifically on Gremlin syntax in order to make it easier to understand how Gremlin works. However, realize that anything you can do in Java or Groovy can be done in Gremlin.
 
