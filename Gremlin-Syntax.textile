@@ -1,4 +1,4 @@
-[[https://github.com/tinkerpop/gremlin/blob/master/doc/images/gremlin-pipe.png]]
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-pipe.png]]
 
 Gremlin provides graph traversal related syntactic sugar to "Groovy":http://groovy.codehaus.org/. Groovy provides dynamic language syntactic sugar to "Java":http://www.java.com/. This section will focus specifically on Gremlin syntax in order to make it easier to understand how Gremlin works. However, realize that anything you can do in Java or Groovy can be done in Gremlin.
 
@@ -14,7 +14,7 @@ The unique feature of property graph traversal is the ability to filter out part
 
 * Numeric Array: @outE[10]@ will emit the 11th edge in the step.
 * Range Array: @outE[0..10]@ will emit the first 11 edges in the step.
-* Map Array: @outE[[weight:1.0] ]@ will emit all edges with a weight property equal to 1.0. 
+* Map Array: @outE[ [weight:1.0]]@ will emit all edges with a weight property equal to 1.0. 
 * Closure: @outE{it.label=='knows' | it.weight > 0.5}@ will emit all edges with a label equal to 'knows' or weight greater than 0.5.
 
 Please read about [[Path Optimizations]] to understand the efficiency of the different models.
