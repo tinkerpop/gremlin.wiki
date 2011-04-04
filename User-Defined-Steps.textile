@@ -76,12 +76,12 @@ public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
             }
         };
      Pipe pipe0 = new AggregatorPipe(singleObjectList);
-     Pipe pipe1 = new VertexEdgePipe(Step.OUT_EDGES);
+     Pipe pipe1 = new OutEdgesPipe();
      Pipe pipe2 = new LabelFilterPipe("created", Filter.NOT_EQUALS);
-     Pipe pipe3 = new EdgeVertexPipe(Step.IN_VERTEX);
-     Pipe pipe4 = new VertexEdgePipe(Step.IN_EDGES);
+     Pipe pipe3 = new InVertexPipe()
+     Pipe pipe4 = new InEdgesPipe();
      Pipe pipe5 = new LabelFilterPipe("created", Filter.NOT_EQUALS);
-     Pipe pipe6 = new EdgeVertexPipe(Step.OUT_VERTEX);
+     Pipe pipe6 = new OutVertexPipe();
      Pipe pipe7 = new ObjectFilterPipe(pipe0.getSideEffect(), Filter.EQUALS);
      this.setPipes(pipe0, pipe1, pipe2, pipe3, pipe4, pipe5, pipe6, pipe7);
    }
