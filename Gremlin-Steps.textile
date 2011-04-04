@@ -7,19 +7,19 @@ h1. Step Library
 There is a structure to steps. This structure is articulated in the itemization below. All steps can be categorized as either being emit-, filter-, or foreach-based.
 
 * @step@: a generic, general-purpose computational step.
-** @emit@: take an object and emit a transformation of it.
+** @transform@: take an object and emit a transformation of it.
 ** @filter@: decide whether to allow an object to pass or not.
-** @foreach@: pass the object, but yield some side effect.
+** @sideEffect@: pass the object, but yield some side effect.
 
 h2. The Step
 
 |_. step |_. filter? |_. description |_. pipe |
 | @step{closure}@ | no | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 
-h2. The Emit-Based Steps
+h2. The Transform-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
-| @emit{closure}@ | no | emit the result of the closure | @EmitPipe(closure)@ |
+| @transform{closure}@ | no | emit the result of the closure | @ClosureTransformPipe(closure)@ |
 | @_@ | yes | emit the incoming object unchanged | @IdentityPipe()@ |
 | @V@ | yes | the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
 | @E@ | yes | the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
@@ -60,10 +60,10 @@ h2. The Filter-Based Steps
 | @except(collection)@ | yes | allow everything to pass except what is in @collection@ | @CollectionFilterPipe(collection, EQUALS)@ |
 | @retain(collection)@ | yes | allow everything to pass except what is not in @collection@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
 
-h2. The Foreach-Based Steps
+h2. The SideEffect-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
-| @foreach{closure}@ | no | emits the input, but calls a side effect closure on each input | @ForeachPipe(closure)@ |
+| @sideEffect{closure}@ | no | emits the input, but calls a side effect closure on each input | @ClosureSideEffectPipe(closure)@ |
 | @groupCount(map?,closure?)@ | no | emits input, but updates a map for each input (closure provides generic map update) | @GroupCountPipe(map?)@ or @GroupCountClosurePipe(map?,closure)@ |
 | @aggregate(collection?)@ | yes | emits input, but adds input to a collection | @AggregatorPipe(collection?)@ |
 
