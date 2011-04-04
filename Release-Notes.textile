@@ -29,7 +29,7 @@ h3. Version 0.9 (Gremlin the Grouch - April 4, 2011)
 * @emit@ step renamed to @transform@
 * @foreach@ step renamed to @sideeffect@
 * Removed @futuref@ step as @back@ supplies necessary computation
-
+* The @it@ of the @gather@ step is now the gathered @List@
 
 ==<hr/>==
 
