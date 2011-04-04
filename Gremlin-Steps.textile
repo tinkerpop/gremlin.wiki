@@ -4,7 +4,7 @@ Gremlin comes with a collection of predefined steps. Gremlin steps map to a part
 
 h1. Step Library
 
-There is a structure to steps. This structure is articulated in the itemization below. All steps can be categorized as either being emit-, filter-, or foreach-based.
+There is a structure to steps. This structure is articulated in the itemization below. All steps can be categorized as either being transform-, filter-, or sideEffect-based.
 
 * @step@: a generic, general-purpose computational step.
 ** @transform@: take an object and emit a transformation of it.
