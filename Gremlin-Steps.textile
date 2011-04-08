@@ -39,6 +39,9 @@ h2. The Transform-Based Steps
 | @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
 | @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 | @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure,thenClosure,elseClosure?)@ |
+| @copySplit(pipes...)@ | no | copies incoming object to internal pipes | @CopySplitPipe(pipes)@ |
+| @fairMerge(pipes...)@ | yes | round-robin merges internal pipe objects | @FairMergePipe(pipes)@ |
+| @exhaustMerge(pipes..)@ | yes | exhaustively merges internal pipe objects | @ExhaustMergePipe(pipes)@ |
 
 h2. The Filter-Based Steps
 
