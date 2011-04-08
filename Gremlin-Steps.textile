@@ -61,7 +61,7 @@ h2. The Filter-Based Steps
 | @unique@ | yes | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
 | @uniquePath@ | yes | emit the object only if the current path has no repeated elements | @UniquePathFilterPipe()@ |
 | @except(collection)@ | yes | allow everything to pass except what is in @collection@ | @CollectionFilterPipe(collection, EQUALS)@ |
-| @retain(collection)@ | yes | allow everything to pass except what is not in @collection@ | @CollectionFilterPipe(collection, NO_EQUAL@ |
+| @retain(collection)@ | yes | allow everything to pass except what is not in @collection@ | @CollectionFilterPipe(collection, NOT_EQUAL@ |
 
 h2. The SideEffect-Based Steps
 
