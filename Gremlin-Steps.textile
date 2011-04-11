@@ -55,7 +55,7 @@ h2. The Filter-Based Steps
 | @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe('key',value,EQUALS)@ |
 | @[key:[T,value]]@ | no | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
 | @propf('key',T,value)@ | yes | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
-| @back(integer)@ | no | go back to the results from n-steps ago | @FutureFilterPipe(Pipe())@ |
+| @back(integer)@ | no | go back to the results from n-steps ago | @BackFilterPipe(Pipe())@ |
 | @andf(pipes...)@ | no | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes)@ |
 | @orf(pipes...)@ | no | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes)@ |
 | @unique@ | yes | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
