@@ -25,9 +25,11 @@ h2. The Transform-Based Steps
 | @E@ | yes | the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
 | @id@ | yes | the identifier of the element | @IdPipe()@ |
 | @label@ | yes | the label of the edge | @LabelPipe()@ |
-| @outE@ | yes | the outgoing edges of the vertex | @OutEdgesPipe()@ |
-| @inE@ | yes | the incoming edges of the vertex | @InEdgesPipe()@ |
-| @bothE@ | yes | both incoming and outgoing edges of the vertex | @BothEdgesPipe()@ |
+| @out(label?)@ | yes | the out adjacent vertices to the vertex | @OutPipe(label?)@ | 
+| @outE(label?)@ | yes | the outgoing edges of the vertex | @OutEdgesPipe(label?)@ |
+| @in(label?)@ | yes | the in adjacent vertices to the vertex | @InPipe(label?)@ |
+| @inE(label?)@ | yes | the incoming edges of the vertex | @InEdgesPipe(label?)@ |
+| @bothE(label?)@ | yes | both incoming and outgoing edges of the vertex | @BothEdgesPipe(label?)@ |
 | @outV@ | yes | the outgoing tail vertex of the edge | @OutVertexPipe()@ |
 | @inV@ | yes | the incoming head vertex of the edge | @InVertexPipe()@ |
 | @bothV@ | yes | both incoming and outgoing vertices of the edge | @BothVerticesPipe()@ |
@@ -47,9 +49,6 @@ h2. The Filter-Based Steps
 
 |_. step |_. filter? |_. description |_. pipe |
 | @filter{closure}@ | no | return true to allow the object to pass | @ClosureFilterPipe(closure)@ |
-| @outE('label')@ | yes | the outgoing label-edges of the vertex | @OutEdgesPipe('label')@ |
-| @inE('label')@ | yes | the incoming label-edges of the vertex | @InEdgesPipe('label')@ |
-| @bothE('label')@ | yes | both incoming and outgoing label-edges of the vertex | @BothEdgesPipe('label')@ |
 | @[i]@ | no | emit the particular indexed object | @RangeFilterPipe(i,i+1)@ |
 | @[i..j]@ | no | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @[key:value]@ | no | filter elements by their properties | @PropertyFilterPipe('key',value,EQUALS)@ |
