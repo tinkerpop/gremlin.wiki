@@ -15,9 +15,11 @@ h2. Groovy Classes
 If you are using Groovy classes, its trivial to access Gremlin. In this way, your Java code and your Gremlin/Groovy code seamless interact through standard class mechanisms (i.e. method invocations). There is a Groovy class called @Gremlin.groovy@. To use Gremlin while in Groovy, simply invoke @Gremlin.load()@.
 
 ```java
-class SimpleExample {
-  public List exampleMethod() {
+class SimpleExample { 
+  static {
     Gremlin.load()
+  }
+  public List exampleMethod() {
     Graph g = TinkerGraphFactory.createTinkerGraph()
     def results = []
     g.v(1).outE.inV >> results
