@@ -1,6 +1,6 @@
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-logo.png!
 
-Gremlin is a graph traversal language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation. Gremlin works over those graph databases/frameworks that implement the "Blueprints":http://blueprints.tinkerpop.com property graph data model. For example, "Neo4j":http://neo4j.org, "OrientDB":http://www.orientechnologies.com/orient-db.htm, "DEX":http://www.sparsity-technologies.com/dex, "Rexster":http://rexster.tinkerpop.com, and "Sail RDF Stores":http://www.openrdf.org.[1] 
+Gremlin is a graph traversal language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation. Gremlin works over those graph databases/frameworks that implement the "Blueprints":http://blueprints.tinkerpop.com property graph data model. For example, "Neo4j":http://neo4j.org, "OrientDB":http://www.orientechnologies.com/orient-db.htm, "DEX":http://www.sparsity-technologies.com/dex, "Rexster":http://rexster.tinkerpop.com, and "Sail RDF Stores":http://www.openrdf.org. [1] 
 
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users for all "TinkerPop":http://tinkerpop.com related discussions. Finally, if you are a Gremlin user, please add to the [[Gremlin in the Wild]] wiki page with your specific Gremlin uses cases.
 
