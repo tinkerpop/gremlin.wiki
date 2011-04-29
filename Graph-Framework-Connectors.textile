@@ -18,9 +18,9 @@ h2. GraphML Reader/Writer Library
 To conclude, the GraphML reader/writer provided by Blueprints can be used to load and save graph data.
 
 ```java
-GraphMLReader.inputGraph(g, new FileInputStream("data/graph-example-2.xml");
+GraphMLReader.inputGraph(g, new FileInputStream("data/graph-example-2.xml"));
 // manipulate the graph
-GraphMLWriter.outputGraph(g, new FileOutputStream("data/graph-example-2.xml");
+GraphMLWriter.outputGraph(g, new FileOutputStream("data/graph-example-2.xml"));
 ```
 
 h2. Sail Support
