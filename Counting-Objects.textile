@@ -21,7 +21,7 @@ Here is another problem: How many objects are touched midway through an expressi
 ```text
 gremlin> c = 0  
 ==>0
-gremlin> g.v(1).outE.foreach{c++}.inV.outE.inV
+gremlin> g.v(1).outE.sideEffect{c++}.inV.outE.inV
 ==>v[5]
 ==>v[3]
 gremlin> c
