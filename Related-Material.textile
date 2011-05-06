@@ -20,7 +20,7 @@ Rodriguez, M.A., "Social Decision Making with Multi-Relational Networks and Gram
 
 h2. Presentations
 
-Rodriguez, M.A., "The Path-o-Logical Gremlin:http://www.slideshare.net/slidarko/the-pathological-gremlin," 2nd International Workshop on Graph Data Management: Techniques and Applications ("GDM’11":http://www.cse.unsw.edu.au/~gdm2011/), Hannover, Germany, April 2011.
+Rodriguez, M.A., "The Path-o-Logical Gremlin":http://www.slideshare.net/slidarko/the-pathological-gremlin, 2nd International Workshop on Graph Data Management: Techniques and Applications ("GDM’11":http://www.cse.unsw.edu.au/~gdm2011/), Hannover, Germany, April 2011.
 
 Rodriguez, M.A., "The Gremlin in the Graph":http://www.slideshare.net/slidarko/the-gremlin-in-the-graph, Invited Lecture, "First University-Industry Meeting on Graph Databases":http://www.dama.upc.edu/research-2/UIM-GDB (UIM-GDB), Universitat Politècnica de Catalunya, February 2011.
 
