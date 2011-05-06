@@ -17,7 +17,7 @@ gremlin> software
 Vertices @v[3]@ and @v[5]@ are software projects. Lets determine who is on the most software projects. In other words, lets traverse out of these vertices and see which developer vertices get the most flow.
 
 ```text
-gremlin> software._().inE('created').outV.name.groupCount.cap>>1  
+gremlin> software._().in('created').name.groupCount.cap>>1  
 ==>marko=1
 ==>peter=1
 ==>josh=2
@@ -27,7 +27,7 @@ Josh received the most traversals through him. The @groupCount@ step maintains a
 
 ```text
 gremlin> m = [:]
-gremlin> software._().inE('created').outV.name.groupCount(m)
+gremlin> software._().in('created').name.groupCount(m)
 ==>marko
 ==>josh
 ==>peter
@@ -53,7 +53,7 @@ The example below will continue to loop until a counter reaches 1000 (so the loo
 gremlin> c = 0                                                                
 ==>0
 gremlin> m = [:]                                                              
-gremlin> g.v(12).outE.inV.name.groupCount(m).back(2).loop(3){c++ < 1000}.filter{false}
+gremlin> g.v(12).out.name.groupCount(m).back(2).loop(2){c++ < 1000}.filter{false}
 gremlin> m
 ==>CHINA CAT SUNFLOWER=533
 ==>RAMBLE ON ROSE=521
@@ -69,7 +69,7 @@ gremlin> m
 ==>DONT EASE ME IN=475
 ==>BIRD SONG=403
 ...
-gremlin> println g.v(12).outE.inV.name.groupCount(m).back(2).loop(3){c++ < 1000}.filter{false}
-[LoopPipe<[OutEdgesPipe, InVertexPipe, FutureFilterPipe<[PropertyPipe<name>, GroupCountClosurePipe]>]>, ClosureFilterPipe]
+gremlin> println g.v(12).out.name.groupCount(m).back(2).loop(2){c++ < 1000}.filter{false}
+[LoopPipe<[OutPipe, BackFilterPipe[[PropertyPipe(name), GroupCountClosurePipe]]]>, ClosureFilterPipe]
 ==>null
 ```
