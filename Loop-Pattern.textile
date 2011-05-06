@@ -56,10 +56,10 @@ The @it@ component of the @loop@ step closure has three properties that are acce
 Finally, use @GremlinPipeline.toString()@ to see how @loop@ wraps a section of the pipeline.
 
 ```text
-gremlin> println g.v(89).outE.inV.paths              
-[VertexEdgePipe<OUT_EDGES>, EdgeVertexPipe<IN_VERTEX>, PathPipe]
+gremlin> println g.v(89).outE.inV.paths  
+[OutEdgesPipe, InVertexPipe, PathPipe]
 ==>null
 gremlin> println g.v(89).outE.inV.loop(2){it.loops < 3}.paths
-[LoopPipe<[VertexEdgePipe<OUT_EDGES>, EdgeVertexPipe<IN_VERTEX>]>, PathPipe]
+[LoopPipe<[OutEdgesPipe, InVertexPipe]>, PathPipe]
 ==>null
 ```
