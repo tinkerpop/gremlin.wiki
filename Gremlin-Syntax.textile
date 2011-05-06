@@ -6,7 +6,7 @@ Gremlin provides graph traversal related syntactic sugar to "Groovy":http://groo
 
 h2. Gremlin and Pipes
 
-Gremlin uses property-based, dot notation to chain together different pipes from "Pipes":http://pipes.tinkerpop.com. In Gremlin, a pipe is called a step and a multi-step chain is called a pipeline. For example, @outE.inV@ is a two-step pipeline. The first step will take a vertex and emit its outgoing edges. The second step will take an edge and emit its incoming/head vertex. Gremlin is left to right where each step can be seen as mapping from an object of one type to an object of another.
+Gremlin uses property-based, dot notation to chain together different pipes from "Pipes":http://pipes.tinkerpop.com. In Gremlin, a pipe is called a step and a multi-step chain is called a pipeline. For example, @outE.inV@ is a two-step pipeline. The first step will take a vertex and emit its outgoing edges. The second step will take an edge and emit its incoming/head vertex. Gremlin is read left to right where each step can be seen as mapping from an object of one type to an object of another.
 
 h2. Filtering
 
