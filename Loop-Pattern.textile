@@ -2,7 +2,7 @@
 
 Looping is essential for traversing to an arbitrary depth. The @loop@ step allows you to loop over a particular set of steps in the pipeline. For the examples to follow, the Grateful Dead graph discussed in [[Defining a More Complex Property Graph]] is used.
 
-```java
+```text
 g = new TinkerGraph()
 GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
 ```
