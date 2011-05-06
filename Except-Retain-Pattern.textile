@@ -10,11 +10,11 @@ The solution to these types of problems is provided by the except pattern. Its o
 ```text
 gremlin> g = TinkerGraphFactory.createTinkerGraph()                                                               
 ==>tinkergraph[vertices:6 edges:6]
-gremlin> g.v(1).outE.inV
+gremlin> g.v(1).out
 ==>v[2]
 ==>v[3]
 ==>v[4]
-gremlin> g.v(1).outE.inV.outE.inV
+gremlin> g.v(1).out.out
 ==>v[5]
 ==>v[3]
 ```
@@ -23,13 +23,12 @@ Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is n
 
 ```text
 gremlin> x = []
-gremlin> g.v(1).outE.inV.aggregate(x).outE.inV.except(x)
+gremlin> g.v(1).out.aggregate(x).out.except(x)
 ==>v[5]
 ```
 
 ```text
 gremlin> x = []
-gremlin> g.v(1).outE.inV.aggregate(x).outE.inV.retain(x)
-==>v[3]
+gremlin> g.v(1).out.aggregate(x).out.retain(x)
 ==>v[3]
 ```
