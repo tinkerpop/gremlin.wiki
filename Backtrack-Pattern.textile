@@ -33,7 +33,7 @@ The example query below states the following:
 * get the names of those songs that follow Dark Star and are sung by Jerry Garcia.
 
 ```text
-gremlin> g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']].back(3).name
+gremlin> g.v(89).out('followed_by').out('sung_by')[[name:'Garcia']].back(2).name
 ==>EYES OF THE WORLD
 ==>SING ME BACK HOME
 ==>MORNING DEW
@@ -54,15 +54,15 @@ gremlin> g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']].ba
 In order to determine how many steps to go back, the @GremlinPipeline.toString()@ can be handy for displaying all the steps in an expression.
 
 ```text
-gremlin> println g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']]     
-[OutEdgesPipe<followed_by>, InVertexPipe, OutEdgesPipe<sung_by>, InVertexPipe, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]
+gremlin> println g.v(89).out('followed_by').out('sung_by')[[name:'Garcia']]             
+[OutPipe(followed_by), OutPipe(sung_by), PropertyFilterPipe(name,NOT_EQUAL,Garcia)]
 ==>null
 ```
 
-Now, using the @back@ step, notice how @back(3)@ wraps 3 pipes prior to it. The name of the pipe in "Pipes":http://pipes.tinkerpop.com is @FutureFilterPipe@.
+Now, using the @back@ step, notice how @back(2)@ wraps 2 pipes prior to it. The name of the pipe in "Pipes":http://pipes.tinkerpop.com is @BackFilterPipe@.
 
 ```text
-gremlin> println g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']].back(3).name
-[OutEdgesPipe<followed_by>, InVertexPipe, FutureFilterPipe<[OutEdgesPipe<sung_by>, InVertexPipe, PropertyFilterPipe<name,NOT_EQUAL,Garcia>]>, PropertyPipe<name>]
+gremlin> println g.v(89).out('followed_by').out('sung_by')[[name:'Garcia']].back(2).name
+[OutPipe(followed_by), BackFilterPipe[[OutPipe(sung_by), PropertyFilterPipe(name,NOT_EQUAL,Garcia)]], PropertyPipe(name)]
 ==>null
 ```
