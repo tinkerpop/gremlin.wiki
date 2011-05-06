@@ -39,6 +39,14 @@ gremlin> v.outE.inV.outE.inV
 ==>v[3]
 ```
 
+There are the steps @out@, @in@, and @both@ that skip over edges as such to jump from vertex to vertex.
+
+```text
+gremlin> v.out.out
+==>v[5]
+==>v[3]
+```
+
 Moreover, it is possible to make use of Groovy's language to repeat patterns. For example, the previous example can be denoted as follows.
 
 ```text
@@ -74,12 +82,12 @@ gremlin> v.outE{it.label=='knows'}.inV{it.age > 30}.name
 ==>josh
 ```
 
-In this expression, the @[ ]@ notation serves to filter results of previous step in the path. Thus, @v.outE@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagrammed graph, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30 (@T.gt@). Given the diagram, this only leaves vertex 4. In the final segment of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
+In this expression, the @{ }@ notation serves to filter results of previous step in the path (a closure filter). Thus, @v.outE@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagrammed graph, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30 (@T.gt@). Given the diagram, this only leaves vertex 4. In the final segment of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
 
 To conclude, let's do a more complicated graph traversal that uses backtracking and an in-line regular expression.
 
 ```text
-gremlin> v.outE{it.label=='knows'}.inV{it.age > 21}.name._{it.matches('jo.{2}|JO.{2}')}.back(3).age
+gremlin> v.out('knows'){it.age > 21}.name._{it.matches('jo.{2}|JO.{2}')}.back(3).age
 ==>32
 ```
 
