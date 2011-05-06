@@ -19,7 +19,7 @@ gremlin> g.v(1).out.out
 ==>v[3]
 ```
 
-Both the first @outE.inV@ and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @outE.inV@. There are three high-level pipes called @aggregate@, @except@, and @retain@. In the examples below, @x@ stores all the values seen up to the @aggregate@ step. Note that, everything in @inV@ is "drained" into @x@ before going to the next @outE@.
+Both the first and the second emit @v[3]@. To ensure that @v[3]@ is not traversed to on the second step, its necessary to save the results seen after the first @out@. There are three high-level pipes called @aggregate@, @except@, and @retain@. In the examples below, @x@ stores all the values seen up to the @aggregate@ step. Note that, everything in @out@ is "drained" into @x@ before going to the next @out@.
 
 ```text
 gremlin> x = []
