@@ -7,10 +7,14 @@ Determining the path that was traversed is useful in many applications. For exam
 ```text
 gremlin> g.v(1)
 ==>v[1]
-gremlin> g.v(1).outE.inV.name
+gremlin> g.v(1).out.name
 ==>vadas
 ==>lop
 ==>josh
+gremlin> g.v(1).out.name.paths
+==>[v[1], v[2], vadas]
+==>[v[1], v[3], lop]
+==>[v[1], v[4], josh]
 gremlin> g.v(1).outE.inV.name.paths
 ==>[v[1], e[7][1-knows->2], v[2], vadas]
 ==>[v[1], e[9][1-created->3], v[3], lop]
