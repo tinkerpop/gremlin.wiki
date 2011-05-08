@@ -10,6 +10,29 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 ==<hr/>==
 
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlin.png!
+
+h3. Version 1.0 (Gremlin -- March 8, 2011)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>1.0</version>
+</dependency>
+```
+
+* Added @out(label?)@, @in(label?)@, and @both(label?)@
+* Added @copySplit@, @fairMerge@, @exhaustMerge@
+* @SailLoader@ is loaded on startup (no longer required by developer)
+* Faster @Gremlin.compile()@ using @GremlinScriptEngine@
+* Renamed @andf@, @off@, and @propf@ to @andFilter@, @orFilter@, and @propFilter@
+* Moved to the more optimal vertex/edge adjacency Pipes
+* Renamed @unique@ to @uniqueObject@
+* Updated Gremlin-specific pipes to support @reset()@ API
+
+==<hr/>==
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlin-the-grouch.png!
 
 h3. Version 0.9 (Gremlin the Grouch - April 4, 2011)
