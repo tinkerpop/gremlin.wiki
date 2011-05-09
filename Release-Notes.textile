@@ -12,7 +12,7 @@ All releases can be accessed through the TinkerPop Maven2 repository identified 
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlin.png!
 
-h3. Version 1.0 (Gremlin -- March 8, 2011)
+h3. Version 1.0 (Gremlin -- May 8, 2011)
 
 ```xml
 <dependency>
