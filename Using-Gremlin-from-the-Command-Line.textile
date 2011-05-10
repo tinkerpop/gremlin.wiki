@@ -11,6 +11,22 @@ marko$ ./gremlin.sh
 gremlin> 
 ```
 
+Its always handy to add the following to the @.bash_profile@.
+
+```bash
+export PATH="/Users/marko/software/gremlin/target/gremlin-1.0-standalone/bin":$PATH
+alias gremlin="gremlin.sh"
+```
+
+```text
+~$ gremlin
+
+         \,,,/
+         (o o)
+-----oOOo-(_)-oOOo-----
+gremlin>
+```
+
 ==<hr/>==
 
 h2. Evaluating Gremlin Scripts
