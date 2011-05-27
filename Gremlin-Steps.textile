@@ -69,6 +69,7 @@ h2. The SideEffect-Based Steps
 | @sideEffect{closure}@ | no | emits the input, but calls a side effect closure on each input | @ClosureSideEffectPipe(closure)@ |
 | @groupCount(map?){closure?}@ | no | emits input, but updates a map for each input (closure provides generic map update) | @GroupCountPipe(map?)@ or @GroupCountClosurePipe(map?,closure)@ |
 | @aggregate(collection?)@ | yes | emits input, but adds input to a collection | @AggregatorPipe(collection?)@ |
+| @table(table,list?,closures?@ | no | emits input, but indexes path so far into provided table | @TablePipe(table, list?, closures?)@ |
 
 h3. Notes
 
