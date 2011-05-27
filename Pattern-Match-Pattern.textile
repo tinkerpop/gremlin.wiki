@@ -1,8 +1,8 @@
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png!
 
-Many graph applications have to do with identifying patterns in the graph. That is, identifying sub-graphs that match a particular topology and/or feature set. In single-relational graphs, usually a topology is only considered. For graphs that are labeled and have key/value pairs on the elements (i.e. property graphs), then features on that topology must be considered as well to be generally useful.
+Many graph applications have to do with identifying patterns in the graph. That is, identifying sub-graphs that match a particular topology and/or feature set. In single-relational graphs, usually a topology is only considered. For graphs that are labeled and have key/value pairs on their elements (i.e. property graphs), then features on that topology must be considered as well to be generally useful.
 
-The @table@ pipe is useful for cataloging parts of the graph that match a particular pattern. The best way to explain its use is with respect to how the pattern match language SPARQL works. An example SPARQL query is provided below:
+The @table@ step is useful for cataloging parts of the graph that match a particular pattern. The best way to explain its use is with respect to how the pattern match language SPARQL works. An example "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ query is provided below. The query will return those vertices that Marko knows along with their respective creations
 
 ```text
 SELECT ?x ?y WHERE {
@@ -11,7 +11,9 @@ SELECT ?x ?y WHERE {
 }
 ```
 
-This query will return those vertices that Marko knows along with their respective creations. In Gremlin, this is accomplished as such.
+SPARQL is an excellent, intuitive language for defining patterns in an "RDF":http://www.w3.org/RDF/ graph (multi-relational graph). Unfortunately, RDF (and thus, SPARQL) does not support key/value pairs on the elements of the graph. As such, SPARQL doesn't easily map over to the property graph domain.
+
+In Gremlin, the above query is accomplished using the @table@ step and respective @TablePipe@ and @Table@ object.
 
 ```
 g = TinkerGraphFactory.createTinkerGraph()
@@ -24,8 +26,9 @@ gremlin> t
 ==>[v[4], v[3]]
 ```
 
-Given the play graph diagrammed in [[Defining a Property Graph]], a traversal is executed out from marko (vertex 1). The @table@ step will select the 1st and 2nd part of the paths that reach it an insert them into the table. Moreover, its possible to evaluate closures over those path components.
+Given the play graph diagrammed in [[Defining a Property Graph]], a traversal is executed starting from marko (vertex 1). The @table@ step will select the 1st and 2nd parts of the paths that reach it an insert them into the @Table@ @t@. As such, parts of the traversal are saved into the table and are the components of a desired pattern match. Given the SPARQL query above, they are equivalent to @?x@ and @?y@. 
 
+Finally, to provide greater flexibility, its possible to evaluate closures over those path components.
 
 ```
 gremlin> t = new Table()
@@ -37,10 +40,6 @@ gremlin> t
 ==>[josh, lop]
 ```
 
-As such, we found all the people that Marko knows who have created a product. Specifically, Marko knows Josh and Josh has created both "Ripple":http://ripple.fortytwo.net/ and "LoP":http://xmpp.org/extensions/inbox/lop.html.
-
-Realize that @table@ is side-effect step and thus, what enters the step, leaves unaltered on the other side.
-
-
+In the above snippets, we found all the people that Marko knows who have created a product. Specifically, Marko knows Josh and Josh has created both "Ripple":http://ripple.fortytwo.net/ and "LoP":http://xmpp.org/extensions/inbox/lop.html.
 
 
