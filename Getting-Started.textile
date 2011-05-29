@@ -100,30 +100,29 @@ gremlin> list
 ==>v[2]
 ==>v[3]
 gremlin> // lets get the property maps of these vertices.
-gremlin> list.collect{ it.map() }
+gremlin> v.outE{it.weight < 1.0}.inV.collect{it.map()}
 ==>{name=vadas, age=27}
 ==>{name=lop, lang=java}
 gremlin> // lets do it another way using spread notation
-gremlin> list*.map()
+gremlin> v.outE{it.weight < 1.0}.inV*.map()
 ==>{name=vadas, age=27}
 ==>{name=lop, lang=java}
 gremlin> // lets get their incoming edge sets
-gremlin> list._().inE       
+gremlin> v.outE{it.weight < 1.0}.inV.inE       
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
-gremlin> list._().inE{it.label=='knows'}     
+gremlin> v.outE{it.weight < 1.0}.inV.inE{it.label=='knows'}     
 ==>e[7][1-knows->2]
-gremlin> list.inE()[[label:'knows']]
+gremlin> v.outE{it.weight < 1.0}.inV.inE[[label:'knows']]
 ==>e[7][1-knows->2]
-gremlin> list._().inE('knows').outV.name
+gremlin> v.outE{it.weight < 1.0}.inV.in('knows').name
 ==>marko
 gremlin> // toString() the pipeline to see what its composed of
-gremlin> println list._().inE[[label:'knows']].outV.name
-[IdentityPipe, InEdgesPipe, LabelFilterPipe<NOT_EQUAL,knows>, OutVertexPipe, PropertyPipe<name>]
+gremlin> println v.outE{it.weight < 1.0}.inV.in('knows').name
+[OutEdgesPipe, ClosureFilterPipe, InVertexPipe, InPipe(knows), PropertyPipe(name)]
 ==>null
-
 ```
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss path construction and their use in performing graph algorithms on property graph structures.
