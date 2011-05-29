@@ -90,15 +90,7 @@ gremlin> // lets only traverse to the head vertices of those edges
 gremlin> // that have a weight that is less than 1.0
 gremlin> v.outE{it.weight < 1.0}.inV
 ==>v[2]
-==>v[3]
-gremlin> // lets make these vertices a list
-gremlin> list = []                             
-gremlin> v.outE{it.weight < 1.0}.inV >> list
-==>v[2]
-==>v[3]
-gremlin> list
-==>v[2]
-==>v[3]
+==>v[3]                           
 gremlin> // lets get the property maps of these vertices.
 gremlin> v.outE{it.weight < 1.0}.inV.collect{it.map()}
 ==>{name=vadas, age=27}
