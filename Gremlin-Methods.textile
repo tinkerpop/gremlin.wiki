@@ -27,5 +27,6 @@
 | @Pipe>>Collection@ | no simple representation | add all the pipe objects to the collection |
 | @Pipe.count()@ | @PipeHelper.counter(Pipe)@ | count objects in the pipe |
 | @Pipe.mean()@ | no simple representation | the average of the objects in the pipe |
+| @Map[IntRange]@ | no simple representation | create a map of the entry range of the provided map |
 
 *Note*: All @Pipe@ methods/operators also work for @Iterator@ and @Iterable@.
