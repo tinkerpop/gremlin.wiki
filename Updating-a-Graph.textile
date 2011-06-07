@@ -37,6 +37,25 @@ gremlin> g.removeVertex(v)
 gremlin> g.V
 ==>v[1]
 gremlin> g.E
+gremlin>
+```
+
+```text
+gremlin> g = TinkerGraphFactory.createTinkerGraph()  
+==>tinkergraph[vertices:6 edges:6]
+gremlin> g.v(1).out.name
+==>vadas
+==>lop
+==>josh
+gremlin> g.v(1).out.sideEffect{it.name = it.name + '!'}.name
+==>vadas!
+==>lop!
+==>josh!
+gremlin> g.v(1).out.name                                    
+==>vadas!
+==>lop!
+==>josh!
+gremlin> 
 ```
 
 h2. The Helper Utilities of Blueprints
