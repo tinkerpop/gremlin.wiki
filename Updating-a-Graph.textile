@@ -1,6 +1,6 @@
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-hardhat.png!
 
-Many of the examples in the Gremlin documentations with respect to querying/reading the graph. However, Gremlin is not simply a query language. With Gremlin it is also possible to update the graph.  Gremlin can directly access "Blueprints":http://blueprints.tinkerpop.com and whatever Blueprints provides, Gremlin provides.
+Many of the examples in the Gremlin documentations are with respect to querying/reading the graph. However, Gremlin is not simply a query language. With Gremlin it is also possible to update the graph.  Gremlin can directly access "Blueprints":http://blueprints.tinkerpop.com and whatever Blueprints provides, Gremlin provides.
 
 h2. The Standard Blueprints API
 
