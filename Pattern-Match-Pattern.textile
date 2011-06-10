@@ -66,6 +66,10 @@ There are numerous methods that are offered by @Table@. Here are some examples o
 gremlin> t
 ==>[x:josh, y:ripple]
 ==>[x:josh, y:lop]
+gremlin> t.get(0,1)
+==>ripple
+gremlin> t.get(0,'x')
+==>josh
 gremlin> t.getRow(0)
 ==>josh
 ==>ripple
