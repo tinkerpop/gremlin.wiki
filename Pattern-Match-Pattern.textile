@@ -2,6 +2,8 @@
 
 Many graph applications have to do with identifying patterns in the graph. That is, identifying sub-graphs that match a particular topology and/or feature set. In single-relational graphs, usually a topology is only considered. For graphs that are labeled and have key/value pairs on their elements (i.e. property graphs), then features on that topology must be considered as well to be generally useful.
 
+h2. Table and Supporting Pipes
+
 The @table@ step is useful for cataloging parts of the graph that match a particular pattern. The best way to explain its use is with due respect to the graph pattern match language "SPARQL":http://www.w3.org/TR/rdf-sparql-query/. An example SPARQL query is provided below. The query will return those vertices that Marko knows along with their respective creations
 
 ```text
@@ -48,7 +50,9 @@ gremlin> t
 
 In the above Gremlin snippets, we found all the people that Marko knows who have created a product. Specifically, Marko knows Josh and Josh has created both "Ripple":http://ripple.fortytwo.net/ and "LoP":http://xmpp.org/extensions/inbox/lop.html.
 
-Finally, there are numerous methods that are offered by @Table@. Here are some examples of its use:
+h2. Table Methods
+
+There are numerous methods that are offered by @Table@. Here are some examples of its use:
 
 ```
 gremlin> t
