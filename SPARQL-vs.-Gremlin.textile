@@ -60,7 +60,7 @@ The general pattern for turning a SPARQL query into a Gremlin traversal is to fi
 ```text
 SELECT ?y WHERE {
   tg:1 tg:knows tg:2 .
-  ?x tg:name ?y
+  tg:2 tg:name ?y
 }
 ```
 
@@ -70,6 +70,31 @@ gremlin> g.v('tg:1').out('tg:knows')[[id:g.uri('tg:2')]].out('tg:name').value
 ```
 
 In this traversal, @tg:2@ serves as a ground (a mid-path constant).
+
+Lets do a table binding that will match arbitrary parts of the graph. In SPARQL, this is accomplished by returning multiple bindings.
+
+```text
+SELECT ?x, ?y WHERE {
+  tg:1 tg:knows ?x .
+  ?x tg:name ?y
+}
+```
+
+In Gremlin, this is accomplished by naming steps and using the table construct to return the results of each named step.
+
+```text
+gremlin> t = new Table()                                                 
+gremlin> g.v('tg:1').out('tg:knows').as('x').out('tg:name').value.as('y').table(t)
+==>vadas
+==>josh
+gremlin> t
+==>[x:v[http://tinkerpop.com#2], y:vadas]
+==>[x:v[http://tinkerpop.com#4], y:josh]
+gremlin> t.get(0,'y')
+==>vadas
+gremlin> t.get(1,'y')
+==>josh
+```
 
 If the SPARQL query does not have a constant, then a full edge scan is required in Gremlin. For example,
 
