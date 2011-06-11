@@ -32,6 +32,11 @@ gremlin> g.v(1).outE.inV.name.paths.step{ s()[2] }.name.paths
 
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/jerry-garcia.jpg]]
 
+```text
+g = new TinkerGraph()
+g.loadGraphML('data/graph-example-2.xml')
+```
+
 Using the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]], lets determine the @outE.inV@ paths that exist between Dark Star and Jerry Garcia. Be sure to restrict this query to some max number of loops (less than 4 for this example) to prevent an infinite loop. The query below states:
 
 * get vertex 89 (Dark Star)
@@ -42,7 +47,7 @@ Using the Grateful Dead graph diagrammed in [[Defining a More Complex Property G
 * get the paths taken from Dark Star to Jerry Garcia
 
 ```text
-gremlin> g.v(89).outE.inV.loop(2){it.loops < 4 & it.object.getProperty('name') != 'Garcia'}[[name:'Garcia']].paths
+gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 4 & it.object.getProperty('name') != 'Garcia'}[[name:'Garcia']].paths
 ==>[v[89], e[7122][89-sung_by->340], v[340]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[7158][83-sung_by->340], v[340]]
 ==>[v[89], e[7023][89-followed_by->206], v[206], e[7912][206-sung_by->340], v[340]]
