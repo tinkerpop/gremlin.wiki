@@ -39,6 +39,7 @@ h2. The Transform-Based Steps
 | @gather{closure?}@ | no | collect all objects up to that step and process with provided closure | @GatherPipe()@ and @ClosureTransformPipe(closure)@ |
 | @scatter@ | yes | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @loop(integer){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
+| @loop(string){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
 | @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
 | @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 | @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure,thenClosure,elseClosure?)@ |
@@ -56,6 +57,7 @@ h2. The Filter-Based Steps
 | @[key:[T,value]]@ | no | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
 | @propFilter('key',T,value)@ | yes | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
 | @back(integer)@ | no | go back to the results from n-steps ago | @BackFilterPipe(Pipe())@ |
+| @back(string)@ | no | go back to the results as the named step | @BackFilterPipe(Pipe())@
 | @andFilter(pipes...)@ | no | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes)@ |
 | @orFilter(pipes...)@ | no | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes)@ |
 | @uniqueObject@ | yes | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
@@ -69,7 +71,8 @@ h2. The SideEffect-Based Steps
 | @sideEffect{closure}@ | no | emits the input, but calls a side effect closure on each input | @ClosureSideEffectPipe(closure)@ |
 | @groupCount(map?){closure?}@ | no | emits input, but updates a map for each input (closure provides generic map update) | @GroupCountPipe(map?)@ or @GroupCountClosurePipe(map?,closure)@ |
 | @aggregate(collection?)@ | yes | emits input, but adds input to a collection | @AggregatorPipe(collection?)@ |
-| @table(table,list?,closures?@ | no | emits input, but indexes path so far into provided table by the provided list of integer indices | @TablePipe(table, list?, closures?)@ |
+| @table(table,closures?)@ | no | emits input, but stores row of @as@ values | @TablePipe(table, closures?)@ |
+| @as(string)@ | no | emits input, but names the previous step | @AsPipe(string, Pipe())@ |
 
 h3. Notes
 
