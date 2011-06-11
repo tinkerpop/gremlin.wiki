@@ -58,6 +58,29 @@ gremlin> g.v(1).out('knows').as('x').out('created').as('y').table(new Table()).c
 ==>[x:v[4], y:v[3]]
 ```
 
+h2. Recursive Pattern Matching
+
+Its possible to use @table@ match any pattern within a pipeline expression. Thus, its possible to use @table@ and @loop@ within the same expression and get meaningful results.
+
+```text
+gremlin> t = new Table()
+gremlin> g.v(1).as('x').out.as('y').table(t).loop('x'){it.loops < 3}
+==>v[5]
+==>v[3]
+gremlin> t
+==>[x:v[1], y:v[2]]
+==>[x:v[1], y:v[3]]
+==>[x:v[1], y:v[4]]
+==>[x:v[1], y:v[5]]
+==>[x:v[1], y:v[3]]
+gremlin> t.apply{it.age}{it.name}
+==>[29, vadas]
+==>[29, lop]
+==>[29, josh]
+==>[29, ripple]
+==>[29, lop]
+```
+
 h2. Table Methods
 
 There are numerous methods that are offered by @Table@. Here are some examples of its use:
