@@ -14,13 +14,15 @@ The query below says, in plain English: "What are the ages of the people that kn
 ```text
 gremlin> g.V.outE('knows').inV{it.age > 30}.back(3).age
 ==>29
+gremlin> g.V.as('x').outE('knows').inV{it.age > 30}.back('x').age
+==>29
 ```
 
 A more complicated example is provided over the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]].
 
 ```text
 g = new TinkerGraph()
-GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+g.loadGraphML('data/graph-example-2.xml')
 ```
 
 The example query below states the following:
@@ -64,5 +66,14 @@ Now, using the @back@ step, notice how @back(3)@ wraps 3 pipes prior to it. The 
 ```text
 gremlin> println g.v(89).outE('followed_by').inV.outE('sung_by').inV[[name:'Garcia']].back(3).name
 [OutEdgesPipe(followed_by), InVertexPipe, BackFilterPipe[[OutEdgesPipe(sung_by), InVertexPipe, PropertyFilterPipe(name,NOT_EQUAL,Garcia)]], PropertyPipe(name)]
+==>null
+```
+
+Moreover, you can use @as@ to label a back point.
+
+```text
+
+gremlin> println g.v(89).outE('followed_by').inV.as('x').outE('sung_by').inV[[name:'Garcia']].back('x').name
+[OutEdgesPipe(followed_by), AsPipe(x)[InVertexPipe], BackFilterPipe[[OutEdgesPipe(sung_by), InVertexPipe, PropertyFilterPipe(name,NOT_EQUAL,Garcia)]], PropertyPipe(name)]
 ==>null
 ```
