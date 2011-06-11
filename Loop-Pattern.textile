@@ -29,6 +29,18 @@ gremlin> g.v(89).outE.inV.loop(2){it.loops < 3}.paths
 ...
 ```
 
+Feel free to use @as@ to label the loop point.
+
+```text
+gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 3}.paths
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1411][83-followed_by->13], v[13]]
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1410][83-followed_by->12], v[12]]
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1415][83-followed_by->114], v[114]]
+==>[v[89], e[7021][89-followed_by->83], v[83], e[1414][83-followed_by->15], v[15]]
+...
+```
+
+
 Note the the expression above is equivalent to the "unrolled" version below.
 
 ```text
