@@ -8,6 +8,33 @@ All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2
 </repository>
 ```
 
+h2. Gremlin 1.0
+
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-clownin-around.png!
+
+h3. Version 1.1 (Clownin' Around -- NOT OFFICIALLY RELEASED YET)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>1.1-SNAPSHOT</version>
+</dependency>
+```
+
+* The @.gremlin_history@ file is always saved to the users home directory
+* Supports an inclusive max on @RangeFilterPipe@
+* Supports integer range filtering for @Map@ -- e.g. @m[0..10]@
+* Added meta methods @loadGraphML@ and @saveGraphML@ to @Graph@
+* @SailGraph@ is no longer a strict dependency (however, loads meta methods if in classpath)
+* Added @optional@ step for doing @back@, but without filtering
+* Extended support for graph pattern matching
+* Added @AsPipe@ for naming steps.
+** Added @table@ step with respective @TablePipe@ and @Table@ data structure
+** Added support for named steps in @loop@
+** Added support for named steps in @back@
+** Added support for named steps in @optional@
+
 ==<hr/>==
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlin.png!
@@ -31,11 +58,11 @@ h3. Version 1.0 (Gremlin -- May 8, 2011)
 * Renamed @unique@ to @uniqueObject@
 * Updated Gremlin-specific pipes to support @reset()@ API
 
-==<hr/>==
+h2. Gremlin 0.0
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremlin-the-grouch.png!
 
-h3. Version 0.9 (Gremlin the Grouch - April 4, 2011)
+h3. Version 0.9 (Gremlin the Grouch -- April 4, 2011)
 
 ```xml
 <dependency>
