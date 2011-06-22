@@ -25,12 +25,12 @@ h2. The Transform-Based Steps
 | @E@ | yes | the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
 | @id@ | yes | the identifier of the element | @IdPipe()@ |
 | @label@ | yes | the label of the edge | @LabelPipe()@ |
-| @out(label?)@ | yes | out adjacent vertices to the vertex | @OutPipe(label?)@ |
-| @outE(label?)@ | yes | the outgoing edges of the vertex | @OutEdgesPipe(label?)@ |
-| @in(label?)@ | yes | in adjacent vertices to the vertex | @InPipe(label?)@ |
-| @inE(label?)@ | yes | the incoming edges of the vertex | @InEdgesPipe(label?)@ |
-| @both(label?)@ | yes | both adjacent vertices of the vertex | @BothPipe(label?)@ |
-| @bothE(label?)@ | yes | both incoming and outgoing edges of the vertex | @BothEdgesPipe(label?)@ |
+| @out(labels...?)@ | yes | out adjacent vertices to the vertex | @OutPipe(labels...?)@ |
+| @outE(labels...?)@ | yes | the outgoing edges of the vertex | @OutEdgesPipe(labels...?)@ |
+| @in(labels...?)@ | yes | in adjacent vertices to the vertex | @InPipe(labels...?)@ |
+| @inE(labels...?)@ | yes | the incoming edges of the vertex | @InEdgesPipe(labels...?)@ |
+| @both(labels...?)@ | yes | both adjacent vertices of the vertex | @BothPipe(labels...?)@ |
+| @bothE(labels...?)@ | yes | both incoming and outgoing edges of the vertex | @BothEdgesPipe(labels...?)@ |
 | @outV@ | yes | the outgoing tail vertex of the edge | @OutVertexPipe()@ |
 | @inV@ | yes | the incoming head vertex of the edge | @InVertexPipe()@ |
 | @bothV@ | yes | both incoming and outgoing vertices of the edge | @BothVerticesPipe()@ |
