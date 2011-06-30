@@ -40,7 +40,7 @@ h2. The Transform-Based Steps
 | @scatter@ | yes | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @loop(integer){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
 | @loop(string){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
-| @paths@ | yes | the path through the pipeline up to this point | @PathPipe()@ |
+| @paths(closures?)@ | no | the path through the pipeline up to this point | @PathPipe()@ or @PathClosurePipe(closures?)@ |
 | @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 | @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure,thenClosure,elseClosure?)@ |
 | @copySplit(pipes...)@ | no | copies incoming object to internal pipes | @CopySplitPipe(pipes)@ |
