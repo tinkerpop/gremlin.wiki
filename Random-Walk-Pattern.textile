@@ -17,6 +17,25 @@ gremlin> g.v(1).step(randOutE).inV
 ==>v[3]
 ```
 
+Its possible to make this a defined step using the method @Gremlin.defineStep(String stepName, List<Class> classes, Closure stepClosure)@.
+
+```text
+gremlin> rand = new Random()
+==>java.util.Random@36fffa61
+gremlin> randOutE = { list = []; starts.next().outE >> list; list[rand.nextInt(list.size)]}
+==>groovysh_evaluate$_run_closure1@273a3d36
+gremlin> Gremlin.defineStep('randOutE',[Vertex,Pipe],{ _().step(randOutE) })
+==>null
+gremlin> g.v(1).randOutE
+==>e[7611][1-written_by->527]
+gremlin> g.v(1).randOutE
+==>e[2][1-followed_by->4]
+gremlin> g.v(1).randOutE
+==>e[3][1-followed_by->5]
+gremlin> g.v(1).randOutE
+==>e[4][1-followed_by->6]
+```
+
 For more information on random walkers in property graphs, see:
 
 Rodriguez, M.A., "Grammar-Based Random Walkers in Semantic Networks":http://arxiv.org/abs/0803.4355, Knowledge-Based Systems, 21(7), pp. 727-739, 2008.
