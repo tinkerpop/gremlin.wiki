@@ -9,9 +9,7 @@ h2(#definegremlin). Defining a Step in Gremlin
 Gremlin comes with a collection of built-in step definitions (see [[Gremlin Steps]]). It is possible for developers to create their own step definitions. Simply add a closure that represents the step to the respective classes. 
 
 ```text
-Gremlin.addStep("codeveloper")
-c = {_{x = it}.outE('created').inV.inE('created').outV{!x.equals(it)}}
-[Pipe,Vertex].each{it.metaClass.codeveloper = { Gremlin.compose(delegate, c()) }} 
+Gremlin.defineStep('codeveloper',[Vertex,Pipe], {_{x = it}.outE('created').inV.inE('created').outV{!x.equals(it)}})
 ```
 
 In the code above, @c@ is a closure to create the desired composite step and the second line is required to add @c@ as the @co_developer@ step. Given the graph diagrammed in [[Defining a Property Graph]], we can determine the co-developers of a particular vertex.
@@ -63,7 +61,7 @@ The method @s()@ is equivalent to @starts.next()@ which is defined in "Pipes":ht
 
 h2(#definejava). Defining a Step in Java
 
-To ensure speed, it is possible to define steps in Java and then load the paths using @import@. Here is the previous @co-developer@ path written in Java as a pipe (see "Pipes":http://pipes.tinkerpop.com).
+To ensure speed, it is possible to define steps in Java and then load the paths using @import@. Here is the previous @codeveloper@ path written in Java as a pipe (see "Pipes":http://pipes.tinkerpop.com).
 
 ```java
 public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
@@ -91,6 +89,5 @@ public class CoDeveloperPipe extends Pipeline<Vertex,Vertex> {
 Make sure that this class is in your Java classpath. If so, you can now include this newly created step/pipe in Gremlin.
 
 ```text
-Gremlin.addStep("codeveloper")
-[Iterable,Iterator,Vertex].each{ it.metaClass.codeveloper = {Gremlin.compose(delegate, new CoDeveloperPipe())}}
+Gremlin.defineStep('codeveloper', [Vertex,Pipe], { new CoDeveloperPipe() });
 ```
