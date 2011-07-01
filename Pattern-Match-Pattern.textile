@@ -36,7 +36,7 @@ gremlin> t
 
 As such, components of the traversals history (path) are saved into the table and serve as the desired return bindings. Given the SPARQL query from previous, the columns of @t@ are equivalent to @?x@ and @?y@.
 
-To provide the developer flexibility, its possible to evaluate closures over those path components prior to inserting them into the table.
+To provide the developer flexibility, its possible to evaluate closures over column elements prior to inserting them into the table.
 
 ```
 gremlin> t = new Table()                                                       
