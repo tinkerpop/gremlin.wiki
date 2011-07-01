@@ -54,7 +54,7 @@ Next, it is possible to dynamically alter the counting method by providing a clo
 
 ```text
 gremlin> m = [:].withDefault{0}
-gremlin> g.v(1).outE.inV.groupCount(m){it+1.0}.outE.inV.groupCount(m){it+0.5}
+gremlin> g.v(1).outE.inV.groupCount(m){it}{it+1.0}.outE.inV.groupCount(m){it}{it+0.5}
 ==>v[5]
 ==>v[3]
 gremlin> m
