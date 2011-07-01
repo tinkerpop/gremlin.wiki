@@ -26,14 +26,14 @@ gremlin> randOutE = { list = []; starts.next().outE >> list; list[rand.nextInt(l
 ==>groovysh_evaluate$_run_closure1@273a3d36
 gremlin> Gremlin.defineStep('randOutE',[Vertex,Pipe],{ _().step(randOutE) })
 ==>null
-gremlin> g.v(1).randOutE
-==>e[7611][1-written_by->527]
-gremlin> g.v(1).randOutE
-==>e[2][1-followed_by->4]
-gremlin> g.v(1).randOutE
-==>e[3][1-followed_by->5]
-gremlin> g.v(1).randOutE
-==>e[4][1-followed_by->6]
+gremlin> g.v(1).randOutE.inV                       
+==>v[4]
+gremlin> g.v(1).randOutE.inV
+==>v[3]
+gremlin> g.v(1).randOutE.inV
+==>v[4]
+gremlin> g.v(1).randOutE.inV
+==>v[2]
 ```
 
 For more information on random walkers in property graphs, see:
