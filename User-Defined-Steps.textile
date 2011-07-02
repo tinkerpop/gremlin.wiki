@@ -55,6 +55,20 @@ you can work at the more semantically natural level of
 codeveloper
 ```
 
+It is also possible to pass in parameters to a step definition. For example, lets generalize @codeveloper@ to simply be @co@.
+
+```text
+Gremlin.defineStep('co',[Vertex,Pipe], {String label -> _{x = it}.out(label).in(label){!x.equals(it)}})
+```
+
+In the above step definition, upon evaluating the step, the step expects a @String@ parameter to be passed into it. Thus, in order to properly evaluate the @co@ step do the following:
+
+```text
+gremlin> g.v(1).co('created')
+==>v[4]
+==>v[6]
+```
+
 h2(#defineanony). Defining an Anonymous Step in Gremlin
 
 You can also create an anonymous step (or "lambda step") using the @step@ step. For example:
