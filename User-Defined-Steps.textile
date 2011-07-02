@@ -69,6 +69,21 @@ gremlin> g.v(1).co('created')
 ==>v[6]
 ```
 
+Finally, realize that the parameters passed to the step can be closures. Thus, it is possible to effect dynamic behavior.
+
+```text
+def x;
+Gremlin.defineStep('twoStep', [Pipe, Vertex], { final Object... params ->  _ {x = it}.out(params[0]).in(params[0]).filter(params[1]) });
+```
+
+```text
+gremlin> g.v(1).twoStep('created'){it != x}
+==>v[4]
+==>v[6]
+gremlin> g.v(1).twoStep('created'){it == x}
+==>v[1]
+```
+
 h2(#defineanony). Defining an Anonymous Step in Gremlin
 
 You can also create an anonymous step (or "lambda step") using the @step@ step. For example:
