@@ -9,7 +9,7 @@ h2(#definegremlin). Defining a Step in Gremlin
 Gremlin comes with a collection of built-in step definitions (see [[Gremlin Steps]]). It is possible for developers to create their own step definitions. Simply add a closure that represents the step to the respective classes. The method to use is:
 
 ```text
-Gremlin.defineStep(String stepName, List<Class> classes, Closure stepClosure);
+Gremlin.defineStep(String stepName, List<Class> classes, Closure stepClosure, Object... stepParameters);
 ```
 
 ```text
