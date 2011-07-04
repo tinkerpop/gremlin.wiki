@@ -10,7 +10,7 @@
 
 Gremlin works by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities provided by "Groovy":http://groovy.codehaus.org/. Groovy is used to compile Gremlin syntax down to raw Java "Pipes":http://pipes.tinkerpop.com.
 
-h2. Groovy Classes
+h2. Groovy Classes with Gremlin
 
 If you are using Groovy classes, its trivial to access Gremlin. In this way, your Java code and your Gremlin/Groovy code seamless interact through standard class mechanisms (i.e. method invocations). There is a Groovy class called @Gremlin.groovy@. To use Gremlin while in Groovy, simply invoke @Gremlin.load()@.
 
@@ -27,6 +27,8 @@ class SimpleExample {
   }
 }
 ```
+
+h2. Java Classes talking to Groovy Classes with Gremlin
 
 Here is a typical used pattern when mixing Gremlin/Groovy and Java classes. In this example, the Java class calls the methods of the Groovy class as if it were a Java class. This is one of the benefits of Groovy--it works seamlessly within a larger Java project while providing useful language features and, of course, Gremlin.
 
@@ -95,10 +97,9 @@ Finally, if you build with "Maven2":http://maven.apache.org/, here are some usef
 ```
 
 
-
 h2. Groovy Shell
 
-Gremlin shell (@gremlin.sh@) is basically the "Groovy shell|":http://groovy.codehaus.org/Groovy+Shell wrapped to have the Gremlin look and feel. For example, do @\h@ at the @gremlin>@ prompt. Its recommended that you use @gremlin.sh@ for terminal work. However, this subsection is provided for those that use Groovy shell exclusively.
+Gremlin shell (@gremlin.sh@) is basically the "Groovy shell":http://groovy.codehaus.org/Groovy+Shell wrapped to have the Gremlin look and feel and some other small tweaks. For example, do @\h@ at the @gremlin>@ prompt. Its recommended that you use @gremlin.sh@ for terminal work. However, this subsection is provided for those that use Groovy shell exclusively.
 
 ```text
 marko:~$ groovysh 
