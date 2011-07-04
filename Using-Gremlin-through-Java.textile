@@ -8,8 +8,6 @@
 </dependency>
 ```
 
-==<hr/>==
-
 h2. Compiling Gremlin from Java to Create Pipes
 
 Gremlin makes use of "Groovy":http://groovy.codehaus.org/ as its host language. As such, @Gremlin.groovy@ compiles down to a @Groovy.class@. It is possible to use Gremlin in a Java application. The primary way to interact with @Gremlin.groovy@ is through the @Gremlin.compile(String gremlin)@ method. This method creates a @Pipe@ (see "Pipes":http://pipes.tinkerpop.com) that can be iterated. An example is provided below.
@@ -24,8 +22,6 @@ for(String name : pipe) {
 ```
 
 The best way to integrate Gremlin into a larger Java project is via Groovy. See [[Using Gremlin through Groovy]] for more information and some examples on how to intercommunicate Gremlin, Groovy, and Java.
-
-==<hr/>==
 
 h2. Using JSR 223 GremlinScriptEngine
 
@@ -50,6 +46,8 @@ ScriptEngineManager manager = new ScriptEngineManager();
 ScriptEngine engine = manager.getEngineByName("gremlin");
 // or, instead of above, simply do:
 //       ScriptEngine engine = new GremlinScriptEngineFactory().getScriptEngine();
+// or
+//       ScriptEngine engine = new GremlinScriptEngine();
 Graph graph = TinkerGraphFactory.createTinkerGraph();
 List results = new ArrayList();
 engine.getBindings(ScriptContext.ENGINE_SCOPE).put("g", graph);
@@ -58,7 +56,7 @@ engine.getBindings(ScriptContext.ENGINE_SCOPE).put("name", "josh");
 engine.getBindings(ScriptContext.ENGINE_SCOPE).put("results", results);
 
 ...
-engine.eval("v.outE.inV{it.name.equals(name)} >> results");
+engine.eval("v.out('knows'){it.name.equals(name)} >> results");
 String script = "i = 0\n" +
                 "for(x in 1..10)\n" +
                 "  i++";
