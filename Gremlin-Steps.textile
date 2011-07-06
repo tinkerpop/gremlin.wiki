@@ -82,7 +82,7 @@ h3. Notes
   * If you come up a with a generally useful step/pipe and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
 
 h3. Examples
-  * As the filter [] is not filtering, you have to combine it with another step. So to create a simple filter you have could write 
+  * As the filter @[]@ is not filtering, you have to combine it with another step. So to create a simple filter you have could write 
 ```java
 g.V().outE()[[label:"parent"]]
 ```
