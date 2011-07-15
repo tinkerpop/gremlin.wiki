@@ -42,7 +42,7 @@ h2. The Transform-Based Steps
 | @loop(string){closure}@ | no | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
 | @paths(closures...?)@ | no | the path through the pipeline up to this point, where closures are post-processing for each object in the path | @PathPipe()@ or @PathClosurePipe(closures...?)@ |
 | @cap@ | yes | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
-| @ifelse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfPipe(ifClosure,thenClosure,elseClosure?)@ |
+| @ifThenElse{ifClosure}{thenClosure}{elseClosure?}@ | no | if/then/else branch | @IfThenElsePipe(ifClosure,thenClosure,elseClosure?)@ |
 | @copySplit(pipes...)@ | no | copies incoming object to internal pipes | @CopySplitPipe(pipes...)@ |
 | @fairMerge(pipes...)@ | yes | round-robin merges internal pipe objects | @FairMergePipe(pipes...)@ |
 | @exhaustMerge(pipes..)@ | yes | exhaustively merges internal pipe objects | @ExhaustMergePipe(pipes...)@ |
