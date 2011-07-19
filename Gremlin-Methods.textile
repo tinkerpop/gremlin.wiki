@@ -9,7 +9,7 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 |_. method/operator |_. equivalence |_. description |
 | @Graph.v(Object)@ | @Graph.getVertex(Object)@ | get a vertex by its id |
 | @Graph.e(Object)@ | @Graph.getEdge(Object)@ | get an edge by its id |
-| @Graph.idx(String)@ | @Graph.getIndex(String, Class, Type)@ | get an index by its name |
+| @Graph.idx(String)@ | @Graph.getIndex(String, Class)@ | get an index by its name |
 | @Graph.addVertex()@ | @Graph.addVertex(null)@ | add a vertex |
 | @Graph.addVertex(Object, Map)@ | no simple representation | add a vertex with property map |
 | @Graph.addVertex(Map)@ | no simple representation | add a vertex with property map |
