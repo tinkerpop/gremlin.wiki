@@ -1,4 +1,5 @@
-#Using the Gremlin REPL
+#Using Gremlin from the Command Line
+##Using the Gremlin REPL
 The Gremlin [REPL](http://en.wikipedia.org/wiki/Read-eval-print_loop) (i.e. terminal) is handy for browsing a graph and scripting. To load the REPL, simply do:
 
 ```text
@@ -26,7 +27,7 @@ alias gremlin="gremlin.sh"
 gremlin>
 ```
 
-Evaluating Gremlin Scripts
+##Evaluating Gremlin Scripts
 Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file. The current convention is that Gremlin script files have an extension grm. Below is an example script called example.grm.
 
 ```text
