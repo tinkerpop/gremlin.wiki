@@ -1,4 +1,5 @@
 h2. Using the Gremlin REPL
+
 The Gremlin [REPL](http://en.wikipedia.org/wiki/Read-eval-print_loop) (i.e. terminal) is handy for browsing a graph and scripting. To load the REPL, simply do:
 
 ```text
@@ -27,6 +28,7 @@ gremlin>
 ```
 
 h2. Evaluating Gremlin Scripts
+
 Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file. The current convention is that Gremlin script files have an extension @grm@. Below is an example script called @example.grm@.
 
 ```text
