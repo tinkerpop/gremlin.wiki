@@ -11,7 +11,7 @@ marko$ ./gremlin.sh
 gremlin> 
 ```
 
-Its always handy to add the following to the .bash_profile.
+Its always handy to add the following to the @.bash_profile@.
 
 ```java
 export PATH="/Users/marko/software/gremlin/target/gremlin-1.0-standalone/bin":$PATH
@@ -28,7 +28,7 @@ gremlin>
 ```
 
 ##Evaluating Gremlin Scripts
-Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file. The current convention is that Gremlin script files have an extension grm. Below is an example script called example.grm.
+Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file. The current convention is that Gremlin script files have an extension @grm@. Below is an example script called @example.grm@.
 
 ```text
 for(i in 1..3)
