@@ -1,5 +1,5 @@
 Using the Gremlin REPL
-The Gremlin REPL (i.e. terminal) is handy for browsing a graph and scripting. To load the REPL, simply do:
+The Gremlin [REPL](http://en.wikipedia.org/wiki/Read-eval-print_loop) (i.e. terminal) is handy for browsing a graph and scripting. To load the REPL, simply do:
 
 ```text
 marko$ ./gremlin.sh 
