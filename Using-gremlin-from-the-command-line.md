@@ -1,1 +1,1 @@
-sorry, I delete your page by wrong click
+sorry, I delete your page by wrong click. how to recover it?
