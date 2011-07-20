@@ -3,6 +3,7 @@ This example finds edges with same outV/inV/label/properties.
 
 Here is an example to create a duplicated edge:
 
+```
 gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> g.v(1).outE('created')
@@ -14,6 +15,7 @@ gremlin> g.v(1).outE('created')
 ==>e[9][1-created->3]
 gremlin> ElementHelper.haveEqualProperties(g.e(9), g.e(0))
 ==>true
+```
 
 note: another way to copy properties between edges is ElementHelper.copyProperties(g.e(9), g.e(0)) 
 
@@ -22,8 +24,10 @@ A: check outV/inV/label/properties
 
 Assuming e is the edge to check:
 
+```
 gremlin> e = g.e(9)
 ==>e[9][1-created->3]
+```
 
 Here is the magicheck:
 
