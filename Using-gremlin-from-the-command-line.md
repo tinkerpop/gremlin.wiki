@@ -1,4 +1,4 @@
-Using the Gremlin REPL
+#Using the Gremlin REPL
 The Gremlin [REPL](http://en.wikipedia.org/wiki/Read-eval-print_loop) (i.e. terminal) is handy for browsing a graph and scripting. To load the REPL, simply do:
 
 ```text
