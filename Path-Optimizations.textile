@@ -16,7 +16,7 @@ System.currentTimeMillis() - t
 ```
 
 
-h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutVertexPipe
+h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutEdgesPipe vs. OutPipe
 
 ```text
 ~20000ms: g.V.outE{it['label']=='followed_by'}.inV.outE{it['label']=='followed_by'}.inV.outE{it['label']=='followed_by'}.inV >>-1
