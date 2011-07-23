@@ -10,6 +10,31 @@ All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2
 
 h2. Gremlin 1.X
 
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-new-sheriff-in-town.png!
+
+h3. Version 1.2 (New Sheriff in Town -- NOT OFFICIALLY YET RELEASED)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop</groupId>
+  <artifactId>gremlin</artifactId>
+  <version>1.2-SNAPSHOT</version>
+</dependency>
+```
+
+* Added respective pipe support for @Vertex.getOutEdges(String...)@ and @Vertex.getInEdges(String...)@
+* Added path closures to @paths@ to allow for post-processing a returned path
+* Added map entry closures to @groupCount@ to allow for pre-processing an entry's key/value pairs
+* Added @Gremlin.version()@ to get version information
+* Added @Gremlin.defineStep()@ to make it simple for developers to add new steps
+* Added support for @Graph.loadGraphML(URL)@
+* Renamed @ifelse@ to @ifThenElse@ and provided 'scatter' functionality if branch yields an iterator/iterable
+* Implemented @Pipe.reset()@ method for all Gremlin-specific pipes
+* Fixed the @aggregate@/@loop@ problem
+
+==<hr/>==
+
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-clownin-around.png!
 
 h3. Version 1.1 (Clownin' Around -- June 15, 2011)
