@@ -27,22 +27,30 @@ h2. ClosureFilterPipe vs. PropertyFilterPipe
 ~4000ms: g.V.out('followed_by').out('followed_by').out('followed_by') >>-1
 ```
 
-The segment @outE[label:'followed_by']@ is two pipes: @VertexEdgePipe@ and @LabelFilterPipe@. The segment, @outE{it.label=='followed_by'}@ is two pipes: @VertexEdgePipe@ and @ClosureFilterPipe@. Every time an object enters a @ClosureFilterPipe@, the closure is evaluated (which is not represented in native Java, but instead, Groovy). The truth-value returned by the closure @{it.label=='followed_by'}@ determines whether @it@ is passed to the next step or not.
+The segment @outE[label:'followed_by']@ is two pipes: @VertexEdgePipe@ and @LabelFilterPipe@. The segment, @outE{it.label=='followed_by'}@ is two pipes: @VertexEdgePipe@ and @ClosureFilterPipe@. Every time an object enters a @ClosureFilterPipe@, the closure is evaluated (which is not represented in native Java, but instead, Groovy). The truth-value returned by the closure @{it.label=='followed_by'}@ determines whether @it@ is passed to the next step or not. The final section goes "vertex-to-vertex" and uses @followed_by@ as the edge label to traverse. Its the most efficient as 1.) no closure is used and 2.) it jumps from vertex-to-vertex instead of vertex-to-edge-to-vertex.
 
-h2. ClosureFilterPipe vs. And/OrFilterPipe
+h2. Using Loops
+
+```text
+~1500ms: g.v(89).out.loop(1){it.loops < 5} >> -1
+~750ms: g.v(89).out.out.out.out >> -1
+g.v(89).out.out.out.out >> -1
+````
+
+The @loop@ step takes a closure that determine whether to loop an object or not. "Unrolling" the loop is more efficient than using @loop@. In many situations, knowing how many times to loop is not known and as such, @loop@ is required.
+
+h2. ClosureFilterPipe Models
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' & it.weight>0.0}.inV.outE{it.label=='followed_by' & it.weight>0.0}.inV >>-1
 ~1200ms: g.V.outE{it['label']=='followed_by' & it['weight']>0.0}.inV.outE{it['label']=='followed_by' & it['weight']>0.0}.inV >>-1
 ~600ms: g.V.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV >>-1
-~350ms: g.V.outE.andFilter(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.andFilter(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
 ```text
 ~30000ms: g.V.outE{it.label=='followed_by' | it.weight>0.0}.inV.outE{it.label=='followed_by' | it.weight>0.0}.inV >>-1
 ~1000ms: g.V.outE{it['label']=='followed_by' | it['weight']>0.0}.inV.outE{it['label']=='followed_by' | it['weight']>0.0}.inV >>-1
 ~500ms: g.V.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV.outE{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV >>-1
-~300ms: g.V.outE.orFilter(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV.outE.orFilter(_()[[label:'followed_by']], _()[[label:[T.gt,0.0]]]).inV >>-1
 ```
 
 The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model (the last and fastest expression). Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster because a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
@@ -62,7 +70,7 @@ Pipe.metaClass.propertyMissing = {final String name ->
 }
 ```
 
-However, the drawback of Gremlin's terse syntax is that it takes Groovy longer to compile the Gremlin statement as it requires heavy reflection (e.g. the @isMissingMethod()@ method in the snippet above walks the class hiearchy looking for meta-methods.). Below are some timings of identical Gremlin statements. The first uses the standard, terse property notation. The latter, uses the Java/Groovy method notation. The times presented are the times required to construct the pipeline, not to evaluate it. The evaluation of both styles is identical.
+However, the drawback of Gremlin's terse syntax is that it takes Groovy longer to compile the Gremlin statement as it requires heavy reflection. Below are some timings of identical Gremlin statements. The first uses the standard, terse property notation. The latter, uses the Java/Groovy method notation. The times presented are the times required to construct the pipeline, not to evaluate it. The evaluation of both styles is identical.
 
 ```text
 ~0.4ms: g.V.outE.inV
