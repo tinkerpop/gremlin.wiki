@@ -35,7 +35,7 @@ h2. Using Loops
 ~1500ms: g.v(89).out.loop(1){it.loops < 5} >> -1
 ~750ms: g.v(89).out.out.out.out >> -1
 g.v(89).out.out.out.out >> -1
-````
+```
 
 The @loop@ step takes a closure that determine whether to loop an object or not. "Unrolling" the loop is more efficient than using @loop@. In many situations, knowing how many times to loop is not known and as such, @loop@ is required.
 
