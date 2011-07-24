@@ -72,6 +72,6 @@ gremlin> println g.v(89).outE.inV.paths
 [OutEdgesPipe, InVertexPipe, PathPipe]
 ==>null
 gremlin> println g.v(89).outE.inV.loop(2){it.loops < 3}.paths
-[LoopPipe<[OutEdgesPipe, InVertexPipe]>, PathPipe]
+[LoopPipe[[OutEdgesPipe, InVertexPipe]], PathPipe]
 ==>null
 ```
