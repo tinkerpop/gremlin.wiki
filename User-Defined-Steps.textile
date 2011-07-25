@@ -13,7 +13,7 @@ Gremlin.defineStep(String stepName, List<Class> classes, Closure stepClosure);
 ```
 
 ```text
-Gremlin.defineStep('codeveloper',[Vertex,Pipe], {_{x = it}.out('created').in('created'){!x.equals(it)}})
+Gremlin.defineStep('codeveloper',[Vertex,Pipe], {_().sideEffect{x = it}.out('created').in('created'){!x.equals(it)}})
 ```
 
 In the code above, the final argument is a closure to create the desired composite step. The step closure says:
@@ -46,7 +46,7 @@ gremlin> g.v(1).codeveloper.name
 What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
 ```text
-_{x = it}.out('created').in('created'){x != it}
+_().sideEffect{x = it}.out('created').in('created'){x != it}
 ```
 
 you can work at the more semantically natural level of
@@ -58,7 +58,7 @@ codeveloper
 It is also possible to pass in parameters to a step definition. For example, lets generalize @codeveloper@ to simply be @co@.
 
 ```text
-Gremlin.defineStep('co',[Vertex,Pipe], {String label -> _{x = it}.out(label).in(label){!x.equals(it)}})
+Gremlin.defineStep('co',[Vertex,Pipe], {String label -> _().sideEffect{x = it}.out(label).in(label){!x.equals(it)}})
 ```
 
 In the above step definition, upon evaluating the step, the step expects a @String@ parameter to be passed into it. Thus, in order to properly evaluate the @co@ step do the following:
@@ -73,7 +73,7 @@ Finally, realize that the parameters passed to the step can be closures. Thus, i
 
 ```text
 def x;
-Gremlin.defineStep('twoStep', [Pipe, Vertex], { final Object... params ->  _ {x = it}.out(params[0]).in(params[0]).filter(params[1]) });
+Gremlin.defineStep('twoStep', [Pipe, Vertex], { final Object... params ->  _().sideEffect{x = it}.out(params[0]).in(params[0]).filter(params[1]) });
 ```
 
 ```text
