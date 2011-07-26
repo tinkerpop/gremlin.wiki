@@ -36,7 +36,6 @@ m.sort{a,b -> a.value <=> b.value}
     **** [[Gremlin Steps]] (*Cheat Sheet*)
     **** [[Gremlin Methods]] (*Cheat Sheet*)
   ** [[Updating a Graph]]
-  ** [[Using Native Groovy Iterator Methods]]
 * Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** Traversal Patterns
