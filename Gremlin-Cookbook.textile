@@ -14,3 +14,7 @@ h2. Path Expressions
 
 [[Counting Objects]]
 [[Emitting Collections]]
+
+h2. Groovy Tricks
+
+[[Using Native Groovy Iterator Methods]]
