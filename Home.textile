@@ -19,6 +19,7 @@ m.sort{a,b -> a.value <=> b.value}
 ```
 
 "Gremlin Tutorial 1":http://www.youtube.com/watch?v=5wpTtEBK4-E (*Screencast of Gremlin 0.7*)
+"Gremlin Tutorial 2":http://windycitydb.org/videos2011/#1 (*Presentation of Gremlin 1.1*)
 
 ==<hr/>==
 * [[The Benefits of Gremlin]]
