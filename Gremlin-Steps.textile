@@ -74,6 +74,8 @@ h2. The SideEffect-Based Steps
 | @aggregate(collection?,closure?)@ | no | emits input, but adds input to a collection, where provided closure processes input prior to collection insertion | @AggregatorPipe(collection?,closure?)@ |
 | @table(table,strings...?,closures...?)@ | no | emits input, but stores row of @as@ values (constrained by column names if provided) | @TablePipe(table, strings...?, closures...?)@ |
 | @as(string)@ | no | emits input, but names the previous step | @AsPipe(string, Pipe())@ |
+| @optional(integer)@ | no | go back to the results from n-steps ago | @OptionalPipe(Pipe())@ |
+| @optional(string)@ | no | go back to the results as the named step | @OptionalPipe(Pipe())@ |
 
 h3. Notes
 
