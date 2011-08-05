@@ -23,7 +23,7 @@ h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutEdgesPipe vs. OutPipe
 ~5500ms: g.V.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV.outE{it.label=='followed_by'}.inV >>-1
 ~5000ms: g.V.outE{it.getLabel()=='followed_by'}.inV.outE{it.getLabel()=='followed_by'}.inV.outE{it.getLabel()=='followed_by'}.inV >>-1
 ~3500ms: g.V.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV >>-1
-~3500ms: g.V.outE('followed_by').inV.outE('followed_by').inV.outE('followed_by').inV >>-1
+~3250ms: g.V.outE('followed_by').inV.outE('followed_by').inV.outE('followed_by').inV >>-1
 ~3000ms: g.V.out('followed_by').out('followed_by').out('followed_by') >>-1
 ```
 
