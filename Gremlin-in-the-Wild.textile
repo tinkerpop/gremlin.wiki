@@ -9,3 +9,5 @@ This section provides an overview of the groups using Gremlin. If you use Gremli
 * "Bulbflow":http://bulbflow.com: Bulbs is a Python persistence framework for graph databases that connects to Rexster, and it enables you to run Gremlin queries against any Blueprints-enabled database.  Bulbflow is a Python toolkit for building Web applications that is based on Bulbs and "Flask":http://flask.pocoo.org/. 
 
 * "AgentSpring":https://github.com/alfredas/AgentSpring/wiki: AgentSpring is an agent-based modeling and simulation framework that uses a graph to represent the simulated environment. It uses Gremlin to query the simulated world and mine it for patterns. 
+
+* "Social Networks in Archival Context (SNAC)":http://socialarchive.iath.virginia.edu/: SNAC is an NEH funded research project this is trying to "unlock" the historical social network relationships that exist in descriptions of archival collections.  Gremlin and rexster are used to power interactive graph visualizations.
