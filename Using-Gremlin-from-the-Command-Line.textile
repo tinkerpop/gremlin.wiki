@@ -14,8 +14,7 @@ gremlin>
 Its always handy to add the following to the @.bash_profile@.
 
 ```java
-export PATH="/Users/marko/software/gremlin/target/gremlin-1.2-standalone/bin":$PATH
-alias gremlin="gremlin.sh"
+alias gremlin="/Users/marko/software/gremlin/gremlin.sh"
 ```
 
 ```text
