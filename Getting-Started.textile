@@ -76,12 +76,24 @@ gremlin> v.values()
 ==>marko
 gremlin> v.name + ' is ' + v.age + ' years old.'
 ==>marko is 29 years old.
+gremlin> // lets do a traversal from the '1' marko vertex to the adjacent outgoing vertices.
+gremlin> v.out
+==>v[2]
+==>v[3]
+==>v[4]
+gremlin> v.out('knows')
+==>v[2]
+==>v[4]
 gremlin> // lets do a traversal from the '1' marko vertex to its outgoing edges.
+gremlin> // in the property graph world, edges are first class citizens that can be traversed to.
 gremlin> v.outE
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[8][1-knows->4]
-gremlin> // what are the weight values on those edges
+gremlin> v.outE('knows')
+==>e[7][1-knows->2]
+==>e[8][1-knows->4]
+gremlin> // what are the weight values on all outgoing edges
 gremlin> v.outE.weight
 ==>0.5
 ==>0.4
@@ -113,7 +125,7 @@ gremlin> v.outE{it.weight < 1.0}.inV.in('knows').name
 ==>marko
 gremlin> // toString() the pipeline to see what its composed of
 gremlin> println v.outE{it.weight < 1.0}.inV.in('knows').name
-[OutEdgesPipe, ClosureFilterPipe, InVertexPipe, InPipe(knows), PropertyPipe(name)]
+[OutEdgesPipe, FilterClosurePipe, InVertexPipe, InPipe(knows), PropertyPipe(name)]
 ==>null
 ```
 
