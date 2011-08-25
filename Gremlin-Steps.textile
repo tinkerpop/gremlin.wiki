@@ -13,13 +13,13 @@ There is a structure to steps. This structure is articulated in the itemization 
 
 h2. The Step
 
-|_. step |_. filter? |_. description |_. pipe |
-| @step{closure}@ | no | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
+|_. step |_. description |_. pipe |
+| @step{closure}@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
 
 h2. The Transform-Based Steps
 
 |_. step |_. description |_. pipe |
-| @transform{closure}@ | no | emit the result of the closure | @TransformClosurePipe(closure)@ |
+| @transform{closure}@ | emit the result of the closure | @TransformClosurePipe(closure)@ |
 | @_@ | emit the incoming object unchanged | @IdentityPipe()@ |
 | @V@ | the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
 | @E@ | the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
