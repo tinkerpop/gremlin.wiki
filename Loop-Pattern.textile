@@ -71,9 +71,9 @@ Finally, use @GremlinPipeline.toString()@ to see how @loop@ wraps a section of t
 
 ```text
 gremlin> println g.v(89).outE.inV.paths  
-[OutEdgesPipe, InVertexPipe, PathPipe]
+[StartPipe, OutEdgesPipe, InVertexPipe, PathPipe]
 ==>null
 gremlin> println g.v(89).outE.inV.loop(2){it.loops < 3}.paths
-[LoopPipe[[OutEdgesPipe, InVertexPipe]], PathPipe]
+[StartPipe, LoopPipe([OutEdgesPipe, InVertexPipe]), PathPipe]
 ==>null
 ```
