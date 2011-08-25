@@ -23,7 +23,7 @@ gremlin> software._().in('created').name.groupCount.cap>>1
 ==>josh=2
 ```
 
-Josh received the most traversals through him. The @groupCount@ step maintains an internal @Map<Object,Long>@. The @cap@ step is used to "cap" @groupCount@ and have it emit its internal map, not the elements that flow through it. The following example better explains "capping" by demonstrating what happens when its not used.
+Josh received the most traversals through him. The @groupCount@ step maintains an internal @Map<Object,Number>@. The @cap@ step is used to "cap" @groupCount@ and have it emit its internal map, not the elements that flow through it. The following example better explains "capping" by demonstrating what happens when its not used.
 
 ```text
 gremlin> m = [:]
@@ -70,7 +70,7 @@ gremlin> m
 ==>BIRD SONG=403
 ...
 gremlin> println g.v(12).out.groupCount(m){it.name}.loop(2){c++ < 1000}.filter{false}
-[LoopPipe[[OutPipe, GroupCountClosurePipe]], ClosureFilterPipe]
+[StartPipe, LoopPipe([OutPipe, GroupCountClosurePipe]), FilterClosurePipe]
 ==>null
 ```
 
