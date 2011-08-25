@@ -12,10 +12,11 @@ h2. Filtering
 
 The unique feature of property graph traversal is the ability to filter out particular paths through a graph. To do this, filter-based steps are used. The generic filter step is @filter@. However, there are numerous shorthands that are outlined below.
 
+* Generic: @filter{it.label=='knows' | it.weight > 0.5}@ will emit all edges with a label equal to 'knows' or weight greater than 0.5.
 * Numeric Array: @outE[10]@ will emit the 11th edge in the step.
 * Range Array: @outE[0..10]@ will emit the first 11 edges in the step.
 * Map Array: @outE[ [weight:1.0]]@ will emit all edges with a weight property equal to 1.0. 
-* Closure: @outE{it.label=='knows' | it.weight > 0.5}@ will emit all edges with a label equal to 'knows' or weight greater than 0.5.
+
 
 Please read about [[Path Optimizations]] to understand the efficiency of the different models.
 
