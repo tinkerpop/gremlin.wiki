@@ -78,16 +78,16 @@ gremlin> v.name
 The @name@ construct denotes the property key @name@ and returns the value of that key. The first component of the path is vertex 1. Thus, the @name@ of vertex 1 is "marko." Another, more complex example that uses vertex and edge properties is to determine the @name@ of the vertices that vertex 1 @knows@ and that are older than 30 years of age, is expressed as such.
 
 ```text
-gremlin> v.outE{it.label=='knows'}.inV{it.age > 30}.name
+gremlin> v.outE.filter{it.label=='knows'}.inV.filter{it.age > 30}.name
 ==>josh
 ```
 
-In this expression, the @{ }@ notation serves to filter results of previous step in the path (a closure filter). Thus, @v.outE@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagrammed graph, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30 (@T.gt@). Given the diagram, this only leaves vertex 4. In the final segment of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
+In this expression, the @filter{ }@ step serves to filter results of previous step in the path (a closure filter). Thus, @v.outE@ is filtered to only those edges that have a @label@ of "knows." With respect to the diagrammed graph, this leaves only two edges. Next, the incoming vertices at the head of these two edges are determined and then filtered to only those whose @age@ property is greater than 30 (@T.gt@). Given the diagram, this only leaves vertex 4. In the final segment of the path expression, the @name@ of vertex 4 is selected and what is returned is "josh."
 
 To conclude, let's do a more complicated graph traversal that uses backtracking and an in-line regular expression.
 
 ```text
-gremlin> v.out('knows'){it.age > 21}.name._{it.matches('jo.{2}|JO.{2}')}.back(3).age
+gremlin> v.out('knows').filter{it.age > 21}.name.filter{it.matches('jo.{2}|JO.{2}')}.back(3).age
 ==>32
 ```
 
@@ -96,6 +96,6 @@ With the root vertex being vertex 1, this path expression returns the age of tho
 This expression does the same thing without backtracking. Both are provided in order to demonstrate the many ways in which to express the same thing.
 
 ```text
-gremlin> v.outE{it.label=='knows'}.inV{it.age > 21 & it.name.matches('jo.{2}|JO.{2}')}.age  
+gremlin> v.outE.filter{it.label=='knows'}.inV.filter{it.age > 21 & it.name.matches('jo.{2}|JO.{2}')}.age  
 ==>32
 ```
