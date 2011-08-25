@@ -100,32 +100,32 @@ gremlin> v.outE.weight
 ==>1.0
 gremlin> // lets only traverse to the head vertices of those edges
 gremlin> // that have a weight that is less than 1.0
-gremlin> v.outE{it.weight < 1.0}.inV
+gremlin> v.outE.filter{it.weight < 1.0}.inV
 ==>v[2]
 ==>v[3]                           
 gremlin> // lets get the property maps of these vertices.
-gremlin> v.outE{it.weight < 1.0}.inV.collect{it.map()}
+gremlin> v.outE.filter{it.weight < 1.0}.inV.map
 ==>{name=vadas, age=27}
 ==>{name=lop, lang=java}
 gremlin> // lets do it another way using spread notation
-gremlin> v.outE{it.weight < 1.0}.inV*.map()
+gremlin> v.outE.filter{it.weight < 1.0}.inV*.map()
 ==>{name=vadas, age=27}
 ==>{name=lop, lang=java}
 gremlin> // lets get their incoming edge sets
-gremlin> v.outE{it.weight < 1.0}.inV.inE       
+gremlin> v.outE.filter{it.weight < 1.0}.inV.inE       
 ==>e[7][1-knows->2]
 ==>e[9][1-created->3]
 ==>e[11][4-created->3]
 ==>e[12][6-created->3]
-gremlin> v.outE{it.weight < 1.0}.inV.inE{it.label=='knows'}     
+gremlin> v.outE.filter{it.weight < 1.0}.inV.inE.filter{it.label=='knows'}     
 ==>e[7][1-knows->2]
-gremlin> v.outE{it.weight < 1.0}.inV.inE[[label:'knows']]
+gremlin> v.outE.filter{it.weight < 1.0}.inV.inE[[label:'knows']]
 ==>e[7][1-knows->2]
-gremlin> v.outE{it.weight < 1.0}.inV.in('knows').name
+gremlin> v.outE.filter{it.weight < 1.0}.inV.in('knows').name
 ==>marko
 gremlin> // toString() the pipeline to see what its composed of
-gremlin> println v.outE{it.weight < 1.0}.inV.in('knows').name
-[OutEdgesPipe, FilterClosurePipe, InVertexPipe, InPipe(knows), PropertyPipe(name)]
+gremlin> println v.outE.filter{it.weight < 1.0}.inV.in('knows').name
+[StartPipe, OutEdgesPipe, FilterClosurePipe, InVertexPipe, InPipe(knows), PropertyPipe(name)]
 ==>null
 ```
 
