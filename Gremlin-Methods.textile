@@ -17,6 +17,8 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Graph.addEdge(Vertex, Vertex, String, Map)@ | no simple representation | add an edge with property map |
 | @Graph.loadGraphML(String or File)@ | @GraphMLReader.inputGraph(graph, new FileInputStream(file))@ | load "GraphML":http://graphml.graphdrawing.org/ file into graph |
 | @Graph.saveGraphML(String or File)@ | @GraphMLWriter.outputGraph(graph, new FileInputStream(file))@ | save graph to a "GraphML":http://graphml.graphdrawing.org/ file |
+| @Graph.loadGraphJSON(String or File)@ | @GraphJSONReader.inputGraph(graph, new FileInputStream(file))@ | load GraphJSON file into graph |
+| @Graph.saveGraphML(String or File, boolean?)@ | @GraphJSONWriter.outputGraph(graph, new FileInputStream(file), boolean)@ | save graph to a GraphJSON file |
 | @Index[Map.Entry]@ | @Index.get(String, Object)@ | get an element by its key/value |
 | @Element.key@ | @Element.getProperty(key)@ | get the value of a property by key |
 | @Element.key = value@ | @Element.setProperty(key,value)@ | set the value of a property |
