@@ -21,8 +21,8 @@ h2. The Transform-Based Steps
 |_. step |_. description |_. pipe |
 | @transform{closure}@ | emit the result of the closure | @TransformClosurePipe(closure)@ |
 | @_@ | emit the incoming object unchanged | @IdentityPipe()@ |
-| @V@ | the vertex iterator of the graph | @GraphElementPipe(VERTEX)@ |
-| @E@ | the edge iterator of the graph | @GraphElementPipe(EDGE)@ |
+| @V@ | the vertex iterator of the graph | @VerticesPipe@ |
+| @E@ | the edge iterator of the graph | @EdgesPipe@ |
 | @id@ | the identifier of the element | @IdPipe()@ |
 | @label@ | the label of the edge | @LabelPipe()@ |
 | @out(labels...?)@ | out adjacent vertices to the vertex | @OutPipe(labels...?)@ |
@@ -63,15 +63,15 @@ h2. The Filter-Based Steps
 | @orFilter(pipes...)@ | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes...)@ |
 | @uniqueObject@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
 | @uniquePath@ | emit the object only if the current path has no repeated elements | @UniquePathFilterPipe()@ |
-| @except(collection)@ | allow everything to pass except what is in @collection@ | @CollectionFilterPipe(collection, EQUALS)@ |
-| @retain(collection)@ | allow everything to pass except what is not in @collection@ | @CollectionFilterPipe(collection, NOT_EQUAL@ |
+| @except(collection)@ | allow everything to pass except what is in @collection@ | @ExceptFilterPipe(collection)@ |
+| @retain(collection)@ | allow everything to pass except what is not in @collection@ | @RetainFilterPipe(collection)@ |
 
 h2. The SideEffect-Based Steps
 
 |_. step |_. description |_. pipe |
 | @sideEffect{closure}@ | emits the input, but calls a side effect closure on each input | @SideEffectClosurePipe(closure)@ |
 | @groupCount(map?){closures...?}@ | emits input, but updates a map for each input, where closures provides generic map update | @GroupCountClosurePipe(map?,closures...?)@ |
-| @aggregate(collection?,closure?)@ | emits input, but adds input to a collection, where provided closure processes input prior to collection insertion | @AggregatorPipe(collection?,closure?)@ |
+| @aggregate(collection?,closure?)@ | emits input, but adds input to a collection, where provided closure processes input prior to collection insertion | @AggregatePipe(collection?,closure?)@ |
 | @table(table,strings...?,closures...?)@ | emits input, but stores row of @as@ values (constrained by column names if provided) | @TablePipe(table, strings...?, closures...?)@ |
 | @as(string)@ | emits input, but names the previous step | @AsPipe(string, Pipe())@ |
 | @optional(integer)@ | go back to the results from n-steps ago | @OptionalPipe(Pipe())@ |
