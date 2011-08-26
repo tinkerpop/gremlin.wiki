@@ -8,6 +8,7 @@ This section provides a list of the people that have contributed in some way to 
 # "Peter Neubauer":http://www.linkedin.com/in/neubauer -- aided in the design and the evangelizing of Gremlin.
 # "Joshua Shinavier":http://fortytwo.net -- inspired early design choices.
 # "Ketrina Yim":http://csillustrated.berkeley.edu -- designed the Gremlin logo.
+# "Pierre De Wilde":http://www.linkedin.com/in/pierredewilde -- designs and tests new features.
 
 Please review Gremlin's "pom.xml":http://github.com/tinkerpop/gremlin/blob/master/pom.xml. Gremlin would not be possible without the work done by others to create these useful packages.
 
