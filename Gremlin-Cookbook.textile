@@ -14,6 +14,7 @@ h2. Path Expressions
 
 [[Counting Objects]]
 [[Emitting Collections]]
+[[Specifying a list of vertices]]
 
 h2. Graph Algorithms
 
