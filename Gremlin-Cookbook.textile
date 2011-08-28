@@ -8,7 +8,7 @@ This section of documentation has a collection of recipes from Gremlin users. Th
 h2. Basics
 
 [[My First Graph]]
-[[Understanding g.idx]]
+[[Understanding g.idx syntax]]
 [[Finding Duplicate Edges]]
 
 h2. Path Expressions
