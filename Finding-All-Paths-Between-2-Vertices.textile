@@ -6,13 +6,16 @@ Assuming:
 
 h2. To find all paths in a directed graph:
 
-bc. g.v(A).out.loop(1){it.loops<=N && !(it.object.id in [A,B])}[ [id:B] ].paths
+```groovy
+g.v(A).out.loop(1){it.loops<=N && !(it.object.id in [A,B])}[ [id:B] ].paths
+```
 
 h2. To find all paths in an undirected graph:
 
-bc. g.v(A).both.loop(1){it.loops<=N && !(it.object.id in [A,B])}[ [id:B] ].paths
-
+```groovy
+g.v(A).both.loop(1){it.loops<=N && !(it.object.id in [A,B])}[ [id:B] ].paths
+```
 
 If [ [id:B] ] is too cryptic, replace it with .filter{it.id==B}
 
-See examples at https://gist.github.com/1156323
+See examples at "https://gist.github.com/1156323":https://gist.github.com/1156323
