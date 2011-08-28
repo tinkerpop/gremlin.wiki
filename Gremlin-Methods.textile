@@ -7,8 +7,8 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 *Developer Note*: If you come up a with a generally useful method and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
 
 |_. method/operator |_. equivalence |_. description |
-| @Graph.v(Object...)@ | @Graph.getVertex(Object...)@ | get vertices by provided ids |
-| @Graph.e(Object...)@ | @Graph.getEdge(Object...)@ | get edges by provided ids |
+| @Graph.v(Object...)@ | no simple representation | get vertices by provided ids |
+| @Graph.e(Object...)@ | no simple representation | get edges by provided ids |
 | @Graph.idx(String)@ | @Graph.getIndex(String, Class)@ | get an index by its name |
 | @Graph.addVertex()@ | @Graph.addVertex(null)@ | add a vertex |
 | @Graph.addVertex(Object, Map)@ | no simple representation | add a vertex with property map |
