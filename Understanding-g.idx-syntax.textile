@@ -1,12 +1,11 @@
-g.idx(string) is a shortcut of g.getIndex(string, class) method 
-where string is the name of index:
-* 'vertices' or T.v for automatic vertices index
-* 'edges' or T.e for automatic edges index
-* any other name for manual index
+The method @g.idx(string)@ is a shortcut of @g.getIndex(string, class)@ method, where string is the name of index:
+* 'vertices' or @T.v@ for automatic vertices index
+* 'edges' or @T.e@ for automatic edges index
+* any other name for user defined (non-default) indices.
 
 and class is either:
-* Vertex.class
-* Edge.class
+* @Vertex.class@
+* @Edge.class@
 
 
 ```
@@ -16,7 +15,7 @@ gremlin> g.idx(T.e) == g.getIndex('edges', Edge.class)
 ==>true
 ```
 
-T is a shortcut to GremlinTokens.T (enum):
+@T@ is a shortcut to @GremlinTokens.T@:
 
 ```
 gremlin> T == GremlinTokens.T
@@ -33,7 +32,7 @@ gremlin> T.iterator()
 ```
 
 
-T.v is a shortcut to 'vertices' in the context of g.idx():
+@T.v@ is a shortcut to 'vertices' and is used in the context of @g.idx()@:
 
 ```
 gremlin> g.idx(T.v) == g.idx('vertices')
@@ -43,7 +42,7 @@ gremlin> T.v == 'vertices'
 ```
 
 
-T.e is a shortcut to 'edges' in the context of g.idx():
+@T.e@ is a shortcut to 'edges' and is used in the context of @g.idx()@:
 
 ```
 gremlin> g.idx(T.e) == g.idx('edges')
@@ -53,7 +52,7 @@ gremlin> T.e == 'edges'
 ```
 
 
-index[ [key:value] ] is nearly equivalent to index.get( key, value ):
+@index[ [key:value] ]@ is nearly equivalent to @index.get( key, value )@:
 
 ```
 gremlin> g.idx(T.v)[[name:'marko']]     
@@ -71,7 +70,7 @@ gremlin> g.idx(T.v).get('name', 'marko').class
 ==>class com.tinkerpop.blueprints.pgm.impls.WrappingCloseableSequence
 ```
 
-Therefore, you need to convert .get(key,value) sequence into pipe using _() :
+Therefore, you need to convert @index.get(key,value)@ sequence into pipe using @_()@:
 
 ```
 gremlin> g.idx(T.v).get('name', 'marko').out
