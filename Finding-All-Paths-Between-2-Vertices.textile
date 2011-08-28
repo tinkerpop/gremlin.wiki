@@ -1,8 +1,8 @@
 Assuming:
 
-* A : id of the starting vertex
-* B : id of the ending vertex
-* N : maximum number of loops
+* @A@ : id of the starting vertex
+* @B@ : id of the ending vertex
+* @N@ : maximum number of loops
 
 h2. To find all paths in a directed graph:
 
