@@ -38,4 +38,4 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Pipe.mean()@ | no simple representation | the average of the objects in the pipe |
 | @Map[IntRange]@ | no simple representation | create a map of the entry range of the provided map |
 
-*Note*: All @Pipe@ methods/operators also work for @Iterator@ and @Iterable@.
+*Note*: Most all of the @Pipe@ methods/operators also work for @Iterator@ and @Iterable@.
