@@ -61,6 +61,7 @@ h2. The Filter-Based Steps
 | @back(string)@ | go back to the results as the named step | @BackFilterPipe(Pipe())@ |
 | @andFilter(pipes...)@ | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes...)@ |
 | @orFilter(pipes...)@ | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes...)@ |
+| @random(double)@ | emit the incoming object if biased coin toss is heads | @RandomFilterPipe(double)@ |
 | @uniqueObject@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
 | @uniquePath@ | emit the object only if the current path has no repeated elements | @UniquePathFilterPipe()@ |
 | @except(collection)@ | allow everything to pass except what is in @collection@ | @ExceptFilterPipe(collection)@ |
