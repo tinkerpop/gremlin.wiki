@@ -31,6 +31,9 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Pipe>>Integer@ | no simple representation | get the next @n@ objects in pipe and return as a list |
 | @Pipe>>-1@ | @PipeHelper.iterate(Pipe)@ | @next()@ all the objects out of the pipe |
 | @Pipe>>Collection@ | @PipeHelper.fillCollection(Pipe,Collection)@ | add all the pipe objects to the collection |
+| @Pipe.next(int)@ | no simple representation | get the next int objects in the pipe as a list |
+| @Pipe.iterate()@ | no simple representation | @next()@ all the objects out of the pipe |
+| @Pipe.toList()@ | no simple representation | return a list of all the objects in the pipe |
 | @Pipe.count()@ | @PipeHelper.counter(Pipe)@ | count objects in the pipe |
 | @Pipe.mean()@ | no simple representation | the average of the objects in the pipe |
 | @Map[IntRange]@ | no simple representation | create a map of the entry range of the provided map |
