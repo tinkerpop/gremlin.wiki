@@ -4,6 +4,7 @@ This section of documentation has a collection of recipes from Gremlin users. Th
 
 * Use Textile markup for all pages so its consistent with the rest of the Gremlin documentation.
 * Maintain your recipes as Gremlin goes through version updates.
+* Use the page naming convention of 'This is a Page in the Gremlin Wiki'
 
 h2. Basics
 
