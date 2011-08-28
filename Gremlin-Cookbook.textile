@@ -20,7 +20,7 @@ h2. Path Expressions
 
 h2. Graph Algorithms
 
-[[Finding all paths between 2 vertices]]
+[[Finding All Paths Between 2 Vertices]]
 
 h2. Groovy Tricks
 
