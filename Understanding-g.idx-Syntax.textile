@@ -1,9 +1,9 @@
-The method @g.idx(string)@ is a shortcut of @g.getIndex(string, class)@ method, where string is the name of index:
+The method @g.idx(string)@ is a shortcut of @g.getIndex(string, class)@ method, where @string@ is the name of index:
 * 'vertices' or @T.v@ for automatic vertices index
 * 'edges' or @T.e@ for automatic edges index
 * any other name for user defined (non-default) indices.
 
-and class is either:
+and @class@ is either:
 * @Vertex.class@
 * @Edge.class@
 
