@@ -4,7 +4,10 @@ Many of the examples in the Gremlin documentations are with respect to querying/
 
 h2. The Standard Blueprints API
 
-The Blueprints API provides methods to manipulate vertices, edges, properties, etc. The Blueprints API is strict to the Java convention. Given the scripting nature of Gremlin, many shorthand methods are provided. Such methods can be found in [[Gremlin Methods]]. Below is a grab bag of update operations in Gremlin.
+The Blueprints API provides methods to manipulate vertices, edges, properties, etc. The Blueprints API is strict to the Java convention. Given the scripting nature of Gremlin, many shorthand methods are provided. Such methods can be found in [[Gremlin Methods]]. 
+To set double or float values you have to explicitly specify the datatypes as the .dot notation won't work.
+
+Below is a grab bag of update operations in Gremlin.
 
 ```text
 gremlin> g = new TinkerGraph()
@@ -15,9 +18,15 @@ gremlin> v.name = 'marko'
 ==>marko
 gremlin> v.age = 31           
 ==>31
+gremlin> v.height = 186.5d
+==>186.5
+gremlin> v.weight = 72.4f
+==>72.4
 gremlin> v.map()              
 ==>name=marko
 ==>age=31
+==>height=186.5
+==>weight=72.4
 gremlin> u = g.addVertex([name:'pierre',location:'belgium'])
 ==>v[1]
 gremlin> u.map()
