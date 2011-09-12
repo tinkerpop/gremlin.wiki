@@ -25,6 +25,9 @@ Gremlin provides field support for grabbing property values of elements (e.g. ve
 ~5ms: g.E.sideEffect{it.getProperty('weight')}>>-1
 ```
 
+Note that this @Element.key@ is not the same as @Pipe.key@. For instance, @g.E.weight@ is fast as its applied to a Pipe, not to a specific element.
+
+
 h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutEdgesPipe vs. OutPipe
 
 ```text
