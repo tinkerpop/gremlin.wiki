@@ -53,18 +53,12 @@ The @loop@ step takes a closure that determine whether to loop an object or not.
 h2. FilterClosurePipe Models
 
 ```text
-~3000ms: g.V.outE.filter{it.label=='followed_by' & it.weight>0.0}.inV.outE.filter{it.label=='followed_by' & it.weight>0.0}.inV >>-1
-~800ms: g.V.outE.filter{it['label']=='followed_by' & it['weight']>0.0}.inV.outE.filter{it['label']=='followed_by' & it['weight']>0.0}.inV >>-1
-~250ms: g.V.outE.filter{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV.outE.filter{it.label=='followed_by' & it.getProperty('weight')>0.0}.inV >>-1
+~2600ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV >>-1
+~700ms: g.V.outE.filter{it['weight']>0.0}.inV.outE.filter{it['weight']>0.0}.inV >>-1
+~250ms: g.V.outE.filter{it.getProperty('weight')>0.0}.inV.outE.filter{it.getProperty('weight')>0.0}.inV >>-1
 ```
 
-```text
-~3000ms: g.V.outE.filter{it.label=='followed_by' | it.weight>0.0}.inV.outE.filter{it.label=='followed_by' | it.weight>0.0}.inV >>-1
-~800ms: g.V.outE.filter{it['label']=='followed_by' | it['weight']>0.0}.inV.outE.filter{it['label']=='followed_by' | it['weight']>0.0}.inV >>-1
-~250ms: g.V.outE.filter{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV.outE.filter{it.label=='followed_by' | it.getProperty('weight')>0.0}.inV >>-1
-```
-
-The closure approach in the first expression is two orders of magnitude slower than using the respective pure Pipes model (the last and fastest expression). Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster because a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
+The closure approach in the first expression is two orders of magnitude slower than using the respective native Blueprints API model. Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster as a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
 
 Theses example articulates the point of the trade-off between readability and speed.
 
