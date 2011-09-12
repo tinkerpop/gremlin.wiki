@@ -103,4 +103,13 @@ gremlin> t.getRow(1).getColumn('y')
 ==>lop
 gremlin> t.getRow(1).getColumn(1)  
 ==>lop
+gremlin> t.sort{it[1]}
+==>[x:josh, y:lop]
+==>[x:josh, y:ripple]
+gremlin> t.sort{it[1].length()}
+==>[x:josh, y:lop]
+==>[x:josh, y:ripple]
+gremlin> t.sort{it.getColumn('y')}
+==>[x:josh, y:lop]
+==>[x:josh, y:ripple]
 ```
