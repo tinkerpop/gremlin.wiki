@@ -1,6 +1,6 @@
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-running.png|width=125px|align=left|float]]
 
-There are numerous ways to denote the same path expression. The trade off is between readability and speed. To maximize readability, "Groovy closures":http://groovy.codehaus.org/Closures are usually the way to go. To maximize speed, the general rule is to avoid closures if possible. While using Groovy closures may make a path expression easier to read, unfortunately, its slower than the corresponding @Pipe@. However, when no corresponding @Pipe@ exists, then a closure is the appropriate solution. This section demonstrates the various ways to express the same path and provides some timing statistics on the graph described in [[Defining a More Complex Property Graph]].
+There are numerous ways to denote the same path expression. The trade off is between readability and speed. To maximize readability, "Groovy closures (~ anonymous functions)":http://groovy.codehaus.org/Closures are usually the way to go. To maximize speed, the general rule is to avoid closures if possible. While using Groovy closures may make a path expression easier to read, unfortunately, its slower than the corresponding @Pipe@. However, when no corresponding @Pipe@ exists, then a closure is the appropriate solution. This section demonstrates the various ways to express the same path and provides some timing statistics on the graph described in [[Defining a More Complex Property Graph]].
 
 ```java
 g = new TinkerGraph()
@@ -25,8 +25,15 @@ Gremlin provides field support for grabbing property values of elements (e.g. ve
 ~5ms: g.E.sideEffect{it.getProperty('weight')}>>-1
 ```
 
-Note that this @Element.key@ is not the same as @Pipe.key@. For instance, @g.E.weight@ is fast as its applied to a Pipe, not to a specific element.
+The method call @it.getProperty('weight')@ is much faster as a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
 
+```text
+~2600ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV >>-1
+~700ms: g.V.outE.filter{it['weight']>0.0}.inV.outE.filter{it['weight']>0.0}.inV >>-1
+~250ms: g.V.outE.filter{it.getProperty('weight')>0.0}.inV.outE.filter{it.getProperty('weight')>0.0}.inV >>-1
+```
+
+Note that this @Element.key@ is not the same as @Pipe.key@. For instance, @g.E.weight@ is fast as its applied to a Pipe, not to a specific element.
 
 h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutEdgesPipe vs. OutPipe
 
@@ -39,7 +46,7 @@ h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutEdgesPipe vs. OutPipe
 ~1000ms: g.V.out('followed_by').out('followed_by').out('followed_by') >>-1
 ```
 
-The segment @outE[label:'followed_by']@ is two pipes: @VertexEdgePipe@ and @LabelFilterPipe@. The segment, @outE.filter{it.label=='followed_by'}@ is two pipes: @VertexEdgePipe@ and @ClosureFilterPipe@. Every time an object enters a @ClosureFilterPipe@, the closure is evaluated (which is not represented in native Java, but instead, Groovy). The truth-value returned by the closure @{it.label=='followed_by'}@ determines whether @it@ is passed to the next step or not. The final section goes "vertex-to-vertex" and uses @followed_by@ as the edge label to traverse. Its the most efficient as 1.) no closure is used and 2.) it jumps from vertex-to-vertex instead of vertex-to-edge-to-vertex.
+The segment @outE[label:'followed_by']@ is two pipes: @VertexEdgePipe@ and @LabelFilterPipe@. The segment, @outE.filter{it.label=='followed_by'}@ is two pipes: @VertexEdgePipe@ and @FilterFunctionPipe@. Every time an object enters a @FilterFunctionPipe@, the function is evaluated (which is not represented in native Java, but instead, Groovy). The truth-value returned by the function @{it.label=='followed_by'}@ determines whether @it@ is passed to the next step or not. The final section goes "vertex-to-vertex" and uses @followed_by@ as the edge label to traverse. Its the most efficient as 1.) no function is used and 2.) it jumps from vertex-to-vertex instead of vertex-to-edge-to-vertex.
 
 h2. Using Loops
 
@@ -48,19 +55,7 @@ h2. Using Loops
 ~200ms: g.v(89).out.out.out.out >> -1
 ```
 
-The @loop@ step takes a closure that determine whether to loop an object or not. "Unrolling" the loop is more efficient than using @loop@. In many situations, knowing how many times to loop is not known and as such, @loop@ is required.
-
-h2. FilterClosurePipe Models
-
-```text
-~2600ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV >>-1
-~700ms: g.V.outE.filter{it['weight']>0.0}.inV.outE.filter{it['weight']>0.0}.inV >>-1
-~250ms: g.V.outE.filter{it.getProperty('weight')>0.0}.inV.outE.filter{it.getProperty('weight')>0.0}.inV >>-1
-```
-
-The closure approach in the first expression is two orders of magnitude slower than using the respective native Blueprints API model. Note that the reason why it is so slow is because of @it.weight@. When changed to @it.getProperty('weight')@, its much faster as a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
-
-Theses example articulates the point of the trade-off between readability and speed.
+The @loop@ step takes a function that determine whether to loop an object or not (i.e. a "while"). "Unrolling" the loop is more efficient than using @loop@. In many situations, knowing how many times to loop is not known and as such, @loop@ is required.
 
 h2. Method Notation vs. Property Notation
 
