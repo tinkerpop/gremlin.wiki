@@ -15,6 +15,15 @@ t = System.currentTimeMillis()
 System.currentTimeMillis() - t
 ```
 
+h2. Avoid Element Property Selection using Key
+
+Gremlin provides field support for grabbing property values of elements (e.g. vertices/edge) by simply providing the property key as a field selector of the instance. However, while this is convenient, it is slow as it require Java reflection to resolve the field. It is always best to use the raw "Blueprints":http://blueprints.tinkerpop.com API methods even though they tend to be more verbose and less attractive in a short traversal. In general, for "REPLing":http://en.wikipedia.org/wiki/Read-eval-print_loop around a graph, use the more concise representation. For production traversals, use native Blueprints API calls and avoid reflection.
+
+```text
+~100ms: g.E.sideEffect{it.weight}>>-1
+~10ms: g.E.sideEffect{it['weight']}>>-1
+~5ms: g.E.sideEffect{it.getProperty('weight')}>>-1
+```
 
 h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutEdgesPipe vs. OutPipe
 
