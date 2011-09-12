@@ -19,7 +19,7 @@ System.currentTimeMillis() - t
 h2. ClosureFilterPipe vs. PropertyFilterPipe vs. OutEdgesPipe vs. OutPipe
 
 ```text
-~14000ms: g.V.outE.filter{it['label']=='followed_by'}.inV.outE.filter{it['label']=='followed_by'}.inV.outE.filter{it['label']=='followed_by'}.inV >>-1
+~11000ms: g.V.outE.filter{it['label']=='followed_by'}.inV.outE.filter{it['label']=='followed_by'}.inV.outE.filter{it['label']=='followed_by'}.inV >>-1
 ~3500ms: g.V.outE.filter{it.label=='followed_by'}.inV.outE.filter{it.label=='followed_by'}.inV.outE.filter{it.label=='followed_by'}.inV >>-1
 ~3500ms: g.V.outE.filter{it.getLabel()=='followed_by'}.inV.outE.filter{it.getLabel()=='followed_by'}.inV.outE.filter{it.getLabel()=='followed_by'}.inV >>-1
 ~1000ms: g.V.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV.outE[[label:'followed_by']].inV >>-1
