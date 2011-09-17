@@ -70,7 +70,7 @@ gremlin> m
 ==>BIRD SONG=403
 ...
 gremlin> println g.v(12).out.groupCount(m){it.name}.loop(2){c++ < 1000}.filter{false}
-[StartPipe, LoopPipe([OutPipe, GroupCountClosurePipe]), FilterClosurePipe]
+[StartPipe, LoopPipe([OutPipe, GroupCountFunctionPipe]), FilterFunctionPipe]
 ==>null
 ```
 
