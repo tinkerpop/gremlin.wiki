@@ -43,7 +43,6 @@ m.sort{a,b -> a.value <=> b.value}
     **** [[Backtrack Pattern]]
     **** [[Except/Retain Pattern]]
     **** [[Flow Rank Pattern]]
-    **** [[Random Walk Pattern]]
     **** [[Paths Pattern]]
     **** [[Loop Pattern]]
     **** [[Split/Merge Pattern]]
@@ -52,7 +51,7 @@ m.sort{a,b -> a.value <=> b.value}
 * Advanced Concepts
   ** [[Depth-First vs. Breadth-First]]
   ** [[Path Optimizations]]
-* [[Graph Framework Connectors]]
+* Graph Framework Connectors
   ** [[Using JUNG]]
   ** [[SPARQL vs. Gremlin]]
   ** [[LinkedData Sail]] (Traversing the Web of Data)
