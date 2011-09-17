@@ -6,6 +6,8 @@ This section of documentation has a collection of recipes from Gremlin users. Th
 * Maintain your recipes as Gremlin goes through version updates.
 * Use the page naming convention of 'This is a Page in the Gremlin Wiki'
 
+*READERS WARNING*: Be aware that the cookbook code snippets might be out of date with the current version of Gremlin. If you notice an error and have a fix, please feel free to update the recipe.
+
 h2. Basics
 
 [[My First Graph]]
