@@ -36,15 +36,6 @@ gremlin> g.v(1).as('x').outE.inV.loop('x'){it.loops < 3}.paths{it.id}
 ==>[1, 8, 4, 11, 3]
 ```
 
-Its possible to do embedded paths. In this way, the list of objects in the first @paths@ become an object in in the list of the second @paths@.
-
-```text
-gremlin> g.v(1).outE.inV.name.paths.step{ s()[2] }.name.paths
-==>[v[1], e[7][1-knows->2], v[2], vadas, [v[1], e[7][1-knows->2], v[2], vadas], v[2], vadas]
-==>[v[1], e[9][1-created->3], v[3], lop, [v[1], e[9][1-created->3], v[3], lop], v[3], lop]
-==>[v[1], e[8][1-knows->4], v[4], josh, [v[1], e[8][1-knows->4], v[4], josh], v[4], josh]
-```
-
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/jerry-garcia.jpg]]
 
 ```text
