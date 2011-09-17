@@ -37,8 +37,8 @@ h2. The Transform-Based Steps
 | @['key']@ | get the property value of an element | @PropertyPipe('key')@ |
 | @key@ | get the property value of an element | @PropertyPipe(key)@ |
 | @map@ | get the property map of an element | @PropertyMapPipe()@ |
-| @memoize(string)@ | memoize a named section | @MemoizePipe()@ |
-| @memoize(integer)@ | memoize @n@-steps ago | @MemoizePipe()@ |
+| @memoize(string)@ | "memoize":http://en.wikipedia.org/wiki/Memoization a named section | @MemoizePipe()@ |
+| @memoize(integer)@ | "memoize":http://en.wikipedia.org/wiki/Memoization @n@-steps ago | @MemoizePipe()@ |
 | @gather{closure?}@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ and @TransformClosurePipe(closure)@ |
 | @scatter@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @loop(integer){closure}@ | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
