@@ -12,7 +12,7 @@ h2. Basics
 
 [[My First Graph]]
 [[Understanding g.idx Syntax]]
-[[Finding Duplicate Edges]]
+[[Finding duplicated edges]]
 
 h2. Path Expressions
 
