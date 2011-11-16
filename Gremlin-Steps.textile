@@ -64,8 +64,8 @@ h2. The Filter-Based Steps
 | @andFilter(pipes...)@ | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes...)@ |
 | @orFilter(pipes...)@ | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes...)@ |
 | @random(double)@ | emit the incoming object if biased coin toss is heads | @RandomFilterPipe(double)@ |
-| @uniqueObject@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
-| @uniquePath@ | emit the object only if the current path has no repeated elements | @UniquePathFilterPipe()@ |
+| @dedup@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
+| @simplePath@ | emit the object only if the current path has no repeated elements | @CyclicPathFilterPipe()@ |
 | @except(collection)@ | allow everything to pass except what is in @collection@ | @ExceptFilterPipe(collection)@ |
 | @retain(collection)@ | allow everything to pass except what is not in @collection@ | @RetainFilterPipe(collection)@ |
 
@@ -83,25 +83,4 @@ h2. The SideEffect-Based Steps
 h3. Notes
 
   * If a pipe's argument is postfixed with a @?@, then the argument is optional. When no argument is provided, a reasonable default argument is created.
-  * The steps @[key:value]@, @[key:[T,value]]@, and @propertyFilter(key,T,value)@ map to @LabelFilterPipe(value, Filter)@ or @IdFilterPipe(value, Filter)@ when the @key@ equals "label" or "id", respectively.
   * If you come up a with a generally useful step/pipe and would like to include it into the main Gremlin distribution, please make an "issue":https://github.com/tinkerpop/gremlin/issues or provide the appropriate pull request.
-
-h1. Groovy and Steps
-
-In many situations, a step looks like an object property from a Java/Groovy perspective. In fact, each step is a method. However, by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities offered by Groovy, its possible to "trick" Groovy into thinking that a property is a method. For example, assume the following pipeline:
-
-```java
-v.outE.inV.name
-```
-
-This can be re-written in more Java/Groovy friendly syntax as:
-
-```java
-v.outE().inV().name
-```
-
-In the first example, when Groovy realizes that @outE@ is not a property of @v@, it calls the @propertyMissing@ method of the @MetaClass@ of @Vertex@. Gremlin uses this method to say "oh, @outE@ is not a property, its a method. Let me resolve that method and return its value." At which point, Gremlin returns the running @Pipeline@ with the new @OutEdgePipe@ appended to it.
-
-There are many situations in which calling the method instead of the property representation of a @Pipe@ is necessary. 
-
-
