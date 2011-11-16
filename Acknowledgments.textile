@@ -3,7 +3,7 @@
 This section provides a list of the people that have contributed in some way to the creation of Gremlin.
 
 # "Marko A. Rodriguez":http://markorodriguez.com -- designed, developed, tested, and documented Gremlin.
-# "Zach Cox":http://zcox.wordpress.com/ -- designed, developed, and tested Gremlin Scala.
+# "Zach Cox":http://theza.ch -- designed, developed, and tested Gremlin Scala.
 # "Pavel Yaskevich":http://github.com/xedin -- designed and developed Gremlin 0.5 compiler and virtual machine.
 # "Darrick Wiebe":http://ofallpossibleworlds.wordpress.com/ -- inspired many of Gremlin 0.7+ developments.
 # "Peter Neubauer":http://www.linkedin.com/in/neubauer -- aided in the design and the evangelizing of Gremlin.
