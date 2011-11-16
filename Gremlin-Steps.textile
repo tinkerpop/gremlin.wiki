@@ -14,15 +14,15 @@ There is a structure to steps. This structure is articulated in the itemization 
 h2. The Step
 
 |_. step |_. description |_. pipe |
-| @step{closure}@ | an anonymous/lambda step defined by a closure | @ClosurePipe(closure)@ |
+| @step{closure}@ | an anonymous/lambda step defined by a closure | @FunctionPipe(closure)@ |
 
 h2. The Transform-Based Steps
 
 |_. step |_. description |_. pipe |
-| @transform{closure}@ | emit the result of the closure | @TransformClosurePipe(closure)@ |
+| @transform{closure}@ | emit the result of the closure | @TransformFunctionPipe(closure)@ |
 | @_@ | emit the incoming object unchanged | @IdentityPipe()@ |
-| @V@ | the vertex iterator of the graph | @VerticesPipe@ |
-| @E@ | the edge iterator of the graph | @EdgesPipe@ |
+| @V@ | the vertex iterator of the graph | @VerticesPipe()@ |
+| @E@ | the edge iterator of the graph | @EdgesPipe()@ |
 | @id@ | the identifier of the element | @IdPipe()@ |
 | @label@ | the label of the edge | @LabelPipe()@ |
 | @out(labels...?)@ | out adjacent vertices to the vertex | @OutPipe(labels...?)@ |
@@ -39,11 +39,11 @@ h2. The Transform-Based Steps
 | @map@ | get the property map of an element | @PropertyMapPipe()@ |
 | @memoize(string)@ | "memoize":http://en.wikipedia.org/wiki/Memoization a named section | @MemoizePipe()@ |
 | @memoize(integer)@ | "memoize":http://en.wikipedia.org/wiki/Memoization @n@-steps ago | @MemoizePipe()@ |
-| @gather{closure?}@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ and @TransformClosurePipe(closure)@ |
+| @gather{closure?}@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ and @TransformFunctionPipe(closure)@ |
 | @scatter@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
-| @loop(integer){closure}@ | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
-| @loop(string){closure}@ | if closure true for emitted object, put object back at start | @LoopPipe(Pipe(),closure)@ |
-| @paths(closures...?)@ | the path through the pipeline up to this point, where closures are post-processing for each object in the path | @PathPipe()@ or @PathClosurePipe(closures...?)@ |
+| @loop(integer){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileClosure,emitClosure)@ |
+| @loop(string){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),emit)@ |
+| @paths(closures...?)@ | the path through the pipeline up to this point, where closures are post-processing for each object in the path | @PathPipe()@ or @PathFunctionPipe(closures...?)@ |
 | @cap@ | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 | @ifThenElse{ifClosure}{thenClosure}{elseClosure}@ | if/then/else branch | @IfThenElsePipe(ifClosure,thenClosure,elseClosure)@ |
 | @copySplit(pipes...)@ | copies incoming object to internal pipes | @CopySplitPipe(pipes...)@ |
