@@ -26,6 +26,21 @@ alias gremlin="/Users/marko/software/gremlin/gremlin.sh"
 gremlin>
 ```
 
+h2. Other JVM Language REPLs
+
+The default language for Gremlin is Groovy. It is possible to use (if provided) the REPL in another JVM language.
+
+```
+gremlin$ gremlin -l
+The only Gremlin REPL JVM languages are 'groovy' and 'scala'
+gremlin$ gremlin -l scala
+
+         \,,,/
+         (o o)
+-----oOOo-(_)-oOOo-----
+gremlin>
+```
+
 h2. Evaluating Gremlin Scripts
 
 Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file. The current convention is that Gremlin script files have an extension @grm@. Below is an example script called @example.grm@.
