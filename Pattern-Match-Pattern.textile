@@ -53,7 +53,7 @@ In the above Gremlin snippets, we found all the people that Marko knows who have
 For those familiar with "Pipes":http://pipes.tinkerpop.com, @TablePipe@ is a @SideEffectPipe@ and as such, can be "capped." 
 
 ```text  
-gremlin> g.v(1).out('knows').as('x').out('created').as('y').table(new Table()).cap() >> 1
+gremlin> g.v(1).out('knows').as('x').out('created').as('y').table(new Table()).cap
 ==>[x:v[4], y:v[5]]
 ==>[x:v[4], y:v[3]]
 ```
