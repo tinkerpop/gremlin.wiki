@@ -20,17 +20,17 @@ h2. Avoid Element Property Selection using Key
 Gremlin provides field support for grabbing property values of elements (e.g. vertices/edge) by simply providing the property key as a field selector of the instance. However, while this is convenient, it is slow as it requires Java reflection to resolve the field. If performance is the concern, it is always best to use the raw "Blueprints":http://blueprints.tinkerpop.com API methods even though they tend to be more verbose and less attractive. In general, for "REPLing":http://en.wikipedia.org/wiki/Read-eval-print_loop around a graph, use the more concise representation. For production traversals, use native Blueprints API calls and avoid reflection.
 
 ```text
-~100ms: g.E.sideEffect{it.weight}>>-1
-~10ms: g.E.sideEffect{it['weight']}>>-1
-~5ms: g.E.sideEffect{it.getProperty('weight')}>>-1
+~100ms: g.E.sideEffect{it.weight}.iterate()
+~10ms: g.E.sideEffect{it['weight']}.iterate()
+~5ms: g.E.sideEffect{it.getProperty('weight')}.iterate()
 ```
 
 The method call @it.getProperty('weight')@ is much faster as a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention. As a relatively happy middle ground, there is @it['weight']@. 
 
 ```text
-~2600ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV >>-1
-~700ms: g.V.outE.filter{it['weight']>0.0}.inV.outE.filter{it['weight']>0.0}.inV >>-1
-~250ms: g.V.outE.filter{it.getProperty('weight')>0.0}.inV.outE.filter{it.getProperty('weight')>0.0}.inV >>-1
+~2600ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV.iterate()
+~700ms: g.V.outE.filter{it['weight']>0.0}.inV.outE.filter{it['weight']>0.0}.inV.iterate()
+~250ms: g.V.outE.filter{it.getProperty('weight')>0.0}.inV.outE.filter{it.getProperty('weight')>0.0}.inV.iterate()
 ```
 
 Note that this @Element.key@ is not the same as @Pipe.key@. For instance, @g.E.weight@ is fast as its applied to a Pipe, not to a specific element.
