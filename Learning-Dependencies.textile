@@ -1,8 +1,23 @@
 Gremlin is part of a larger eco-system of technologies. The primary technologies to understand when using Gremlin are itemized below.
 
-* "Groovy":http://groovy.codehaus.org: The host language for Gremlin.
-* "Blueprints":http://blueprints.tinkerpop.com: The library to interact with the underlying graph databases.
-* "Pipes":http://pipes.tinkerpop.com: The library to lazily traverse a graph.
+* "Blueprints":http://blueprints.tinkerpop.com: A library to interact with various graph database vendors.
+* "Pipes":http://pipes.tinkerpop.com: A library for computing using data flows.
+* "Groovy":http://groovy.codehaus.org: The default host language for Gremlin.
+* "Scala":http://www.scala-lang.org/: Another host language for Gremlin.
+
+h2. Blueprints
+
+!https://github.com/tinkerpop/blueprints/raw/master/doc/images/blueprints-logo.png!
+
+"Blueprints":http://blueprints.tinkerpop.com can be considered the "JDBC":http://en.wikipedia.org/wiki/Java_Database_Connectivity of the graph database community. It provides a set of interfaces that when implemented, yield a Blueprints-enabled graph database. The "TinkerPop graph stack":http://engineering.attinteractive.com/2010/12/a-graph-processing-stack/ is all predicated on Blueprints and the databases that support Blueprints.
+
+Given that Gremlin is hosted by various JVM languages, it is possible to make use of the Blueprints API from within these other JVM languages. In this way, all the utilities provided in Blueprints are easily accessible. In essence, Gremlin is a shorthand notation for many of the access patterns used when dealing with Blueprints.
+
+h2. Pipes
+
+!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-logo.png!
+
+"Pipes":http://pipes.tinkerpop.com is a "data flow framework":http://en.wikipedia.org/wiki/Dataflow_programming written in Java. Gremlin extends Pipes to support data flow processing of Blueprints-enabled graph databases. Pipes boasts a lazy evaluation model that yields memory efficient graph traversal algorithms. When coding in Pipes, in Java, code can be very verbose. Gremlin simplifies this process by compiling its shorthand notation down to Pipes. In essence, Gremlin is a Pipes compiler for other JVM languages.
 
 h2. Groovy
 
@@ -20,16 +35,8 @@ Here is a collection of introductory texts on Groovy that may be helpful:
 * "http://hanuska.blogspot.com/2008/12/easy-groovy-iteration.html":http://hanuska.blogspot.com/2008/12/easy-groovy-iteration.html
 * "http://www.ibm.com/developerworks/java/library/j-alj08034.html":http://www.ibm.com/developerworks/java/library/j-alj08034.html
 
-h2. Blueprints
+h2. Scala
 
-!https://github.com/tinkerpop/blueprints/raw/master/doc/images/blueprints-logo.png!
+!http://www.scala-lang.org/sites/default/files/newsflash_logo.png!
 
-"Blueprints":http://blueprints.tinkerpop.com can be considered the "JDBC":http://en.wikipedia.org/wiki/Java_Database_Connectivity of the graph database community. It provides a set of interfaces that when implemented, yield a Blueprints-enabled graph database. The "TinkerPop graph stack":http://engineering.attinteractive.com/2010/12/a-graph-processing-stack/ is all predicated on Blueprints and the databases that support Blueprints.
-
-Given that Gremlin is based on Groovy, its possible to make use of the Blueprints API from within Gremlin/Groovy. In this way, all the utilities provided in Blueprints are easily accessible. In essence, Gremlin is a shorthand notation for many of the access patterns used when dealing with Blueprints.
-
-h2. Pipes
-
-!https://github.com/tinkerpop/pipes/raw/master/doc/images/pipes-logo.png!
-
-"Pipes":http://pipes.tinkerpop.com is a "data flow framework":http://en.wikipedia.org/wiki/Dataflow_programming written in Java with extensions to support data flow processing of Blueprints-enabled graph databases. Pipes boasts a lazy evaluation model that yields memory efficient graph traversal algorithms. When coding in Pipes, in Java, code can be very verbose. Gremlin simplifies this process by compiling its shorthand notation down to Pipes. In essence, Gremlin is a Pipes compiler with Groovy as the host language.
+"Scala":http://www.scala-lang.org/ is a statically typed functional/object-oriented language that has many features that make it at "Java++". While the dynamical aspects of JVM languages like Groovy and JRuby slow down the execution of a Gremlin traversal (e.g. when using closures/anonymous functions), in Scala, there are no such speed hinderances. As such, Gremlin Scala is ideal for production quality traversal definitions. Finally, like most JVM languages, Scala and Java can interact with each other and thus, Gremlin Scala can be used within a larger Java application.
