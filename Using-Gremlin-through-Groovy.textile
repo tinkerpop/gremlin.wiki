@@ -2,13 +2,13 @@
 
 ```xml
 <dependency>
-  <groupId>com.tinkerpop</groupId>
-  <artifactId>gremlin</artifactId>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-groovy</artifactId>
   <version>??</version>
 </dependency>
 ```
 
-Gremlin works by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities provided by "Groovy":http://groovy.codehaus.org/. Groovy is used to compile Gremlin syntax down to raw Java "Pipes":http://pipes.tinkerpop.com.
+Gremlin Groovy works by using the "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities provided by "Groovy":http://groovy.codehaus.org/. Groovy is used to compile Gremlin syntax down to raw Java "Pipes":http://pipes.tinkerpop.com.
 
 h2. Groovy Classes with Gremlin
 
@@ -22,8 +22,8 @@ class SimpleExample {
   public List exampleMethod() {
     Graph g = TinkerGraphFactory.createTinkerGraph()
     def results = []
-    g.v(1).outE.inV >> results
-    return results;
+    g.v(1).out('knows').fill(results)
+    return results
   }
 }
 ```
@@ -36,13 +36,13 @@ Here is a typical used pattern when mixing Gremlin/Groovy and Java classes. In t
 // a Groovy class
 class GraphAlgorithms {
   static { 
-    Gremlin.load(); 
+    Gremlin.load() 
   }
   
   public static Map<Vertex, Integer> eigenvectorRank(Graph g) {  
-    Map<Vertex,Integer> m = [:]; int c = 0;
-    g.V.outE.inV.groupCount(m).loop(3) {c++ < 1000} >> -1;
-    return m;
+    Map<Vertex,Integer> m = [:]; int c = 0
+    g.V.outE.inV.groupCount(m).loop(3) {c++ < 1000}.iterate()
+    return m
   }
 }
 
@@ -68,7 +68,7 @@ Finally, if you build with "Maven2":http://maven.apache.org/, here are some usef
 <dependency>
   <groupId>org.codehaus.groovy</groupId>
   <artifactId>groovy</artifactId>
-  <version>1.7.8</version>
+  <version>??</version>
 </dependency>
 <!-- PROJECT BUILDING WITH GROOVY/JAVA -->
 <dependency>
