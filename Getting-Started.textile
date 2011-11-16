@@ -23,7 +23,7 @@ marko$ ./gremlin.sh
 gremlin>
 ```
 
-Thats it. The Gremlin console is loaded and ready for commands. Gremlin uses "Groovy":http://groovy.codehaus.org/ as its host language. Please review Groovy for help on Groovy-related constructs. In short, Groovy is a superset of Java. What works in Java, works in Groovy. However,  Groovy provides many shorthands to make it easier to interact with the Java API. Moreoever, Gremlin provides many neat shorthands to make it easier to express paths through a property graph.
+Thats it. The default Gremlin Groovy console is loaded and ready for commands. Please review Groovy for help on Groovy-related constructs. In short, Groovy is a superset of Java. What works in Java, works in Groovy. However, Groovy provides many shorthands to make it easier to interact with the Java API. Moreoever, Gremlin provides many neat shorthands to make it easier to express paths through a property graph.
 
 ```text
 gremlin> i = 'goodbye'
