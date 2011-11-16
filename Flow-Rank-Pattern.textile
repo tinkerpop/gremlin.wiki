@@ -7,7 +7,7 @@ Many times its important to determine how many times a particular element is tra
 
 ```text
 gremlin> software = []
-gremlin> g.idx(T.v)[[lang:'java']] >> software
+gremlin> g.idx(T.v)[[lang:'java']].fill(software)
 ==>true
 gremlin> software                                  
 ==>v[3]
@@ -17,7 +17,7 @@ gremlin> software
 Vertices @v[3]@ and @v[5]@ are software projects. Lets determine who is on the most software projects. In other words, lets traverse out of these vertices and see which developer vertices get the most flow.
 
 ```text
-gremlin> software._().in('created').name.groupCount.cap>>1  
+gremlin> software._().in('created').name.groupCount.cap  
 ==>marko=1
 ==>peter=1
 ==>josh=2
