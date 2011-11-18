@@ -1,17 +1,44 @@
 Gremlin is a style of graph traversing that can be hosted in any number of languages. The benefit of this is that users can make use of the programming language they are most comfortable with and still be able to evaluate Gremlin-style traversals. This model is different than, lets say, using "SQL":http://en.wikipedia.org/wiki/SQL in Java where the query is evaluated by passing a string representation of the query to the SQL engine. On the contrary, with Gremlin native support for other JVM languages, there is no string passing, simply method execution in Gremlin's fluent style. However, the drawback of this model is that for each JVM language, there are syntactic variations that must be accounted for.
 
-```java
+The examples below demonstrate the same traversal in Groovy, Scala, and Java, respectively.
+
+```text
+g.V
+g.V
+new GremlinPipeline(g).V()
+```
+
+```text
 g.v(1).out('knows')
 g.v(1).out("knows")
 new GremlinPipeline(g.getVertex(1)).out("knows")
 ```
 
-```java
+```text
+g.v(1).out('knows').name
+g.v(1).out("knows").property("name")
+new GremlinPipeline(g.getVertex(1)).out("knows").property("name")
+```
+
+```text
 g.v(1).out.filter{name=='josh'}
 g.v(1).out.filter{v:Vertex => v("name").equals("josh")}
+
 new GremlinPipeline(g.getVertex(1)).out().filter(new PipeFunction<Vertex,Boolean>() { 
   public Boolean compute(Vertex v) {
     return v.getProperty("name").equals("josh");
+  }
+}
+```
+
+```text
+x = []; g.v(1).outE.aggregate(x){it.weight}
+val x = List; g.v(1).outE.aggregate(x){Edge e => e("weight")}
+
+List<Double> x = new ArrayList<Double>();
+new GremlinPipeline(g.getVertex(1)).outE().aggregate(x, new PipeFunction<Edge,Double>() {
+  public Double compute(Edge e) {
+    return (Double) e.getProperty("weight");
   }
 }
 ```
