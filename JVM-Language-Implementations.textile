@@ -1,6 +1,8 @@
 Gremlin is a style of graph traversing that can be hosted in any number of languages. The benefit of this is that users can make use of the programming language they are most comfortable with and still be able to evaluate Gremlin-style traversals. This model is different than, lets say, using "SQL":http://en.wikipedia.org/wiki/SQL in Java where the query is evaluated by passing a string representation of the query to the SQL engine. On the contrary, with Gremlin native support for other JVM languages, there is no string passing, simply method execution in Gremlin's fluent style. However, the drawback of this model is that for each JVM language, there are syntactic variations that must be accounted for.
 
-The examples below demonstrate the same traversal in Groovy, Scala, and Java, respectively.
+The examples below demonstrate the same traversal in "Groovy":http://groovy.codehaus.org/, "Scala":http://www.scala-lang.org/, and "Java":http://java.com/, respectively.
+
+<img width="175" src="http://groovy.codehaus.org/images/groovy-logo-medium.png" />  <img width="175" src="http://genevajug.ch/images/events/scala-logo.png" />  <img width="175" src="http://cdn3.digitaltrends.com/wp-content/uploads/2010/11/java-logo.jpg" />
 
 ```text
 g.V
