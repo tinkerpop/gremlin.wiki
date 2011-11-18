@@ -1,0 +1,17 @@
+Gremlin is a style of graph traversing that can be hosted in any number of languages. The benefit of this is that users can make use of the programming language they are most comfortable with and still be able to evaluate Gremlin-style traversals. This model is different than, lets say, using "SQL":http://en.wikipedia.org/wiki/SQL in Java where the query is evaluated by passing a string representation of the query to the SQL engine. On the contrary, with Gremlin native support for other JVM languages, there is no string passing, simply method execution in Gremlin's fluent style. However, the drawback of this model is that for each JVM language, there are syntactic variations that must be accounted for.
+
+```java
+g.v(1).out('knows')
+g.v(1).out("knows")
+new GremlinPipeline(g.getVertex(1)).out("knows")
+```
+
+```java
+g.v(1).out.filter{name=='josh'}
+g.v(1).out.filter{v:Vertex => v("name").equals("josh")}
+new GremlinPipeline(g.getVertex(1)).out().filter(new PipeFunction<Vertex,Boolean>() { 
+  public Boolean compute(Vertex v) {
+    return v.getProperty("name").equals("josh");
+  }
+}
+```
