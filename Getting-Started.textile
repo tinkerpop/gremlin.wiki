@@ -2,7 +2,7 @@ Welcome to Gremlin. Gremlin is a "domain specific language":http://en.wikipedia.
 
 h2. Installing Gremlin
 
-Here are the steps to get Gremlin up and running. Either @git clone@ from @http://github.com/tinkerpop/gremlin.git@ and build the latest version of Gremlin (see [[Building Gremlin from Source]]) or you can download a pre-built version. For the latter, follow the steps below.
+Here are the steps to get Gremlin up and running. Either @git clone@ from @http://github.com/tinkerpop/gremlin.git@ and build the latest version of Gremlin or you can download a pre-built version. For the latter, follow the steps below.
 
 # Download the latest distribution of Gremlin from "downloads":http://github.com/tinkerpop/gremlin/downloads.
 # Unzip the downloaded @gremlin-xx.zip@ and @cd@ to the @gremlin-xx/@ directory it creates.
