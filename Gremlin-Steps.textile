@@ -56,13 +56,11 @@ h2. The Filter-Based Steps
 | @filter{closure}@ | return true to allow the object to pass | @FilterClosurePipe(closure)@ |
 | @[i]@ | emit the particular indexed object | @RangeFilterPipe(i,i)@ |
 | @[i..j]@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
-| @[key:value]@ | filter elements by their properties | @PropertyFilterPipe('key',value,EQUALS)@ |
-| @[key:[T,value]]@ | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
 | @propertyFilter('key',T,value)@ | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
 | @back(integer)@ | go back to the results from n-steps ago | @BackFilterPipe(Pipe())@ |
 | @back(string)@ | go back to the results as the named step | @BackFilterPipe(Pipe())@ |
-| @andFilter(pipes...)@ | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes...)@ |
-| @orFilter(pipes...)@ | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes...)@ |
+| @and(pipes...)@ | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes...)@ |
+| @or(pipes...)@ | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes...)@ |
 | @random(double)@ | emit the incoming object if biased coin toss is heads | @RandomFilterPipe(double)@ |
 | @dedup@ | emit only incoming objects that have not been seen before | @DuplicateFilterPipe()@ |
 | @simplePath@ | emit the object only if the current path has no repeated elements | @CyclicPathFilterPipe()@ |
