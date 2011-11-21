@@ -2,8 +2,8 @@
 
 ```xml
 <dependency>
-  <groupId>com.tinkerpop</groupId>
-  <artifactId>gremlin</artifactId>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-java</artifactId>
   <version>??</version>
 </dependency>
 ```
