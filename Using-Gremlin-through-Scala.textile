@@ -1,0 +1,11 @@
+!http://pot.kiberpipa.org/wp-content/uploads/2011/10/java-duke-logo.png!
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-scala</artifactId>
+  <version>??</version>
+</dependency>
+```
+
+Gremlin Scala works by using the anonymous function and implicit facilities provided by "Scala":http://www.scala-lang.org/. Scala is used to compile Gremlin syntax down to raw Java Pipes.
