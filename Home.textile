@@ -27,7 +27,6 @@ m.sort{a,b -> a.value <=> b.value}
 * [[The Benefits of Gremlin]]
 * Basic Concepts
   ** [[Getting Started]]
-  ** [[Using Gremlin from the Command Line]]
   ** [[Learning Dependencies]]
   ** [[Defining a Property Graph]]
   ** [[Basic Graph Traversals]]
