@@ -10,7 +10,7 @@
 
 h2. Making Use of GremlinPipeline in Java
 
-The example below demonstrates how to use the @GremlinPipeline@'s chaining/combinator approach.
+The example below demonstrates how to use the @GremlinPipeline@ chaining/combinator approach to defining a Gremlin-style graph traversal.
 
 ```java
 Graph g = ... // a reference to a Blueprints graph
