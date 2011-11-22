@@ -113,3 +113,50 @@ gremlin> v.out('knows').filter{it.age > 30}.out('created').name
 ```
 
 What was presented is some of the basic functionality in Gremlin. The remainder of this documentation will discuss path construction and their use in performing graph algorithms on property graph structures.
+
+h2. Tips on the Gremlin Console
+
+Its always handy to add the following to the @.bash_profile@.
+
+```java
+alias gremlin="/Users/marko/software/gremlin/gremlin.sh"
+```
+
+```text
+~$ gremlin
+
+         \,,,/
+         (o o)
+-----oOOo-(_)-oOOo-----
+gremlin>
+```
+
+Note that the default language for Gremlin is Groovy. It is possible to use (if provided) the REPL in another JVM language.
+
+```
+gremlin$ gremlin -l
+The only Gremlin REPL JVM languages are 'groovy' and 'scala'
+gremlin$ gremlin -l scala
+
+         \,,,/
+         (o o)
+-----oOOo-(_)-oOOo-----
+gremlin>
+```
+
+Finally, Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file. The current convention is that Gremlin script files have an extension @grm@. Below is an example script called @example.grm@.
+
+```text
+for(i in 1..3)
+  println i
+```
+
+Now you can evaluate the script using @gremlin.sh@ with the parameter for @-e@ being set to the script to execute.
+
+```text
+marko$ ./gremlin.sh -e example.grm 
+1
+2
+3
+marko$
+```
