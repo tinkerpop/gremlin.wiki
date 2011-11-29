@@ -125,7 +125,7 @@ alias gremlin="/Users/marko/software/gremlin/gremlin.sh"
 If you are a Windows user, you can do the following.
 
 ```text
-doskey gremlin="C:\Users\marko\software\gremlin\gremlin.bat"
+doskey gremlin=cd C:\Users\marko\software\gremlin$tgremlin.bat
 ```
 
 
