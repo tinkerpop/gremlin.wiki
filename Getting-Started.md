@@ -118,9 +118,16 @@ h2. Tips on the Gremlin Console
 
 Its always handy to add the following to the @.bash_profile@.
 
-```java
+```bash
 alias gremlin="/Users/marko/software/gremlin/gremlin.sh"
 ```
+
+If you are a Windows user, you can do the following.
+
+```bash
+doskey gremlin=C:\Users\marko\software\gremlin\gremlin.bat"
+```
+
 
 ```text
 ~$ gremlin
