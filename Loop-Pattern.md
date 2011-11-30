@@ -67,7 +67,16 @@ The @it@ component of the @loop@ step closure has three properties that are acce
 # @it.path@: the current path of the traverser.
 # @it.loops@: the number of times the traverser has looped through the loop section.
 
-Finally, use @GremlinPipeline.toString()@ to see how @loop@ wraps a section of the pipeline.
+The @loop@ step can be updated with a second closure called the "emit closure." This boolean-based closure will determine wether the current object in the loop structure is emitted or not. As such, it is possible to emit intermediate objects, not simply those at the end of the loop.
+
+```text
+gremlin> g.v(89).out.loop(1){it.loops < 4}.count()      
+==>70307
+gremlin> g.v(89).out.loop(1){it.loops < 4}{true}.count()
+==>71972
+```
+
+Finally, use @toString()@ to see how @loop@ wraps a section of the pipeline.
 
 ```text
 gremlin> println g.v(89).outE.inV.paths  
@@ -76,4 +85,6 @@ gremlin> println g.v(89).outE.inV.paths
 gremlin> println g.v(89).outE.inV.loop(2){it.loops < 3}.paths
 [StartPipe, LoopPipe([OutEdgesPipe, InVertexPipe]), PathPipe]
 ==>null
+gremlin> println g.v(89).out.loop(1){it.loops < 3}.paths     
+[StartPipe, LoopPipe([OutPipe]), PathPipe]
 ```
