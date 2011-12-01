@@ -151,7 +151,7 @@ gremlin$ gremlin -l scala
 gremlin>
 ```
 
-Finally, Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file. The current convention is that Gremlin script files have an extension @grm@. Below is an example script called @example.grm@.
+Finally, Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file (e.g. in Groovy).
 
 ```text
 for(i in 1..3)
@@ -161,7 +161,7 @@ for(i in 1..3)
 Now you can evaluate the script using @gremlin.sh@ with the parameter for @-e@ being set to the script to execute.
 
 ```text
-marko$ ./gremlin.sh -e example.grm 
+marko$ ./gremlin.sh -e example.groovy
 1
 2
 3
