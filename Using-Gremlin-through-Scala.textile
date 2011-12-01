@@ -1,4 +1,4 @@
-!http://pot.kiberpipa.org/wp-content/uploads/2011/10/java-duke-logo.png!
+[[http://pot.kiberpipa.org/wp-content/uploads/2011/10/java-duke-logo.png|width=175px]]
 
 ```xml
 <dependency>
