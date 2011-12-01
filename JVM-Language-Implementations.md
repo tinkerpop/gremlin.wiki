@@ -46,6 +46,7 @@ new GremlinPipeline(g.getVertex(1)).out().filter(new PipeFunction<Vertex,Boolean
 }
 ```
 
+*Aggregate the weight value of the outgoing edges of vertex 1 into list x*
 ```text
 x = []; g.v(1).outE.aggregate(x){it.weight}
 val x = List; g.v(1).outE.aggregate(x){Edge e => e("weight")}
