@@ -46,13 +46,23 @@ new GremlinPipeline(g.getVertex(1)).out().filter(new PipeFunction<Vertex,Boolean
 }
 ```
 
-*Aggregate the weight value of the outgoing edges of vertex 1 into list x*
+*Determine the co-developers of vertex 1*
+
 ```text
-x = []; g.v(1).outE.aggregate(x){it.weight}
-val x = List; g.v(1).outE.aggregate(x){Edge e => e("weight")}
+g.v(1).out('created').in('created').except([g.v(1)])
+g.v(1).out("created").in("created").except(List[Vertex](g.v(1)))
+new GremlinPipeline(g.getVertex(1)).out("created").in("created").except(Arrays.asList(g.getVertex(1)))
+```
+
+* NOTE: For Gremlin Scala, be sure to have @scala.collection.JavaConversions._@ imported in the scope.
+
+*Store the weight value of the outgoing edges of vertex 1 into list x*
+```text
+x = []; g.v(1).outE.store(x){it.weight}
+val x = List; g.v(1).outE.store(x){Edge e => e("weight")}
 
 List<Double> x = new ArrayList<Double>();
-new GremlinPipeline(g.getVertex(1)).outE().aggregate(x, new PipeFunction<Edge,Double>() {
+new GremlinPipeline(g.getVertex(1)).outE().store(x, new PipeFunction<Edge,Double>() {
   public Double compute(Edge e) {
     return (Double) e.getProperty("weight");
   }
