@@ -54,14 +54,6 @@ public class GraphFramework {
 }
 ```
 
-Note the use of @>>-1@. When creating a Gremlin expression, what is generated is an @Iterator@. When an @Iterator@ is returned in the Gremlin console (extends Groovy console), the @Iterator@ is iterated and the results are @==>@ printed. When the same expression is rendered in a Groovy class, the results are not iterated. As such, it is necessary to iterate the @Iterator@. In many cases, a @>>-1@ does the trick (see [[Gremlin Methods]]). @>>-1@ is equivalent to:
-
-```java
-while(gremlinPipeline.hasNext()) {
-  gremlinPipeline.next();
-}
-```
-
 Finally, if you build with "Maven2":http://maven.apache.org/, here are some useful snippets that you can add to your @pom.xml@
 
 ```xml
