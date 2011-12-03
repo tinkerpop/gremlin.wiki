@@ -68,7 +68,7 @@ h2. SideEffect-Based Steps
 
 |_. step |_. description |_. pipe |
 | @sideEffect{closure}@ | emits the input, but calls a side effect closure on each input | @SideEffectClosurePipe(closure)@ |
-| @groupCount(map?){keyClosure?}{valueClosure?}@ | emits input, but updates a map for each input, where closures provides generic map update | @GroupCountClosurePipe(map?,keyClosure?,valueClosure?)@ |
+| @groupCount(map?){closure?}{closure?}@ | emits input, but updates a map for each input, where closures provides generic map update | @GroupCountClosurePipe(map?,closure?,closure?)@ |
 | @aggregate(collection?,closure?)@ | emits input, but adds input to a collection, where provided closure processes input prior to collection insertion | @AggregatePipe(collection?,closure?)@ |
 | @table(table?,strings...?,closures...?)@ | emits input, but stores row of @as@ values (constrained by column names if provided) | @TablePipe(table, strings...?, closures...?)@ |
 | @as(string)@ | emits input, but names the previous step | @AsPipe(string, Pipe())@ |
