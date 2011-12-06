@@ -6,7 +6,7 @@ An example of loading a @Neo4jGraph@ with data, using an index to retrieve a ver
 -----oOOo-(_)-oOOo-----
 gremlin> g = new Neo4jGraph('/tmp/deadgraph')
 ==>neo4jgraph[EmbeddedGraphDatabase [/tmp/deadgraph]]
-gremlin> GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+gremlin> g.loadGraphML('data/graph-example-2.xml')
 ==>null
 gremlin> g.idx(T.v)[[name:'DARK STAR']]
 ==>v[165]
