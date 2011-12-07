@@ -10,6 +10,54 @@ All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2
 
 h2. Gremlin 1.X
 
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-chickenwing.png!
+
+h3. Version 1.4 (Ain't No Thing But a Chicken Wing -- December 7, 2011)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-java</artifactId>
+  <version>1.4</version>
+</dependency>
+
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-groovy</artifactId>
+  <version>1.4</version>
+</dependency>
+
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-scala</artifactId>
+  <version>1.4</version>
+</dependency>
+```
+
+* Generalized Gremlin to be a meta-language
+** Added @gremlin-test@ as a universal test suite for all Gremlin implementations
+** Added @gremlin-java@ as the Java representation of the Gremlin language
+** Added @gremlin-groovy@ as the Groovy representation of the Gremlin language
+** Added @gremlin-scala@ as the Scala representation of the Gremlin language
+** Added @IndexElementsPipe@ as a start pipe that pulls elements from an index
+** Renamed @uniqueObject@ step to @dedup@
+** Renamed @orFilter@ and @andFilter@ to @or@ and @and@, respectively
+** Renamed @uniquePath@ to @simplePath@
+* Added @store@ step to support lazily loading of objects into collection
+* Added @dedup{closure}@ to allow for uniqueness determination as a function
+* @gremlin-groovy@ updates
+** Renamed @Graph.saveGraphJSON()@ to @Graph.saveGrapSON()@ (likewise for load method)
+** No more @_()@ required off of graph-based objects
+** No more @[[ ]]@ filtering supported
+** No more support for @>>@ syntax
+*** @>>1@ is @next()@
+*** @>>2@ is @next(2)@
+*** @>>-1@ is @iterate()@
+*** @>>[]@ is @toList()@
+*** @>>collection@ is @fill(collection)@
+
+==<hr/>==
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-on-the-case.png!
 
 h3. Version 1.3 (On the Case -- September 18, 2011)
@@ -66,7 +114,6 @@ h3. Version 1.2 (New Sheriff in Town -- August 1, 2011)
 * Bumped to Groovy 1.8.1
 
 ==<hr/>==
-
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-clownin-around.png!
 
