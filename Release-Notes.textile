@@ -39,10 +39,10 @@ h3. Version 1.4 (Ain't No Thing But a Chicken Wing -- December 7, 2011)
 ** Added @gremlin-java@ as the Java representation of the Gremlin language
 ** Added @gremlin-groovy@ as the Groovy representation of the Gremlin language
 ** Added @gremlin-scala@ as the Scala representation of the Gremlin language
-** Added @IndexElementsPipe@ as a start pipe that pulls elements from an index
-** Renamed @uniqueObject@ step to @dedup@
-** Renamed @orFilter@ and @andFilter@ to @or@ and @and@, respectively
-** Renamed @uniquePath@ to @simplePath@
+* Added @IndexElementsPipe@ as a start pipe that pulls elements from an index
+* Renamed @uniqueObject@ step to @dedup@
+* Renamed @orFilter@ and @andFilter@ to @or@ and @and@, respectively
+* Renamed @uniquePath@ to @simplePath@
 * Added @store@ step to support lazily loading of objects into collection
 * Added @dedup{closure}@ to allow for uniqueness determination as a function
 * @gremlin-groovy@ updates
