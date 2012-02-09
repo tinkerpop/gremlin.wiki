@@ -10,6 +10,39 @@ All releases can be accessed through the "TinkerPop":http://tinkerpop.com Maven2
 
 h2. Gremlin 1.X
 
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-no-more-mr-nice-guy.png!
+
+h3. Version 1.5 (No More Mr. Nice Guy -- NOT OFFICIALLY RELEASED YET)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-java</artifactId>
+  <version>1.5-SNAPSHOT</version>
+</dependency>
+
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-groovy</artifactId>
+  <version>1.5-SNAPSHOT</version>
+</dependency>
+
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-scala</artifactId>
+  <version>1.5-SNAPSHOT</version>
+</dependency>
+```
+
+* Added @select@ step for the respective @SelectPipe@
+* Updated @Imports.java@ to provide support for InfiniteGraph
+* Fixed classpath issues in the .bat files of respective Gremlin implementations
+* Lots of JavaDoc work to make the @GremlinPipeline@ JavaDoc be a single point of reference
+* Gremlin-Groovy
+** Removed the @JSONSlurper@ vertex and edge overloaded methods
+
+==<hr/>==
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-chickenwing.png!
 
 h3. Version 1.4 (Ain't No Thing But a Chicken Wing -- December 7, 2011)
