@@ -54,7 +54,6 @@ h2. Filter-Based Steps
 | @filter{closure}@ | return true to allow the object to pass | @FilterClosurePipe(closure)@ |
 | @[i]@ | emit the particular indexed object | @RangeFilterPipe(i,i)@ |
 | @[i..j]@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
-| @propertyFilter('key',T,value)@ | filter elements by their properties | @PropertyFilterPipe('key',value,T)@ |
 | @has('key',value)@ | allow element if has property | @PropertyFilterPipe('key',value,Filter.EQUALS)@ |
 | @hasNot('key',value)@ | filter element if has property | @PropertyFilterPipe('key',value,Filter.NOT_EQUALS)@ |
 | @back(integer)@ | go back to the results from n-steps ago | @BackFilterPipe(Pipe())@ |
