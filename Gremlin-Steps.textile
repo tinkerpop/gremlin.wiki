@@ -85,7 +85,7 @@ h2. Branch-Based Steps
 | @loop(string){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileClosure,emitClosure?)@ |
 | @ifThenElse{ifClosure}{thenClosure}{elseClosure}@ | if/then/else branch | @IfThenElsePipe(ifClosure,thenClosure,elseClosure)@ |
 | @copySplit(pipes...)@ | copies incoming object to internal pipes | @CopySplitPipe(pipes...)@ |
-| @fairMerge@ | round-robin merges internal pipe objects | @FairMergePipe)@ |
+| @fairMerge@ | round-robin merges internal pipe objects | @FairMergePipe()@ |
 | @exhaustMerge@ | exhaustively merges internal pipe objects | @ExhaustMergePipe()@ |
 
 h3. Notes
