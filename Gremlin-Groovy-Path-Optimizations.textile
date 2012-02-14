@@ -86,7 +86,4 @@ However, the drawback of Gremlin's terse syntax is that it takes Groovy longer t
 
 ~0.4ms: g.V.outE.inV.outE.inV
 ~0.02ms: g.V().outE().inV().outE().inV()
-
-~0.5ms: g.V.outE[[label:'knows']].inV.outE[[label:'knows']].inV
-~0.1ms: g.V().outE()[[label:'knows']].inV().outE()[[label:'knows']].inV()
 ```
