@@ -51,7 +51,7 @@ h2. Transform-Based Steps
 h2. Filter-Based Steps
 
 |_. step |_. description |_. pipe |
-| @filter{closure}@ | return true to allow the object to pass | @FilterClosurePipe(closure)@ |
+| @filter{closure}@ | return true to allow the object to pass | @FilterFunctionPipe(closure)@ |
 | @[i]@ | emit the particular indexed object | @RangeFilterPipe(i,i)@ |
 | @[i..j]@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @has('key',value)@ | allow element if has property | @PropertyFilterPipe('key',value,Filter.EQUALS)@ |
@@ -69,8 +69,9 @@ h2. Filter-Based Steps
 h2. SideEffect-Based Steps
 
 |_. step |_. description |_. pipe |
-| @sideEffect{closure}@ | emits input, but calls a side effect closure on each input | @SideEffectClosurePipe(closure)@ |
-| @groupCount(map?){closure?}{closure?}@ | emits input, but updates a map for each input, where closures provides generic map update | @GroupCountClosurePipe(map?,closure?,closure?)@ |
+| @sideEffect{closure}@ | emits input, but calls a side effect closure on each input | @SideEffectFunctionPipe(closure)@ |
+| @groupBy(map?){closure}{closure}@ | emits input, but groups input after processing it by provided key-closure and value-closure | @GroupByPipe(map?, closure, closure)@ |
+| @groupCount(map?){closure?}{closure?}@ | emits input, but updates a map for each input, where closures provides generic map update | @GroupCountFunctionPipe(map?,closure?,closure?)@ |
 | @aggregate(collection?,closure?)@ | emits input, but adds input in collection, where provided closure processes input prior to insertion (greedy) | @AggregatePipe(collection?,closure?)@ |
 | @table(table?,strings..?,closures..?)@ | emits input, but stores row of @as@ values (constrained by column names if provided) | @TablePipe(table,strings..?,closures..?)@ |
 | @as(string)@ | emits input, but names the previous step | @AsPipe(string, Pipe())@ |
