@@ -28,7 +28,7 @@ gremlin> c
 ==>3
 ```
 
-h2. Using @groupCount@ Effectively
+h2. Using groupCount Effectively
 
 In many situations, it is desirable to know how many times a particular object has been traversed over. This calculation is made easy with @groupCount@. The generic use of @groupCount@ will maintain a @Map<Object,Long>@ that keeps track of how many times an element has been traversed over. 
 
@@ -54,7 +54,7 @@ Next, it is possible to dynamically alter the counting method by providing a clo
 
 ```text
 gremlin> m = [:].withDefault{0}
-gremlin> g.v(1).out.groupCount(m){it}{it+1.0}.out.groupCount(m){it}{it+0.5}
+gremlin> g.v(1).out.groupCount(m){it}{it.b+1.0}.out.groupCount(m){it}{it.b+0.5}
 ==>v[5]
 ==>v[3]
 gremlin> m
@@ -63,3 +63,5 @@ gremlin> m
 ==>v[4]=1.0
 ==>v[5]=0.5
 ```
+
+In the above example, the second closure is called the value-closure and the @it@ is a @Pair<A,B>@ with two methods: @getA()@ and @getB()@. For @groupCount@, the @A@ of the pair is the object flowing through the @groupCount@ pipe and the @B@ is the previous value of the key.
