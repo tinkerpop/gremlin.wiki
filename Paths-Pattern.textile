@@ -48,12 +48,11 @@ Using the Grateful Dead graph diagrammed in [[Defining a More Complex Property G
 * get vertex 89 (Dark Star)
 * get the out going edges of the current vertex
 * get the incoming (head) vertices of the current edge
-* if this object hasn't been looped 4 times and is not Jerry Garcia, loop back to @outE@
-* filter to only Jerry Garcia vertices
+* if the object hasn't been looped 4 times, loop back to @outE@ (emit, the object if its Jerry Garcia)
 * get the paths taken from Dark Star to Jerry Garcia
 
 ```text
-gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 4 & it.object.getProperty('name') != 'Garcia'}[[name:'Garcia']].paths
+gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 4}{it.object.getProperty('name')== 'Garcia'}.paths
 ==>[v[89], e[7122][89-sung_by->340], v[340]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[7158][83-sung_by->340], v[340]]
 ==>[v[89], e[7023][89-followed_by->206], v[206], e[7912][206-sung_by->340], v[340]]
