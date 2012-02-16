@@ -40,14 +40,14 @@ g.v(1).out("knows").property("name")
 new GremlinPipeline(g.getVertex(1)).out("knows").property("name")
 ```
 
-*Iterate though all vertices that vertex 1 knows named josh*
+*Iterate though all vertices that vertex 1 knows whose name starts with 'j'*
 ```text
-g.v(1).out.filter{it.name=='josh'}
-g.v(1).out.filter{v:Vertex => v("name").equals("josh")}
+g.v(1).out.filter{it.name.startsWith('josh')}
+g.v(1).out.filter{v:Vertex => v("name").starsWith("j")}
 
 new GremlinPipeline(g.getVertex(1)).out().filter(new PipeFunction<Vertex,Boolean>() { 
   public Boolean compute(Vertex v) {
-    return v.getProperty("name").equals("josh");
+    return v.getProperty("name").startsWith("j");
   }
 }
 ```
