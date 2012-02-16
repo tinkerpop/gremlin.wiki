@@ -20,3 +20,12 @@ gremlin> g.v(1).out('knows').copySplit(_().out('created').name, _().age).exhaust
 ==>27
 ==>32
 ```
+
+A useful representation of the the split/merge pattern is as follows.
+
+```text
+g.v(1).out('knows').copySplit(
+   _().out('created').name, 
+   _().age
+).fairMerge
+```
