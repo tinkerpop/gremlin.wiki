@@ -139,7 +139,7 @@ SELECT ?z WHERE {
 then in Gremlin do the following.
 
 ```text
-gremlin> g.E.filter{it.label == g.uri('tg:knows')}.inV
+gremlin> g.E.has('label',g.uri('tg:knows')).inV
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
 ```
