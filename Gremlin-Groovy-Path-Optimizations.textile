@@ -4,7 +4,7 @@ There are numerous ways to denote the same path expression. The trade off is bet
 
 ```java
 g = new TinkerGraph()
-GraphMLReader.inputGraph(g, new FileInputStream('data/graph-example-2.xml'))
+g.loadGraphML('data/graph-example-2.xml')
 ```
 
 All the examples make use of the following code snippet to determine timing:
@@ -20,7 +20,7 @@ h2. Avoid Element Property Selection using Key
 Gremlin provides field support for grabbing property values of elements (e.g. vertices/edge) by simply providing the property key as a field selector of the instance. However, while this is convenient, it is slow as it requires Java reflection to resolve the field. If performance is the concern, it is always best to use the raw "Blueprints":http://blueprints.tinkerpop.com API methods even though they tend to be more verbose and less attractive. In general, for "REPLing":http://en.wikipedia.org/wiki/Read-eval-print_loop around a graph, use the more concise representation. For production traversals, use native Blueprints API calls and avoid reflection.
 
 ```text
-~100ms: g.E.sideEffect{it.weight}.iterate()
+~10ms: g.E.sideEffect{it.weight}.iterate()
 ~10ms: g.E.sideEffect{it['weight']}.iterate()
 ~5ms: g.E.sideEffect{it.getProperty('weight')}.iterate()
 ```
