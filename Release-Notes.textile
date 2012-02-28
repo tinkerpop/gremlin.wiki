@@ -31,7 +31,6 @@ h3. Version 1.5 (No More Mr. Nice Guy -- February 28, 2012)
 * Removed @propertyFilter@ step, where @has@ and @hasNot@ is the respective replacement
 * Removed @index@ step as it was not used and there are other ways of getting that functionality
 * Altered the semantics of @groupCount@ value function such that it now takes a @Pair@ (much more expressive)
-* Updated @Imports.java@ to provide support for InfiniteGraph
 * Fixed classpath issues in the @.bat@ files of respective Gremlin implementations
 * Lots of JavaDoc work to make the @GremlinPipeline@ JavaDoc be a single point of reference
 * Updated @distribution.xml@ files to support @data/@ and @LICENSE.txt@ inclusion in sub-modules
