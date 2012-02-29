@@ -22,8 +22,6 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Index[Map.Entry]@ | @Index.get(String, Object)@ | get an element by its key/value |
 | @Element.key@ | @Element.getProperty(key)@ | get the value of a property by key |
 | @Element.key = value@ | @Element.setProperty(key,value)@ | set the value of a property |
-| @Element[key]@ | @Element.getProperty(key)@ | get the value of a property by key |
-| @Element[key] = value@ | @Element.setProperty(key,value)@ | set the value of a property |
 | @Element.keys()@ | @Element.getPropertyKeys()@ | get the property keys of the element |
 | @Element.values()@ | no simple representation | get the property values of the element |
 | @Element.map()@ | no simple representation | get the property map of the element |
