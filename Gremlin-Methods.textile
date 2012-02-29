@@ -15,10 +15,10 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Graph.addVertex(Map)@ | no simple representation | add a vertex with property map |
 | @Graph.addEdge(Object, Vertex, Vertex, String, Map)@ | no simple representation | add an edge with property map |
 | @Graph.addEdge(Vertex, Vertex, String, Map)@ | no simple representation | add an edge with property map |
-| @Graph.loadGraphML(String or File)@ | @GraphMLReader.inputGraph(graph, new FileInputStream(file))@ | load "GraphML":http://graphml.graphdrawing.org/ file into graph |
-| @Graph.saveGraphML(String or File)@ | @GraphMLWriter.outputGraph(graph, new FileInputStream(file))@ | save graph to a "GraphML":http://graphml.graphdrawing.org/ file |
-| @Graph.loadGraphSON(String or File)@ | @GraphSONReader.inputGraph(graph, new FileInputStream(file))@ | load GraphSON file into graph |
-| @Graph.saveGraphSON(String or File, boolean?)@ | @GraphSONWriter.outputGraph(graph, new FileInputStream(file), boolean)@ | save graph to a GraphSON file |
+| @Graph.loadGraphML(String or File)@ | @GraphMLReader.inputGraph(...)@ | load "GraphML":http://graphml.graphdrawing.org/ file into graph |
+| @Graph.saveGraphML(String or File)@ | @GraphMLWriter.outputGraph(...)@ | save graph to a "GraphML":http://graphml.graphdrawing.org/ file |
+| @Graph.loadGraphSON(String or File)@ | @GraphSONReader.inputGraph(...)@ | load GraphSON file into graph |
+| @Graph.saveGraphSON(String or File, boolean?)@ | @GraphSONWriter.outputGraph(...)@ | save graph to a GraphSON file |
 | @Index[Map.Entry]@ | @Index.get(String, Object)@ | get an element by its key/value |
 | @Element.key@ | @Element.getProperty(key)@ | get the value of a property by key |
 | @Element.key = value@ | @Element.setProperty(key,value)@ | set the value of a property |
@@ -30,7 +30,7 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Pipe.next()@ | @Iterator.next()@ | get the next object in the pipe |
 | @Pipe.next(int)@ | no simple representation | get the next @n@ objects in pipe and return as a list |
 | @Pipe.iterate()@ | @PipeHelper.iterate(Pipe)@ | @next()@ all the objects out of the pipe |
-| @Pipe.fill(collection)@ | @PipeHelper.fillCollection(Pipe,Collection)@ | add all the pipe objects to the collection |
+| @Pipe.fill(collection)@ | @PipeHelper.fillCollection(...)@ | add all the pipe objects to the collection |
 | @Pipe.toList()@ | no simple representation | return a list of all the objects in the pipe |
 | @Pipe.count()@ | @PipeHelper.counter(Pipe)@ | count objects in the pipe |
 | @Pipe.mean()@ | no simple representation | the average of the objects in the pipe |
