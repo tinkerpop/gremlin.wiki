@@ -84,9 +84,9 @@ h2. SideEffect-Based Steps
 h2. Branch-Based Steps
 
 |_. step |_. description |_. pipe |
-| @loop(integer){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileClosure,emitClosure?)@ |
-| @loop(string){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileClosure,emitClosure?)@ |
-| @ifThenElse{ifClosure}{thenClosure}{elseClosure}@ | if/then/else branch | @IfThenElsePipe(ifClosure,thenClosure,elseClosure)@ |
+| @loop(integer){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileC,emitC?)@ |
+| @loop(string){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileC,emitC?)@ |
+| @ifThenElse{ifClosure}{thenClosure}{elseClosure}@ | if/then/else branch | @IfThenElsePipe(ifC,thenC,elseC)@ |
 | @copySplit(pipes...)@ | copies incoming object to internal pipes | @CopySplitPipe(pipes...)@ |
 | @fairMerge@ | round-robin merges internal pipe objects | @FairMergePipe()@ |
 | @exhaustMerge@ | exhaustively merges internal pipe objects | @ExhaustMergePipe()@ |
