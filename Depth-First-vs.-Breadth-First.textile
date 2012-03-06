@@ -6,6 +6,8 @@
 * "Depth-First Traversal":#depth
 * "Breadth-First Traversal":#breadth
 
+<a name="depth"></a>
+
 h2(#depth). Depth-First Traversal
 
 Gremlin is naturally a depth-first traversal language/engine. Typical path expression (as used in this documentation) evaluate in a depth-first manner. The following "co-created" expression is a depth-first expression.
@@ -29,6 +31,8 @@ In the expression above, the following occurs in the Gremlin evaluator (see [[De
 # The edge is passed to @outV@ which yields vertex @1@.
 
 At this point, the path expression is complete for the full *depth* of the expression (thus, depth-first). The evaluator then goes onto the remaining two edges created from the first @outE@ and the process continues until all legal branches of the path expression have been evaluated.
+
+<a name="breadth"></a>
 
 h2(#breadth). Breadth-First Traversal
 
