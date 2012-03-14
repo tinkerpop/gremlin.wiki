@@ -14,6 +14,10 @@ gremlin> g = TinkerGraphFactory.createTinkerGraph()
 The @tree@-step makes use of the path information of the step to construct an internal embedded map. This map is the tree representation of the traversal.
 
 ```text
+gremlin> g.v(1).out.out.path
+==>[v[1], v[4], v[5]]
+==>[v[1], v[4], v[3]]
+gremlin>
 gremlin> g.v(1).out.out.tree.cap
 ==>{v[1]={v[4]={v[3]={}, v[5]={}}}}
 ```
