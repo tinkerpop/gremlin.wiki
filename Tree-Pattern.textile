@@ -27,12 +27,14 @@ gremlin> g.v(1).out.out.tree.cap
 ```
 
 ```text
-{v[1]={
-  v[4]={
-    v[3]={}, 
-    v[5]={}
+{
+  v[1]={
+    v[4]={
+      v[3]={}, 
+      v[5]={}
+    }
   }
-}}
+}
 ```
  
 If closures are provided to @tree@, then the closures are evaluated in a round-robin fashion against the objects of the path.
@@ -40,6 +42,17 @@ If closures are provided to @tree@, then the closures are evaluated in a round-r
 ```text
 gremlin> g.v(1).out.out.tree{it.name}.cap
 ==>{marko={josh={lop={}, ripple={}}}}
+```
+
+```text
+{
+  marko={
+    josh={
+      lop={}, 
+      ripple={}
+    }
+  }
+}
 ```
 
 h2. Working with a Tree
@@ -93,18 +106,20 @@ gremlin> g.v(1).outE.inV.out.name.tree.cap
 ```
 
 ```text
-{v[1]={
-  e[8][1-knows->4]={
-    v[4]={
-      v[3]={
-        lop={}
-      }, 
-      v[5]={
-      ripple={}
+{
+  v[1]={
+    e[8][1-knows->4]={
+      v[4]={
+        v[3]={
+          lop={}
+        }, 
+        v[5]={
+        ripple={}
+        }
       }
     }
   }
-}}
+}
 ```
 
 h2. Looping and Range Filters
