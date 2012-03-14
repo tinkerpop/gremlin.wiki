@@ -41,7 +41,7 @@ gremlin> g.loadGraphML('data/graph-example-2.xml')
 ==>null
 ```
 
-As can be seen, it is possible to use @loop@ to construct the tree. Moreover, by using a range filter (e.g. @[0..100]@) it is possible to limit the amount of paths to store in the tree data structure.
+As can be seen, it is possible to use @loop@ to construct the tree. Moreover, by using a range filter (e.g. @[0..100]@) it is possible to limit the number of paths stored in the tree data structure.
 
 ```text
 gremlin> g.v(89).out.loop(1){it.loops < 3}[0..100].tree{it.name}.cap.next()
