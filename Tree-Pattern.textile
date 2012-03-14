@@ -1,8 +1,8 @@
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png!
 
-The path that a traverser takes through a graph can be see as a tree where the root of the tree is the source of the traversal and the branches are the various paths emanating from that root (respective of the provided path description). Gremlin provides the ability to collect this traversal tree information with the @tree@-step.
+The path that a traverser takes through a graph can be see as a tree where the root of the tree is the source of the traversal and the branches are the various paths emanating from that root (respective of the provided path description). Gremlin provides the ability to collect this traversal tree information via the @tree@-step.
 
-h2. Creating a Tree Data Structure
+h2. Creating a Traversal Tree
 
 The example to follow makes use of the toy TinkerPop graph diagrammed [[here|Defining a Property Graph]].
 
@@ -11,16 +11,21 @@ gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 ```
 
-The @tree@-step makes use of the path information of the step to construct an internal embedded map. This map is the tree representation of the traversal. If closures are provided, then the closures are evaluated in a round-robin fashion against the objects of the path.
+The @tree@-step makes use of the path information of the step to construct an internal embedded map. This map is the tree representation of the traversal.
 
 ```text
 gremlin> g.v(1).out.out.tree.cap
 ==>{v[1]={v[4]={v[3]={}, v[5]={}}}}
+```
+ 
+If closures are provided, then the closures are evaluated in a round-robin fashion against the objects of the path.
+
+```text
 gremlin> g.v(1).out.out.tree{it.name}.cap
 ==>{marko={josh={lop={}, ripple={}}}}
 ```
 
-The tree data structure can be walked using Groovy map notation. Note that the leaves of the tree are those maps for which the key yields an empty map.
+The tree data structure can be walked using Groovy map notation. Note that the leaves of the tree are those maps where the key has an empty map value.
 
 ```text
 gremlin> tree = g.v(1).out.out.tree{it.name}.cap.next()
@@ -30,9 +35,20 @@ gremlin> tree.marko.josh
 ==>ripple={}
 ```
 
+Finally, if a map is provided to @tree@, then that is the side-effect that can be accessed like any other variable.
+
+```text
+gremlin> t = [:]
+gremlin> g.v(1).out.out.tree(t){it.name}
+==>v[5]
+==>v[3]
+gremlin> t
+==>marko={josh={lop={}, ripple={}}}
+```
+
 h2. Multi-Object Trees
 
-The tree data structure is not limited to only vertices. In fact, it is possible to store anything touched in the traversal as an object of the traversal tree.
+The tree data structure is not limited to only vertices. It is possible to store anything touched in the traversal as an object of the traversal tree.
 
 ```
 gremlin> g.v(1).outE.inV.out.name.tree.cap       
