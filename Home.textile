@@ -45,6 +45,7 @@ m.sort{a,b -> a.value <=> b.value}
     **** [[Split/Merge Pattern]]
     **** [[MapReduce Pattern]]
     **** [[Pattern Match Pattern]]
+    **** [[Tree Pattern]]
   ** [[User Defined Steps]]
   ** [[Depth-First vs. Breadth-First]]
 * Graph Framework Connectors
