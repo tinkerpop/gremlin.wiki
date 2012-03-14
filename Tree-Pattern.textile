@@ -1,6 +1,6 @@
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png!
 
-The path that a traverser takes through a graph can be see as a tree where the root of the tree is the source of the traversal and the branches are the various paths emanating from that root (respective of the provided path description). Gremlin provides the ability to collect this traversal tree information via the @tree@-step.
+The path that a traverser takes through a graph can be see as a tree where the root of the tree is the source of the traversal and the branches are the various paths emanating from that root (respective of the provided path description). Note that a traversal can have multiple sources and thus, the respective traversal tree can have multiple roots. Gremlin provides the ability to collect this traversal tree information via the @tree@-step.
 
 h2. Creating a Traversal Tree
 
@@ -11,25 +11,40 @@ gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 ```
 
-The @tree@-step makes use of the path information of the step to construct an internal embedded map. This map is the tree representation of the traversal.
+The @tree@-step makes use of the path information of the step to construct an internal embedded map. This map is the tree representation of the traversal. First, look at the serial paths of a traversal.
 
 ```text
 gremlin> g.v(1).out.out.path
 ==>[v[1], v[4], v[5]]
 ==>[v[1], v[4], v[3]]
+```
 
+These serial paths provide the requisite information about the tree nature of the traversal. The purpose of @tree@ is to capture this inherent structure as a tree data structure.
+
+```text
 gremlin> g.v(1).out.out.tree.cap
 ==>{v[1]={v[4]={v[3]={}, v[5]={}}}}
 ```
+
+```text
+{v[1]={
+  v[4]={
+    v[3]={}, 
+    v[5]={}
+  }
+}}
+```
  
-If closures are provided, then the closures are evaluated in a round-robin fashion against the objects of the path.
+If closures are provided to @tree@, then the closures are evaluated in a round-robin fashion against the objects of the path.
 
 ```text
 gremlin> g.v(1).out.out.tree{it.name}.cap
 ==>{marko={josh={lop={}, ripple={}}}}
 ```
 
-The tree data structure can be walked using Groovy map notation. Note that the leaves of the tree are those maps where the key has an empty map value.
+h2. Working with a Tree
+
+The tree data structure can be walked using Groovy map notation as @Tree@ is a @java.util.Map<T, Tree<T>>@. Note that the leaves of the tree are those maps where the key has an empty map value. For non-Groovy Gremlin implementations, it is possible to, in native Java, simply do: @tree.get("marko").get("josh")@.
 
 ```text
 gremlin> tree = g.v(1).out.out.tree{it.name}.cap.next()
@@ -39,10 +54,10 @@ gremlin> tree.marko.josh
 ==>ripple={}
 ```
 
-Finally, if a map is provided to @tree@, then that is the side-effect that can be accessed like any other variable.
+If a @Tree@ is provided to @tree@, then that is the side-effect that can be accessed like any other variable.
 
 ```text
-gremlin> t = [:]
+gremlin> t = new Tree()
 gremlin> g.v(1).out.out.tree(t){it.name}
 ==>v[5]
 ==>v[3]
@@ -50,13 +65,46 @@ gremlin> t
 ==>marko={josh={lop={}, ripple={}}}
 ```
 
+Moreover, there are numerous helper methods in @Tree@ that can be invoked.
+
+```text
+gremlin> t.getLeafObjects()
+==>lop
+==>ripple
+gremlin> t.getLeafTrees()
+==>{lop={}}
+==>{ripple={}}
+gremlin> t.getObjectsAtDepth(2)
+==>josh
+gremlin> t.getObjectsAtDepth(3)
+==>lop
+==>ripple
+gremlin> t.getTreesAtDepth(3)
+==>{lop={}, ripple={}}
+```
+
 h2. Multi-Object Trees
 
-The tree data structure is not limited to only vertices. It is possible to store anything touched in the traversal as an object of the traversal tree.
+The @Tree@ data structure is not limited to only vertices in a graph. It is possible to store anything touched in the traversal as an object of the traversal tree.
 
-```
+```text
 gremlin> g.v(1).outE.inV.out.name.tree.cap       
 ==>{v[1]={e[8][1-knows->4]={v[4]={v[3]={lop={}}, v[5]={ripple={}}}}}}
+```
+
+```text
+{v[1]={
+  e[8][1-knows->4]={
+    v[4]={
+      v[3]={
+        lop={}
+      }, 
+      v[5]={
+      ripple={}
+      }
+    }
+  }
+}}
 ```
 
 h2. Looping and Range Filters
