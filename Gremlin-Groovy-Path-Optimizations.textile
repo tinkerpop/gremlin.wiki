@@ -27,7 +27,7 @@ Gremlin provides field support for grabbing property values of elements (e.g. ve
 The method call @it.getProperty('weight')@ is much faster as a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention.
 
 ```text
-~2500ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV.iterate()
+~2000ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV.iterate()
 ~250ms: g.V.outE.filter{it.getProperty('weight')>0.0}.inV.outE.filter{it.getProperty('weight')>0.0}.inV.iterate()
 ```
 
@@ -44,7 +44,7 @@ h2. ClosureFilterPipe vs. OutEdgesPipe vs. OutPipe
 h2. Using Loops
 
 ```text
-~1500ms: g.v(89).out.loop(1){it.loops < 5}.iterate()
+~900ms: g.v(89).out.loop(1){it.loops < 5}.iterate()
 ~200ms: g.v(89).out.out.out.out.iterate()
 ```
 
