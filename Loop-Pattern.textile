@@ -18,7 +18,7 @@ gremlin> g.v(89).outE.inV.path
 ...
 ```
 
-You can also loop for an arbitrary depth (i.e. any arbitrary number of loops through the looped section of the pipeline). In the example below, the @loop@ step is used. The single integer argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop *while* the number of loops that have occurred is less than 3. Thus, what is emitted from @loop@ is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @paths@ step is used to emit the paths of length 2 emanating from vertex 89.
+You can also loop for an arbitrary depth (i.e. any arbitrary number of loops through the looped section of the pipeline). In the example below, the @loop@ step is used. The single integer argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop *while* the number of loops that have occurred is less than 3. Thus, what is emitted from @loop@ is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @path@ step is used to emit the paths of length 2 emanating from vertex 89.
 
 ```text
                    | 2 back   |
