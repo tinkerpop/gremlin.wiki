@@ -61,11 +61,15 @@ gremlin> g.v(89).outE.inV.loop(2){it.loops < 3} == g.v(89).outE.inV.outE.inV
 ==>true
 ```
 
+h2. Loop Bundles and their Metadata
+
 The @it@ component of the @loop@ step closure has three properties that are accessible. These properties can be used to reason about when to break out of the loop.
 
 # @it.object@: the current object of the traverser.
 # @it.path@: the current path of the traverser.
 # @it.loops@: the number of times the traverser has looped through the loop section.
+
+h2. Using an Emit Closure
 
 The @loop@ step can be updated with a second closure called the "emit closure." This boolean-based closure will determine wether the current object in the loop structure is emitted or not. As such, it is possible to emit intermediate objects, not simply those at the end of the loop.
 
