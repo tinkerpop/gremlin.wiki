@@ -15,6 +15,8 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Graph.addVertex(Map)@ | no simple representation | add a vertex with property map |
 | @Graph.addEdge(Object, Vertex, Vertex, String, Map)@ | no simple representation | add an edge with property map |
 | @Graph.addEdge(Vertex, Vertex, String, Map)@ | no simple representation | add an edge with property map |
+| @Graph.loadGML(String or File)@ | @GMLReader.inputGraph(...)@ | load "GML":http://www.fim.uni-passau.de/en/fim/faculty/chairs/theoretische-informatik/projects.html file into graph |
+| @Graph.saveGML(String or File)@ | @GMLWriter.outputGraph(...)@ | save graph to a "GML":http://www.fim.uni-passau.de/en/fim/faculty/chairs/theoretische-informatik/projects.html file |
 | @Graph.loadGraphML(String or File)@ | @GraphMLReader.inputGraph(...)@ | load "GraphML":http://graphml.graphdrawing.org/ file into graph |
 | @Graph.saveGraphML(String or File)@ | @GraphMLWriter.outputGraph(...)@ | save graph to a "GraphML":http://graphml.graphdrawing.org/ file |
 | @Graph.loadGraphSON(String or File)@ | @GraphSONReader.inputGraph(...)@ | load GraphSON file into graph |
