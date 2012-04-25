@@ -40,7 +40,7 @@ m.sort{a,b -> a.value <=> b.value}
     **** [[Backtrack Pattern]]
     **** [[Except/Retain Pattern]]
     **** [[Flow Rank Pattern]]
-    **** [[Paths Pattern]]
+    **** [[Path Pattern]]
     **** [[Loop Pattern]]
     **** [[Split/Merge Pattern]]
     **** [[MapReduce Pattern]]
