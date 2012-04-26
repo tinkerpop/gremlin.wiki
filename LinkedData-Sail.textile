@@ -25,6 +25,19 @@ gremlin> v = g.v('http://data.semanticweb.org/person/christian-bizer')
 ==>v[http://data.semanticweb.org/person/christian-bizer]
 ```
 
+Next, we will add some default namespaces: @rdf@, @rdfs@, @owl@, @xsd@ and @foaf@.
+
+```text
+gremlin> g.addDefaultNamespaces()
+==>null
+gremlin> g.getNamespaces()
+==>rdfs=http://www.w3.org/2000/01/rdf-schema#
+==>foaf=http://xmlns.com/foaf/0.1/
+==>xsd=http://www.w3.org/2001/XMLSchema#
+==>owl=http://www.w3.org/2002/07/owl#
+==>rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+```
+
 Now lets locate some of the articles that Bizer has written.
 
 ```text
