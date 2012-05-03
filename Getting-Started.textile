@@ -138,19 +138,6 @@ doskey gremlin=cd C:\Users\marko\software\gremlin$tgremlin.bat
 gremlin>
 ```
 
-Note that the default language for Gremlin is Groovy. It is possible to use (if provided) the REPL in another JVM language.
-
-```
-gremlin$ gremlin -l
-The only Gremlin REPL JVM languages are 'groovy' and 'scala'
-gremlin$ gremlin -l scala
-
-         \,,,/
-         (o o)
------oOOo-(_)-oOOo-----
-gremlin>
-```
-
 Finally, Gremlin scripts can be executed from the command line. To do so, simply create a Gremlin script file (e.g. in Groovy).
 
 ```text
