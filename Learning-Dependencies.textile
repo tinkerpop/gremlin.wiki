@@ -3,7 +3,6 @@ Gremlin is part of a larger eco-system of technologies. The primary technologies
 * "Blueprints":http://blueprints.tinkerpop.com: A library to interact with various graph database vendors.
 * "Pipes":http://pipes.tinkerpop.com: A library for computing using data flows.
 * "Groovy":http://groovy.codehaus.org: The default host language for Gremlin.
-* "Scala":http://www.scala-lang.org/: Another host language for Gremlin.
 
 h2. Blueprints
 
@@ -34,9 +33,3 @@ Here is a collection of introductory texts on Groovy that may be helpful:
 * "http://www.heatonresearch.com/content/introduction-groovy":http://www.heatonresearch.com/content/introduction-groovy
 * "http://hanuska.blogspot.com/2008/12/easy-groovy-iteration.html":http://hanuska.blogspot.com/2008/12/easy-groovy-iteration.html
 * "http://www.ibm.com/developerworks/java/library/j-alj08034.html":http://www.ibm.com/developerworks/java/library/j-alj08034.html
-
-h2. Scala
-
-!http://www.scala-lang.org/sites/default/files/newsflash_logo.png!
-
-"Scala":http://www.scala-lang.org/ is a statically typed functional/object-oriented language that has many features that make it a "Java++". While the dynamical aspects of JVM languages like Groovy and JRuby slow down the execution of a Gremlin traversal (e.g. when using closures/anonymous functions), in Scala, there are no such speed hinderances. As such, Gremlin Scala is ideal for production quality traversal definitions. Finally, like most JVM languages, Scala and Java can interact with each other and thus, Gremlin Scala can be used within a larger Java application.
