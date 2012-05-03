@@ -70,7 +70,7 @@ m.sort{a,b -> a.value <=> b.value}
 ==<hr/>==
 
 ```xml
-<!-- * can be java, groovy, scala, or test -->
+<!-- * can be java, groovy, or test -->
 <dependency>
    <groupId>com.tinkerpop.gremlin</groupId>
    <artifactId>gremlin-*</artifactId>
