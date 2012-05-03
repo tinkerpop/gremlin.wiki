@@ -58,8 +58,6 @@ m.sort{a,b -> a.value <=> b.value}
   ** Gremlin Groovy
   **** [[Using Gremlin through Groovy]]
   **** [[Gremlin Groovy Path Optimizations]]
-  ** Gremlin Scala
-  **** [[Using Gremlin through Scala]]
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
