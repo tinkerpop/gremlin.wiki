@@ -67,6 +67,7 @@ h2. Filter-Based Steps
 | @simplePath@ | emit the object only if the current path has no repeated elements | @CyclicPathFilterPipe()@ |
 | @except(collection)@ | allow everything to pass except what is in @collection@ | @ExceptFilterPipe(collection)@ |
 | @retain(collection)@ | allow everything to pass except what is not in @collection@ | @RetainFilterPipe(collection)@ |
+| @interval(key,start,end)@ | allow elements to pass that have their property in provided start/end interval | @IntervalFilterPipe(key,start,end)@ |
 
 h2. SideEffect-Based Steps
 
