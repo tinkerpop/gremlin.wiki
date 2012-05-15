@@ -33,7 +33,6 @@ m.sort{a,b -> a.value <=> b.value}
     **** [[Gremlin Steps]] (*Cheat Sheet*)
       ****** "GremlinPipeline JavaDoc":http://tinkerpop.com/maven2/com/tinkerpop/gremlin/gremlin-java/1.5/api/com/tinkerpop/gremlin/java/GremlinPipeline.html
     **** [[Gremlin Methods]] (*Cheat Sheet*)
-  ** [[Updating a Graph]]
 * Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
   ** Traversal Patterns
@@ -58,6 +57,7 @@ m.sort{a,b -> a.value <=> b.value}
   ** Gremlin Groovy
   **** [[Using Gremlin through Groovy]]
   **** [[Gremlin Groovy Path Optimizations]]
+  **** [[Updating a Graph]]
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
