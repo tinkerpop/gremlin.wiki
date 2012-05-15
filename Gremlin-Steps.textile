@@ -26,15 +26,15 @@ h2. Transform-Based Steps
 | @E@ | the edge iterator of the graph | @EdgesPipe()@ |
 | @id@ | the identifier of the element | @IdPipe()@ |
 | @label@ | the label of the edge | @LabelPipe()@ |
-| @out(labels...?)@ | out adjacent vertices to the vertex | @OutPipe(labels...?)@ |
-| @outE(labels...?)@ | the outgoing edges of the vertex | @OutEdgesPipe(labels...?)@ |
-| @in(labels...?)@ | in adjacent vertices to the vertex | @InPipe(labels...?)@ |
-| @inE(labels...?)@ | the incoming edges of the vertex | @InEdgesPipe(labels...?)@ |
-| @both(labels...?)@ | both adjacent vertices of the vertex | @BothPipe(labels...?)@ |
-| @bothE(labels...?)@ | both incoming and outgoing edges of the vertex | @BothEdgesPipe(labels...?)@ |
-| @outV@ | the outgoing tail vertex of the edge | @OutVertexPipe()@ |
-| @inV@ | the incoming head vertex of the edge | @InVertexPipe()@ |
-| @bothV@ | both incoming and outgoing vertices of the edge | @BothVerticesPipe()@ |
+| @out(labels...?)@ | out adjacent vertices to the vertex | @VerticesVerticesPipe(out,labels...?)@ |
+| @outE(labels...?)@ | the outgoing edges of the vertex | @VerticesEdgesPipe(out,labels...?)@ |
+| @in(labels...?)@ | in adjacent vertices to the vertex | @VerticesVerticesPipe(in,labels...?)@ |
+| @inE(labels...?)@ | the incoming edges of the vertex | @VerticesEdgesPipe(in,labels...?)@ |
+| @both(labels...?)@ | both adjacent vertices of the vertex | @VerticesVerticesPipe(both,labels...?)@ |
+| @bothE(labels...?)@ | both incoming and outgoing edges of the vertex | @VerticesEdgesPipe(both,labels...?)@ |
+| @outV@ | the outgoing tail vertex of the edge | @EdgesVerticesPipe(out)@ |
+| @inV@ | the incoming head vertex of the edge | @EdgesVerticesPipe(in)@ |
+| @bothV@ | both incoming and outgoing vertices of the edge | @EdgesVerticesPipe(both)@ |
 | @['key']@ | get the property value of an element | @PropertyPipe('key')@ |
 | @key@ | get the property value of an element | @PropertyPipe(key)@ |
 | @map@ | get the property map of an element | @PropertyMapPipe()@ |
