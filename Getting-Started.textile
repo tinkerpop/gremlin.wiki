@@ -37,7 +37,7 @@ We will use a simple, 6 vertex/6 edge, graph that is provided with Gremlin and i
 gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> g.class
-==>class com.tinkerpop.blueprints.pgm.impls.tg.TinkerGraph
+==>class com.tinkerpop.blueprints.impls.tg.TinkerGraph
 gremlin> // lets look at all the vertices
 gremlin> g.V
 ==>v[3]
@@ -99,6 +99,10 @@ gremlin> v.outE.weight
 ==>1.0
 gremlin> // lets only traverse to the head vertices of those edges
 gremlin> // that have a weight that is less than 1.0
+gremlin> v.outE.has('weight', T.lt, 1.0f).inV
+==>v[2]
+==>v[3]
+gremlin> // lets do the same, but with a more general "filter closure
 gremlin> v.outE.filter{it.weight < 1.0}.inV
 ==>v[2]
 ==>v[3]                           
