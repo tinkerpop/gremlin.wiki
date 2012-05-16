@@ -40,6 +40,8 @@ Realize that this step definition can be used like any other step definition.
 gremlin> g.v(1).codeveloper.name
 ==>josh
 ==>peter
+gremlin> g.v(1).codeveloper.name.toString() 
+==>[StartPipe, [StartPipe, SideEffectFunctionPipe, OutPipe(created), InPipe(created), FilterFunctionPipe], PropertyPipe(name)]
 ```
 
 What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
