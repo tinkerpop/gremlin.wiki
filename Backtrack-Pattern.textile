@@ -9,12 +9,12 @@ Many times its desirable to traverse a particular path and if some criteria is m
 g = TinkerGraphFactory.createTinkerGraph()
 ```
 
-The query below says, in plain English: "What are the ages of the people that know people that are 30+ years old?" The call to @back(2)@ refers to the elements 2 steps ago that have paths up to the @back(2)@ step (i.e. back to the @V@ step). In the example below, @back(2)@ "wraps" @out('knows').filter{it.age > 30}@.
+The query below says, in plain English: "What are the ages of the people that know people that are 30+ years old?" The call to @back(2)@ refers to the elements 2 steps ago that have paths up to the @back(2)@ step (i.e. back to the @V@ step). In the example below, @back(2)@ "wraps" @out('knows').has('age', T.gt, 30)@.
 
 ```text
-gremlin> g.V.out('knows').filter{it.age > 30}.back(2).age
+gremlin> g.V.out('knows').has('age', T.gt, 30).back(2).age
 ==>29
-gremlin> g.V.as('x').outE('knows').inV.filter{it.age > 30}.back('x').age
+gremlin> g.V.as('x').outE('knows').inV.has('age', T.gt, 30).back('x').age
 ==>29
 ```
 
