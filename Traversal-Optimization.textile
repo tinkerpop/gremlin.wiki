@@ -14,7 +14,7 @@ gremlin> g.v(1).outE('knows','created').interval('weight',0.5,1.0).has('date',20
 However, when using the method @GremlinPipeline.optimize(boolean)@, it is possible to turn off such query optimizations.
 
 ```text
-gremlin> gremlin> g.v(1).optimize(false).outE('knows','created').interval('weight',0.5,1.0).has('date',2012).inV.name.toString()
+gremlin> g.v(1).optimize(false).outE('knows','created').interval('weight',0.5,1.0).has('date',2012).inV.name.toString()
 ==>[StartPipe, OutEdgesPipe(knows,created), IntervalFilterPipe, PropertyFilterPipe(date,EQUAL,2012), InVertexPipe, PropertyPipe(name)]
 ```
 
