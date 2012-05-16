@@ -7,8 +7,9 @@ Many times its important to determine how many times a particular element is tra
 
 ```text
 gremlin> software = []
-gremlin> g.idx(T.v)[[lang:'java']].fill(software)
-==>true
+gremlin> g.V('lang','java').fill(software)
+==>v[3]
+==>v[5]
 gremlin> software                                  
 ==>v[3]
 ==>v[5]
@@ -18,9 +19,7 @@ Vertices @v[3]@ and @v[5]@ are software projects. Lets determine who is on the m
 
 ```text
 gremlin> software._().in('created').name.groupCount.cap  
-==>marko=1
-==>peter=1
-==>josh=2
+==>{marko=1, peter=1, josh=2}
 ```
 
 Josh received the most traversals through him. The @groupCount@ step maintains an internal @Map<Object,Number>@. The @cap@ step is used to "cap" @groupCount@ and have it emit its internal map, not the elements that flow through it. The following example better explains "capping" by demonstrating what happens when its not used.
@@ -78,9 +77,9 @@ Finally, you can sort your rankings and, for example, get the top 5 results.
 
 ```text
 gremlin> m.sort{a,b -> b.value <=> a.value}[0..4]
-==>PLAYING IN THE BAND=586
-==>ME AND MY UNCLE=557
-==>JACK STRAW=534
-==>CHINA CAT SUNFLOWER=533
-==>EL PASO=524
+==>PLAYING IN THE BAND=587
+==>ME AND MY UNCLE=570
+==>JACK STRAW=540
+==>EL PASO=532
+==>RAMBLE ON ROSE=527
 ```
