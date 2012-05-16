@@ -15,6 +15,10 @@ gremlin> g.v(1).out.name.path
 ==>[v[1], v[2], vadas]
 ==>[v[1], v[3], lop]
 ==>[v[1], v[4], josh]
+gremlin> g.v(1).outE.inV.name.path               
+==>[v[1], v[2], vadas]
+==>[v[1], v[4], josh]
+==>[v[1], v[3], lop]
 gremlin> g.v(1).optimize(false).outE.inV.name.path
 ==>[v[1], e[7][1-knows->2], v[2], vadas]
 ==>[v[1], e[9][1-created->3], v[3], lop]
