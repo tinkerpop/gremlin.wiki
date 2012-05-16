@@ -28,10 +28,10 @@ g.loadGraphML('data/graph-example-2.xml')
 The example query below states the following:
 
 * get the song with id @89@ (Dark Star).
-* get all the songs that follow Dark Star in concert.
-* get the singers of those songs.
-* filter to only those songs that are sung by Jerry Garcia.
-* go back 4 steps to yield those songs that follow Dark Star and are sung by Jerry Garcia.
+* get all the songs that follow Dark Star in concert (*A*)
+* get the singers of those songs (*B*)
+* filter to only those songs that are sung by Jerry Garcia (*C*)
+* go back 2 steps to yield those songs that follow Dark Star and are sung by Jerry Garcia.
 * get the names of those songs that follow Dark Star and are sung by Jerry Garcia.
 
 ```text
