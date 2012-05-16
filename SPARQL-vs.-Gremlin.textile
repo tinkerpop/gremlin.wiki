@@ -65,7 +65,7 @@ SELECT ?y WHERE {
 ```
 
 ```text
-gremlin> g.v('tg:1').out('tg:knows').filter{it.id == g.uri('tg:2')}.out('tg:name').value
+gremlin> g.v('tg:1').out('tg:knows').has('id',g.uri('tg:2')).out('tg:name').value
 ==>vadas
 ```
 
