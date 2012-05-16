@@ -17,6 +17,7 @@ However, when using the method @GremlinPipeline.optimize(boolean)@, it is possib
 gremlin> gremlin> g.v(1).optimize(false).outE('knows','created').interval('weight',0.5,1.0).has('date',2012).inV.name.toString()
 ==>[StartPipe, OutEdgesPipe(knows,created), IntervalFilterPipe, PropertyFilterPipe(date,EQUAL,2012), InVertexPipe, PropertyPipe(name)]
 ```
+
 h2. Automatic Path Enabling
 
 "Pipes":http://pipes.tinkerpop.com natively supports the recording of the history of a particular traversal. By default, Gremlin does not assume that path information will be required of the traversal unless a path specific step is called -- e.g. @path@, @simplePath@. If the path information is required internal to a closure, Gremlin doesn't know that as it can not interpret what is in a closure. As such, be sure to @GremlinPipeline.enablePath()@.
