@@ -1,0 +1,7 @@
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremopoly.png!
+
+In Gremlin, the same path expression can be written in numerous ways. Gremlin is a procedural language in that the developer explicitly instructs Gremlin which path to take through the graph. However, there are various optimizations that Gremlin can automatically take advantage of. This section describes such automatic optimizations.
+
+h2. Vertex Query Optimization
+
+In "Blueprints":http://blueprints.tinkerpop.com, 
