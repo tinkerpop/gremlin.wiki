@@ -54,19 +54,20 @@ gremlin> c = 0
 gremlin> m = [:]                                                              
 gremlin> g.v(12).out.groupCount(m){it.name}.loop(2){c++ < 1000}.iterate()
 gremlin> m
-==>CHINA CAT SUNFLOWER=533
-==>RAMBLE ON ROSE=521
-==>WHARF RAT=207
-==>HES GONE=447
-==>HURTS ME TOO=107
-==>DARK STAR=367
-==>SING ME BACK HOME=114
-==>LOOSE LUCY=293
-==>BERTHA=460
-==>BIG RIVER=357
-==>BROKEDOWN PALACE=218
-==>DONT EASE ME IN=475
-==>BIRD SONG=403
+==>CHINA CAT SUNFLOWER=518
+==>RAMBLE ON ROSE=527
+==>WHARF RAT=213
+==>HES GONE=439
+==>HURTS ME TOO=112
+==>SHIP OF FOOLS=345
+==>FRIEND OF THE DEVIL=378
+==>IT MUST HAVE BEEN THE ROSES=371
+==>JACK STRAW=540
+==>MEXICALI BLUES=369
+==>CANDYMAN=345
+==>LOOKS LIKE RAIN=471
+==>DIRE WOLF=341
+==>HELP ON THE WAY=245
 ...
 gremlin> println g.v(12).out.groupCount(m){it.name}.loop(2){c++ < 1000}
 [StartPipe, LoopPipe([OutPipe, GroupCountFunctionPipe])]
