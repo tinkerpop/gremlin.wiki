@@ -59,9 +59,9 @@ gremlin> g.v(1).out.groupCount(m){it}{it.b+1.0}.out.groupCount(m){it}{it.b+0.5}
 ==>v[3]
 gremlin> m
 ==>v[2]=1.0
-==>v[3]=1.5
 ==>v[4]=1.0
 ==>v[5]=0.5
+==>v[3]=1.5
 ```
 
 In the above example, the second closure is called the value-closure and the @it@ is a @Pair<A,B>@ with two methods: @getA()@ and @getB()@. For @groupCount@, the @A@ of the pair is the object flowing through the @groupCount@ pipe and the @B@ is the previous value of the key.
