@@ -19,25 +19,23 @@ gremlin> g.v(1).outE.inV.name.path
 ==>[v[1], v[2], vadas]
 ==>[v[1], v[4], josh]
 ==>[v[1], v[3], lop]
-gremlin> g.v(1).optimize(false).outE.inV.name.path
+gremlin> g.v(1).outE.inV.name.path
 ==>[v[1], e[7][1-knows->2], v[2], vadas]
 ==>[v[1], e[9][1-created->3], v[3], lop]
 ==>[v[1], e[8][1-knows->4], v[4], josh]
 ```
 
-*NOTE*: In Gremlin, path optimization is automatically turned on. Path optimization will try to rewrite components of the pipeline to make them more concise/efficient. For instance, @outE.inV@ can be compressed to @out@. As such, when the explicit steps are needed to be evaluated, @optimize(false)@ should be called. Please see [[Traversal Optimization]] for more details.
-
 If the @path@ step is provided closures then, in a round robin fashion, the closures are evaluated over each object of the path and that post-processed path is returned.
 
 ```
-gremlin> g.v(1).optimize(false).outE.inV.path{it.name}{it.weight}{it.name}
+gremlin> g.v(1).outE.inV.path{it.name}{it.weight}{it.name}
 ==>[marko, 0.5, vadas]
 ==>[marko, 0.4, lop]
 ==>[marko, 1.0, josh]
-gremlin> g.v(1).optimize(false).as('x').outE.inV.loop('x'){it.loops < 3}.path{it.name}{it.weight}
+gremlin> g.v(1).as('x').outE.inV.loop('x'){it.loops < 3}.path{it.name}{it.weight}
 ==>[marko, 1.0, josh, 1.0, ripple]
 ==>[marko, 1.0, josh, 0.4, lop]
-gremlin> g.v(1).optimize(false).as('x').outE.inV.loop('x'){it.loops < 3}.path{it.id}
+gremlin> g.v(1).as('x').outE.inV.loop('x'){it.loops < 3}.path{it.id}
 ==>[1, 8, 4, 10, 5]
 ==>[1, 8, 4, 11, 3]
 ```
@@ -58,7 +56,7 @@ Using the Grateful Dead graph diagrammed in [[Defining a More Complex Property G
 * get the paths taken from Dark Star to Jerry Garcia
 
 ```text
-gremlin> g.v(89).optimize(false).as('x').outE.inV.loop('x'){it.loops < 4}{it.object.getProperty('name')== 'Garcia'}.path
+gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 4}{it.object.getProperty('name')== 'Garcia'}.path
 ==>[v[89], e[7122][89-sung_by->340], v[340]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[7158][83-sung_by->340], v[340]]
 ==>[v[89], e[7023][89-followed_by->206], v[206], e[7912][206-sung_by->340], v[340]]
