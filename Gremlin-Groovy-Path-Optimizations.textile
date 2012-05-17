@@ -9,8 +9,8 @@ g.loadGraphML('data/graph-example-2.xml')
 
 All the examples make use of the following code snippet to determine timing:
 
-```java
-t = System.currentTimeMillis(); // the expression; System.currentTimeMillis() - t
+```text
+t = System.currentTimeMillis(); ...expression... ; System.currentTimeMillis() - t
 ```
 
 h2. Avoid Element Property Selection using Key
