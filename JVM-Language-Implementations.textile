@@ -36,6 +36,12 @@ g.v(1).out('knows').name
 new GremlinPipeline(g.getVertex(1)).out("knows").property("name")
 ```
 
+*Iterate through the names of all the vertices that vertex 1 knows whose age is greater than 30*
+```text
+g.v(1).out('knows').has('age',T.gt,30).name
+new GremlinPipeline(g.getVertex(1)).out("knows").has("age",T.gt,30).property("name")
+```
+
 *Iterate though all vertices that vertex 1 knows whose name starts with 'j'*
 ```text
 g.v(1).out.filter{it.name.startsWith('j')}
