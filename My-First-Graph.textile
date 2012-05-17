@@ -8,9 +8,9 @@ gremlin> g = new Neo4jGraph('/tmp/deadgraph')
 ==>neo4jgraph[EmbeddedGraphDatabase [/tmp/deadgraph]]
 gremlin> g.loadGraphML('data/graph-example-2.xml')
 ==>null
-gremlin> g.idx(T.v)[[name:'DARK STAR']]
+gremlin> g.V('name','DARK STAR')
 ==>v[165]
-gremlin> g.idx(T.v)[[name:'DARK STAR']].outE
+gremlin> g.V('name','DARK STAR').outE
 ==>e[3914][165-followed_by->84]
 ==>e[3915][165-followed_by->20]
 ==>e[3916][165-followed_by->97]
