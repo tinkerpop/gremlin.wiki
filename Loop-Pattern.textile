@@ -12,7 +12,7 @@ gremlin> g.loadGraphML('data/graph-example-2.xml')
 You can create an explicit pipeline to walk a particular path through the graph (@outE.inV@).
 
 ```text
-gremlin> g.v(89).optimize(false).outE.inV.path
+gremlin> g.v(89).outE.inV.path
 ==>[v[89], e[7021][89-followed_by->83], v[83]]
 ==>[v[89], e[7022][89-followed_by->21], v[21]]
 ==>[v[89], e[7023][89-followed_by->206], v[206]]
@@ -23,7 +23,7 @@ gremlin> g.v(89).optimize(false).outE.inV.path
 You can also loop for an arbitrary depth (i.e. any arbitrary number of loops through the looped section of the pipeline). In the example below, the @loop@ step is used. The single integer argument to @loop@ states how many steps back to loop over (i.e. @outE.inV@). The provided closure says to continue to loop *while* the number of loops that have occurred is less than 3. Thus, what is emitted from @loop@ is the vertices 2 steps away from vertex 89 (Dark Star). Finally, the @path@ step is used to emit the paths of length 2 emanating from vertex 89.
 
 ```text
-gremlin> g.v(89).optimize(false).outE.inV.loop(2){it.loops < 3}.path
+gremlin> g.v(89).outE.inV.loop(2){it.loops < 3}.path
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1437][83-followed_by->29], v[29]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1411][83-followed_by->13], v[13]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1436][83-followed_by->14], v[14]]
@@ -35,7 +35,7 @@ gremlin> g.v(89).optimize(false).outE.inV.loop(2){it.loops < 3}.path
 Feel free to use @as@ to label the loop point.
 
 ```text
-gremlin> g.v(89).optimize(false).as('x').outE.inV.loop('x'){it.loops < 3}.path
+gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 3}.path
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1437][83-followed_by->29], v[29]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1411][83-followed_by->13], v[13]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1436][83-followed_by->14], v[14]]
@@ -48,7 +48,7 @@ gremlin> g.v(89).optimize(false).as('x').outE.inV.loop('x'){it.loops < 3}.path
 Note the the expression above is equivalent to the "unrolled" version below.
 
 ```text
-gremlin> g.v(89).optimize(false).outE.inV.outE.inV.path
+gremlin> g.v(89).outE.inV.outE.inV.path
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1437][83-followed_by->29], v[29]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1411][83-followed_by->13], v[13]]
 ==>[v[89], e[7021][89-followed_by->83], v[83], e[1436][83-followed_by->14], v[14]]
@@ -60,7 +60,7 @@ gremlin> g.v(89).optimize(false).outE.inV.outE.inV.path
 In fact:
 
 ```text
-gremlin> g.v(89).outE.inV.loop(1){it.loops < 3} == g.v(89).outE.inV.outE.inV            
+gremlin> g.v(89).outE.inV.loop(2){it.loops < 3} == g.v(89).outE.inV.outE.inV            
 ==>true
 ```
 
@@ -103,12 +103,13 @@ gremlin> g.v(89).out.loop(1){it.loops < 4}{it.object.id == '89'}.count()
 Finally, use @toString()@ to see how @loop@ wraps a section of the pipeline.
 
 ```text
-gremlin> println g.v(89).optimize(false).outE.inV.path
-[StartPipe, OutEdgesPipe, InVertexPipe, PathPipe]
+gremlin> println g.v(89).outE.inV.path
+[StartPipe, QueryPipe(out,[],has:false,interval:false,edge), InVertexPipe, PathPipe]
 ==>null
-gremlin> println g.v(89).optimize(false).outE.inV.loop(2){it.loops < 3}.path
-[StartPipe, LoopPipe([OutEdgesPipe, InVertexPipe]), PathPipe]
+gremlin> println g.v(89).outE.inV.loop(2){it.loops < 3}.path
+[StartPipe, LoopPipe([QueryPipe(out,[],has:false,interval:false,edge), InVertexPipe]), PathPipe]
 ==>null
-gremlin> println g.v(89).optimize(false).out.loop(1){it.loops < 3}.path  
+gremlin> println g.v(89).out.loop(1){it.loops < 3}.path
 [StartPipe, LoopPipe([OutPipe]), PathPipe]
+==>null
 ```
