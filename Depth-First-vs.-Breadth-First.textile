@@ -53,7 +53,7 @@ The @gather@ step is used to aggregate all the results of the previous step into
 With @gather@, the generated list can be analyzed by a step to determine some desired property that is a function of all current objects in the breadth of the path. For example.
 
 bc. gremlin> g.v(1).outE.gather{ println "processing: ${it}"; return it.get(0) }.inV
-processing: [e[7][1-knows->2], e[9][1-created->3], e[8][1-knows->4]]
+processing: [e[7][1-knows->2], e[8][1-knows->4], e[9][1-created->3]]
 ==>v[2]
 
 Note that with breadth-first traverse being controlled by the @gather@ step, its possible to intermix the use of depth- and breadth-first traversing in a single path expression. In other words, its not necessary to gather all results from the previous step at every step. In fact, its only necessary when all objects of a particular part of the path expression are needed in a computation.
