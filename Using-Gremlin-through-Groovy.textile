@@ -49,7 +49,7 @@ class GraphAlgorithms {
 // a Java class
 public class GraphFramework {
   public static void main(String[] args) {
-    System.out.println(GraphAlgorithms.eigenvectorRank(new Neo4jGraph("/tmp/graphdata"));
+    System.out.println(GraphAlgorithms.eigenvectorRank(new Neo4jGraph("/tmp/graphdata")));
   }
 }
 ```
