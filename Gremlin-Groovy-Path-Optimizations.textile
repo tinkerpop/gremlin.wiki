@@ -27,9 +27,9 @@ Gremlin provides field support for grabbing property values of elements (e.g. ve
 The method call @it.getProperty('weight')@ is much faster as a direct reference to the appropriate Java method is known. Using @it.weight@ is a convenient, but slow convention.
 
 ```text
-~2000ms: g.V.outE.filter{it.weight>0.0}.inV.outE.filter{it.weight>0.0}.inV.iterate()
-~250ms: g.V.outE.filter{it.getProperty('weight')>0.0}.inV.outE.filter{it.getProperty('weight')>0.0}.inV.iterate()
-~150ms: g.V.outE.has('weight',T.gt,0.0f).inV.outE.has('weight',T.gt,0.0f).inV.iterate()
+~2000ms: g.V.outE.filter{it.weight>0}.inV.outE.filter{it.weight>0}.inV.iterate()
+~200ms: g.V.outE.filter{it.getProperty('weight')>0}.inV.outE.filter{it.getProperty('weight')>0}.inV.iterate()
+~175ms: g.V.outE.has('weight',T.gt,0).inV.outE.has('weight',T.gt,0).inV.iterate()
 ```
 
 Note that this @Element.key@ is not the same as @Pipe.key@. For instance, @g.E.weight@ is fast as its applied to a Pipe, not to a specific element.
@@ -38,7 +38,7 @@ h2. Using Loops
 
 ```text
 ~900ms: g.v(89).out.loop(1){it.loops < 5}.iterate()
-~200ms: g.v(89).out.out.out.out.iterate()
+~275ms: g.v(89).out.out.out.out.iterate()
 ```
 
 The @loop@ step takes a function that determine whether to loop an object or not (i.e. a "while"). "Unrolling" the loop is more efficient than using @loop@. In many situations, knowing how many times to loop is not known and as such, @loop@ is required. A nifty trick to use is to use code to construct the expression:
@@ -46,14 +46,19 @@ The @loop@ step takes a function that determine whether to loop an object or not
 ```text
 gremlin> pipe = g.v(89)._(); null
 ==>null
-gremlin> (1..5).each{
+gremlin> (1..3).each{
   pipe = pipe.out;
 }; null
 ==>null
 gremlin> pipe
+==>v[81]
+==>v[264]
+==>v[153]
+==>v[160]
+==>v[164]
 ...
 gremlin> pipe.toString()
-==>[StartPipe, OutPipe, OutPipe, OutPipe, OutPipe, OutPipe]
+==>[StartPipe, OutPipe, OutPipe, OutPipe]
 ```
 
 h2. Method Notation vs. Property Notation
@@ -84,9 +89,9 @@ Pipe.metaClass.propertyMissing = {final String name ->
 However, the drawback of Gremlin's terse syntax is that it takes Groovy longer to compile the Gremlin statement as it requires heavy reflection. Below are some timings of identical Gremlin statements. The first uses the standard, terse property notation. The latter, uses the Java/Groovy method notation. The times presented are the times required to construct the pipeline, not to evaluate it. The evaluation of both styles is identical.
 
 ```text
-~100ms: g.V.outE.inV
+~85ms: g.V.outE.inV
 ~30ms: g.V().outE().inV()
 
-~100ms: g.V.outE.inV.outE.inV
+~90ms: g.V.outE.inV.outE.inV
 ~35ms: g.V().outE().inV().outE().inV()
 ```
