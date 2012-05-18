@@ -97,6 +97,11 @@ gremlin> v.out('foaf:made').out('dcterms:title').value
 ==>Silk - Generating RDF Links while publishing or consuming Linked Data
 ==>The R2R Framework: Publishing and Discovering Mappings on the Web
 ==>Silk Server - Adding missing Links while consuming Linked Data
+==>DBpedia internationalization - a graphical tool for I18n infobox-to-ontology mappings
+==>LDIF - Linked Data Integration Framework
+==>LDIF - Linked Data Integration Framework (Systems Paper)
+==>LDIF - A Framework for Large-Scale Linked Data Integration
+==>Benchmarking the Performance of Linked Data Translation Systems
 ```
 
 For additional information about LinkedDataSail, see its "page":https://github.com/joshsh/ripple/wiki/LinkedDataSail on the Ripple wiki as well as its "API docs":http://ripple.fortytwo.net/java/apidocs/net/fortytwo/linkeddata/sail/LinkedDataSail.html.  See also "Ripple on Linked Data":https://github.com/joshsh/ripple/wiki/ripple-on-linked-data for examples of native Ripple traversals using LinkedDataSail.
