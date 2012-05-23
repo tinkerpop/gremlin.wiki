@@ -1,4 +1,43 @@
+Gremlin: A Graph Traversal Language
+"http://gremlin.tinkerpop.com":http://gremlin.tinkerpop.com
+
+h2. Gremlin 2.y.z
+
+!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-2.png!
+
+h3. Version 2.0.0 (May 23, 2012)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-java</artifactId>
+  <version>2.0.0</version>
+</dependency>
+
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-groovy</artifactId>
+  <version>2.0.0</version>
+</dependency>
+
+```
+* Removed Gremlin-Scala from the main Gremlin distribution
+* Added @tree@-step based on the @TreePipe@ to support representing the branch of a traversal
+* Added @order@-step based on the @OrderPipe@ to support in-stream ordering
+* Removed @VerticesPipe@ and @EdgesPipes@ as should be called via @getVertices()@ and @getEdges()@ in @GremlinPipeline@ constructor
+* Added @QueryPipe@ support automated optimizations around @Vertex.query()@
+* Added @GremlinPipeline.enablePath()@ to allow for non-automated path enabling
+* Provided @GremlinPipeline.optimize(boolean)@ to control whether the pipeline is query optimized
+* The @Imports@ class now provides static imports for @Direction@ and @Transaction@ enums
+* Gremlin-Groovy
+** Renamed @paths@-step to simply @path@ as now in Pipes the method is called @Pipe.getCurrentPath()@
+** Bumped to support GMaven 1.4
+
+
+==<hr/>==
+
 h2. Gremlin 1.X
+
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-no-more-mr-nice-guy.png!
 
@@ -38,6 +77,7 @@ h3. Version 1.5 (No More Mr. Nice Guy -- February 28, 2012)
 * Gremlin-Groovy
 ** Removed the @JSONSlurper@ vertex and edge overloaded methods
 ** @Gremlin.load()@ now makes use of method reflection to build the language tokens
+** Increased the performance of @Element.key@ by approximately a factor of 10
 
 ==<hr/>==
 
@@ -70,16 +110,16 @@ h3. Version 1.4 (Ain't No Thing But a Chicken Wing -- December 7, 2011)
 ** Added @gremlin-java@ as the Java representation of the Gremlin language
 ** Added @gremlin-groovy@ as the Groovy representation of the Gremlin language
 ** Added @gremlin-scala@ as the Scala representation of the Gremlin language
-* Added @IndexElementsPipe@ as a start pipe that pulls elements from an index
-* Renamed @uniqueObject@ step to @dedup@
-* Renamed @orFilter@ and @andFilter@ to @or@ and @and@, respectively
-* Renamed @uniquePath@ to @simplePath@
+** Added @IndexElementsPipe@ as a start pipe that pulls elements from an index
+** Renamed @uniqueObject@ step to @dedup@
+** Renamed @orFilter@ and @andFilter@ to @or@ and @and@, respectively
+** Renamed @uniquePath@ to @simplePath@
 * Added @store@ step to support lazily loading of objects into collection
 * Added @dedup{closure}@ to allow for uniqueness determination as a function
 * @gremlin-groovy@ updates
 ** Renamed @Graph.saveGraphJSON()@ to @Graph.saveGrapSON()@ (likewise for load method)
 ** No more @_()@ required off of graph-based objects
-** No more @[ [ ]]@ filtering supported
+** No more @[[ ]]@ filtering supported
 ** No more support for @>>@ syntax
 *** @>>1@ is @next()@
 *** @>>2@ is @next(2)@
@@ -130,8 +170,8 @@ h3. Version 1.2 (New Sheriff in Town -- August 1, 2011)
 ```
 
 * Added respective pipe support for @Vertex.getOutEdges(String...)@ and @Vertex.getInEdges(String...)@
-* Added path closures to @paths@ to allow for post-processing a returned path
-* Added map entry closures to @groupCount@ to allow for pre-processing an entry's key/value pairs
+* Added path functions to @paths@ to allow for post-processing a returned path
+* Added map entry functions to @groupCount@ to allow for pre-processing an entry's key/value pairs
 * Added @Gremlin.version()@ to get version information (returns @GremlinTokens.VERSION@)
 * Added @Gremlin.defineStep()@ to make it simple for developers to add new steps
 * Added support for @Graph.loadGraphML(URL)@
@@ -141,7 +181,7 @@ h3. Version 1.2 (New Sheriff in Town -- August 1, 2011)
 ** Added @GroovyPipeClosure@ to map a "Groovy":http://groovy.codehaus.org @Closure@ to a @PipeClosure@
 * Update @g.idx()@ to reflect @null@ behavior of Blueprints index API update
 * Added @map@ step to emit an element's property map
-* Added support for @aggregate@ step closure to process object prior to insertion into the aggregate collection
+* Added support for @aggregate@ step function to process object prior to insertion into the aggregate collection
 * Bumped to Groovy 1.8.1
 
 ==<hr/>==
@@ -189,10 +229,13 @@ h3. Version 1.0 (Gremlin -- May 8, 2011)
 * Added @copySplit@, @fairMerge@, @exhaustMerge@
 * @SailLoader@ is loaded on startup (no longer required by developer)
 * Faster @Gremlin.compile()@ using @GremlinScriptEngine@
-* Renamed @andf@, @off@, and @propf@ to @andFilter@, @orFilter@, and @propFilter@
-* Moved to the more optimal vertex/edge adjacency Pipes
+* Renamed @andf@, @orf@, and @propf@ to @andFilter@, @orFilter@, and @propFilter@
+* Moved to the more optimal vertex/edge incidence Pipes
 * Renamed @unique@ to @uniqueObject@
 * Updated Gremlin-specific pipes to support @reset()@ API
+
+
+==<hr/>==
 
 h2. Gremlin 0.X
 
@@ -217,7 +260,7 @@ h3. Version 0.9 (Gremlin the Grouch -- April 4, 2011)
 * Removed @futuref@ step as @back@ supplies necessary computation
 * The @it@ of the @gather@ step is now the gathered @List@
 
-==<hr/>==
+ ==<hr/>==
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-gremstefani.png!
 
@@ -232,7 +275,7 @@ h3. Version 0.8 (Grem Stefani -- March 2, 2011)
 ```
 
 * Added new steps
-** @emit@ to emit results of provided closure
+** @emit@ to emit results of provided function
 ** @ifelse@ to perform a if/then/else branch
 ** @uniquePath@ to filter looping paths
 * Added new methods
@@ -244,7 +287,7 @@ h3. Version 0.8 (Grem Stefani -- March 2, 2011)
 * Added @outE(label)@, @inE(label)@ and @bothE(label)@ support
 * Added support for dynamic counter adjustment in @groupCount@
 * Bumped to using Groovy 1.7.8
-* Created a type-cast friendly @groupCount@ step
+* Created a type-cast friendly @groupCount@ step 
 
 ==<hr/>==
 
@@ -262,7 +305,7 @@ h3. Version 0.7 (Gremopoly -- January 22, 2011)
 
 * Added many new steps
 ** @loop@ step for in-line looping
-** @foreach@ step for closure based operations on flowing objects
+** @foreach@ step for function based operations on flowing objects
 ** @back@ step for backtracking in pipeline (i.e. @../@)
 ** @aggregate@, @except@, and @retain@ for except/retain pattern
 ** @groupCount@ for map aggregations (i.e. @g:op-value()@)
@@ -288,13 +331,13 @@ h3. Version 0.6 (Gremalicious -- December 14, 2010)
 * Fixed @if/else@ bug that occurred on function call
 * @null@ and empty iterator/iterable result now printed in console
 * Empty path expression returns an empty iterable, not @null@
-* Added @g:copy-ve()@ function that conveniently copies an element from one graph into another
+* Added @g:copy-e()@ function that conveniently copies an element from one graph into another
 * Fixed numerous bugs in how functions were computing atoms
 * GPath optimization through auto-reset of Gremlin-specific range-based pipes
 * Comparing numbers is now possible without casting
 * Fixed a major bug in error message handling (many exceptions w/o message being provided in console)
 * Improved Gremlin evaluator load time with static function and step loading
-* Added support for "Blueprints":http://blueprints.tinkerpop.com 0.3 multi-indexes
+* Added support for Blueprints 0.3 multi-indexes
 ** @g:add-aidx-key()@, @g:add-idx()@, @g:drop-idx()@, @g:show-aidx-keys()@, @g:show-idx()@, @g:remove-aidx-keys()@
 * Added @return ?object@ to return from a user defined function or step
 * Added support for path generation through @g:path()@ (main body of work in "Pipes":http://pipes.tinkerpop.com)
@@ -424,15 +467,17 @@ h3. Version 0.2 (Gremicide -- February 14, 2010)
 * Added better support for vertex and edge property indexing
 * Added working graph @$_g@ variable and updated graph functions to support it
 * Added support for "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ queries for SAIL-based graphs
-** @list sail:sparql(string)@ was added
+** @list sail:sparql(graph?, string)@ was added
 * Added support for Linked Data SAIL for real-time analysis of the Web of Data
 * Added support for script loading
 ** @script gremlin-script.grm@
 * Added support for JUNG algorithms over Gremlin graphs
+** @map jung:pagerank(graph?, map?)@
+** @list jung:dijkstra(graph?, vertex, vertex, map?)@
 * Renamed @g:append(object, object+)@ to @g:list(object+)@
 * Renamed the general graph model to property graph model
 ** Moved the model and its implementations to "Blueprints":http://blueprints.tinkerpop.com
-** Uses Blueprints 0.1
+** Dependency is on Blueprints 0.1
 * Various bug fixes and optimizations
 
 ==<hr/>==
