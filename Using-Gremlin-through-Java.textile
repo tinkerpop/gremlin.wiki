@@ -97,7 +97,7 @@ engine.getBindings(ScriptContext.ENGINE_SCOPE).put("name", "josh");
 engine.getBindings(ScriptContext.ENGINE_SCOPE).put("results", results);
 
 ...
-engine.eval("v.out('knows'){it.name.equals(name)}.fill(results)");
+engine.eval("v.out('knows').has('name',name).fill(results)");
 String script = "i = 0\n" +
                 "for(x in 1..10)\n" +
                 "  i++";
