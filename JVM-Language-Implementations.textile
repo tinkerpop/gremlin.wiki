@@ -74,4 +74,6 @@ new GremlinPipeline(g.getVertex(1)).outE().store(x, new PipeFunction<Edge,Double
 
 h2. Other Gremlin Language Implementations
 
+"Gremlin Scala Tinkerpop 2.0":https://github.com/mpollmeier/tinkubator/tree/gremlin-scala-tinkerpop2.0 - ported Gremlin-Scala to the Tinkerpop 2.0 stack
+
 Please feel free to add other Gremlin language implementations to this section.
