@@ -11,7 +11,7 @@ Here are the steps to get Gremlin up and running. Either @git clone@ from @http:
 h2. Using the Gremlin Console
 
 ```text
-marko$ ./gremlin.sh 
+marko$ ./bin/gremlin.sh 
          \,,,/
          (o o)
 -----oOOo-(_)-oOOo-----
@@ -123,13 +123,13 @@ h2. Tips on the Gremlin Console
 Its always handy to add the following to the @.bash_profile@.
 
 ```bash
-alias gremlin="/Users/marko/software/gremlin/gremlin.sh"
+alias gremlin="/Users/marko/software/gremlin/bin/gremlin.sh"
 ```
 
 If you are a Windows user, you can do the following.
 
 ```text
-doskey gremlin=cd C:\Users\marko\software\gremlin$tgremlin.bat
+doskey gremlin=cd C:\Users\marko\software\gremlin\bin\$tgremlin.bat
 ```
 
 
@@ -152,7 +152,7 @@ for(i in 1..3)
 Now you can evaluate the script using @gremlin.sh@ with the parameter for @-e@ being set to the script to execute.
 
 ```text
-marko$ ./gremlin.sh -e example.groovy
+marko$ ./bin/gremlin.sh -e example.groovy
 1
 2
 3
