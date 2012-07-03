@@ -6,7 +6,7 @@ Here are the steps to get Gremlin up and running. Either @git clone@ from @http:
 
 # Download the latest distribution of Gremlin from "downloads":http://github.com/tinkerpop/gremlin/downloads.
 # Unzip the downloaded @gremlin-xx.zip@ and @cd@ to the @gremlin-xx/@ directory it creates.
-# Run @gremlin.sh@ (unix) or @gremin.bat@ (windows) to start the Gremlin console.
+# Run @gremlin.sh@ (unix) or @gremin.bat@ (windows) in the @bin@ directory to start the Gremlin console.
 
 h2. Using the Gremlin Console
 
