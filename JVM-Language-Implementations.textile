@@ -76,5 +76,5 @@ h2. Other Gremlin Language Implementations
 
 Please feel free to add other Gremlin language implementations to this section.
 
-"Gremlin Scala (TinkerPop 2.x)":https://github.com/mpollmeier/tinkubator/tree/gremlin-scala-tinkerpop2.0
-"Gremlin Clojure (TinkerPop 2.x)":http://github.com/olabini/clj-gremlin
+"Gremlin Scala":https://github.com/mpollmeier/tinkubator/tree/gremlin-scala-tinkerpop2.0 (TinkerPop 2.x)
+"Gremlin Clojure":http://github.com/olabini/clj-gremlin (TinkerPop 2.x)
