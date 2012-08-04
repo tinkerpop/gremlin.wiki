@@ -33,7 +33,7 @@ m.sort{a,b -> a.value <=> b.value}
   ** [[Basic Graph Traversals]]
   ** Gremlin API
     **** [[Gremlin Steps]] (*Cheat Sheet*)
-      ****** "GremlinPipeline JavaDoc":http://tinkerpop.com/docs/javadocs/gremlin/2.0.0/com/tinkerpop/gremlin/java/GremlinPipeline.html
+      ****** "GremlinPipeline JavaDoc":http://tinkerpop.com/docs/javadocs/gremlin/2.1.0/com/tinkerpop/gremlin/java/GremlinPipeline.html
     **** [[Gremlin Methods]] (*Cheat Sheet*)
       ****** [[Updating a Graph]]
 * Intermediate Concepts
@@ -77,7 +77,7 @@ m.sort{a,b -> a.value <=> b.value}
 <dependency>
    <groupId>com.tinkerpop.gremlin</groupId>
    <artifactId>gremlin-*</artifactId>
-   <version>2.0.0</version>
+   <version>2.1.0</version>
 </dependency>
 ```
 
