@@ -55,7 +55,7 @@ h2. Filter-Based Steps
 | @[i]@ | emit the particular indexed object | @RangeFilterPipe(i,i)@ |
 | @[i..j]@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
 | @has('key',value)@ | allow element if has property | @PropertyFilterPipe('key',value,Filter.EQUALS)@ |
-| @has('key',T,value)@ | allow element if property is T related to value | @PropertyFilterPipe('key',value,T)@ |
+| @has('key',T,value)@ | allow element if property is T related to value, where T is @T.eq@, @T.neq@, @T.lt@, @T.lte@, @T.gt@, or @T.gte@ | @PropertyFilterPipe('key',value,T)@ |
 | @hasNot('key',value)@ | filter element if has property | @PropertyFilterPipe('key',value,Filter.NOT_EQUALS)@ |
 | @hasNot('key',T,value)@ | filter element if property is not T related to value | @PropertyFilterPipe('key',value,!T)@ |
 | @back(integer)@ | go back to the results from n-steps ago | @BackFilterPipe(Pipe())@ |
