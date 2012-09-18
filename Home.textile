@@ -32,9 +32,9 @@ m.sort{a,b -> a.value <=> b.value}
   ** [[Defining a Property Graph]]
   ** [[Basic Graph Traversals]]
   ** Gremlin API
-    **** [[Gremlin Steps]] (*Cheat Sheet*)
-      ****** "GremlinPipeline JavaDoc":http://tinkerpop.com/docs/javadocs/gremlin/2.1.0/com/tinkerpop/gremlin/java/GremlinPipeline.html
-    **** [[Gremlin Methods]] (*Cheat Sheet*)
+    **** [[Gremlin Steps]] (*cheat sheet*)
+      ****** "GremlinPipeline JavaDoc":http://tinkerpop.com/docs/javadocs/gremlin/2.1.0/com/tinkerpop/gremlin/java/GremlinPipeline.html  (*definitive*)
+    **** [[Gremlin Methods]] (*cheat sheet*)
       ****** [[Updating a Graph]]
 * Intermediate Concepts
   ** [[Defining a More Complex Property Graph]]
@@ -55,7 +55,7 @@ m.sort{a,b -> a.value <=> b.value}
   ** [[Using JUNG]]
   ** [[SPARQL vs. Gremlin]]
   ** [[LinkedData Sail]] (Traversing the Web of Data)
-* [[JVM Language Implementations]] (*Cheat Sheet*)
+* [[JVM Language Implementations]] (*cheat sheet*)
   ** Gremlin Java
   **** [[Using Gremlin through Java]]
   ** Gremlin Groovy
