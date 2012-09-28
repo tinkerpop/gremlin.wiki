@@ -70,11 +70,6 @@ m.sort{a,b -> a.value <=> b.value}
 
 ==<hr/>==
 
-[[Gremlin Cookbook]] (User Contributed Recipes)
-[[GremlinDocs|http://gremlindocs.com]] (A Quick Reference Documented By Example)
-
-==<hr/>==
-
 ```xml
 <!-- * can be java, groovy, or test -->
 <dependency>
