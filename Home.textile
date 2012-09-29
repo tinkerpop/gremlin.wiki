@@ -24,7 +24,7 @@ m.sort{a,b -> a.value <=> b.value}
 
 !https://secure.travis-ci.org/tinkerpop/gremlin.png!:http://travis-ci.org/tinkerpop/gremlin
 
-* "GremlinDoc":http://gremlindocs.com/ (*easy reference manual*)
+* "GremlinDocs":http://gremlindocs.com/ (*easy reference manual*)
 
 ==<hr/>==
 * [[The Benefits of Gremlin]]
