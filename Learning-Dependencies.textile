@@ -1,6 +1,6 @@
 Gremlin is part of a larger eco-system of technologies. The primary technologies to understand when using Gremlin are itemized below.
 
-* "Blueprints":http://blueprints.tinkerpop.com: A library to interact with various graph database vendors.
+* "Blueprints":http://blueprints.tinkerpop.com: A library to interact with various graph software vendors.
 * "Pipes":http://pipes.tinkerpop.com: A library for computing using data flows.
 * "Groovy":http://groovy.codehaus.org: The default host language for Gremlin.
 
