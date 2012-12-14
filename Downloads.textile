@@ -2,7 +2,7 @@
 
 * *Gremlin 2.x*
   ** "Gremlin 2.1.0":http://tinkerpop.com/downloads/gremlin/gremlin-groovy-2.1.0.zip
-  ** "Gremlin 2.1.0":http://tinkerpop.com/downloads/gremlin/gremlin-groovy-2.1.0.zip
+  ** "Gremlin 2.0.0":http://tinkerpop.com/downloads/gremlin/gremlin-groovy-2.0.0.zip
 
 * *Gremlin 1.x*
   ** "Gremlin 1.5":http://tinkerpop.com/downloads/gremlin/gremlin-groovy-1.5.zip
@@ -11,6 +11,8 @@
   ** "Gremlin 1.2":http://tinkerpop.com/downloads/gremlin/gremlin-1.2.zip
   ** "Gremlin 1.1":http://tinkerpop.com/downloads/gremlin/gremlin-1.1.zip
   ** "Gremlin 1.0":http://tinkerpop.com/downloads/gremlin/gremlin-1.0.zip
+
+* *Gremlin 0.x*
   ** "Gremlin 0.9":http://tinkerpop.com/downloads/gremlin/gremlin-0.9.zip
   ** "Gremlin 0.8":http://tinkerpop.com/downloads/gremlin/gremlin-0.8.zip
   ** "Gremlin 0.7":http://tinkerpop.com/downloads/gremlin/gremlin-0.7.zip
