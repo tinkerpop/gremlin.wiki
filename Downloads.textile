@@ -1,5 +1,5 @@
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-logo.png!
-[[Release Notes]] for a versions
+[[Release Notes]] for all versions
 ==<hr/>==
 * *Gremlin 2.x*
   ** "Gremlin 2.1.0":http://tinkerpop.com/downloads/gremlin/gremlin-groovy-2.1.0.zip
