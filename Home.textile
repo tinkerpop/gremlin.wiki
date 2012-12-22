@@ -17,10 +17,6 @@ m = [:]; c = 0;
 g.V.out.groupCount(m).loop(2){c++ < 1000}
 m.sort{-it.value}
 ```
-"The Graph Traversal Programming Pattern":http://windycitydb.org/videos2010/#5 (*Presentation of Basic Graph Traversal Concepts*)
-"On the Nature of Pipes":http://markorodriguez.com/2011/08/03/on-the-nature-of-pipes/ (*Understand the Gremlin Engine*)
-"Gremlin Tutorial 1":http://www.youtube.com/watch?v=5wpTtEBK4-E (*Screencast of Gremlin 0.7*)
-"Gremlin Tutorial 2":http://windycitydb.org/videos2011/#1 (*Presentation of Gremlin 1.1*)
 
 !https://secure.travis-ci.org/tinkerpop/gremlin.png!:http://travis-ci.org/tinkerpop/gremlin
 
@@ -67,6 +63,11 @@ m.sort{-it.value}
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
   ** [[Release Notes]]
+
+"The Graph Traversal Programming Pattern":http://windycitydb.org/videos2010/#5 (*Presentation of Basic Graph Traversal Concepts*)
+"On the Nature of Pipes":http://markorodriguez.com/2011/08/03/on-the-nature-of-pipes/ (*Understand the Gremlin Engine*)
+"Gremlin Tutorial 1":http://www.youtube.com/watch?v=5wpTtEBK4-E (*Screencast of Gremlin 0.7*)
+"Gremlin Tutorial 2":http://windycitydb.org/videos2011/#1 (*Presentation of Gremlin 1.1*)
 
 ==<hr/>==
 
