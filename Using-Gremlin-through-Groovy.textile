@@ -89,9 +89,32 @@ Finally, if you build with "Maven2":http://maven.apache.org/, here are some usef
 ```
 
 
-h2. Groovy Shell
+h2. Gremlin and Groovy Shell
 
-Gremlin shell (@gremlin.sh@) is basically the "Groovy shell":http://groovy.codehaus.org/Groovy+Shell wrapped to have the Gremlin look and feel and some other small tweaks. For example, do @\h@ at the @gremlin>@ prompt. Its recommended that you use @gremlin.sh@ for terminal work. However, this subsection is provided for those that use Groovy shell exclusively.
+Gremlin shell (@gremlin.sh@) is basically the "Groovy shell":http://groovy.codehaus.org/Groovy+Shell wrapped to have the Gremlin look and feel and some other small tweaks. For example, do @\h@ at the @gremlin>@ prompt to get the Groovy shell help.
+
+To get the version of Gremlin @gremlin.sh@ do:
+
+```text
+gremlin.sh -v
+gremlin x.y.z-SNAPSHOT
+``` 
+
+To initialize Gremlin with a script that executes at startup do:
+
+```text
+gremlin.sh init.groovy
+```
+
+Starting Gremlin with a script is useful for initializing the environment with [[User Defined Steps]] or other settings.
+
+To simply execute a script without starting the console do:
+
+```text
+gremlin.sh -e do-some-work.groovy
+```
+
+Its recommended that you use @gremlin.sh@ for terminal work, however, this subsection is provided for those that use Groovy shell exclusively.
 
 ```text
 marko:~$ groovysh 
