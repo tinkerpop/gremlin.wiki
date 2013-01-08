@@ -98,7 +98,7 @@ To get the version of Gremlin @gremlin.sh@ do:
 ```text
 gremlin.sh -v
 gremlin x.y.z-SNAPSHOT
-``` 
+```
 
 To initialize Gremlin with a script that executes at startup do:
 
