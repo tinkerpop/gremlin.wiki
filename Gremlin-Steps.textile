@@ -45,6 +45,7 @@ h2. Transform-Based Steps
 | @path(closures..?)@ | the path through the pipeline up to this point, where closures are post-processing for each object in the path | @PathPipe()@ or @PathFunctionPipe(closures...?)@ |
 | @cap@ | emits the side effect of the pipe prior | @SideEffectCapPipe(pipe)@ |
 | @select(list?,closures..?)@ | select the named steps to emit after select with post-processing closures | @SelectPipe(list?, closures..?)@ |
+| @shuffle@ | collect all objects up to that step and randomize their order | @ShufflePipe()@ |
 | @order(closure?)@ | order the items in the stream according to the closure if provided | @OrderPipe(closure?)@ |
 
 
