@@ -59,6 +59,8 @@ m.sort{-it.value}
   ** Gremlin Groovy
   **** [[Using Gremlin through Groovy]]
   **** [[Gremlin Groovy Path Optimizations]]
+  ** [[Gremlin Scala|https://github.com/mpollmeier/gremlin-scala]] (third-party)
+  ** [[Gremlin Clojure|http://github.com/olabini/clj-gremlin]] (third-party)
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
