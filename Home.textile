@@ -62,7 +62,7 @@ m.sort{-it.value}
   ** [[Gremlin Scala|https://github.com/mpollmeier/gremlin-scala]] (*third-party*)
   ** [[Gremlin Clojure|http://github.com/olabini/clj-gremlin]] (*third-party*)
   ** [[Gremlin JavaScript|https://github.com/entrendipity/gremlin-node]] (*third-party*)
-  ** [[Gremlin JRuby (Pacer)|https://github.com/pangloss/pacer]] (*third-party*)
+  ** [[Gremlin JRuby (Pacer)|http://pangloss.github.com/pacer/]] (*third-party*)
 * Conclusion
   ** [[Troubleshooting]]
   ** [[Acknowledgments]]
