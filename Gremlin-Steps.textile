@@ -22,8 +22,8 @@ h2. Transform-Based Steps
 |_. step |_. description |_. pipe |
 | @transform{closure}@ | emit the result of the closure | @TransformFunctionPipe(closure)@ |
 | @_@ | emit the incoming object unchanged | @IdentityPipe()@ |
-| @V@ | the vertex iterator of the graph | @VerticesPipe()@ |
-| @E@ | the edge iterator of the graph | @EdgesPipe()@ |
+| @V@ | the vertex iterator of the graph (with key indices, @V(key,value)@ possible) | @VerticesPipe()@ |
+| @E@ | the edge iterator of the graph (with key indices, @E(key,value)@ possible) | @EdgesPipe()@ |
 | @id@ | the identifier of the element | @IdPipe()@ |
 | @label@ | the label of the edge | @LabelPipe()@ |
 | @out(labels...?)@ | out adjacent vertices to the vertex | @VerticesVerticesPipe(out,labels...?)@ |
