@@ -5,8 +5,6 @@ Gremlin is a graph traversal language. The documentation herein will provide all
 Please join the Gremlin users group at "http://groups.google.com/group/gremlin-users":http://groups.google.com/group/gremlin-users for all "TinkerPop":http://tinkerpop.com related discussions. [1]
 
 ```text
-g = new Neo4jGraph('/tmp/neo4j')
-
 // calculate basic collaborative filtering for vertex 1
 m = [:]
 g.v(1).out('likes').in('likes').out('likes').groupCount(m)
