@@ -38,6 +38,8 @@ h2. Transform-Based Steps
 | @['key']@ | get the property value of an element | @PropertyPipe('key')@ |
 | @key@ | get the property value of an element | @PropertyPipe(key)@ |
 | @map(strings..?)@ | get the property map of an element (for provided keys?) | @PropertyMapPipe(strings..?)@ |
+| @mapOrder(closure)@ | for every incoming map, sort and emit keys | @MapOrderPipe(closure)@ |
+| @mapOrder(T)@ | for every incoming map, sort by @T@ and emit keys | @MapOrderPipe(T)@ |
 | @memoize(string, map?)@ | "memoize":http://en.wikipedia.org/wiki/Memoization a named section with optional map being a cache | @MemoizePipe()@ |
 | @memoize(integer, map?)@ | "memoize":http://en.wikipedia.org/wiki/Memoization @n@-steps ago with optional map being a cache | @MemoizePipe()@ |
 | @gather{closure?}@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ or @GatherFunctionPipe(closure)@ |
@@ -47,6 +49,7 @@ h2. Transform-Based Steps
 | @select(list?,closures..?)@ | select the named steps to emit after select with post-processing closures | @SelectPipe(list?, closures..?)@ |
 | @shuffle@ | collect all objects up to that step and randomize their order | @ShufflePipe()@ |
 | @order(closure?)@ | order the items in the stream according to the closure if provided | @OrderPipe(closure?)@ |
+| @order(T)@ | order the items in the stream according to @T@ | @OrderPipe(T)@ |
 
 
 h2. Filter-Based Steps
