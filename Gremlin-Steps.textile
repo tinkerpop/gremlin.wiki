@@ -47,7 +47,7 @@ h2. Transform-Based Steps
 | @select(list?,closures..?)@ | select the named steps to emit after select with post-processing closures | @SelectPipe(list?, closures..?)@ |
 | @shuffle@ | collect all objects up to that step and randomize their order | @ShufflePipe()@ |
 | @order(closure?)@ | order the items in the stream according to the closure if provided | @OrderPipe(closure?)@ |
-| @order(T)@ | order the items in the stream according to @T@ | @OrderPipe(T)@ |
+| @order(T)@ | order the items in the stream according to @T@ where @T@ is @T.decr@ or @T.incr@ | @OrderPipe(T)@ |
 | @orderMap(closure)@ | for every incoming map, sort and emit keys | @OrderMapPipe(closure)@ |
 | @orderMap(T)@ | for every incoming map, sort by @T@ and emit keys | @OrderMapPipe(T)@ |
 
