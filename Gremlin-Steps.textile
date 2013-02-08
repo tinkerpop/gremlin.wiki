@@ -49,7 +49,7 @@ h2. Transform-Based Steps
 | @order(closure?)@ | order the items in the stream according to the closure if provided | @OrderPipe(closure?)@ |
 | @order(T)@ | order the items in the stream according to @T@ where @T@ is @T.decr@ or @T.incr@ | @OrderPipe(T)@ |
 | @orderMap(closure)@ | for every incoming map, sort and emit keys | @OrderMapPipe(closure)@ |
-| @orderMap(T)@ | for every incoming map, sort by @T@ and emit keys | @OrderMapPipe(T)@ |
+| @orderMap(T)@ | for every incoming map, sort by @T@ and emit keys where @T@ is @T.decr@ or @T.incr@ | @OrderMapPipe(T)@ |
 
 
 h2. Filter-Based Steps
