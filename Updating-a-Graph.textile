@@ -46,7 +46,10 @@ gremlin> g.removeVertex(v)
 gremlin> g.V
 ==>v[1]
 gremlin> g.E
-gremlin>
+gremlin> g.V.as('x').linkOut('knows','x')
+==>v[1]
+gremlin> g.E
+==>e[3][1-knows->1]
 ```
 
 ```text
@@ -64,7 +67,12 @@ gremlin> g.v(1).out.name
 ==>vadas!
 ==>lop!
 ==>josh!
-gremlin> 
+gremlin> g.v(1).addEdge('coworker',g.v(2)).since = 2008
+==>2008
+gremlin> g.v(1).outE('coworker')
+==>e[0][1-coworker->2]
+gremlin> g.v(1).outE('coworker').since
+==>2008
 ```
 
 h2. The Helper Utilities of Blueprints
