@@ -50,7 +50,12 @@ h2. Transform-Based Steps
 | @order(T)@ | order the items in the stream according to @T@ where @T@ is @T.decr@ or @T.incr@ | @OrderPipe(T)@ |
 | @orderMap(closure)@ | for every incoming map, sort and emit keys | @OrderMapPipe(closure)@ |
 | @orderMap(T)@ | for every incoming map, sort by @T@ and emit keys where @T@ is @T.decr@ or @T.incr@ | @OrderMapPipe(T)@ |
-
+| @linkOut(string,vertex)@ | for every incoming vertex, create an outgoing @label@-edge to provided vertex | @LinkPipe(string,vertex)@ |
+| @linkIn(string,vertex)@ | for every incoming vertex, create an incoming @label@-edge to provided vertex | @LinkPipe(string,vertex)@ |
+| @linkBoth(string,vertex)@ | for every incoming vertex, create an incoming and outgoing @label@-edge to provided vertex | @LinkPipe(string,vertex)@ |
+| @linkOut(string,string)@ | for every incoming vertex, create an outgoing @label@-edge to provided vertex | @LinkPipe(string,AsPipe)@ |
+| @linkIn(string,string)@ | for every incoming vertex, create an incoming @label@-edge to provided vertex | @LinkPipe(string,AsPipe)@ |
+| @linkBoth(string,string)@ | for every incoming vertex, create an incoming and outgoing @label@-edge to provided vertex | @LinkPipe(string,AsPipe)@ |
 
 h2. Filter-Based Steps
 
