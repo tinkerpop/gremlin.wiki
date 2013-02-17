@@ -67,8 +67,8 @@ h2. Filter-Based Steps
 | @has('key',T,value)@ | allow element if property is T related to value, where T is @T.eq@, @T.neq@, @T.lt@, @T.lte@, @T.gt@, or @T.gte@ | @PropertyFilterPipe('key',value,T)@ |
 | @hasNot('key',value)@ | filter element if has property | @PropertyFilterPipe('key',value,Filter.NOT_EQUALS)@ |
 | @hasNot('key',T,value)@ | filter element if property is not T related to value | @PropertyFilterPipe('key',value,!T)@ |
-| @back(integer)@ | go back to the results from n-steps ago | @BackFilterPipe(Pipe())@ |
-| @back(string)@ | go back to the results as the named step | @BackFilterPipe(Pipe())@ |
+| @back(integer)@ | go back to the results from n-steps ago | @BackFilterPipe(Pipe)@ |
+| @back(string)@ | go back to the results as the named step | @BackFilterPipe(Pipe)@ |
 | @and(pipes...)@ | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes...)@ |
 | @or(pipes...)@ | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes...)@ |
 | @random(double)@ | emit the incoming object if biased coin toss is heads | @RandomFilterPipe(double)@ |
@@ -87,16 +87,16 @@ h2. SideEffect-Based Steps
 | @aggregate(collection?,closure?)@ | emits input, but adds input in collection, where provided closure processes input prior to insertion (greedy) | @AggregatePipe(collection?,closure?)@ |
 | @table(table?,strings..?,closures..?)@ | emits input, but stores row of @as@ values (constrained by column names if provided) | @TablePipe(table?,strings..?,closures..?)@ |
 | @tree(map?, closures..?)@ | emit input, but stores the tree formed by the traversal as a map | @TreePipe(map?, closures..?)@ |
-| @as(string)@ | emits input, but names the previous step | @AsPipe(string, Pipe())@ |
-| @optional(integer)@ | go back to the results from n-steps ago | @OptionalPipe(Pipe())@ |
-| @optional(string)@ | go back to the results as the named step | @OptionalPipe(Pipe())@ |
+| @as(string)@ | emits input, but names the previous step | @AsPipe(string, Pipe)@ |
+| @optional(integer)@ | go back to the results from n-steps ago | @OptionalPipe(Pipe)@ |
+| @optional(string)@ | go back to the results as the named step | @OptionalPipe(Pipe)@ |
 | @store(collection?,closure?)@ | emits input, but adds input to collection, where provided closure processes input prior to insertion (lazy) | @StorePipe(collection?, closure?)@ |
 
 h2. Branch-Based Steps
 
 |_. step |_. description |_. pipe |
-| @loop(integer){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileC,emitC?)@ |
-| @loop(string){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe(),whileC,emitC?)@ |
+| @loop(integer){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe,whileC,emitC?)@ |
+| @loop(string){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe,whileC,emitC?)@ |
 | @ifThenElse{ifClosure}{thenClosure}{elseClosure}@ | if/then/else branch | @IfThenElsePipe(ifC,thenC,elseC)@ |
 | @copySplit(pipes...)@ | copies incoming object to internal pipes | @CopySplitPipe(pipes...)@ |
 | @fairMerge@ | round-robin merges internal pipe objects | @FairMergePipe()@ |
