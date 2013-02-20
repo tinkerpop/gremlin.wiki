@@ -12,15 +12,16 @@ Gremlin.defineStep(String stepName, List<Class> classes, Closure stepClosure);
 ```
 
 ```text
-Gremlin.defineStep('codeveloper',[Vertex,Pipe], {_().sideEffect{x = it}.out('created').in('created').filter{!x.equals(it)}})
+Gremlin.defineStep('codeveloper',[Vertex,Pipe], {_().as('x').out('created').in('created').filter{v,m -> m.x != v}})
 ```
 
 In the code above, the final argument is a closure to create the desired composite step. The step closure says:
 
-  * Save the current vertex to the variable @x@
+  * Reference the current vertex by the variable @x@
   * Get the outgoing @created@ vertices of the current vertex.
   * Get the incoming @created@ vertices of those previous vertices.
   * Exclude the first vertex from the path (a person can not be a codeveloper of themselves)
+  ** The second argument of the filter is the variable map of the pipeline (references @as@ steps)
 
 Given the graph diagrammed in [[Defining a Property Graph]], we can determine the codevelopers of a particular vertex.
 
@@ -41,13 +42,13 @@ gremlin> g.v(1).codeveloper.name
 ==>josh
 ==>peter
 gremlin> g.v(1).codeveloper.name.toString() 
-==>[StartPipe, [StartPipe, SideEffectFunctionPipe, OutPipe(created), InPipe(created), FilterFunctionPipe], PropertyPipe(name)]
+==>[StartPipe, [AsPipe(x,StartPipe), OutPipe(created), InPipe(created), FilterFunctionPipe], PropertyPipe(name)]
 ```
 
 What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
 
 ```text
-_().sideEffect{x = it}.out('created').in('created').filter{x != it}
+_().as('x').out('created').in('created').filter{v,m -> m.x != v}
 ```
 
 you can work at the more semantically natural level of
@@ -59,7 +60,7 @@ codeveloper
 It is also possible to pass in parameters to a step definition. For example, lets generalize @codeveloper@ to simply be @co@.
 
 ```text
-Gremlin.defineStep('co',[Vertex,Pipe], {String label -> _().sideEffect{x = it}.out(label).in(label).filter{!x.equals(it)}})
+Gremlin.defineStep('co',[Vertex,Pipe], {String label -> _().as('x').out(label).in(label).filter{v,m -> m.x != v}})
 ```
 
 In the above step definition, upon evaluating the step, the step expects a @String@ parameter to be passed into it. Thus, in order to properly evaluate the @co@ step do the following:
@@ -73,15 +74,14 @@ gremlin> g.v(1).co('created')
 Finally, realize that the parameters passed to the step can be closures. Thus, it is possible to effect dynamic behavior.
 
 ```text
-def x;
-Gremlin.defineStep('twoStep', [Pipe, Vertex], { final Object... params ->  _().sideEffect{x = it}.out(params[0]).in(params[0]).filter(params[1]) });
+Gremlin.defineStep('twoStep', [Pipe, Vertex], { final Object... params ->  _().as('x').out(params[0]).in(params[0]).filter(params[1]) });
 ```
 
 ```text
-gremlin> g.v(1).twoStep('created'){it != x}
+gremlin> g.v(1).twoStep('created'){v,m -> v != m.x}
 ==>v[4]
 ==>v[6]
-gremlin> g.v(1).twoStep('created'){it == x}
+gremlin> g.v(1).twoStep('created'){v,m -> v == m.x}
 ==>v[1]
 ```
 
