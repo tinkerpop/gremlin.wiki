@@ -44,6 +44,7 @@ m.sort{-it.value}
     **** [[MapReduce Pattern]]
     **** [[Pattern Match Pattern]]
     **** [[Tree Pattern]]
+  ** [[Step Closures]]
   ** [[User Defined Steps]]
   ** [[Depth-First vs. Breadth-First]]
   ** [[Traversal Optimization]]
