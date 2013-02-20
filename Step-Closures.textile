@@ -1,4 +1,4 @@
-!http://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Lambda_uc_lc.svg/200px-Lambda_uc_lc.svg.png!
+!http://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Lambda_uc_lc.svg/150px-Lambda_uc_lc.svg.png!
 
 Many Gremlin steps take a user-defined function (or functions). These steps have the form:
 
