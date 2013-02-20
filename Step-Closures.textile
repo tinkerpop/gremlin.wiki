@@ -22,7 +22,7 @@ gremlin> g.v(1).out.transform{v -> v.name}
 ==>lop
 ```
 
-If two argument are passed the function, then the second argument represents the variable map of the Gremlin pipeline. When a step is named using @as@, then the last object that has passed through that named step can be accessed by via a step closure. For instance:
+If two arguments are passed to the closure, then the second argument represents the variable map of the Gremlin pipeline. When a step is named using @as@, then the last object that has passed through that named step can be accessed in the step closure. For instance:
 
 ```
 gremlin> g.v(1).out.as('x').out.transform{v,m -> m.x.name + ' ' + v.name}        
