@@ -32,3 +32,11 @@ gremlin> x = []
 gremlin> g.v(1).out.aggregate(x).out.retain(x)
 ==>v[3]
 ```
+
+With named steps it is possible to @except@ and @retain@ previously (and actually forward) objects in the pipeline.
+
+```text
+gremlin> g.v(1).as('x').out('created').in('created').except('x')
+==>v[4]
+==>v[6]
+```
