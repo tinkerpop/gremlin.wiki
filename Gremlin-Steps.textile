@@ -75,7 +75,9 @@ h2. Filter-Based Steps
 | @dedup(closure?)@ | emit only incoming objects that have not been seen before with optional closure being object to check on | @DuplicateFilterPipe(closure?)@ |
 | @simplePath@ | emit the object only if the current path has no repeated elements | @CyclicPathFilterPipe()@ |
 | @except(collection)@ | allow everything to pass except what is in @collection@ | @ExceptFilterPipe(collection)@ |
+| @except(string...)@ | allow everything to pass except what is at named steps | @ExceptFilterPipe(asmap, string...)@ |
 | @retain(collection)@ | allow everything to pass except what is not in @collection@ | @RetainFilterPipe(collection)@ |
+| @retain(string...)@ | allow everything to pass except what is not at named steps | @RetainFilterPipe(asmap, string...)@ |
 | @interval(key,start,end)@ | allow elements to pass that have their property in provided start/end interval | @IntervalFilterPipe(key,start,end)@ |
 
 h2. SideEffect-Based Steps
