@@ -88,5 +88,5 @@ Non-Maven users can get the raw jars from Apache's "Central Repository":http://s
 
 fn1. Gremlin documentation is up to date with the current Gremlin "codebase":http://github.com/tinkerpop/gremlin/tree/master, not with the latest Gremlin "release":https://github.com/tinkerpop/gremlin/wiki/Downloads.
 
-Gremlin JavaDoc: "2.2.0":http://tinkerpop.com/docs/javadocs/gremlin/2.2.0/ -  "2.1.0":http://tinkerpop.com/docs/javadocs/gremlin/2.1.0/ -"2.0.0":http://tinkerpop.com/docs/javadocs/gremlin/2.0.0/ 
+Gremlin JavaDoc: "2.2.0":http://tinkerpop.com/docs/javadocs/gremlin/2.2.0/ -  "2.1.0":http://tinkerpop.com/docs/javadocs/gremlin/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/gremlin/2.0.0/ 
 Gremlin WikiDoc: "2.2.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.2.0/Home.html - "2.1.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.1.0/Home.html - "2.0.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.0.0/Home.html
