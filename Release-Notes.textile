@@ -5,7 +5,7 @@ h2. Gremlin 2.y.z
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-2.png!
 
-h3. Version 2.3.0 (March 19, 2013)
+h3. Version 2.3.0 (March 20, 2013)
 
 ```xml
 <dependency>
@@ -37,6 +37,8 @@ h3. Version 2.3.0 (March 19, 2013)
 * The @map@ step now is @map(String... keys)@ with user provided keys to get (@id@ and @label@ possible options)
 * The console can be initialized with a script to pre-define steps and initialize other aspects of the environment
 * Added @shuffle@ step which gathers all objects into a list and randomizes the order of their output
+
+==<hr/>==
 
 h3. Version 2.2.0 (December 19, 2012)
 
