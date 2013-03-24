@@ -57,7 +57,7 @@ m.sort{-it.value}
   **** [[Gremlin Groovy Path Optimizations]]
   ** [[Gremlin Scala|https://github.com/mpollmeier/gremlin-scala]] (*third-party*)
   ** [[Gremlin Clojure|http://github.com/olabini/clj-gremlin]] (*third-party*)
-  ** [[Gremlin Clojure (Ogre)|http://ogredocs.com/]] (*third party*)
+  ** [[Gremlin Clojure (Ogre)|http://ogredocs.com/]] (*third-party*)
   ** [[Gremlin JavaScript|https://github.com/entrendipity/gremlin-node]] (*third-party*)
   ** [[Gremlin JRuby (Pacer)|http://pangloss.github.com/pacer/]] (*third-party*)
 * Conclusion
