@@ -97,7 +97,7 @@ bindings.put("v", graph.getVertex(1));
 bindings.put("name", "josh");
 bindings.put("results", results);
 ...
-engine.eval("v.out('knows').has('name',name).fill(results)",bindings);
+engine.eval("v.out('knows').has('name',name).fill(results)", bindings);
 String script = "i = 0\n" +
                 "for(x in 1..10)\n" +
                 "  i++";
