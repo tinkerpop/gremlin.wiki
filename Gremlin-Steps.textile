@@ -16,12 +16,12 @@ h2. Step
 
 |_. step |_. description |_. pipe |
 | @step{closure}@ | an anonymous/lambda step defined by a closure | @FunctionPipe(closure)@ |
+| @_@ | emit the incoming object unchanged | @IdentityPipe()@ |
 
 h2. Transform-Based Steps
 
 |_. step |_. description |_. pipe |
 | @transform{closure}@ | emit the result of the closure | @TransformFunctionPipe(closure)@ |
-| @_@ | emit the incoming object unchanged | @IdentityPipe()@ |
 | @V@ | the vertex iterator of the graph (with key indices, @V(key,value)@ possible) | @VerticesPipe()@ |
 | @E@ | the edge iterator of the graph (with key indices, @E(key,value)@ possible) | @EdgesPipe()@ |
 | @id@ | the identifier of the element | @IdPipe()@ |
