@@ -51,7 +51,7 @@ new GremlinPipeline(g.getVertex(1)).out("knows").property("name").filter(new Pip
 
 h2. Type casting
 
-Sometimes the fluent pipeline may not be able to determine the end type for instance when using the 'back' step. In this example the back step is used to get friends of josh:
+Sometimes the fluent pipeline may not be able to determine the end type, for instance when using the 'back' step. In this example the back step is used to get friends of josh:
 
 ```java
 new GremlinPipeline<Vertex, Vertex>(g.getVertices())
