@@ -20,7 +20,7 @@ gremlin> g.V.has('name','marko').interval('age',20,40).toString()
 
 h3. Vertex Query Optimization
 
-Blueprints provides a method called @Vertex.query()@. This method returns a @VertexQuery@ object that can be configured to filter the edges (and thus vertices) associated with that @Vertex@ according to edge labels, edge properties, edge property intervals, etc. While the implementation depends on the backend graph engine, typically vertex-centric indicies are utilized (i.e. @log(m)@-structures, where @n@ is the number of incident edges to the vertex). Whenever a pattern such as @outE....inV@ is seen by Gremlin, Gremlin will automatically compile that statement into a @VertexQuery@ object.
+Blueprints provides a method called @Vertex.query()@. This method returns a @VertexQuery@ object that can be configured to filter the edges (and thus vertices) associated with that @Vertex@ according to edge labels, edge properties, edge property intervals, etc. While the implementation depends on the backend graph engine, typically vertex-centric indicies are utilized (i.e. @log(m)@-structures, where @m@ is the number of incident edges to the vertex). Whenever a pattern such as @outE....inV@ is seen by Gremlin, Gremlin will automatically compile that statement into a @VertexQuery@ object.
 
 ```text
 gremlin> g.v(1).outE('knows','created').interval('weight',0.5,1.0).has('date',2012).inV.name.toString()
