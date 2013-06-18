@@ -88,7 +88,6 @@ Finally, if you build with "Maven2":http://maven.apache.org/, here are some usef
 </plugin>
 ```
 
-
 h2. Gremlin and Groovy Shell
 
 Gremlin shell (@gremlin.sh@) is basically the "Groovy shell":http://groovy.codehaus.org/Groovy+Shell wrapped to have the Gremlin look and feel and some other small tweaks. For example, do @\h@ at the @gremlin>@ prompt to get the Groovy shell help.
@@ -114,6 +113,35 @@ To simply execute a script without starting the console do:
 gremlin.sh -e do-some-work.groovy
 ```
 
+h3. Use of External Jars
+
+External @jar@ files can be used within Gremlin in one of two ways:
+
+# Manually copy the @jar@ files to the Gremlin path (i.e. the @GREMLIN_HOME/lib@ directory. 
+# Use "Grape":http://groovy.codehaus.org/Grape from the Gremlin prompt.
+
+Using Grape is helpful in that it helps handle versions and dependencies of the library being used automatically.  To use Grape, consider the following example utilizing "gmongo":https://github.com/poiati/gmongo:
+
+```text
+gremlin> Grape.grab(group:'com.gmongo',module:'gmongo',version:'1.2')
+==>null
+```
+
+In either approach (manual @jar@ copy or Grape), classes to be used must first be imported prior to use:
+
+```text
+gremlin> import com.gmongo.GMongo
+==>import com.tinkerpop.gremlin.*
+==>import com.tinkerpop.gremlin.java.*
+==>import com.tinkerpop.gremlin.pipes.filter.*
+...
+==>import com.gmongo.GMongo
+gremlin> mongo = new GMongo()
+==>com.gmongo.GMongo@3717ee94
+```
+
+h3. Use from Groovy Shell
+
 Its recommended that you use @gremlin.sh@ for terminal work, however, this subsection is provided for those that use Groovy shell exclusively.
 
 ```text
@@ -123,4 +151,3 @@ Type 'help' or '\h' for help.
 -------------------------------------------------------------------------------
 groovy:000> com.tinkerpop.gremlin.groovy.Gremlin.load()
 ```
-
