@@ -60,7 +60,7 @@ h2. Filter-Based Steps
 | @has(key)@ | emit the element if it has the property key | @PropertyFilterPipe(key,EQUALS,null)@ |
 | @has(key,value)@ | allow element if has property | @PropertyFilterPipe(key,EQUALS,value)@ |
 | @has(key,T,value)@ | allow element if property is T related to value, where T is shorthand compare | @PropertyFilterPipe(key,T,value)@ |
-| @hasNot(key)@ | emit the element if it does not have the property key | @PropertyFilterPipe(key,NOT_EQUAL,null)@ | 
+| @hasNot(key)@ | emit the element if it does not have the property key | @PropertyFilterPipe(key,NOT_EQUAL,null)@ |
 | @hasNot(key,value)@ | filter element if has property | @PropertyFilterPipe(key,NOT_EQUAL,value)@ |
 | @back(integer)@ | go back to the results from n-steps ago | @BackFilterPipe(Pipe)@ |
 | @back(string)@ | go back to the results as the named step | @BackFilterPipe(Pipe)@ |
