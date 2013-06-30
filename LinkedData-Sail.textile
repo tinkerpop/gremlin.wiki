@@ -202,7 +202,7 @@ For those familiar with the Grateful Dead, this is a good set of artists related
 ```text
 m = [:]
 v = g.v('http://dbpedia.org/resource/Grateful_Dead')
-v.outE.filter{labels.contains(it.label)}.random(0.5).inV.groupCount(m).loop(4){it.loops < 4}
+v.as('x').outE.filter{labels.contains(it.label)}.random(0.5).inV.groupCount(m).loop('x'){it.loops < 4}
 ```
 
 The results of the "spreading activation":http://en.wikipedia.org/wiki/Spreading_activation are stored in the map referenced by @m@. Note that if you have a slow internet connection, this process may take some time. For this reason, a @random(0.5)@ "coin toss" is provided to half the amount of data processed. The call to @println it@ prints out each vertex traversed to allow the user to watch the walk happen in real-time. Please feel free to remove this without consequence to the computation. Finally, a sorted representation of the ranked results is presented below. The numeric value associated with each key in @m@ is the total flow through each vertex over the spreading activation process. Thus, the vertices with more energy flow are deemed more related to the Grateful Dead.
