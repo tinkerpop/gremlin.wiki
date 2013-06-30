@@ -87,7 +87,7 @@ In this expression, the @filter{ }@ step serves to filter results of previous st
 To conclude, let's do a more complicated graph traversal that uses backtracking and an in-line regular expression.
 
 ```text
-gremlin> v.out('knows').filter{it.age > 21}.name.filter{it.matches('jo.{2}|JO.{2}')}.back(3).age
+gremlin> v.out('knows').filter{it.age > 21}.as('x').name.filter{it.matches('jo.{2}|JO.{2}')}.back('x').age
 ==>32
 ```
 
