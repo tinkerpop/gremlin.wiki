@@ -15,7 +15,7 @@ Blueprints provides a method called @Graph.query()@. This method returns a @Grap
 
 ```text
 gremlin> g.V.has('name','marko').interval('age',20,40).toString()
-==>[StartPipe, GraphQueryPipe(has,interval,vertex), IdentityPipe, IdentityPipe]
+==>[GremlinStartPipe, GraphQueryPipe(has,interval,vertex), IdentityPipe, IdentityPipe]
 ```
 
 h3. Vertex Query Optimization
@@ -24,14 +24,14 @@ Blueprints provides a method called @Vertex.query()@. This method returns a @Ver
 
 ```text
 gremlin> g.v(1).outE('knows','created').interval('weight',0.5,1.0).has('date',2012).inV.name.toString()
-==>[StartPipe, VertexQueryPipe(out,[knows, created],has,interval,edge), IdentityPipe, IdentityPipe, InVertexPipe, PropertyPipe(name)]
+==>[GremlinStartPipe, VertexQueryPipe(out,[knows, created],has,interval,edge), IdentityPipe, IdentityPipe, InVertexPipe, PropertyPipe(name)]
 ```
 
 Also, a range filter on a vertex-to-vertex traversal will compile to a @VertexQueryPipe@.
 
 ```text
 gremlin> g.v(1).out('knows')[0..10].toString()
-==>[StartPipe, VertexQueryPipe(out,[knows],range:[0,10],vertex), IdentityPipe]
+==>[GremlinStartPipe, VertexQueryPipe(out,[knows],range:[0,10],vertex), IdentityPipe]
 ```
 
 Note that Gremlin ensures that the pipeline length stays the same by introducing @IdentityPipe@ steps. This ensures that numbered step constructs (e.g. @loop(2)@, @back(1)@) remain faithful. Though it is always a good idea to @toString()@ an expression when using numbered steps to ensure proper indexing. 
@@ -40,7 +40,7 @@ If the query optimization is not desired, there is the method @GremlinPipeline.o
 
 ```text
 gremlin> g.v(1).optimize(false).outE('knows','created').interval('weight',0.5,1.0).has('date',2012).inV.name.toString()
-==>[StartPipe, OutEdgesPipe(knows,created), IntervalFilterPipe, PropertyFilterPipe(date,EQUAL,2012), InVertexPipe, PropertyPipe(name)]
+==>[GremlinStartPipe, OutEdgesPipe(knows,created), IntervalFilterPipe, PropertyFilterPipe(date,EQUAL,2012), InVertexPipe, PropertyPipe(name)]
 ```
 
 h2. Automatic Path Enabling
@@ -50,10 +50,10 @@ h2. Automatic Path Enabling
 "Pipes":http://pipes.tinkerpop.com natively supports the recording of the history of a particular traversal. By default, Gremlin does not assume that path information will be required of the traversal unless a path-specific step is called -- e.g. @path@, @simplePath@. If the path information is required internal to a closure, Gremlin doesn't know that as it can not interpret what is in a closure. As such, be sure to @GremlinPipeline.enablePath()@ if path information will be required by the expression.
 
 ```text
-gremlin> g.v(1).out.loop(1){it.loops < 3}{it.path.contains(g.v(4))}             
+gremlin> g.v(1).as('x').out.loop('x'){it.loops < 3}{it.path.contains(g.v(4))}             
 Cannot invoke method contains() on null object
 Display stack trace? [yN] 
-gremlin> g.v(1).out.loop(1){it.loops < 3}{it.path.contains(g.v(4))}.enablePath()
+gremlin> g.v(1).as('x').out.loop('x'){it.loops < 3}{it.path.contains(g.v(4))}.enablePath()
 ==>v[5]
 ==>v[3]
 ```
