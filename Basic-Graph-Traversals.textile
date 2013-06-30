@@ -61,7 +61,7 @@ gremlin> list
 This can also be done using the @loop@ step.
 
 ```text
-gremlin> v.out.loop(1){it.loops < 3}
+gremlin> v.as('x').out.loop('x'){it.loops < 3}
 ==>v[5]
 ==>v[3]
 ```
