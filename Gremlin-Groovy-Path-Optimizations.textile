@@ -35,7 +35,7 @@ Note that this @Element.key@ is not the same as @Pipe.key@. For instance, @g.E.w
 h2. Using Loops
 
 ```text
-~850ms: g.v(89).out.loop(1){it.loops < 5}.iterate()
+~850ms: g.v(89).as('x').out.loop('x'){it.loops < 5}.iterate()
 ~225ms: g.v(89).out.out.out.out.iterate()
 ```
 
