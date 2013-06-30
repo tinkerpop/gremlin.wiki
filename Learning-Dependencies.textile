@@ -22,7 +22,7 @@ h2. Groovy
 
 !http://media.xircles.codehaus.org/_projects/groovy/_logos/medium.png!
 
-"Groovy":http://groovy.codehaus.org is a "dynamic language":http://en.wikipedia.org/wiki/Dynamic_programming_language that serves as a superset of Java. It provide "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities through the "Java Reflection API":http://java.sun.com/developer/technicalArticles/ALT/Reflection/ and as such, easily supports the creation of "domain specific languages":http://en.wikipedia.org/wiki/Domain-specific_language. 
+"Groovy":http://groovy.codehaus.org is a "dynamic language":http://en.wikipedia.org/wiki/Dynamic_programming_language that serves as a superset of Java. It provides "metaprogramming":http://en.wikipedia.org/wiki/Metaprogramming facilities through the "Java Reflection API":http://java.sun.com/developer/technicalArticles/ALT/Reflection/ and as such, easily supports the creation of "domain specific languages":http://en.wikipedia.org/wiki/Domain-specific_language. 
 
 Gremlin is a particular DSL that manipulates the @MetaClass@ of various objects. Beyond that, Gremlin is full Groovy. All constructs such as variable setting, looping, branching, closures, currying, etc. are all provided to Gremlin through the Groovy language. Finally, Groovy works seamlessly with Java and vice versa. The benefit of this is that Gremlin developers are able to easily use the "Java API":http://java.sun.com/javase/6/docs/api/ in their algorithms.
 
