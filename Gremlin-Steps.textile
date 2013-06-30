@@ -39,7 +39,6 @@ h2. Transform-Based Steps
 | @key@ | get the property value of an element | @PropertyPipe(key)@ |
 | @map(strings..?)@ | get the property map of an element (for provided keys?) | @PropertyMapPipe(strings..?)@ |
 | @memoize(string, map?)@ | "memoize":http://en.wikipedia.org/wiki/Memoization a named section with optional map being a cache | @MemoizePipe()@ |
-| @memoize(integer, map?)@ | "memoize":http://en.wikipedia.org/wiki/Memoization @n@-steps ago with optional map being a cache | @MemoizePipe()@ |
 | @gather{closure?}@ | collect all objects up to that step and process with provided closure | @GatherPipe()@ or @GatherFunctionPipe(closure)@ |
 | @scatter@ | unroll all objects in the iterable at that step | @ScatterPipe()@ |
 | @path(closures..?)@ | the path through the pipeline up to this point, where closures are post-processing for each object in the path | @PathPipe()@ or @PathFunctionPipe(closures...?)@ |
@@ -62,7 +61,6 @@ h2. Filter-Based Steps
 | @has(key,T,value)@ | allow element if property is T related to value, where T is shorthand compare | @PropertyFilterPipe(key,T,value)@ |
 | @hasNot(key)@ | emit the element if it does not have the property key | @PropertyFilterPipe(key,NOT_EQUAL,null)@ |
 | @hasNot(key,value)@ | filter element if has property | @PropertyFilterPipe(key,NOT_EQUAL,value)@ |
-| @back(integer)@ | go back to the results from n-steps ago | @BackFilterPipe(Pipe)@ |
 | @back(string)@ | go back to the results as the named step | @BackFilterPipe(Pipe)@ |
 | @and(pipes...)@ | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes...)@ |
 | @or(pipes...)@ | emit the incoming object if any pipe emit results | @OrFilterPipe(pipes...)@ |
@@ -85,7 +83,6 @@ h2. SideEffect-Based Steps
 | @table(table?,strings..?,closures..?)@ | emits input, but stores row of @as@ values (constrained by column names if provided) | @TablePipe(table?,strings..?,closures..?)@ |
 | @tree(map?, closures..?)@ | emit input, but stores the tree formed by the traversal as a map | @TreePipe(map?, closures..?)@ |
 | @as(string)@ | emits input, but names the previous step | @AsPipe(string, Pipe)@ |
-| @optional(integer)@ | go back to the results from n-steps ago | @OptionalPipe(Pipe)@ |
 | @optional(string)@ | go back to the results as the named step | @OptionalPipe(Pipe)@ |
 | @store(collection?,closure?)@ | emits input, but adds input to collection, where provided closure processes input prior to insertion (lazy) | @StorePipe(collection?, closure?)@ |
 | @linkOut(string,vertex)@ | for every incoming vertex, create an outgoing @label@-edge to provided vertex | @LinkPipe(string,vertex)@ |
@@ -98,7 +95,6 @@ h2. SideEffect-Based Steps
 h2. Branch-Based Steps
 
 |_. step |_. description |_. pipe |
-| @loop(integer){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe,whileC,emitC?)@ |
 | @loop(string){whileClosure}{emitClosure?}@ | if whileClosure true for emitted object, put object back at start (emit object mid-loop if emitClosure is true) | @LoopPipe(Pipe,whileC,emitC?)@ |
 | @ifThenElse{ifClosure}{thenClosure}{elseClosure}@ | if/then/else branch | @IfThenElsePipe(ifC,thenC,elseC)@ |
 | @copySplit(pipes...)@ | copies incoming object to internal pipes | @CopySplitPipe(pipes...)@ |
