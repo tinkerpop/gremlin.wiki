@@ -12,7 +12,7 @@ m.sort{-it.value}
 
 // calculate the primary eigenvector (eigenvector centrality) of a graph
 m = [:]; c = 0;
-g.V.out.groupCount(m).loop(2){c++ < 1000}
+g.V.as('x').out.groupCount(m).loop('x'){c++ < 1000}
 m.sort{-it.value}
 ```
 * "GremlinDocs":http://gremlindocs.com/ (*easy reference manual*)
