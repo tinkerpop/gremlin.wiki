@@ -9,11 +9,9 @@ Many times its desirable to traverse a particular path and if some criteria is m
 g = TinkerGraphFactory.createTinkerGraph()
 ```
 
-The query below says, in plain English: "What are the ages of the people that know people that are 30+ years old?" The call to @back(2)@ refers to the elements 2 steps ago that have paths up to the @back(2)@ step (i.e. back to the @V@ step). In the example below, @back(2)@ "wraps" @out('knows').has('age', T.gt, 30)@.
+The query below says, in plain English: "What are the ages of the people that know people that are 30+ years old?" The call to @back('x')@ refers to the elements at step @x@ that have paths up to the @back('x')@ step (i.e. back to the @V@ step). In the example below, @back('x')@ "wraps" @out('knows').has('age', T.gt, 30)@.
 
 ```text
-gremlin> g.V.out('knows').has('age', T.gt, 30).back(2).age
-==>29
 gremlin> g.V.as('x').outE('knows').inV.has('age', T.gt, 30).back('x').age
 ==>29
 ```
@@ -35,7 +33,7 @@ The example query below states the following:
 * get the names of those songs that follow Dark Star and are sung by Jerry Garcia.
 
 ```text
-gremlin> g.v(89).out('followed_by').out('sung_by').has('name','Garcia').back(2).name
+gremlin> g.v(89).out('followed_by').as('x').out('sung_by').has('name','Garcia').back('x').name
 ==>EYES OF THE WORLD
 ==>SING ME BACK HOME
 ==>MORNING DEW
@@ -61,15 +59,7 @@ gremlin> println g.v(89).out('followed_by').out('sung_by').has('name','Garcia')
 ==>null
 ```
 
-Now, using the @back@ step, notice how @back(3)@ wraps 3 pipes prior to it. The name of the pipe in "Pipes":http://pipes.tinkerpop.com is @BackFilterPipe@.
-
-```text
-gremlin> println g.v(89).out('followed_by').out('sung_by').has('name','Garcia').back(2).name
-[StartPipe, OutPipe(followed_by), BackFilterPipe([OutPipe(sung_by), PropertyFilterPipe(name,EQUAL,Garcia)]), PropertyPipe(name)]
-==>null
-```
-
-Moreover, you can use @as@ to label a back point.
+Now, using the @back@ step, notice how @back('x')@ wraps 3 pipes prior to it. The name of the pipe in "Pipes":http://pipes.tinkerpop.com is @BackFilterPipe@.
 
 ```text
 gremlin> println g.v(89).out('followed_by').as('x').out('sung_by').has('name','Garcia').back('x').name
