@@ -1,6 +1,8 @@
-!https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-standing-small.png!
+[[https://raw.github.com/tinkerpop/gremlin/master/doc/images/gremlindocs.png|width=225px|align=left|float]]
 
 Before diving into the specifics of Gremlin, its good to know what you are getting yourself into. Moreover, it's important to know if Gremlin can be of use to you. Below is a list of a few key reasons to use Gremlin.
+
+<br/><br/><br/><br/>
 
 * *Gremlin is useful for manually working with your graph*: You can use the Gremlin console like a file system prompt (see [[Basic Graph Traversals]]). You can navigate the graph, update vertex properties, add an edge, remove a vertex, etc. Gremlin is handy for graph maintenance and ensuring the integrity of your data. There is nothing worse than realizing that it's not your code, but your data that is bugged.
 * *Gremlin allows you to query a graph*: As you work with Gremlin, you will notice that many types of queries can be expressed in Gremlin in a much more succinct and understandable manner than with traditional programming languages. If you are building an application that requires a graph query, then it might be best to use the Gremlin evaluator in your application.
