@@ -101,7 +101,7 @@ Gremlin provides two classes that should be communicated with directly when usin
 * @GremlinGroovyScriptEngine implements ScriptEngine@
 * @GremlinGroovyScriptEngineFactory implements ScriptEngineFactory@
 
-The common way in which to use Gremlin through these interfaces is as follows. First add a text file named @javax.script.ScriptEngineFactory@ to your @META-INF/services@ directory (@ScriptEngineFactory@ is a "service provider":http://java.sun.com/javase/6/docs/technotes/guides/jar/jar.html#Service%20Provider). In that file, add the line @com.tinkerpop.gremlin.jsr223.GremlinGroovyScriptEngineFactory@. Now, the @GremlinGroovyScriptEngineFactory@ is available to the @ScriptEngineManager@.
+The common way in which to use Gremlin through these interfaces is as follows. First add a text file named @javax.script.ScriptEngineFactory@ to your @META-INF/services@ directory (@ScriptEngineFactory@ is a "service provider":http://java.sun.com/javase/6/docs/technotes/guides/jar/jar.html#Service%20Provider). In that file, add the line @com.tinkerpop.gremlin.groovy.jsr223.GremlinGroovyScriptEngineFactory@. Now, the @GremlinGroovyScriptEngineFactory@ is available to the @ScriptEngineManager@.
 
 ```java
 ScriptEngineManager manager = new ScriptEngineManager();
