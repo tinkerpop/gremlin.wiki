@@ -16,6 +16,7 @@ g.V.as('x').out.groupCount(m).loop('x'){c++ < 1000}
 m.sort{-it.value}
 ```
 * "GremlinDocs":http://gremlindocs.com/ (*easy reference manual*)
+* "SQL2Gremlin":http://sql2gremlin.com/ (*easy reference manual*)
 
 ==<hr/>==
 * [[The Benefits of Gremlin]]
