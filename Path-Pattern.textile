@@ -15,7 +15,7 @@ gremlin> g.v(1).out.name.path
 ==>[v[1], v[2], vadas]
 ==>[v[1], v[3], lop]
 ==>[v[1], v[4], josh]
-gremlin> g.v(1).outE.inV.name.path               
+gremlin> g.v(1).outE.inV.name              
 ==>[v[1], v[2], vadas]
 ==>[v[1], v[4], josh]
 ==>[v[1], v[3], lop]
