@@ -5,6 +5,44 @@ h2. Gremlin 2.y.z
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-2.png!
 
+h3. Version 2.4.0 (August 4, 2013)
+
+```xml
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-java</artifactId>
+  <version>2.4.0</version>
+</dependency>
+
+<dependency>
+  <groupId>com.tinkerpop.gremlin</groupId>
+  <artifactId>gremlin-groovy</artifactId>
+  <version>2.4.0</version>
+</dependency>
+```
+
+* Added loader support for @SailGraph.saveRDF@
+* Added @GremlinPipeline.cast@ to allow pipeline end type to be reset
+* Added @GraphQueryPipe@ and support for Graph index query optimization via pipeline rewriting
+* Added support for @has(key,predicate,value)@ as dictated by new Blueprints @Query@ API changes
+* Added support for @has(key)@ and @hasNot(key)@ to identify the existence of an element key
+* Additions to the @HasStepTest@ and @HasNotStepTest@ test suites
+* Moved all pipe definitions to Pipes package (greatly reduced the size of Gremlin as a project)
+* Moved gremlin.sh and gremlin.bat to bin/ (noticeable to developers of source only)
+* Added @GremlinStartPipe@ to better handle graph as the root of a @GremlinPipeline@
+* Fixed a double @iterator()@ call in @GremlinPipeline@
+* Allow use of @Grape@ from the console to dynamically import packages
+* Generalized the console iterator using @ToStringPipe@ in Pipes
+* Solved the @QueryPipe@ support for when the last statement is an edge-statement
+* Code simplification around @GraphQuery@ and @VertexQuery@ related traversals
+* Updated test cases to use @Iterator@ and thus, made typing more general for more stringent Gremlin implementations
+* Updated test cases to support the testing of both optimized and non-optimized @GremlinPipelines@
+* Deprecated all numbered steps in favor of @as@-based steps
+* Added branch factor support for @out@, @outE@, @in@, @inE@, @both@, and @bothE@
+* The @interval@-step requires two @Comparables@ (not generic @Object@)
+
+==<hr/>==
+
 h3. Version 2.3.0 (March 20, 2013)
 
 ```xml
