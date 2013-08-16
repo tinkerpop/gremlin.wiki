@@ -144,6 +144,13 @@ In addition to simply pulling in dependencies, @Gremlin.use()@ also tries to loa
 
 *NOTE* - Be aware that @Gremlin.use()@ may not properly update @SNAPSHOT@ dependencies.  How well that works is generally dependent on the underlying dependency resolver and the local environment.  The surefire way to deal with @SNAPSHOT@ dependencies is to delete them from the Grape cache prior to calling @Gremlin.use()@.
 
+The following code sample shows how to view the list of imported dependencies via @Gremlin.use()@:
+
+```text
+gremlin> Gremlin.deps()
+==>{group=com.gmongo, module=gmongo, version=1.2}
+```
+
 h3. Use from Groovy Shell
 
 Its recommended that you use @gremlin.sh@ for terminal work, however, this subsection is provided for those that use Groovy shell exclusively.
