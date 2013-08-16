@@ -142,6 +142,8 @@ gremlin> mongo = new GMongo()
 
 In addition to simply pulling in dependencies, @Gremlin.use()@ also tries to load Console Plugins from the dependencies.  Plugins can do things like extend the Gremlin language or auto-import certain classes so that they don't need to be done manually.
 
+*NOTE* - Be aware that @Gremlin.use()@ may not properly update @SNAPSHOT@ dependencies.  How well that works is generally dependent on the underlying dependency resolver and the local environment.  The surefire way to deal with @SNAPSHOT@ dependencies is to delete them from the Grape cache prior to calling @Gremlin.use()@.
+
 h3. Use from Groovy Shell
 
 Its recommended that you use @gremlin.sh@ for terminal work, however, this subsection is provided for those that use Groovy shell exclusively.
