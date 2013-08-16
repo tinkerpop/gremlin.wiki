@@ -118,12 +118,12 @@ h3. Use of External Jars
 External @jar@ files can be used within Gremlin in one of two ways:
 
 # Manually copy the @jar@ files to the Gremlin path (i.e. the @GREMLIN_HOME/lib@ directory. 
-# Use "Grape":http://groovy.codehaus.org/Grape from the Gremlin prompt.
+# @Gremlin.use()@ (which utilizes "Grape":http://groovy.codehaus.org/Grape) from the Gremlin prompt.
 
-Using Grape is helpful in that it helps handle versions and dependencies of the library being used automatically.  To use Grape, consider the following example utilizing "gmongo":https://github.com/poiati/gmongo:
+Using @Gremlin.use()@ is helpful in that it helps handle versions and dependencies of the library being used automatically.  Consider the following example utilizing "gmongo":https://github.com/poiati/gmongo:
 
 ```text
-gremlin> Grape.grab(group:'com.gmongo',module:'gmongo',version:'1.2')
+gremlin> Gremlin.use('com.gmongo','gmongo','1.2')
 ==>null
 ```
 
@@ -139,6 +139,8 @@ gremlin> import com.gmongo.GMongo
 gremlin> mongo = new GMongo()
 ==>com.gmongo.GMongo@3717ee94
 ```
+
+In addition to simply pulling in dependencies, @Gremlin.use()@ also tries to load Console Plugins from the dependencies.  Plugins can do things like extend the Gremlin language or auto-import certain classes so that they don't need to be done manually.
 
 h3. Use from Groovy Shell
 
