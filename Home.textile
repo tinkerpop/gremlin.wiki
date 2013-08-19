@@ -27,7 +27,7 @@ m.sort{-it.value}
   ** [[Basic Graph Traversals]]
   ** Gremlin API
     **** [[Gremlin Steps]] (*cheat sheet*)
-      ****** "GremlinPipeline JavaDoc":http://tinkerpop.com/docs/javadocs/gremlin/2.3.0/com/tinkerpop/gremlin/java/GremlinPipeline.html  (*definitive*)
+      ****** "GremlinPipeline JavaDoc":http://tinkerpop.com/docs/javadocs/gremlin/2.4.0/com/tinkerpop/gremlin/java/GremlinPipeline.html  (*definitive*)
     **** [[Gremlin Methods]] (*cheat sheet*)
       ****** [[Updating a Graph]]
 * Intermediate Concepts
