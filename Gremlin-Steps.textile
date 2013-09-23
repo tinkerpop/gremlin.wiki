@@ -54,10 +54,10 @@ h2. Filter-Based Steps
 | @filter{closure}@ | return true to allow the object to pass | @FilterFunctionPipe(closure)@ |
 | @[i]@ | emit the particular indexed object | @RangeFilterPipe(i,i)@ |
 | @[i..j]@ | emit the objects indexed by the range | @RangeFilterPipe(i,j)@ |
-| @has(key)@ | emit the element if it has the property key | @PropertyFilterPipe(key,EQUALS,null)@ |
+| @has(key)@ | emit the element if it has the property key | @PropertyFilterPipe(key,NOT_EQUALS,null)@ |
 | @has(key,value)@ | allow element if has property | @PropertyFilterPipe(key,EQUALS,value)@ |
 | @has(key,T,value)@ | allow element if property is T related to value, where T is shorthand compare | @PropertyFilterPipe(key,T,value)@ |
-| @hasNot(key)@ | emit the element if it does not have the property key | @PropertyFilterPipe(key,NOT_EQUAL,null)@ |
+| @hasNot(key)@ | emit the element if it does not have the property key | @PropertyFilterPipe(key,EQUALS,null)@ |
 | @hasNot(key,value)@ | filter element if has property | @PropertyFilterPipe(key,NOT_EQUAL,value)@ |
 | @back(string)@ | go back to the results as the named step | @BackFilterPipe(Pipe)@ |
 | @and(pipes...)@ | emit the incoming object if all pipes emit results | @AndFilterPipe(pipes...)@ |
