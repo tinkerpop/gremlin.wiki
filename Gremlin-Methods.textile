@@ -21,6 +21,7 @@ The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java
 | @Graph.saveGraphML(String or File)@ | @GraphMLWriter.outputGraph(...)@ | save graph to a "GraphML":http://graphml.graphdrawing.org/ file |
 | @Graph.loadGraphSON(String or File)@ | @GraphSONReader.inputGraph(...)@ | load GraphSON file into graph |
 | @Graph.saveGraphSON(String or File, boolean?)@ | @GraphSONWriter.outputGraph(...)@ | save graph to a GraphSON file |
+| @Graph.tryTx@ | no simple representation | create a "TransactionRetryHelper":https://github.com/tinkerpop/blueprints/wiki/Graph-Transactions#transaction-retry-helper object for the graph |
 | @Index[Map.Entry]@ | @Index.get(String, Object)@ | get an element by its key/value |
 | @Element.key@ | @Element.getProperty(key)@ | get the value of a property by key |
 | @Element.key = value@ | @Element.setProperty(key,value)@ | set the value of a property |
