@@ -140,7 +140,7 @@ gremlin> mongo = new GMongo()
 ==>com.gmongo.GMongo@3717ee94
 ```
 
-In addition to simply pulling in dependencies, @Gremlin.use()@ also tries to load Console Plugins from the dependencies.  Plugins can do things like extend the Gremlin language or auto-import certain classes so that they don't need to be done manually.
+In addition to simply pulling in dependencies, @Gremlin.use()@ also tries to load [[Console Plugins|Writing Gremlin REPL Plugins]] from the dependencies.  Plugins can do things like extend the Gremlin language or auto-import certain classes so that they don't need to be done manually.
 
 The following code sample shows how to view the list of imported dependencies via @Gremlin.use()@:
 
