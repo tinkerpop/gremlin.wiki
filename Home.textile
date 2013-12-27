@@ -46,6 +46,7 @@ m.sort{-it.value}
   ** [[User Defined Steps]]
   ** [[Depth-First vs. Breadth-First]]
   ** [[Traversal Optimization]]
+  ** [[Writing Gremlin REPL Plugins]]
 * Graph Framework Connectors
   ** [[Using JUNG]]
   ** [[SPARQL vs. Gremlin]]
