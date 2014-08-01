@@ -2,7 +2,7 @@
 
 h1. Step Library
 
-Even link in a pipeline is called a step. Steps can be categorized as either being transform-, filter-, sideEffect-, or branch- based.
+Every link in a pipeline is called a step. Steps can be categorized as either being transform-, filter-, sideEffect-, or branch- based.
 
 * @step@: a generic, general-purpose computational step.
 ** @transform@: take an object and emit a transformation of it.
