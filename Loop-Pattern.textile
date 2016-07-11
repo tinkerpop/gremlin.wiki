@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
 
 Looping is essential for traversing to an arbitrary depth. The @loop@ step allows you to loop over a particular set of steps in the pipeline. For the examples to follow, the Grateful Dead graph discussed in [[Defining a More Complex Property Graph]] is used. Most of the examples in this section make use of @GremlinPipeline.optimize(boolean)@. Please refer to [[Traversal Optimization]] for the rationale behind this method.
@@ -47,7 +55,7 @@ gremlin> g.v(89).outE.inV.outE.inV.path
 In fact:
 
 ```text
-gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 3} == g.v(89).outE.inV.outE.inV            
+gremlin> g.v(89).as('x').outE.inV.loop('x'){it.loops < 3} == g.v(89).outE.inV.outE.inV
 ==>true
 ```
 
@@ -64,7 +72,7 @@ The @it@ component of the @loop@ step closure has three properties that are acce
 ```text
 gremlin> g.v(89).as('x').out.loop('x'){it.loops < 3}{it.path.contains(g.v(12))}
 Cannot invoke method contains() on null object
-Display stack trace? [yN] 
+Display stack trace? [yN]
 gremlin> g.v(89).as('x').out.loop('x'){it.loops < 3}{it.path.contains(g.v(12))}.enablePath
 ==>v[19]
 ==>v[27]
@@ -79,7 +87,7 @@ h2. Using an Emit Closure
 The @loop@ step can be updated with a second closure called the "emit closure." This boolean-based closure will determine wether the current object in the loop structure is emitted or not. As such, it is possible to emit intermediate objects, not simply those at the end of the loop.
 
 ```text
-gremlin> g.v(89).as('x').out.loop('x'){it.loops < 4}.count()      
+gremlin> g.v(89).as('x').out.loop('x'){it.loops < 4}.count()
 ==>70307
 gremlin> g.v(89).as('x').out.loop('x'){it.loops < 4}{true}.count()
 ==>71972

@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
 
 Many times its desirable to traverse a particular path and if some criteria is met along that path, then go back to the element from n-steps ago. Examples of such uses cases include:
@@ -54,7 +62,7 @@ gremlin> g.v(89).out('followed_by').as('x').out('sung_by').has('name','Garcia').
 In order to determine how many steps to go back, the @GremlinPipeline.toString()@ can be handy for displaying all the steps in an expression.
 
 ```text
-gremlin> println g.v(89).out('followed_by').out('sung_by').has('name','Garcia')             
+gremlin> println g.v(89).out('followed_by').out('sung_by').has('name','Garcia')
 [StartPipe, OutPipe(followed_by), OutPipe(sung_by), PropertyFilterPipe(name,EQUAL,Garcia)]
 ==>null
 ```

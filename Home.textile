@@ -1,8 +1,12 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-logo.png|height=143px]] <a href="https://github.com/tinkerpop/gremlin/wiki/Downloads">[[https://github.com/tinkerpop/blueprints/raw/master/doc/images/tinkerpop-download.png|align=right|float]]</a>
-
-<a href="http://tinkerpop.com">[[https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/not-tinkerpop3-gremlin.png|height=200px|align=right|float]]</a> 
-
-*IMPORTANT* - TinkerPop is now a part of the Apache Software Foundation and "TinkerPop 3.x":http://tinkerpop.incubator.apache.org/ is the latest incarnation of The TinkerPop.  This project is TinkerPop 2.x and is no longer active.  
 
 Gremlin is a graph traversal language. The documentation herein will provide all the information necessary to understand how to use Gremlin for graph query, analysis, and manipulation. Gremlin works over those graph databases/frameworks that implement the "Blueprints":http://blueprints.tinkerpop.com property graph data model. Gremlin is a style of graph traversal that can be used in various "JVM languages":http://en.wikipedia.org/wiki/List_of_JVM_languages. This distribution of Gremlin provides support for Java and "Groovy":http://groovy.codehaus.org/. Except where otherwise stated, the documentation herein is respective of the Groovy implementation (minor syntactic tweaks are required to map the ideas over to other JVM implementations).
 
@@ -92,5 +96,5 @@ Non-Maven users can get the raw release jars from Apache's "Central Repository":
 
 fn1. Gremlin documentation is up to date with the current Gremlin "codebase":http://github.com/tinkerpop/gremlin/tree/master, not with the latest Gremlin release.
 
-Gremlin JavaDoc: "2.6.0":http://tinkerpop.com/docs/javadocs/gremlin/2.6.0/ - "2.5.0":http://tinkerpop.com/docs/javadocs/gremlin/2.5.0/ - "2.4.0":http://tinkerpop.com/docs/javadocs/gremlin/2.4.0/ - "2.3.0":http://tinkerpop.com/docs/javadocs/gremlin/2.3.0/ - "2.2.0":http://tinkerpop.com/docs/javadocs/gremlin/2.2.0/ -  "2.1.0":http://tinkerpop.com/docs/javadocs/gremlin/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/gremlin/2.0.0/ 
+Gremlin JavaDoc: "2.6.0":http://tinkerpop.com/docs/javadocs/gremlin/2.6.0/ - "2.5.0":http://tinkerpop.com/docs/javadocs/gremlin/2.5.0/ - "2.4.0":http://tinkerpop.com/docs/javadocs/gremlin/2.4.0/ - "2.3.0":http://tinkerpop.com/docs/javadocs/gremlin/2.3.0/ - "2.2.0":http://tinkerpop.com/docs/javadocs/gremlin/2.2.0/ -  "2.1.0":http://tinkerpop.com/docs/javadocs/gremlin/2.1.0/ - "2.0.0":http://tinkerpop.com/docs/javadocs/gremlin/2.0.0/
 Gremlin WikiDoc: "2.6.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.5.0/Home.html - "2.5.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.5.0/Home.html - "2.4.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.4.0/Home.html - "2.3.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.3.0/Home.html - "2.2.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.2.0/Home.html - "2.1.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.1.0/Home.html - "2.0.0":http://tinkerpop.com/docs/wikidocs/gremlin/2.0.0/Home.html

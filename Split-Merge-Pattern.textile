@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png!
 
 Most Gremlin pipelines are serial in that one step feeds to the next, so on and so forth. There are situations where it is desirable to split a pipeline and thus, have @n@-parallel steps that are later merged back into a serial flow. To support this type of traversal, there are split and merge steps.
@@ -25,7 +33,7 @@ A useful representation of the the split/merge pattern is as follows.
 
 ```text
 g.v(1).out('knows').copySplit(
-   _().out('created').name, 
+   _().out('created').name,
    _().age
 ).fairMerge
 ```

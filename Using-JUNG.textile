@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 bq. "JUNG":http://jung.sourceforge.net/ is a software library that provides a common and extendible language for the modeling, analysis, and visualization of data that can be represented as a graph or network. It is written in Java, which allows JUNG-based applications to make use of the extensive built-in capabilities of the Java API, as well as those of other existing third-party Java libraries.
 
 Its possible to make use of JUNG's visualization and algorithm packages in Gremlin by means of @GraphJung@. @GraphJung@ is a "Blueprints":http://blueprints.tinkerpop.com class that takes any Blueprints @Graph@ and exposes it as JUNG graph.
@@ -7,7 +15,7 @@ h2. Gremlin and JUNG Algorithms
 Before using JUNG algorithms its important to @import@ the respective package you want to use from the "JUNG API":http://jung.sourceforge.net/doc/api/index.html.
 
 ```text
-gremlin> import edu.uci.ics.jung.algorithms.scoring.PageRank     
+gremlin> import edu.uci.ics.jung.algorithms.scoring.PageRank
 ==>import com.tinkerpop.gremlin.*
 ==>import com.tinkerpop.gremlin.java.*
 ==>import com.tinkerpop.gremlin.pipes.*
@@ -20,7 +28,7 @@ Once the respective package has been imported (e.g. PageRank) its necessary to w
 ```text
 gremlin> g = new GraphJung(TinkerGraphFactory.createTinkerGraph());
 ==>graphjung[tinkergraph[vertices:6 edges:6]]
-gremlin> pr = new PageRank<Vertex,Edge>(g, 0.15d)            
+gremlin> pr = new PageRank<Vertex,Edge>(g, 0.15d)
 ==>edu.uci.ics.jung.algorithms.scoring.PageRank@34b6a6d6
 ```
 
@@ -29,7 +37,7 @@ Now its possible to evaluate the algorithm.
 ```text
 gremlin> pr.evaluate()
 ==>null
-gremlin> g.getVertices().collect{ [it, pr.getVertexScore(it)] }                       
+gremlin> g.getVertices().collect{ [it, pr.getVertexScore(it)] }
 ==>[v[3], 0.30472082661863664]
 ==>[v[2], 0.14598540145985392]
 ==>[v[1], 0.11375485828040566]
@@ -47,7 +55,7 @@ gremlin> pr = new PageRank<Vertex,Edge>(g, t, 0.15d)
 ==>edu.uci.ics.jung.algorithms.scoring.PageRank@da3b359
 gremlin> pr.evaluate()
 ==>null
-gremlin> g.getVertices().collect{ [it, pr.getVertexScore(it)] }      
+gremlin> g.getVertices().collect{ [it, pr.getVertexScore(it)] }
 ==>[v[3], 0.05499541704857928]
 ==>[v[2], 0.10174152153987166]
 ==>[v[1], 0.05499541704857928]

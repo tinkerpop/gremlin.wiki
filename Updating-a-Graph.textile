@@ -1,4 +1,12 @@
-[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-hardhat.png|float|align=left]] 
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
+[[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-hardhat.png|float|align=left]]
 
 Many of the examples in the Gremlin documentations are with respect to querying/reading the graph. However, Gremlin is not simply a query language. With Gremlin it is also possible to update the graph.  Gremlin can directly access "Blueprints":http://blueprints.tinkerpop.com and whatever Blueprints provides, Gremlin provides.
 
@@ -6,7 +14,7 @@ Many of the examples in the Gremlin documentations are with respect to querying/
 
 h2. The Standard Blueprints API
 
-The Blueprints API provides methods to manipulate vertices, edges, properties, etc. The Blueprints API is strict to the Java convention. Given the scripting nature of Gremlin, many shorthand methods are provided. Such methods can be found in [[Gremlin Methods]]. 
+The Blueprints API provides methods to manipulate vertices, edges, properties, etc. The Blueprints API is strict to the Java convention. Given the scripting nature of Gremlin, many shorthand methods are provided. Such methods can be found in [[Gremlin Methods]].
 To set double or float values you have to explicitly specify the datatypes as the .dot notation won't work.
 
 Below is a grab bag of update operations in Gremlin.
@@ -14,17 +22,17 @@ Below is a grab bag of update operations in Gremlin.
 ```text
 gremlin> g = new TinkerGraph()
 ==>tinkergraph[vertices:0 edges:0]
-gremlin> v = g.addVertex()    
+gremlin> v = g.addVertex()
 ==>v[0]
-gremlin> v.name = 'marko'     
+gremlin> v.name = 'marko'
 ==>marko
-gremlin> v.age = 31           
+gremlin> v.age = 31
 ==>31
 gremlin> v.height = 186.5d
 ==>186.5
 gremlin> v.weight = 72.4f
 ==>72.4
-gremlin> v.map()              
+gremlin> v.map()
 ==>name=marko
 ==>age=31
 ==>height=186.5
@@ -38,7 +46,7 @@ gremlin> g.addEdge(v,u,'collaborator',[since:2011])
 ==>e[2][0-collaborator->1]
 gremlin> v.outE.since
 ==>2011
-gremlin> g.V              
+gremlin> g.V
 ==>v[1]
 ==>v[0]
 gremlin> g.E
@@ -55,7 +63,7 @@ gremlin> g.E
 ```
 
 ```text
-gremlin> g = TinkerGraphFactory.createTinkerGraph()  
+gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> g.v(1).out.name
 ==>vadas
@@ -65,7 +73,7 @@ gremlin> g.v(1).out.sideEffect{it.name = it.name + '!'}.name
 ==>vadas!
 ==>lop!
 ==>josh!
-gremlin> g.v(1).out.name                                    
+gremlin> g.v(1).out.name
 ==>vadas!
 ==>lop!
 ==>josh!
@@ -85,6 +93,6 @@ Blueprints comes with a collection of helper utilities that makes it easy to do 
 * Remove properties: @ElementHelper.removeProperties(v)@
 * Rename properties: @ElementHelper.renameProperty('original', 'new', g.V)@
 * Typecase properties: @ElementHelper.typecastProperty('age', Integer.class, g.V)@
-* ..and more. 
+* ..and more.
 
 Please refer to the Blueprints API for numerous handy operations to work with indices, transactions, etc.

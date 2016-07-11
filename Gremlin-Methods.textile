@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 *IMPORTANT*: The full "Java API":http://download.oracle.com/javase/6/docs/api/ can be seamlessly accessed by Gremlin. Thus, both the "Blueprints":http://blueprints.tinkerpop.com and "Pipes":http://pipes.tinkerpop.com APIs can be accessed from within Gremlin. For behaviors that are commonly used in Gremlin, Gremlin Groovy adds @MetaClass@ methods/operators to make it easier and faster to work with the Blueprints and Pipes APIs. These @MetaClass@ methods/operators are provided in the table below.
 
 The "Groovy API":http://groovy.codehaus.org/groovy-jdk/ extends many of the Java API classes with methods that are useful for iteration. Its possible to use these methods with Gremlin as well. Two Groovy classes that are worth looking at are:

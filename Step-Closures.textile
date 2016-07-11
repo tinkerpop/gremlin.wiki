@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 !http://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Lambda_uc_lc.svg/150px-Lambda_uc_lc.svg.png!
 
 Many Gremlin steps take a user-defined function (or functions). These steps have the form:
@@ -18,7 +26,7 @@ gremlin> g.v(1).out.transform{it.name}
 The variable @it@ is a shorthand for naming the argument as follows:
 
 ```
-gremlin> g.v(1).out.transform{v -> v.name} 
+gremlin> g.v(1).out.transform{v -> v.name}
 ==>vadas
 ==>josh
 ==>lop
@@ -27,7 +35,7 @@ gremlin> g.v(1).out.transform{v -> v.name}
 If two arguments are passed to the closure, then the second argument represents the variable map of the Gremlin pipeline. When a step is named using @as@, then the last object that has passed through that named step can be accessed in the step closure. For instance:
 
 ```
-gremlin> g.v(1).out.as('x').out.transform{v,m -> m.x.name + ' ' + v.name}        
+gremlin> g.v(1).out.as('x').out.transform{v,m -> m.x.name + ' ' + v.name}
 ==>josh ripple
 ==>josh lop
 ```
