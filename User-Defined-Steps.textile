@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 Gremlin provides the ability for a user to define their own step definitions natively in Groovy or in Java. This is very useful when wishing to work with your low-level graph data at a higher level of abstraction.  This section will discuss how to write your own step definitions and demonstrate how they are useful for making your Gremlin code more concise and more self-explanatory.
 
 # Defining a Step in Gremlin
@@ -41,11 +49,11 @@ Realize that this step definition can be used like any other step definition.
 gremlin> g.v(1).codeveloper.name
 ==>josh
 ==>peter
-gremlin> g.v(1).codeveloper.name.toString() 
+gremlin> g.v(1).codeveloper.name.toString()
 ==>[StartPipe, [AsPipe(x,StartPipe), OutPipe(created), InPipe(created), ExceptFilterPipe(NOT_EQUAL)], PropertyPipe(name)]
 ```
 
-What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of 
+What step definitions allow you to do is to work with "higher order" relationships in your graph. Thus, instead of working at the level of
 
 ```text
 _().as('x').out('created').in('created').except('x')
@@ -90,7 +98,7 @@ h2. Defining an Anonymous Step in Gremlin
 You can also create an anonymous step (or "lambda step") using the @step@ step. For example:
 
 ```text
-gremlin> g = TinkerGraphFactory.createTinkerGraph()    
+gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> g.v(1).out.step{ it.next().map() }
 ==>{name=vadas, age=27}
@@ -98,4 +106,4 @@ gremlin> g.v(1).out.step{ it.next().map() }
 ==>{name=josh, age=32}
 ```
 
-The method @it.next()@ is equivalent to @starts.next()@ which is defined in "Pipes":http://pipes.tinkerpop.com and represents the next end of the previous pipe. For those familiar with Pipes, the provided @step@ function becomes the method @AbstractPipe.processNextStart()@. 
+The method @it.next()@ is equivalent to @starts.next()@ which is defined in "Pipes":http://pipes.tinkerpop.com and represents the next end of the previous pipe. For those familiar with Pipes, the provided @step@ function becomes the method @AbstractPipe.processNextStart()@.

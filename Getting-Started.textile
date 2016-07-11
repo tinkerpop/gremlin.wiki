@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 [[https://raw.github.com/tinkerpop/gremlin/master/doc/images/gremlin-lab-coat.png|float|align=left|width=300px]]
 
 Welcome to Gremlin. Gremlin is a "domain specific language":http://en.wikipedia.org/wiki/Domain-specific_language for traversing "graphs":http://en.wikipedia.org/wiki/Graph_%28mathematics%29. Graphs are data structures where there exists vertices (i.e. dots, nodes) and edges (i.e. lines, arcs). Gremlin was designed to work with a type of graph called a property graph. Property graphs are defined, in detail, in the [[Defining a Property Graph]] section of this documentation. By using Gremlin, it is possible make use of a "REPL":http://en.wikipedia.org/wiki/Read-eval-print_loop (command line/console) to interactively traverse a graph.
@@ -15,7 +23,7 @@ Here are the steps to get Gremlin up and running. Either @git clone@ from @http:
 h2. Using the Gremlin Console
 
 ```text
-marko$ ./bin/gremlin.sh 
+marko$ ./bin/gremlin.sh
          \,,,/
          (o o)
 -----oOOo-(_)-oOOo-----
@@ -111,7 +119,7 @@ gremlin> v.outE.has('weight', T.lt, 1.0f).inV
 gremlin> // lets do the same, but with a more general "filter closure"
 gremlin> v.outE.filter{it.weight < 1.0}.inV
 ==>v[2]
-==>v[3]                           
+==>v[3]
 gremlin> // lets get the property maps of these vertices.
 gremlin> v.outE.filter{it.weight < 1.0}.inV.map
 ==>{name=vadas, age=27}

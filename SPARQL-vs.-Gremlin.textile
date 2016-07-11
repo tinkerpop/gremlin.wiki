@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 [[http://ebiquity.umbc.edu/blogger/wp-content/uploads//2006/05/sparql.png|float|align=left]]
 
 "SPARQL":http://www.w3.org/TR/rdf-sparql-query/ is a popular query language for RDF graphs. SPARQL is simple and intuitive, though it lacks various constructs for expressing any arbitrary graph query (e.g. looping and branching constructs). On the other hand, while Gremlin can be used to perform any arbitrary graph query, it lacks much of the intuitive and clean syntax made available by SPARQL. This section will discuss how to perform common SPARQL queries in Gremlin to help the user get a sense of how to query an RDF graph with Gremlin. Finally, note that it is possible to directly execute SPARQL queries in Gremlin over Sail-based graphs using the method @SailGraph.executeSparql()@.
@@ -13,7 +21,7 @@ SELECT ?x WHERE {
 An RDF store can be seen as a three column database table (with appropriate indices). Thus, each line of a SPARQL query is a pattern match on variables and/or constants, where each variable name (e.g. @?x@) must hold for all lines of the query (see "Prolog":http://en.wikipedia.org/wiki/Prolog). In Gremlin, this is accomplished by a filtered path traversal out of vertex @tg:1@. First, some setup code to load the graph diagrammed "at this location":http://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1-rdf.jpg.
 
 ```text
-gremlin> g = new MemoryStoreSailGraph()      
+gremlin> g = new MemoryStoreSailGraph()
 ==>sailgraph[memorystore]
 gremlin> g.addNamespace('tg','http://tinkerpop.com#')
 ==>null
@@ -24,7 +32,7 @@ gremlin> g.loadRDF(new FileInputStream('data/graph-example-1.ntriple'), 'http://
 And now the traversal.
 
 ```text
-gremlin> g.v('tg:1').out('tg:knows')              
+gremlin> g.v('tg:1').out('tg:knows')
 ==>v[http://tinkerpop.com#2]
 ==>v[http://tinkerpop.com#4]
 ```
@@ -42,7 +50,7 @@ SELECT ?y WHERE {
 The corresponding Gremlin traversal is as follows.
 
 ```text
-gremlin> g.v('tg:1').out('tg:knows').out('tg:name') 
+gremlin> g.v('tg:1').out('tg:knows').out('tg:name')
 ==>v["vadas"^^<http://www.w3.org/2001/XMLSchema#string>]
 ==>v["josh"^^<http://www.w3.org/2001/XMLSchema#string>]
 ```
@@ -83,7 +91,7 @@ SELECT ?x, ?y WHERE {
 In Gremlin, this is accomplished by naming steps and using the table construct to return the results of each named step.
 
 ```text
-gremlin> t = new Table()                                                 
+gremlin> t = new Table()
 gremlin> g.v('tg:1').out('tg:knows').as('x').out('tg:name').value.as('y').table(t)
 ==>vadas
 ==>josh

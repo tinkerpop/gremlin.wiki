@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 !http://groovy.codehaus.org/download/attachments/1866/groovydukemed.jpg!
 
 ```xml
@@ -15,7 +23,7 @@ h2. Groovy Classes with Gremlin
 If you are using Groovy classes, its trivial to access Gremlin. In this way, your Java code and your Gremlin/Groovy code seamless interact through standard class mechanisms (i.e. method invocations). There is a Groovy class called @Gremlin.groovy@. To use Gremlin while in Groovy, simply invoke @Gremlin.load()@.
 
 ```java
-class SimpleExample { 
+class SimpleExample {
   static {
     Gremlin.load()
   }
@@ -35,11 +43,11 @@ Here is a typical used pattern when mixing Gremlin/Groovy and Java classes. In t
 ```java
 // a Groovy class
 class GraphAlgorithms {
-  static { 
-    Gremlin.load() 
+  static {
+    Gremlin.load()
   }
-  
-  public static Map<Vertex, Integer> eigenvectorRank(Graph g) {  
+
+  public static Map<Vertex, Integer> eigenvectorRank(Graph g) {
     Map<Vertex,Integer> m = [:]; int c = 0
     g.V.as('x').out.groupCount(m).loop('x') {c++ < 1000}.iterate()
     return m
@@ -117,7 +125,7 @@ h3. Use of External Jars
 
 External @jar@ files can be used within Gremlin in one of two ways:
 
-# Manually copy the @jar@ files to the Gremlin path (i.e. the @GREMLIN_HOME/lib@ directory. 
+# Manually copy the @jar@ files to the Gremlin path (i.e. the @GREMLIN_HOME/lib@ directory.
 # @Gremlin.use()@ (which utilizes "Grape":http://groovy.codehaus.org/Grape) from the Gremlin prompt.
 
 Using @Gremlin.use()@ is helpful in that it helps handle versions and dependencies of the library being used automatically.  Consider the following example utilizing "gmongo":https://github.com/poiati/gmongo:
@@ -162,7 +170,7 @@ h3. Use from Groovy Shell
 Its recommended that you use @gremlin.sh@ for terminal work, however, this subsection is provided for those that use Groovy shell exclusively.
 
 ```text
-marko:~$ groovysh 
+marko:~$ groovysh
 Groovy Shell (1.7.2, JVM: 1.6.0_22)
 Type 'help' or '\h' for help.
 -------------------------------------------------------------------------------

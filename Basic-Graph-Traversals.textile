@@ -1,9 +1,17 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 This section will present basic graph traversals by way of examples on the simple property graph diagrammed below.
 
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/graph-example-1.jpg!
 
 ```text
-gremlin> g = TinkerGraphFactory.createTinkerGraph()      
+gremlin> g = TinkerGraphFactory.createTinkerGraph()
 ==>tinkergraph[vertices:6 edges:6]
 gremlin> v = g.v(1)
 ==>v[1]
@@ -20,7 +28,7 @@ gremlin> v.outE
 
 As a convenience, Gremlin prints the outgoing and incoming vertex identifiers along with the edge label. To acquire the vertices at the head of these edges (known as the incoming vertices), apply another step in the path.
 
-```text 
+```text
 gremlin> v.outE.inV
 ==>v[2]
 ==>v[3]
@@ -96,6 +104,6 @@ With the root vertex being vertex 1, this path expression returns the age of tho
 This expression does the same thing without backtracking. Both are provided in order to demonstrate the many ways in which to express the same thing.
 
 ```text
-gremlin> v.out('knows').filter{it.age > 21 & it.name.matches('jo.{2}|JO.{2}')}.age  
+gremlin> v.out('knows').filter{it.age > 21 & it.name.matches('jo.{2}|JO.{2}')}.age
 ==>32
 ```

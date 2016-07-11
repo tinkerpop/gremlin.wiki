@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png]]
 
 Many times its important to determine how many times a particular element is traversed over. That is, determine the flow through an element. Particular examples include:
@@ -10,7 +18,7 @@ gremlin> software = []
 gremlin> g.V('lang','java').fill(software)
 ==>v[3]
 ==>v[5]
-gremlin> software                                  
+gremlin> software
 ==>v[3]
 ==>v[5]
 ```
@@ -18,7 +26,7 @@ gremlin> software
 Vertices @v[3]@ and @v[5]@ are software projects. Lets determine who is on the most software projects. In other words, lets traverse out of these vertices and see which developer vertices get the most flow.
 
 ```text
-gremlin> software._().in('created').name.groupCount.cap  
+gremlin> software._().in('created').name.groupCount.cap
 ==>{marko=1, peter=1, josh=2}
 ```
 
@@ -39,7 +47,7 @@ gremlin> m
 
 [[https://github.com/tinkerpop/gremlin/raw/master/doc/images/grateful-dead-concert2.jpg]]
 
-Here is a more complicated example using the @loop@ step and the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]]. 
+Here is a more complicated example using the @loop@ step and the Grateful Dead graph diagrammed in [[Defining a More Complex Property Graph]].
 
 ```text
 g = new TinkerGraph()
@@ -49,9 +57,9 @@ g.loadGraphML('data/graph-example-2.xml')
 The example below will continue to loop until a counter reaches 1000 (so the loop doesn't continue indefinitely). The loop will walk the outgoing edges of a vertex and update the flow map @m@. What is returned is how many times each song is traversed when starting from vertex @12@ (Me and My Uncle). Finally, @iterate()@ is appended so no results are outputted to the terminal.
 
 ```text
-gremlin> c = 0                                                                
+gremlin> c = 0
 ==>0
-gremlin> m = [:]                                                              
+gremlin> m = [:]
 gremlin> g.v(12).as('x').out.groupCount(m){it.name}.loop('x'){c++ < 1000}.iterate()
 gremlin> m
 ==>CHINA CAT SUNFLOWER=518

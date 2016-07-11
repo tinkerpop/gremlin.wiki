@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 !http://www.cse.unsw.edu.au/~billw/Justsearch1.gif!
 [ *Note*: Image linked to from "original webpage":http://www.cse.unsw.edu.au/~billw/Justsearch.html ]
 
@@ -26,7 +34,7 @@ In the expression above, the following occurs in the Gremlin evaluator (see [[De
 # Vertex @1@ is passed to step @outE@ which yields three outgoing edges.
 # The first of these outgoing edges is then passed into the label filter and goes through since its a @created@ edge.
 # The edge then goes to the next step @inV@ which produces vertex @3@.
-# Vertex @3@ is then passed to @inE@ which yields three edges. 
+# Vertex @3@ is then passed to @inE@ which yields three edges.
 # The first edge is passed to the label filter and passes through because its a @created@ edge.
 # The edge is passed to @outV@ which yields vertex @1@.
 

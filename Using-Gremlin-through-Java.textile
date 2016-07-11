@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 [[http://www.mikestratton.net/images/java_duke.png|width=200px]]
 
 ```xml
@@ -93,7 +101,7 @@ The reference implementation of JSR 223 deployed with Java 1.6+ is Mozilla's Jav
 
 Finally, you can learn more about JSR 223 from the articles below.
 
-* O'Conner, J., "Scripting for the Java Platform":http://java.sun.com/developer/technicalArticles/J2SE/Desktop/scripting/, July 2006. 
+* O'Conner, J., "Scripting for the Java Platform":http://java.sun.com/developer/technicalArticles/J2SE/Desktop/scripting/, July 2006.
 * Wu, C., "Build Your Own Language for Java":http://www.javaworld.com/javaworld/jw-04-2006/jw-0424-scripting.html, April 2006.
 
 Gremlin provides two classes that should be communicated with directly when using the Gremlin virtual machine from within a Java application.
@@ -114,7 +122,7 @@ Graph graph = TinkerGraphFactory.createTinkerGraph();
 List results = new ArrayList();
 Bindings bindings = engine.createBindings();
 bindings.put("g", graph);
-bindings.put("v", graph.getVertex(1)); 
+bindings.put("v", graph.getVertex(1));
 bindings.put("name", "josh");
 bindings.put("results", results);
 ...

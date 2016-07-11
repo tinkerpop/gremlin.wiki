@@ -1,3 +1,11 @@
+<img src="https://raw.githubusercontent.com/apache/incubator-tinkerpop/master/docs/static/images/gremlin-apache.png" width="180" align="left">
+
+h4.  Attention: this Wiki hosts an outdated version of the TinkerPop framework and Gremlin language documentation.
+
+h4. Please visit the "Apache TinkerPop website":http://tinkerpop.apache.org/ and "latest documentation":http://tinkerpop.apache.org/docs/current/reference/.
+
+***
+
 !https://github.com/tinkerpop/gremlin/raw/master/doc/images/gremlin-kilt.png!
 
 The path that a traverser takes through a graph can be see as a tree where the root of the tree is the source of the traversal and the branches are the various paths emanating from that root (respective of the provided path description). Note that a traversal can have multiple sources and thus, the respective traversal tree can have multiple roots. Gremlin provides the ability to collect this traversal tree information via the @tree@-step.
@@ -30,13 +38,13 @@ gremlin> g.v(1).out.out.tree.cap
 {
   v[1]={
     v[4]={
-      v[3]={}, 
+      v[3]={},
       v[5]={}
     }
   }
 }
 ```
- 
+
 If closures are provided to @tree@, then the closures are evaluated in a round-robin fashion against the objects of the path.
 
 ```text
@@ -48,7 +56,7 @@ gremlin> g.v(1).out.out.tree{it.name}.cap
 {
   marko={
     josh={
-      lop={}, 
+      lop={},
       ripple={}
     }
   }
@@ -101,7 +109,7 @@ h2. Multi-Object Trees
 The @Tree@ data structure is not limited to only vertices in a graph. It is possible to store anything touched in the traversal as an object of the traversal tree.
 
 ```text
-gremlin> g.v(1).optimize(false).outE.inV.out.name.tree.cap       
+gremlin> g.v(1).optimize(false).outE.inV.out.name.tree.cap
 ==>{v[1]={e[8][1-knows->4]={v[4]={v[3]={lop={}}, v[5]={ripple={}}}}}}
 ```
 
@@ -112,7 +120,7 @@ gremlin> g.v(1).optimize(false).outE.inV.out.name.tree.cap
       v[4]={
         v[3]={
           lop={}
-        }, 
+        },
         v[5]={
         ripple={}
         }
